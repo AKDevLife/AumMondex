@@ -100,3 +100,20 @@ describe('Local admin', () => {
     expect(await repo.get('imp-1')).toMatchObject({ status: 'draft' });
   });
 });
+
+describe('Local admin — races', () => {
+  it('a slow response for the previous category never overwrites the current one', async () => {
+    const ctx = fakeApi();
+    await ctx.repo.create({ id: 'b1', categoryId: 'badminton', fields: { name: 'แบดช้า' } });
+    await ctx.repo.create({ id: 'f1', categoryId: 'food', fields: { name: 'อาหารเร็ว' } });
+    const list = ctx.api.list.bind(ctx.api);
+    ctx.api.list = async (q) => { const r = await list(q); if (q?.categoryId === 'badminton') await new Promise((res) => setTimeout(res, 150)); return r; };
+    render(<ToastProvider><AdminApp registry={ctx.registry} api={ctx.api} /></ToastProvider>);
+    const u = userEvent.setup();
+    await u.selectOptions(screen.getByLabelText('หมวดหมู่'), 'food');
+    await screen.findByText('อาหารเร็ว');
+    await new Promise((res) => setTimeout(res, 250));
+    expect(screen.getByText('อาหารเร็ว')).toBeTruthy();
+    expect(screen.queryByText('แบดช้า')).toBeNull();
+  });
+});

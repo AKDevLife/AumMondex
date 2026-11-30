@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { CategoryRegistry, Entry, EntryStatus } from '@core';
 import { Badge } from '../../web/src/ui/Badge';
 import { Button } from '../../web/src/ui/Button';
@@ -49,9 +49,15 @@ export function AdminApp({ registry, api, permissions: perm = FULL_PERMISSIONS, 
   const [deleting, setDeleting] = useState<Entry | null>(null);
   const [importing, setImporting] = useState(false);
 
+  // Ignore responses from superseded requests (e.g. slow list of the previous category).
+  const latest = useRef(0);
   const reload = useCallback(async () => {
+    const req = ++latest.current;
     setLoadError(null);
-    try { setEntries(await api.list({ categoryId })); } catch (e) { setLoadError((e as Error).message); }
+    try {
+      const list = await api.list({ categoryId });
+      if (req === latest.current) setEntries(list);
+    } catch (e) { if (req === latest.current) setLoadError((e as Error).message); }
   }, [api, categoryId]);
   useEffect(() => { setEntries(null); void reload(); }, [reload]);
 

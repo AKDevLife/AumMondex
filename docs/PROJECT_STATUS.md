@@ -164,6 +164,12 @@ Stack: React 19 + Vite 8 + CSS Modules + design tokens (CSS variables). ไม�
 
 บั๊กที่พบและแก้ระหว่างทดสอบ: audit trigger อ้าง `old.status` บนตาราง `admin_roles` (migration `..._fix_audit_trigger`)
 
+### ตรวจซ้ำ (2026-11-30, clean `npm ci`)
+- พบและแก้: **race condition ใน AdminApp** — สลับหมวดเร็วๆ แล้วผลของหมวดก่อนหน้า (ตอบช้า) เขียนทับรายการ → ทิ้งผลจาก request เก่า + regression test (ล้มก่อนแก้ / ผ่านหลังแก้)
+- แก้ e2e script: ชื่อรายการไม่ซ้ำต่อรอบ + ลบข้อมูลของรอบนั้นเสมอ (แม้ล้ม)
+- ผล: `npm test` (รวม integration) **70/70**, admin-prod e2e **5 รอบติด ALL PASSED**, typecheck/build/public build clean, regression Phase 2–3 ผ่าน
+- Advisor: ไม่มีปัญหาฝั่ง DB; เหลือ 1 WARN ฝั่ง Auth = leaked password protection ปิดอยู่ (ตั้งใน dashboard)
+
 ### ข้อจำกัด / ต้องทำก่อนออนไลน์ (ต้องอนุมัติ deploy แยก)
 - ตั้งค่าใน dashboard: ปิด public sign-up, leaked-password protection, MFA (แนะนำ), Site URL — ดู `supabase/README.md`
 - Free plan ไม่มี backup อัตโนมัติที่ดาวน์โหลดได้ → ตั้ง `db:backup` ตามรอบ หรือ upgrade

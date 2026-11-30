@@ -3,12 +3,15 @@
 // Usage: node scripts/admin-prod-e2e.mjs
 import { spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
+import { readFileSync, existsSync } from 'node:fs';
+import { createClient } from '@supabase/supabase-js';
 const { chromium } = createRequire(import.meta.url)('playwright');
 
 const E = process.env;
 const root = new URL('..', import.meta.url).pathname;
 const URL_ = 'http://127.0.0.1:5176/prod.html';
 const run = `e2e${Date.now().toString(36)}`;
+const NAME = `E2E ${run}`; // unique per run so leftovers never collide
 let failed = 0;
 const check = (ok, msg) => { console.log(ok ? '  ✓' : '  ✗', msg); if (!ok) failed++; };
 
@@ -54,9 +57,9 @@ try {
     const form = page.getByRole('form', { name: 'เพิ่มรายการ' });
     check(await form.getByLabel('สถานะ').isDisabled(), 'editor cannot choose published (UX)');
     await form.getByLabel('ID *').fill(`${run}-menu`);
-    await form.getByLabel('เมนู *').fill('E2E เมนู');
+    await form.getByLabel('เมนู *').fill(NAME);
     await form.getByRole('button', { name: 'บันทึก' }).click();
-    await page.getByRole('cell', { name: 'E2E เมนู', exact: true }).waitFor({ timeout: 15000 });
+    await page.getByRole('cell', { name: NAME, exact: true }).waitFor({ timeout: 15000 });
     check(true, 'editor created draft in Supabase');
     check(!(await page.getByRole('button', { name: /^ลบ / }).count()) && !(await page.getByRole('button', { name: /^เผยแพร่ / }).count()), 'editor sees no publish/delete (UX; RLS enforces)');
     const dump = await storageDump(page);
@@ -76,17 +79,17 @@ try {
   {
     const { ctx, page } = await login('ADMIN');
     await page.getByLabel('หมวดหมู่').selectOption('food');
-    await page.getByRole('button', { name: 'เผยแพร่ E2E เมนู' }).click();
-    await page.getByRole('button', { name: 'ยกเลิกเผยแพร่ E2E เมนู' }).waitFor({ timeout: 15000 });
+    await page.getByRole('button', { name: `เผยแพร่ ${NAME}` }).click();
+    await page.getByRole('button', { name: `ยกเลิกเผยแพร่ ${NAME}` }).waitFor({ timeout: 15000 });
     check(true, 'admin published');
     await page.getByRole('button', { name: 'Audit log' }).click();
     const dlg = page.getByRole('dialog', { name: /Audit log/ });
     await dlg.getByText(`entries/${run}-menu`).first().waitFor({ timeout: 15000 });
     check((await dlg.getByText(`entries/${run}-menu`).count()) >= 2, 'audit log shows insert + publish');
     await page.keyboard.press('Escape');
-    await page.getByRole('button', { name: 'ลบ E2E เมนู' }).click();
+    await page.getByRole('button', { name: `ลบ ${NAME}` }).click();
     await page.getByRole('button', { name: 'ลบถาวร' }).click();
-    await page.getByRole('cell', { name: 'E2E เมนู', exact: true }).waitFor({ state: 'detached', timeout: 15000 });
+    await page.getByRole('cell', { name: NAME, exact: true }).waitFor({ state: 'detached', timeout: 15000 });
     check(true, 'admin deleted after confirmation');
     await ctx.close();
   }
@@ -96,6 +99,12 @@ try {
 } finally {
   await browser.close();
   server.kill('SIGTERM');
+  // Always remove this run's rows (as admin, through RLS; audited) even if a step failed.
+  const env = Object.fromEntries((existsSync(`${root}.env.local`) ? readFileSync(`${root}.env.local`, 'utf8') : '').split('\n').filter(Boolean).map((l) => l.split(/=(.*)/s).slice(0, 2)));
+  const db = createClient(env.VITE_SUPABASE_URL, env.VITE_SUPABASE_PUBLISHABLE_KEY, { auth: { persistSession: false } });
+  if (!(await db.auth.signInWithPassword({ email: E.SUPABASE_IT_ADMIN_EMAIL, password: E.SUPABASE_IT_ADMIN_PASSWORD })).error) {
+    await db.from('entries').delete().like('id', `${run}-%`);
+  }
 }
 console.log(failed ? `FAILED (${failed})` : 'ALL PASSED');
 process.exit(failed ? 1 : 0);
