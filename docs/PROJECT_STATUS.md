@@ -6,8 +6,8 @@
 |---|---|
 | 0 — ตรวจสอบและวางแผน | ✅ เสร็จ |
 | 1 — Data Foundation | ✅ ผ่านเกณฑ์ (อนุมัติแล้ว) |
-| 2 — Public UI | ✅ ผ่านเกณฑ์ — **รอผู้ใช้อนุมัติก่อนเริ่ม Phase 3** |
-| 3 — Local Admin | ⏸ ยังไม่เริ่ม |
+| 2 — Public UI | ✅ ผ่านเกณฑ์ (อนุมัติแล้ว) |
+| 3 — Local Admin | ✅ ผ่านเกณฑ์ — **รอผู้ใช้ตรวจสอบ/อนุมัติ** |
 | 4 — Production Admin | ⏸ แผนอนาคต (ต้องอนุมัติแยก) |
 
 ## Phase 0 — ตรวจสอบและวางแผน
@@ -95,5 +95,46 @@ Stack: React 19 + Vite 8 + CSS Modules + design tokens (CSS variables). ไม�
 - browser-check ใช้ Playwright ที่ติดตั้งในสภาพแวดล้อม (ไม่ได้เป็น dependency ของโปรเจกต์)
 - Import Jobs จาก API/Open Data: ออกแบบไว้ใน `docs/ARCHITECTURE.md` ยังไม่พัฒนา
 
-## Phase 3+
-ยังไม่เริ่ม — ต้องได้รับอนุมัติอย่างชัดเจน
+## Phase 3 — Local Admin
+รัน: `npm run admin` → http://127.0.0.1:5174 (Vite dev server + API middleware, ไม่มี build target)
+
+### Checklist
+- [x] ค้นหา (ชื่อ/ID), กรองสถานะ, ดูรายการต่อหมวด พร้อมจำนวน draft/published
+- [x] เพิ่ม/แก้ไข — ฟอร์มสร้างจาก `FieldDefinition` (string/text/number/boolean/enum/tags/url/date), pre-validate ด้วย registry เดียวกัน, server validate ซ้ำผ่าน repository
+- [x] Draft/Published — สร้างใหม่เป็น draft, ปุ่มเผยแพร่/ยกเลิกเผยแพร่; หน้าเว็บแสดงเฉพาะ published
+- [x] ลบ — modal ยืนยันก่อนลบทุกครั้ง
+- [x] นำเข้า JSON — dry-run แสดงผล (เพิ่ม/เขียนทับ/ข้าม/ผิดพลาด) ก่อนยืนยัน, โหมด skip/overwrite; ส่งออก JSON ต่อหมวด
+- [x] บันทึกจริงลง `data/<categoryId>.json` ผ่าน `CategoryFileRepository` (ใช้ `LocalFileRepository` ต่อหมวด, ID ไม่ซ้ำข้ามหมวด)
+- [x] ไม่อยู่ใน public build: แยก root `admin/`, plugin `apply: 'serve'`, `scripts/check-public-build.mjs` รันทุก `npm run build`
+- [x] ไม่เปิด endpoint สาธารณะ: bind 127.0.0.1, ตรวจ remote address loopback, Host (กัน DNS rebinding), Origin, header `x-aummondex-admin` (กัน CSRF), body ≤ 5 MB
+
+### เพิ่มใน core (additive)
+- `CategoryFileRepository` (Node-only), `services/importExport.ts` (`exportEntries`, `importEntries` — ใช้ซ้ำได้กับ Import Jobs ในอนาคต)
+- `Textarea` ใน design system (`web/src/ui/Field.tsx`)
+
+### เกณฑ์ผ่าน
+| เกณฑ์ | ผล | หลักฐาน |
+|---|---|---|
+| ค้นหา/ตรวจสอบ/เพิ่ม/แก้ไข/ลบ | ✅ | `admin/src/AdminApp.test.tsx`, `scripts/admin-e2e.mjs` |
+| นำเข้า/ส่งออก | ✅ | `phase3-core.test.ts › import / export`, UI test import |
+| Repository + validation ชุดเดียวกับหน้าบ้าน | ✅ | API ใช้ `CategoryRegistry` + `BaseRepository` เดียวกัน; UI ใช้ `registry.validate` |
+| บันทึกจริง + คงอยู่หลังรีสตาร์ท | ✅ | `CategoryFileRepository › survives restart`; e2e รีสตาร์ทเซิร์ฟเวอร์จริง |
+| Draft/Published | ✅ | UI test toggle; public `hides draft entries` |
+| ยืนยันก่อนลบ | ✅ | UI test + e2e (ยังไม่ลบก่อนกดยืนยัน) |
+| ไม่อยู่ใน public build | ✅ | `check-public-build.mjs`: clean |
+| ไม่เปิด endpoint สาธารณะ | ✅ | guard tests; e2e 403 เมื่อไม่มี header/ข้าม origin; เข้าจาก IP เครื่อง (ไม่ใช่ loopback) ไม่ได้ |
+
+### ผลทดสอบ (รันจริง 2026-11-30)
+- `npm test` → 8 files, **60/60 passed**
+- `npm run typecheck` → ผ่าน · `npm run build` → ผ่าน + public build clean
+- `npm run check:browser` → ALL PASSED (3 viewports) · `npm run check:admin` → ALL PASSED (ใช้สำเนา data ชั่วคราว)
+- `npm audit` → 0 vulnerabilities
+
+### ข้อจำกัด
+- ไม่มี authentication (ออกแบบให้ใช้เฉพาะเครื่องตัวเอง) — **ห้ามรันบนเครื่อง/เครือข่ายที่ผู้อื่นเข้าถึงได้**; การใช้งานออนไลน์คือ Phase 4
+- หน้าเว็บสาธารณะอ่าน `data/*.json` ตอน build/dev — แก้ใน Admin แล้วต้อง build ใหม่ (dev server รีโหลดเอง)
+- เขียนไฟล์แบบ atomic แต่ไม่ล็อกข้าม process (อย่ารัน Admin หลายตัวพร้อมกัน); ไม่มี undo/ประวัติ — ใช้ git หรือ Export เป็น backup
+- Admin UI ออกแบบสำหรับ desktop เป็นหลัก (ตารางเลื่อนแนวนอนได้บนจอเล็ก)
+
+## Phase 4+
+ยังไม่เริ่ม — ต้องได้รับอนุมัติแยก

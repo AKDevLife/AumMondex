@@ -1,4 +1,4 @@
-import { useId, type InputHTMLAttributes, type SelectHTMLAttributes } from 'react';
+import { useId, type InputHTMLAttributes, type SelectHTMLAttributes, type TextareaHTMLAttributes } from 'react';
 import s from './Field.module.css';
 
 interface Common { label: string; error?: string; hint?: string; hideLabel?: boolean }
@@ -37,5 +37,18 @@ export function Checkbox({ label, className, ...rest }: { label: string } & Inpu
       <input type="checkbox" {...rest} />
       <span>{label}</span>
     </label>
+  );
+}
+
+export function Textarea({ label, error, hint, className, ...rest }: Common & TextareaHTMLAttributes<HTMLTextAreaElement>) {
+  const id = useId();
+  const msgId = `${id}-msg`;
+  return (
+    <div className={[s.field, className].filter(Boolean).join(' ')}>
+      <label htmlFor={id} className={s.label}>{label}</label>
+      <textarea id={id} rows={4} className={[s.control, s.textarea, error && s.invalid].filter(Boolean).join(' ')}
+        aria-invalid={error ? true : undefined} aria-describedby={error || hint ? msgId : undefined} {...rest} />
+      {error ? <span id={msgId} className={s.error} role="alert">{error}</span> : hint && <span id={msgId} className={s.hint}>{hint}</span>}
+    </div>
   );
 }

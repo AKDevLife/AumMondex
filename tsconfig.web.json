@@ -29,7 +29,9 @@
   },
   "include": [
     "web",
+    "admin",
     "src",
-    "vite.config.ts"
+    "vite.config.ts",
+    "vite.admin.config.ts"
   ]
 }

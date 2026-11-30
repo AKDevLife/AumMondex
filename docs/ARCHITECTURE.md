@@ -17,7 +17,8 @@ data/*.json ──► Repository (EntryRepository) ──► services (filter/co
 | Web UI | `web/src` | React; อ่านทุกอย่างผ่าน `DataProvider` (registry + repository) | ไม่ |
 
 ## Repository implementations
-- `LocalFileRepository` — Node, JSON ไฟล์ (atomic write) → ใช้กับ Admin ภายในเครื่อง (Phase 3)
+- `LocalFileRepository` — Node, JSON ไฟล์เดียว (atomic write)
+- `CategoryFileRepository` — Node, `data/<categoryId>.json` ต่อหมวด (ใช้ใน Local Admin)
 - `src/browser.ts` — entry ฝั่ง browser (ไม่รวม `LocalFileRepository`)
 - `StaticRepository` — browser, read-only, seed จาก `data/*.json` (validate ทุก entry ตอนโหลด)
 - `InMemoryRepository` — tests
@@ -44,3 +45,12 @@ ImportSource (fetch + map → NewEntry[])  ──►  Importer  ──►  Entry
 - Importer: upsert ตาม id ที่ derive แบบ deterministic (เช่น `<source>-<externalId>`), entry ใหม่เป็น `draft` ให้ตรวจก่อน publish, รายงาน created/updated/rejected (ValidationError)
 - เก็บ provenance (source, url, license, fetchedAt) — ต้องเพิ่มฟิลด์ใน domain (schema change → ขออนุมัติก่อน)
 - รันเป็น job ฝั่ง Node/CI เท่านั้น ไม่รันใน browser; เคารพ license/ToS ของแหล่งข้อมูล
+
+## Local Admin (Phase 3)
+```
+admin/src (React, ApiRepository implements EntryRepository) ──fetch──► /api/* (Vite dev middleware, 127.0.0.1 only)
+   └─ pre-validate: CategoryRegistry.validate              └─ admin/server/api.ts → CategoryFileRepository → data/*.json
+```
+- `admin/server/plugin.ts`: `apply: 'serve'` + guard (loopback socket/Host/Origin + header `x-aummondex-admin`)
+- ไม่มี build target สำหรับ admin; `scripts/check-public-build.mjs` ตรวจว่า `dist/web` ไม่มีโค้ด admin
+- Import ใช้ `importEntries` (dry-run → confirm) ตัวเดียวกับที่ Import Jobs ในอนาคตจะใช้

@@ -1,0 +1,102 @@
+// @vitest-environment jsdom
+import { cleanup, render, screen, waitFor, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { afterEach, describe, expect, it } from 'vitest';
+import { InMemoryRepository, exportEntries, importEntries } from '@core';
+import { createAppRegistry } from '@core/categories/index';
+import { ToastProvider } from '../../web/src/ui/Toast';
+import { AdminApp } from './AdminApp';
+import type { AdminApi } from './ApiRepository';
+
+afterEach(cleanup);
+
+/** Same repository + validation as the server, without HTTP. */
+function fakeApi() {
+  const registry = createAppRegistry();
+  const repo = new InMemoryRepository(registry);
+  const api: AdminApi = Object.assign(repo, {
+    exportAll: (c?: string) => exportEntries(repo, c),
+    import: (d: unknown, mode: 'skip' | 'overwrite', dryRun: boolean) => importEntries(registry, repo, d, { mode, dryRun }),
+  });
+  return { registry, repo, api };
+}
+const setup = async () => {
+  const ctx = fakeApi();
+  await ctx.repo.create({ id: 'f-old', categoryId: 'badminton', status: 'published', fields: { name: 'เดิม' } });
+  render(<ToastProvider><AdminApp registry={ctx.registry} api={ctx.api} /></ToastProvider>);
+  await screen.findByText('เดิม');
+  return { ...ctx, u: userEvent.setup() };
+};
+
+describe('Local admin', () => {
+  it('creates a draft with schema-driven form and rejects invalid data', async () => {
+    const { u, repo } = await setup();
+    await u.click(screen.getByRole('button', { name: 'เพิ่มรายการ' }));
+    const form = screen.getByRole('form', { name: 'เพิ่มรายการ' });
+    const id = within(form).getByLabelText('ID *');
+    await u.clear(id); await u.type(id, 'Bad ID');
+    await u.click(within(form).getByRole('button', { name: 'บันทึก' }));
+    expect(within(form).getByText(/ข้อมูลไม่ถูกต้อง/)).toBeTruthy();
+    expect(within(form).getByText('is required')).toBeTruthy(); // name required, from shared registry validation
+    await u.clear(id); await u.type(id, 'new-racket');
+    await u.type(within(form).getByLabelText('รุ่น *'), 'ไม้ใหม่');
+    await u.selectOptions(within(form).getByLabelText('น้ำหนัก'), '4U');
+    await u.click(within(form).getByLabelText('บุก'));
+    await u.type(within(form).getByLabelText('ราคาโดยประมาณ (บาท)'), '1500');
+    await u.click(within(form).getByRole('button', { name: 'บันทึก' }));
+    await screen.findByText('ไม้ใหม่');
+    expect(await repo.get('new-racket')).toMatchObject({ status: 'draft', fields: { name: 'ไม้ใหม่', weight: '4U', playStyle: ['attack'], price: 1500 } });
+  });
+
+  it('duplicate id is rejected by the repository', async () => {
+    const { u } = await setup();
+    await u.click(screen.getByRole('button', { name: 'เพิ่มรายการ' }));
+    const form = screen.getByRole('form', { name: 'เพิ่มรายการ' });
+    const id = within(form).getByLabelText('ID *');
+    await u.clear(id); await u.type(id, 'f-old');
+    await u.type(within(form).getByLabelText('รุ่น *'), 'ซ้ำ');
+    await u.click(within(form).getByRole('button', { name: 'บันทึก' }));
+    expect(await within(form).findByText('ID นี้มีอยู่แล้ว')).toBeTruthy();
+  });
+
+  it('edits, toggles publish, searches and filters by status', async () => {
+    const { u, repo } = await setup();
+    await u.click(screen.getByRole('button', { name: 'แก้ไข เดิม' }));
+    const name = within(screen.getByRole('form', { name: 'แก้ไขรายการ' })).getByLabelText('รุ่น *');
+    await u.clear(name); await u.type(name, 'แก้แล้ว');
+    await u.click(screen.getByRole('button', { name: 'บันทึก' }));
+    await screen.findByText('แก้แล้ว');
+    await u.click(screen.getByRole('button', { name: 'ยกเลิกเผยแพร่ แก้แล้ว' }));
+    await waitFor(async () => expect((await repo.get('f-old'))!.status).toBe('draft'));
+    await u.selectOptions(screen.getByLabelText('สถานะ'), 'published');
+    expect(await screen.findByText('ไม่พบรายการ')).toBeTruthy();
+    await u.selectOptions(screen.getByLabelText('สถานะ'), '');
+    await u.type(screen.getByLabelText('ค้นหา'), 'f-old');
+    expect(await screen.findByText('แก้แล้ว')).toBeTruthy();
+  });
+
+  it('deletes only after confirmation', async () => {
+    const { u, repo } = await setup();
+    await u.click(screen.getByRole('button', { name: 'ลบ เดิม' }));
+    await u.click(within(screen.getByRole('dialog', { name: 'ยืนยันการลบ' })).getByRole('button', { name: 'ยกเลิก' }));
+    expect(await repo.get('f-old')).not.toBeNull();
+    await u.click(screen.getByRole('button', { name: 'ลบ เดิม' }));
+    await u.click(screen.getByRole('button', { name: 'ลบถาวร' }));
+    await screen.findByText('ไม่พบรายการ');
+    expect(await repo.get('f-old')).toBeNull();
+  });
+
+  it('import: dry-run preview then confirm', async () => {
+    const { u, repo } = await setup();
+    await u.click(screen.getByRole('button', { name: 'นำเข้า' }));
+    const file = new File([JSON.stringify({ entries: [{ id: 'imp-1', categoryId: 'badminton', fields: { name: 'นำเข้า1' } }, { id: 'bad', categoryId: 'badminton', fields: {} }] })], 'x.json', { type: 'application/json' });
+    await u.upload(screen.getByLabelText('ไฟล์ JSON'), file);
+    expect(await screen.findByText('ผลตรวจสอบ (ยังไม่บันทึก)')).toBeTruthy();
+    expect(screen.getByText('เพิ่มใหม่ 1')).toBeTruthy();
+    expect(screen.getByText('ผิดพลาด 1')).toBeTruthy();
+    expect(await repo.get('imp-1')).toBeNull();
+    await u.click(screen.getByRole('button', { name: 'ยืนยันนำเข้า' }));
+    expect((await screen.findAllByText('นำเข้าเรียบร้อย')).length).toBeGreaterThan(0);
+    expect(await repo.get('imp-1')).toMatchObject({ status: 'draft' });
+  });
+});

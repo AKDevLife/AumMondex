@@ -11,3 +11,4 @@
 .hint { font-size: var(--text-xs); color: var(--color-text-muted); }
 .check { display: flex; align-items: center; gap: var(--space-2); min-height: 32px; font-size: var(--text-sm); cursor: pointer; }
 .check input { width: 18px; height: 18px; margin: 0; accent-color: var(--color-primary); cursor: pointer; flex-shrink: 0; }
+.textarea { padding: var(--space-2) var(--space-3); min-height: 96px; resize: vertical; line-height: var(--leading); }
