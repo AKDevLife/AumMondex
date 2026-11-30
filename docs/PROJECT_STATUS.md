@@ -20,7 +20,7 @@
   - LocalFileRepository ใช้ Node `fs` → ใช้ได้ฝั่ง Node/dev/build-time; browser ต้องใช้ adapter อื่นที่ implement `EntryRepository`
 
 ## Phase 1 — Data Foundation
-Stack: TypeScript 5 (strict), Vitest 2. Dependencies: dev เท่านั้น (`typescript`, `vitest`, `@types/node`)
+Stack: TypeScript 5 (strict), Vitest 5 (อัปจาก 2 เพื่อแก้ช่องโหว่ moderate; npm audit = 0). Dependencies: dev เท่านั้น (`typescript`, `vitest`, `@types/node`)
 
 - [x] Domain models (`src/domain/types.ts`, `errors.ts`) — Entry, status draft/published, FieldDefinition, FilterDefinition, DisplayDefinition
 - [x] Category Registry (`src/registry`) — schema/fields/filters/display/validation จากจุดเดียว + ตรวจความสอดคล้องของนิยามหมวดตอน register
