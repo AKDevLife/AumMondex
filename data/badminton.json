@@ -1,0 +1,177 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "demo-aero-70",
+      "categoryId": "badminton",
+      "status": "published",
+      "fields": {
+        "name": "Aero Swift 70",
+        "brand": "DemoLab",
+        "weight": "4U",
+        "balance": "head-light",
+        "flex": "flexible",
+        "level": "beginner",
+        "playStyle": [
+          "defense",
+          "control"
+        ],
+        "maxTension": 24,
+        "price": 1290,
+        "description": "ไม้เบา สวิงง่าย เหมาะกับผู้เริ่มต้น (ข้อมูลตัวอย่างสมมติ ไม่ใช่สินค้าจริง)"
+      },
+      "createdAt": "2026-11-30T00:00:00.000Z",
+      "updatedAt": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "id": "demo-aero-88",
+      "categoryId": "badminton",
+      "status": "published",
+      "fields": {
+        "name": "Aero Swift 88",
+        "brand": "DemoLab",
+        "weight": "3U",
+        "balance": "head-light",
+        "flex": "medium",
+        "level": "intermediate",
+        "playStyle": [
+          "defense",
+          "control"
+        ],
+        "maxTension": 28,
+        "price": 2490,
+        "description": "ตอบสนองไว เหมาะกับเกมรับหน้าเน็ต (ข้อมูลตัวอย่างสมมติ ไม่ใช่สินค้าจริง)"
+      },
+      "createdAt": "2026-11-30T00:00:00.000Z",
+      "updatedAt": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "id": "demo-storm-x",
+      "categoryId": "badminton",
+      "status": "published",
+      "fields": {
+        "name": "Storm X Pro",
+        "brand": "Northwind",
+        "weight": "3U",
+        "balance": "head-heavy",
+        "flex": "stiff",
+        "level": "advanced",
+        "playStyle": [
+          "attack"
+        ],
+        "maxTension": 30,
+        "price": 5490,
+        "description": "หัวหนัก ตบหนัก สำหรับผู้เล่นที่แรงแขนดี (ข้อมูลตัวอย่างสมมติ ไม่ใช่สินค้าจริง)"
+      },
+      "createdAt": "2026-11-30T00:00:00.000Z",
+      "updatedAt": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "id": "demo-storm-lite",
+      "categoryId": "badminton",
+      "status": "published",
+      "fields": {
+        "name": "Storm Lite",
+        "brand": "Northwind",
+        "weight": "5U",
+        "balance": "head-heavy",
+        "flex": "flexible",
+        "level": "beginner",
+        "playStyle": [
+          "attack",
+          "all-round"
+        ],
+        "maxTension": 24,
+        "price": 990,
+        "description": "หัวหนักแต่ตัวไม้เบา ฝึกตบได้ไม่ล้า (ข้อมูลตัวอย่างสมมติ ไม่ใช่สินค้าจริง)"
+      },
+      "createdAt": "2026-11-30T00:00:00.000Z",
+      "updatedAt": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "id": "demo-balance-one",
+      "categoryId": "badminton",
+      "status": "published",
+      "fields": {
+        "name": "Balance One",
+        "brand": "Kitepoint",
+        "weight": "4U",
+        "balance": "even",
+        "flex": "medium",
+        "level": "intermediate",
+        "playStyle": [
+          "all-round"
+        ],
+        "maxTension": 27,
+        "price": 1890,
+        "description": "สมดุลรอบด้าน ใช้ได้ทั้งเดี่ยวและคู่ (ข้อมูลตัวอย่างสมมติ ไม่ใช่สินค้าจริง)"
+      },
+      "createdAt": "2026-11-30T00:00:00.000Z",
+      "updatedAt": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "id": "demo-balance-elite",
+      "categoryId": "badminton",
+      "status": "published",
+      "fields": {
+        "name": "Balance Elite",
+        "brand": "Kitepoint",
+        "weight": "3U",
+        "balance": "even",
+        "flex": "stiff",
+        "level": "advanced",
+        "playStyle": [
+          "all-round",
+          "control"
+        ],
+        "maxTension": 30,
+        "price": 4290,
+        "description": "คุมลูกแม่น สำหรับผู้เล่นที่ต้องการความแม่นยำ (ข้อมูลตัวอย่างสมมติ ไม่ใช่สินค้าจริง)"
+      },
+      "createdAt": "2026-11-30T00:00:00.000Z",
+      "updatedAt": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "id": "demo-feather-5",
+      "categoryId": "badminton",
+      "status": "published",
+      "fields": {
+        "name": "Feather 5",
+        "brand": "Lumen",
+        "weight": "5U",
+        "balance": "head-light",
+        "flex": "flexible",
+        "level": "beginner",
+        "playStyle": [
+          "defense"
+        ],
+        "maxTension": 22,
+        "price": 790,
+        "description": "เบามาก เหมาะกับเด็กและผู้เริ่มต้น (ข้อมูลตัวอย่างสมมติ ไม่ใช่สินค้าจริง)"
+      },
+      "createdAt": "2026-11-30T00:00:00.000Z",
+      "updatedAt": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "id": "demo-thunder-9",
+      "categoryId": "badminton",
+      "status": "published",
+      "fields": {
+        "name": "Thunder 9",
+        "brand": "Lumen",
+        "weight": "2U",
+        "balance": "head-heavy",
+        "flex": "stiff",
+        "level": "advanced",
+        "playStyle": [
+          "attack"
+        ],
+        "maxTension": 32,
+        "price": 6290,
+        "description": "หนักและแข็ง ให้พลังตบสูงสุดในกลุ่ม (ข้อมูลตัวอย่างสมมติ ไม่ใช่สินค้าจริง)"
+      },
+      "createdAt": "2026-11-30T00:00:00.000Z",
+      "updatedAt": "2026-11-30T00:00:00.000Z"
+    }
+  ]
+}

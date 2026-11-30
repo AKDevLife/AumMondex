@@ -1,0 +1,57 @@
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { applyFilters, sortEntries, type CategoryDefinition, type Entry, type FilterState, type FilterValue } from '@core';
+import { useAppData } from '../../app/DataContext';
+
+type Load = { status: 'loading' } | { status: 'error'; error: string } | { status: 'ready'; entries: Entry[] };
+
+/** Loads published entries of a category via the injected repository. */
+export function useCategoryEntries(categoryId: string): Load {
+  const { repository } = useAppData();
+  const [state, setState] = useState<Load>({ status: 'loading' });
+  useEffect(() => {
+    let alive = true;
+    setState({ status: 'loading' });
+    repository.list({ categoryId, status: 'published' })
+      .then((entries) => alive && setState({ status: 'ready', entries }))
+      .catch((e: unknown) => alive && setState({ status: 'error', error: e instanceof Error ? e.message : String(e) }));
+    return () => { alive = false; };
+  }, [repository, categoryId]);
+  return state;
+}
+
+/** Is a filter value doing anything? Empty values are dropped before calling the core service. */
+export function isActiveFilter(v: FilterValue | undefined): v is FilterValue {
+  if (!v) return false;
+  switch (v.kind) {
+    case 'search': return v.query.trim() !== '';
+    case 'select': return v.value !== '';
+    case 'multiselect': return v.values.length > 0;
+    case 'range': return v.min !== undefined || v.max !== undefined;
+    case 'boolean': return v.value;
+  }
+}
+
+/** Filter UI state + derived results. All matching is delegated to core `applyFilters`. */
+export function useFilteredEntries(category: CategoryDefinition, entries: readonly Entry[]) {
+  const [state, setState] = useState<FilterState>({});
+  const setFilter = useCallback((id: string, v: FilterValue) => setState((s) => ({ ...s, [id]: v })), []);
+  const reset = useCallback(() => setState({}), []);
+  const active = useMemo(() => Object.fromEntries(Object.entries(state).filter(([, v]) => isActiveFilter(v))), [state]);
+  const results = useMemo(() => {
+    const filtered = applyFilters(category, entries, active);
+    const sort = category.display.defaultSort;
+    return sort ? sortEntries(filtered, sort.field, sort.direction) : filtered;
+  }, [category, entries, active]);
+  return { state, setFilter, reset, results, activeCount: Object.keys(active).length };
+}
+
+export const MAX_COMPARE = 3;
+
+/** Compare selection: max 3, no duplicates. Caller resets it on category change (via `key`). */
+export function useCompareSelection(max = MAX_COMPARE) {
+  const [ids, setIds] = useState<string[]>([]);
+  const add = useCallback((id: string) => setIds((xs) => (xs.includes(id) || xs.length >= max ? xs : [...xs, id])), [max]);
+  const remove = useCallback((id: string) => setIds((xs) => xs.filter((x) => x !== id)), []);
+  const clear = useCallback(() => setIds([]), []);
+  return { ids, add, remove, clear, isFull: ids.length >= max, max };
+}

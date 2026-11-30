@@ -26,6 +26,12 @@ export interface FieldDefinition {
   min?: number; // number: value; string/text: length
   max?: number;
   pattern?: string; // regex source for string
+  /** Display unit, e.g. "g", "บาท", "นาที". */
+  unit?: string;
+  /** Number display: thousands separators (default) or plain (e.g. years). */
+  numberFormat?: 'grouped' | 'plain';
+  /** Human labels for enum/tags option values. */
+  optionLabels?: Readonly<Record<string, string>>;
 }
 
 export type FilterKind = 'search' | 'select' | 'multiselect' | 'range' | 'boolean';
@@ -48,10 +54,21 @@ export interface DisplayDefinition {
   defaultSort?: { field: string; direction: 'asc' | 'desc' };
 }
 
+/** `catalog` = entries + filters + cards; `tool` = standalone tool rendered by `toolId`. */
+export type CategoryKind = 'catalog' | 'tool';
+
 export interface CategoryDefinition {
   id: string;
   label: string;
   description?: string;
+  /** Short visual icon (emoji or icon key). */
+  icon?: string;
+  /** Defaults to `catalog`. */
+  kind?: CategoryKind;
+  /** Required when kind === 'tool'; resolved by the UI's tool registry (extension point). */
+  toolId?: string;
+  /** Display order in navigation (ascending). */
+  order?: number;
   fields: readonly FieldDefinition[];
   filters: readonly FilterDefinition[];
   display: DisplayDefinition;

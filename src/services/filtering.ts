@@ -60,3 +60,11 @@ export function sortEntries(entries: readonly Entry[], field: string, direction:
     return String(x).localeCompare(String(y)) * dir;
   });
 }
+
+/** Min/max of numeric values for a range filter, from data (for UI hints). */
+export function filterRangeBounds(cat: CategoryDefinition, filterId: string, entries: readonly Entry[]): { min: number; max: number } | null {
+  const def = cat.filters.find((d) => d.id === filterId);
+  if (!def || def.kind !== 'range') throw new Error(`"${filterId}" is not a range filter`);
+  const nums = entries.flatMap((e) => def.fields.map((k) => e.fields[k])).filter((v): v is number => typeof v === 'number');
+  return nums.length ? { min: Math.min(...nums), max: Math.max(...nums) } : null;
+}

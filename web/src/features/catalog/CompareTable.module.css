@@ -1,0 +1,10 @@
+.scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--color-border); border-radius: var(--radius-md); }
+.table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); min-width: 480px; }
+.table th, .table td { padding: var(--space-3); text-align: left; vertical-align: top; border-bottom: 1px solid var(--color-border); }
+.table tr:last-child th, .table tr:last-child td { border-bottom: 0; }
+.table thead th { background: var(--color-bg); font-weight: 700; color: var(--color-text); position: sticky; top: 0; }
+.rowHead { position: sticky; left: 0; background: var(--color-surface); color: var(--color-text-muted); font-weight: 600; width: 140px; min-width: 120px; box-shadow: 1px 0 0 var(--color-border); }
+thead .rowHead { background: var(--color-bg); z-index: 1; }
+.diff td { background: #fbfcfe; }
+.colHead { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-2); }
+.legend { margin-top: var(--space-3); font-size: var(--text-xs); color: var(--color-text-muted); }

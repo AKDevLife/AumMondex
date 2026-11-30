@@ -28,3 +28,11 @@ export function pickRandomMany<T>(items: readonly T[], count: number, rng: Rng =
   }
   return arr.slice(0, n);
 }
+
+/** Cryptographically secure RNG via Web Crypto (browser + Node >= 19). */
+export function cryptoRng(): Rng {
+  const c = globalThis.crypto;
+  if (!c?.getRandomValues) throw new Error('Web Crypto is not available');
+  const buf = new Uint32Array(1);
+  return () => { c.getRandomValues(buf); return buf[0]! / 4294967296; };
+}

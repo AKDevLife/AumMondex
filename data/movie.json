@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "m-last-signal",
+      "categoryId": "movie",
+      "status": "published",
+      "fields": {
+        "name": "สัญญาณสุดท้าย",
+        "genre": [
+          "sci-fi",
+          "drama"
+        ],
+        "mood": [
+          "thoughtful"
+        ],
+        "language": "th",
+        "rating": "13+",
+        "year": 2024,
+        "duration": 128,
+        "description": "นักวิทยุสมัครเล่นรับสัญญาณประหลาดจากอนาคต (ข้อมูลตัวอย่างสมมติ ไม่ใช่สินค้าจริง)"
+      },
+      "createdAt": "2026-11-30T00:00:00.000Z",
+      "updatedAt": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "id": "m-noodle-kings",
+      "categoryId": "movie",
+      "status": "published",
+      "fields": {
+        "name": "ราชาก๋วยเตี๋ยว",
+        "genre": [
+          "comedy"
+        ],
+        "mood": [
+          "feel-good",
+          "family"
+        ],
+        "language": "th",
+        "rating": "G",
+        "year": 2023,
+        "duration": 102,
+        "description": "สองพี่น้องแข่งกันเปิดร้านก๋วยเตี๋ยวในซอยเดียวกัน (ข้อมูลตัวอย่างสมมติ ไม่ใช่สินค้าจริง)"
+      },
+      "createdAt": "2026-11-30T00:00:00.000Z",
+      "updatedAt": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "id": "m-deep-night",
+      "categoryId": "movie",
+      "status": "published",
+      "fields": {
+        "name": "คืนที่ไม่มีเสียง",
+        "genre": [
+          "horror"
+        ],
+        "mood": [
+          "thrilling"
+        ],
+        "language": "th",
+        "rating": "18+",
+        "year": 2022,
+        "duration": 95,
+        "description": "หอพักเก่าที่ทุกเสียงหายไปหลังเที่ยงคืน (ข้อมูลตัวอย่างสมมติ ไม่ใช่สินค้าจริง)"
+      },
+      "createdAt": "2026-11-30T00:00:00.000Z",
+      "updatedAt": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "id": "m-orbit",
+      "categoryId": "movie",
+      "status": "published",
+      "fields": {
+        "name": "Orbit Line",
+        "genre": [
+          "sci-fi",
+          "action"
+        ],
+        "mood": [
+          "thrilling"
+        ],
+        "language": "en",
+        "rating": "13+",
+        "year": 2025,
+        "duration": 141,
+        "description": "ภารกิจกู้สถานีอวกาศที่กำลังร่วงสู่โลก (ข้อมูลตัวอย่างสมมติ ไม่ใช่สินค้าจริง)"
+      },
+      "createdAt": "2026-11-30T00:00:00.000Z",
+      "updatedAt": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "id": "m-paper-whale",
+      "categoryId": "movie",
+      "status": "published",
+      "fields": {
+        "name": "วาฬกระดาษ",
+        "genre": [
+          "animation"
+        ],
+        "mood": [
+          "feel-good",
+          "family"
+        ],
+        "language": "ja",
+        "rating": "G",
+        "year": 2021,
+        "duration": 88,
+        "description": "เด็กหญิงพับวาฬกระดาษที่พาเธอเดินทางข้ามทะเล (ข้อมูลตัวอย่างสมมติ ไม่ใช่สินค้าจริง)"
+      },
+      "createdAt": "2026-11-30T00:00:00.000Z",
+      "updatedAt": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "id": "m-seoul-rain",
+      "categoryId": "movie",
+      "status": "published",
+      "fields": {
+        "name": "ฝนกลางโซล",
+        "genre": [
+          "romance",
+          "drama"
+        ],
+        "mood": [
+          "thoughtful"
+        ],
+        "language": "ko",
+        "rating": "13+",
+        "year": 2024,
+        "duration": 117,
+        "description": "คนแปลกหน้าสองคนติดฝนอยู่ใต้กันสาดเดียวกันทุกวันพุธ (ข้อมูลตัวอย่างสมมติ ไม่ใช่สินค้าจริง)"
+      },
+      "createdAt": "2026-11-30T00:00:00.000Z",
+      "updatedAt": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "id": "m-reef",
+      "categoryId": "movie",
+      "status": "published",
+      "fields": {
+        "name": "แนวปะการังที่หายไป",
+        "genre": [
+          "documentary"
+        ],
+        "mood": [
+          "thoughtful",
+          "family"
+        ],
+        "language": "en",
+        "rating": "G",
+        "year": 2023,
+        "duration": 76,
+        "description": "สำรวจการเปลี่ยนแปลงของแนวปะการังตลอดสิบปี (ข้อมูลตัวอย่างสมมติ ไม่ใช่สินค้าจริง)"
+      },
+      "createdAt": "2026-11-30T00:00:00.000Z",
+      "updatedAt": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "id": "m-final-lap",
+      "categoryId": "movie",
+      "status": "published",
+      "fields": {
+        "name": "รอบสุดท้าย",
+        "genre": [
+          "action",
+          "drama"
+        ],
+        "mood": [
+          "thrilling"
+        ],
+        "language": "en",
+        "rating": "15+",
+        "year": 2022,
+        "duration": 124,
+        "description": "นักแข่งรถรุ่นเก๋ากลับมาลงสนามเพื่อลูกสาว (ข้อมูลตัวอย่างสมมติ ไม่ใช่สินค้าจริง)"
+      },
+      "createdAt": "2026-11-30T00:00:00.000Z",
+      "updatedAt": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "id": "m-grandma-chef",
+      "categoryId": "movie",
+      "status": "published",
+      "fields": {
+        "name": "อาม่าเชฟ",
+        "genre": [
+          "comedy",
+          "drama"
+        ],
+        "mood": [
+          "feel-good",
+          "family"
+        ],
+        "language": "th",
+        "rating": "G",
+        "year": 2025,
+        "duration": 109,
+        "description": "อาม่าวัยเจ็ดสิบสมัครรายการแข่งทำอาหาร (ข้อมูลตัวอย่างสมมติ ไม่ใช่สินค้าจริง)"
+      },
+      "createdAt": "2026-11-30T00:00:00.000Z",
+      "updatedAt": "2026-11-30T00:00:00.000Z"
+    }
+  ]
+}

@@ -54,6 +54,11 @@ export function validateFields(cat: CategoryDefinition, fields: unknown): Valida
 export function validateCategoryDefinition(cat: CategoryDefinition): string[] {
   const errs: string[] = [];
   if (!isValidId(cat.id)) errs.push(`invalid category id "${cat.id}"`);
+  if (cat.kind === 'tool') {
+    if (!cat.toolId) errs.push('tool category needs toolId');
+    if (cat.fields.length || cat.filters.length) errs.push('tool category must not define fields or filters');
+    return errs;
+  }
   const keys = new Set<string>();
   for (const f of cat.fields) {
     if (keys.has(f.key)) errs.push(`duplicate field "${f.key}"`);

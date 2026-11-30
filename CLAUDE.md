@@ -15,7 +15,11 @@
 - `src/registry` — CategoryRegistry: schema, fields, filters, display, validation จากจุดเดียว
 - `src/repository` — `EntryRepository` interface; `BaseRepository` (validation+CRUD), `LocalFileRepository` (JSON), `InMemoryRepository`
 - `src/services` — filtering/sort, comparison, random (ไม่ขึ้นกับ UI)
-- UI ห้าม import implementation ของ repository โดยตรง และห้าม hardcode ฟิลเตอร์/ฟิลด์
+- `src/categories` — นิยามหมวดของแอป; ข้อมูลอยู่ `data/*.json`
+- `web/src` — React UI; รับ registry+repository ผ่าน `DataProvider` (สลับ repo ที่ `app/createAppData.ts`)
+- UI ห้าม import implementation ของ repository โดยตรง (ยกเว้น `createAppData.ts`) และห้าม hardcode หมวด/ฟิลเตอร์/ฟิลด์/ข้อมูล
+- รายละเอียด: `docs/ARCHITECTURE.md`
 
 ## คำสั่ง
-- `npm test` · `npm run typecheck` · `npm run build`
+- `npm run dev` · `npm test` · `npm run typecheck` · `npm run build`
+- Browser check: `npx vite preview --port 4173` แล้ว `npm run check:browser`

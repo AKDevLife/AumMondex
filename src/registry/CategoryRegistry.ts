@@ -22,7 +22,11 @@ export class CategoryRegistry {
     if (!c) throw new RegistryError(`Unknown category "${id}"`);
     return c;
   }
-  list(): CategoryDefinition[] { return [...this.categories.values()]; }
+  /** Categories sorted by `order`, then registration order. */
+  list(): CategoryDefinition[] {
+    return [...this.categories.values()].map((c, i) => ({ c, i }))
+      .sort((a, b) => (a.c.order ?? Infinity) - (b.c.order ?? Infinity) || a.i - b.i).map((x) => x.c);
+  }
   fields(id: string): readonly FieldDefinition[] { return this.get(id).fields; }
   filters(id: string): readonly FilterDefinition[] { return this.get(id).filters; }
   validate(categoryId: string, fields: unknown) {

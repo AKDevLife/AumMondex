@@ -9,3 +9,5 @@ export { LocalFileRepository } from './repository/LocalFileRepository.js';
 export * from './services/filtering.js';
 export * from './services/comparison.js';
 export * from './services/random.js';
+export { StaticRepository, ReadOnlyRepositoryError } from './repository/StaticRepository.js';
+export * from './services/numberRandomizer.js';

@@ -1,0 +1,23 @@
+const paths = {
+  shuffle: 'M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5',
+  plus: 'M12 5v14M5 12h14',
+  check: 'M20 6 9 17l-5-5',
+  x: 'M18 6 6 18M6 6l12 12',
+  filter: 'M4 6h16M7 12h10M10 18h4',
+  info: 'M12 16v-4M12 8h.01M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0Z',
+  copy: 'M9 9h11v11H9zM5 15H4V4h11v1',
+  trash: 'M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6',
+  columns: 'M3 4h18v16H3zM9 4v16M15 4v16',
+  reset: 'M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5',
+  chevron: 'm6 9 6 6 6-6',
+} as const;
+export type IconName = keyof typeof paths;
+
+export function Icon({ name, size = 18 }: { name: IconName; size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}
+      strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+      <path d={paths[name]} />
+    </svg>
+  );
+}

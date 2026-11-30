@@ -1,0 +1,72 @@
+// Browser smoke check (uses the environment's preinstalled Playwright).
+// Usage: npm run build && npx vite preview --port 4173 & node scripts/browser-check.mjs [url] [screenshotDir]
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+const { chromium, devices } = require('playwright');
+
+const url = process.argv[2] ?? 'http://localhost:4173/';
+const shotDir = process.argv[3];
+const viewports = [
+  ['desktop', { viewport: { width: 1366, height: 900 } }],
+  ['tablet', { viewport: { width: 820, height: 1180 } }],
+  ['mobile', devices['iPhone 13']],
+];
+const routes = ['badminton', 'food', 'movie', 'random-number'];
+let failed = 0;
+const fail = (m) => { failed++; console.log('  ✗', m); };
+
+const browser = await chromium.launch();
+for (const [name, opts] of viewports) {
+  console.log(`[${name}]`);
+  const ctx = await browser.newContext(opts);
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+  page.on('pageerror', (e) => errors.push(e.message));
+  for (const r of routes) {
+    await page.goto(`${url}#/${r}`);
+    await page.waitForSelector('h1');
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    if (overflow > 0) fail(`${r}: horizontal overflow ${overflow}px`);
+    if (shotDir) await page.screenshot({ path: `${shotDir}/${name}-${r}.png`, fullPage: false });
+  }
+  // interaction flow on food
+  await page.goto(`${url}#/food`);
+  await page.waitForSelector('article');
+  const toggle = page.getByRole('button', { name: /แสดงตัวกรอง/ });
+  if (await toggle.isVisible()) {
+    if (await page.locator('aside input[type=checkbox]').first().isVisible()) fail('filters should start collapsed on small screens');
+    await toggle.click();
+  } else if (name === 'mobile') fail('mobile should show filter toggle');
+  await page.getByLabel('ญี่ปุ่น').check();
+  const n = await page.locator('article').count();
+  if (n !== 2) fail(`filter result expected 2, got ${n}`);
+  await page.getByRole('button', { name: 'สุ่มเลือกให้ 1 อย่าง' }).click();
+  await page.getByRole('dialog').waitFor();
+  await page.waitForTimeout(300);
+  const box = await page.getByRole('dialog').boundingBox();
+  if (!box || box.width > page.viewportSize().width) fail('pick modal wider than viewport');
+  if (shotDir) await page.screenshot({ path: `${shotDir}/${name}-pick.png` });
+  await page.keyboard.press('Escape');
+  for (const a of await page.locator('article').all()) await a.getByRole('button', { name: /เทียบสเปก/ }).click();
+  await page.getByRole('button', { name: 'เปิดตารางเปรียบเทียบ' }).click();
+  await page.getByRole('table').waitFor();
+  await page.waitForTimeout(300);
+  if (shotDir) await page.screenshot({ path: `${shotDir}/${name}-compare.png` });
+  const pageOverflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  if (pageOverflow > 0) fail(`compare: page overflow ${pageOverflow}px`);
+  await page.keyboard.press('Escape');
+  // keyboard: Tab reaches skip link with visible focus
+  await page.goto('about:blank');
+  await page.goto(`${url}#/badminton`);
+  await page.waitForSelector('article');
+  await page.keyboard.press('Tab');
+  const focused = await page.evaluate(() => ({ text: document.activeElement?.textContent, outline: getComputedStyle(document.activeElement).outlineStyle }));
+  if (!focused.text?.includes('ข้ามไปยังเนื้อหา') || focused.outline === 'none') fail(`keyboard focus: ${JSON.stringify(focused)}`);
+  if (errors.length) fail(`console errors: ${errors.join(' | ')}`);
+  console.log(failed ? '' : '  ✓ ok');
+  await ctx.close();
+}
+await browser.close();
+console.log(failed ? `FAILED (${failed})` : 'ALL PASSED');
+process.exit(failed ? 1 : 0);
