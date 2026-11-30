@@ -184,4 +184,6 @@ Stack: React 19 + Vite 8 + CSS Modules + design tokens (CSS variables). ไม�
 - ทดสอบคำสั่ง build ของทั้งสอง config บนเครื่องแล้ว ผ่าน
 - **Public site deployed:** https://aum-mon-dex.vercel.app (Vercel project `aum-mon-dex`, root `deploy/web`, branch นี้ → production; ปิด Vercel login protection) — headers ครบ, browser-check 3 viewports ผ่านบน production
 - Supabase Auth (AumMondex-Dev): ปิด sign-up ✅, รหัสผ่าน ≥10 ตัว + a-z/A-Z/0-9 ✅, leaked-password protection ❌ (ต้อง Pro plan)
-- Admin: เพิ่มหน้า "ตั้งรหัสผ่าน" สำหรับลิงก์ invite/recovery (+ test); ยังไม่ deploy — Vercel token ไม่มีสิทธิ์สร้าง project
+- Admin: เพิ่มหน้า "ตั้งรหัสผ่าน" สำหรับลิงก์ invite/recovery (+ test)
+- **Admin deployed:** https://aum-mon-dex-admin.vercel.app (project `aum-mon-dex-admin`, root `deploy/admin`, env = Supabase URL + publishable key) — CSP/HSTS/noindex ครบ, ล็อกอินผิดถูกปฏิเสธ, ไม่มี console error
+- Supabase Site URL + redirect allow-list = โดเมน admin; ส่ง invite ให้เจ้าของแล้ว + ให้ role `admin` (audit บันทึก)

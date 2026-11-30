@@ -1,5 +1,8 @@
 # Deploy to Vercel (Git integration)
 
+Live: public https://aum-mon-dex.vercel.app (`aum-mon-dex`) · admin https://aum-mon-dex-admin.vercel.app (`aum-mon-dex-admin`).
+Production currently deployed from branch `claude/relaxed-clarke-9rnro7` via API; Vercel's Production Branch is `main` — merge to keep future pushes deploying automatically.
+
 Two Vercel projects from the same repo. Config (build, output, security headers) lives in `deploy/<name>/vercel.json`.
 
 | Vercel project | Root Directory | Env vars (Production + Preview) |
