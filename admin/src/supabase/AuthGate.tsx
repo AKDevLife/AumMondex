@@ -39,6 +39,41 @@ function LoginForm({ db }: { db: SupabaseClient }) {
   );
 }
 
+/** Shown after following an invite / password-recovery email link. Password goes straight to Supabase Auth. */
+export function SetPasswordForm({ db, onDone }: { db: SupabaseClient; onDone: () => void }) {
+  const [pw, setPw] = useState('');
+  const [pw2, setPw2] = useState('');
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const submit = async (e: FormEvent) => {
+    e.preventDefault(); setError(null);
+    if (pw.length < 10 || !/[a-z]/.test(pw) || !/[A-Z]/.test(pw) || !/\d/.test(pw)) { setError('อย่างน้อย 10 ตัว และมีตัวพิมพ์เล็ก ตัวพิมพ์ใหญ่ และตัวเลข'); return; }
+    if (pw !== pw2) { setError('รหัสผ่านทั้งสองช่องไม่ตรงกัน'); return; }
+    setBusy(true);
+    const { error } = await db.auth.updateUser({ password: pw });
+    setPw(''); setPw2('');
+    setBusy(false);
+    if (error) setError(`ตั้งรหัสผ่านไม่สำเร็จ: ${error.message}`); else onDone();
+  };
+  return (
+    <main className="container" style={{ maxWidth: 420, paddingBlock: 64 }}>
+      <Card as="section" aria-labelledby="setpw-title">
+        <form className={s.form} onSubmit={submit}>
+          <h1 id="setpw-title" className={s.brand}>ตั้งรหัสผ่าน</h1>
+          {error && <div className={s.formError} role="alert">{error}</div>}
+          <Input label="รหัสผ่านใหม่" type="password" autoComplete="new-password" required value={pw} onChange={(e) => setPw(e.target.value)}
+            hint="อย่างน้อย 10 ตัว มีตัวพิมพ์เล็ก ตัวพิมพ์ใหญ่ และตัวเลข" />
+          <Input label="ยืนยันรหัสผ่าน" type="password" autoComplete="new-password" required value={pw2} onChange={(e) => setPw2(e.target.value)} />
+          <Button type="submit" variant="primary" block disabled={busy}>{busy ? 'กำลังบันทึก…' : 'บันทึกรหัสผ่าน'}</Button>
+        </form>
+      </Card>
+    </main>
+  );
+}
+
+/** Invite / recovery links arrive as `#...&type=invite|recovery`; read before supabase-js consumes the hash. */
+const LINK_TYPE = typeof window !== 'undefined' ? new URLSearchParams(window.location.hash.slice(1)).get('type') : null;
+
 function AuditLog({ api }: { api: SupabaseAdminApi }) {
   const [rows, setRows] = useState<AuditRow[] | null>(null);
   const [err, setErr] = useState<string | null>(null);
@@ -64,10 +99,14 @@ export function AuthGate({ db, registry }: { db: SupabaseClient; registry: Categ
   const [role, setRole] = useState<Role | null | undefined>(undefined);
   const [api] = useState(() => new SupabaseAdminApi(db, registry));
   const [auditOpen, setAuditOpen] = useState(false);
+  const [needPassword, setNeedPassword] = useState(LINK_TYPE === 'invite' || LINK_TYPE === 'recovery');
 
   useEffect(() => {
     db.auth.getSession().then(({ data }) => setSession(data.session));
-    const { data } = db.auth.onAuthStateChange((_e, sess) => setSession(sess));
+    const { data } = db.auth.onAuthStateChange((event, sess) => {
+      if (event === 'PASSWORD_RECOVERY') setNeedPassword(true);
+      setSession(sess);
+    });
     return () => data.subscription.unsubscribe();
   }, [db]);
   useEffect(() => {
@@ -79,6 +118,7 @@ export function AuthGate({ db, registry }: { db: SupabaseClient; registry: Categ
 
   if (session === undefined) return <LoadingState label="กำลังตรวจสอบการเข้าสู่ระบบ…" />;
   if (!session) return <LoginForm db={db} />;
+  if (needPassword) return <SetPasswordForm db={db} onDone={() => { setNeedPassword(false); history.replaceState(null, '', window.location.pathname); }} />;
   if (role === undefined) return <LoadingState label="กำลังตรวจสอบสิทธิ์…" />;
   if (role === null) {
     return <EmptyState icon="🔒" title="บัญชีนี้ยังไม่ได้รับสิทธิ์" action={<Button onClick={signOut}>ออกจากระบบ</Button>}>
