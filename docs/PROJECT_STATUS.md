@@ -169,6 +169,7 @@ Stack: React 19 + Vite 8 + CSS Modules + design tokens (CSS variables). ไม�
 - แก้ e2e script: ชื่อรายการไม่ซ้ำต่อรอบ + ลบข้อมูลของรอบนั้นเสมอ (แม้ล้ม)
 - ผล: `npm test` (รวม integration) **70/70**, admin-prod e2e **5 รอบติด ALL PASSED**, typecheck/build/public build clean, regression Phase 2–3 ผ่าน
 - Advisor: ไม่มีปัญหาฝั่ง DB; เหลือ 1 WARN ฝั่ง Auth = leaked password protection ปิดอยู่ (ตั้งใน dashboard)
+- ล้างข้อมูลทดสอบใน AumMondex-Dev แล้ว (ผู้ใช้ทดสอบ/entries/roles/audit = 0; คง category_schemas 4) — ยังไม่มี admin จนกว่าจะรัน `supabase/bootstrap_admin.sql`; รัน integration test ครั้งหน้าต้องสร้างผู้ใช้ทดสอบใหม่
 
 ### ข้อจำกัด / ต้องทำก่อนออนไลน์ (ต้องอนุมัติ deploy แยก)
 - ตั้งค่าใน dashboard: ปิด public sign-up, leaked-password protection, MFA (แนะนำ), Site URL — ดู `supabase/README.md`
