@@ -19,7 +19,7 @@
     ],
     "paths": {
       "@core": [
-        "./src/index.ts"
+        "./src/browser.ts"
       ],
       "@core/*": [
         "./src/*"
