@@ -178,3 +178,8 @@ Stack: React 19 + Vite 8 + CSS Modules + design tokens (CSS variables). ไม�
 - validation ฝั่ง DB เป็น mirror ของ TS (มี parity test) — แก้ registry แล้วต้อง `db:sync-categories` และเพิ่ม migration ถ้ากติกาเปลี่ยน
 - หน้าเว็บสาธารณะยังอ่าน `data/*.json` (สลับเป็น `SupabaseRepository` ได้ที่ `createAppData.ts` จุดเดียว — ยังไม่ทำ)
 - ยังไม่มีหน้าจัดการผู้ใช้/role ใน UI (ทำผ่าน SQL `supabase/bootstrap_admin.sql`)
+
+## Deploy (Vercel) — เตรียมแล้ว, รอผู้ใช้เชื่อมใน Vercel dashboard
+- `deploy/web/vercel.json` (public) และ `deploy/admin/vercel.json` (admin): build/output + security headers (CSP รวม `frame-ancestors 'none'`, HSTS, nosniff, X-Frame-Options, Referrer-Policy, Permissions-Policy, COOP; admin เพิ่ม `noindex`, `no-store`)
+- ทดสอบคำสั่ง build ของทั้งสอง config บนเครื่องแล้ว ผ่าน
+- ยังไม่ได้ deploy จริง (ผู้ใช้ปฏิเสธการให้ Vercel token → ใช้ Git integration ตาม `deploy/README.md`)
