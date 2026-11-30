@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
 import type { CategoryRegistry, Entry, EntryStatus } from '@core';
 import { Badge } from '../../web/src/ui/Badge';
 import { Button } from '../../web/src/ui/Button';
@@ -14,7 +14,29 @@ import s from './admin.module.css';
 const norm = (x: string) => x.normalize('NFC').toLocaleLowerCase();
 type Editing = { mode: 'create' } | { mode: 'edit'; entry: Entry } | null;
 
-export function AdminApp({ registry, api }: { registry: CategoryRegistry; api: AdminApi }) {
+/**
+ * UX-only hints mirroring server rules. NOT a security mechanism: the server (RLS / local guard)
+ * enforces every rule; hidden/disabled buttons only avoid doomed requests.
+ */
+export interface AdminPermissions {
+  canCreate: boolean;
+  canEdit: (e: Entry) => boolean;
+  canPublish: boolean;
+  canDelete: boolean;
+  canImport: boolean;
+}
+export const FULL_PERMISSIONS: AdminPermissions = { canCreate: true, canEdit: () => true, canPublish: true, canDelete: true, canImport: true };
+
+interface Props {
+  registry: CategoryRegistry;
+  api: AdminApi;
+  permissions?: AdminPermissions;
+  /** Shown at the right of the header (e.g. user + sign out). */
+  headerExtra?: (categoryId: string) => ReactNode;
+  banner?: ReactNode;
+}
+
+export function AdminApp({ registry, api, permissions: perm = FULL_PERMISSIONS, headerExtra, banner }: Props) {
   const toast = useToast();
   const categories = useMemo(() => registry.list().filter((c) => c.kind !== 'tool'), [registry]);
   const [categoryId, setCategoryId] = useState(categories[0]?.id ?? '');
@@ -74,9 +96,9 @@ export function AdminApp({ registry, api }: { registry: CategoryRegistry; api: A
       <header className={s.header}>
         <div className={`container ${s.headerInner}`}>
           <span className={s.brand}>AumMondex Admin</span>
-          <span className={s.meta}>บันทึกลง <code>data/{categoryId}.json</code></span>
+          {headerExtra ? headerExtra(categoryId) : <span className={s.meta}>บันทึกลง <code>data/{categoryId}.json</code></span>}
         </div>
-        <div className={s.banner}><div className="container">เครื่องมือภายในเครื่องเท่านั้น (127.0.0.1) · ไม่มีระบบยืนยันตัวตน ห้ามเปิดสู่เครือข่ายภายนอก</div></div>
+        <div className={s.banner}><div className="container">{banner ?? 'เครื่องมือภายในเครื่องเท่านั้น (127.0.0.1) · ไม่มีระบบยืนยันตัวตน ห้ามเปิดสู่เครือข่ายภายนอก'}</div></div>
       </header>
       <main className={`container ${s.main}`}>
         <div className={s.toolbar}>
@@ -86,8 +108,8 @@ export function AdminApp({ registry, api }: { registry: CategoryRegistry; api: A
           <Select label="สถานะ" value={status} onChange={(e) => setStatus(e.target.value as '' | EntryStatus)}
             options={[{ value: '', label: 'ทั้งหมด' }, { value: 'draft', label: 'ฉบับร่าง' }, { value: 'published', label: 'เผยแพร่' }]} />
           <div className={s.actions}>
-            <Button variant="primary" icon="plus" onClick={() => setEditing({ mode: 'create' })}>เพิ่มรายการ</Button>
-            <Button onClick={() => setImporting(true)}>นำเข้า</Button>
+            {perm.canCreate && <Button variant="primary" icon="plus" onClick={() => setEditing({ mode: 'create' })}>เพิ่มรายการ</Button>}
+            {perm.canImport && <Button onClick={() => setImporting(true)}>นำเข้า</Button>}
             <Button icon="copy" onClick={exportJson}>ส่งออก</Button>
           </div>
         </div>
@@ -108,11 +130,11 @@ export function AdminApp({ registry, api }: { registry: CategoryRegistry; api: A
                       <td className={s.meta}>{new Date(e.updatedAt).toLocaleString('th-TH', { dateStyle: 'short', timeStyle: 'short' })}</td>
                       <td>
                         <div className={s.rowActions}>
-                          <Button size="sm" onClick={() => setEditing({ mode: 'edit', entry: e })} aria-label={`แก้ไข ${title(e)}`}>แก้ไข</Button>
-                          <Button size="sm" variant="ghost" onClick={() => toggleStatus(e)} aria-label={`${e.status === 'published' ? 'ยกเลิกเผยแพร่' : 'เผยแพร่'} ${title(e)}`}>
+                          {perm.canEdit(e) && <Button size="sm" onClick={() => setEditing({ mode: 'edit', entry: e })} aria-label={`แก้ไข ${title(e)}`}>แก้ไข</Button>}
+                          {perm.canPublish && <Button size="sm" variant="ghost" onClick={() => toggleStatus(e)} aria-label={`${e.status === 'published' ? 'ยกเลิกเผยแพร่' : 'เผยแพร่'} ${title(e)}`}>
                             {e.status === 'published' ? 'ยกเลิกเผยแพร่' : 'เผยแพร่'}
-                          </Button>
-                          <Button size="sm" variant="ghost" icon="trash" onClick={() => setDeleting(e)} aria-label={`ลบ ${title(e)}`}>ลบ</Button>
+                          </Button>}
+                          {perm.canDelete && <Button size="sm" variant="ghost" icon="trash" onClick={() => setDeleting(e)} aria-label={`ลบ ${title(e)}`}>ลบ</Button>}
                         </div>
                       </td>
                     </tr>
@@ -125,7 +147,7 @@ export function AdminApp({ registry, api }: { registry: CategoryRegistry; api: A
 
       <Modal open={!!editing} size="lg" title={editing?.mode === 'edit' ? `แก้ไข: ${title(editing.entry)}` : `เพิ่มรายการ: ${category.label}`} onClose={() => setEditing(null)}>
         {editing && <EntryForm key={editing.mode === 'edit' ? editing.entry.id : 'new'} category={category} entry={editing.mode === 'edit' ? editing.entry : null}
-          validate={(f) => registry.validate(categoryId, f)} onSubmit={save} onCancel={() => setEditing(null)} />}
+          validate={(f) => registry.validate(categoryId, f)} canPublish={perm.canPublish} onSubmit={save} onCancel={() => setEditing(null)} />}
       </Modal>
 
       <Modal open={!!deleting} title="ยืนยันการลบ" onClose={() => setDeleting(null)}

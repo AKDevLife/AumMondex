@@ -1,6 +1,6 @@
 import { useMemo, useState, type FormEvent } from 'react';
 import {
-  DuplicateIdError, ValidationError, isValidId,
+  DuplicateIdError, PermissionError, ValidationError, isValidId,
   type CategoryDefinition, type Entry, type EntryStatus, type FieldDefinition, type FieldValue, type ValidationIssue,
 } from '@core';
 import { Button } from '../../web/src/ui/Button';
@@ -58,10 +58,12 @@ interface Props {
   validate: (fields: Record<string, FieldValue>) => ValidationIssue[];
   onSubmit: (data: { id: string; status: EntryStatus; fields: Record<string, FieldValue> }) => Promise<void>;
   onCancel: () => void;
+  /** UX only; the server rejects publishing without permission anyway. */
+  canPublish?: boolean;
 }
 
 /** Schema-driven form. Pre-validates with the shared registry; server (repository) validation is authoritative. */
-export function EntryForm({ category, entry, validate, onSubmit, onCancel }: Props) {
+export function EntryForm({ category, entry, validate, onSubmit, onCancel, canPublish = true }: Props) {
   const [id, setId] = useState(() => entry?.id ?? suggestId(category.id));
   const [status, setStatus] = useState<EntryStatus>(entry?.status ?? 'draft');
   const [values, setValues] = useState<Values>(() => ({ ...(entry?.fields ?? {}) }));
@@ -82,6 +84,7 @@ export function EntryForm({ category, entry, validate, onSubmit, onCancel }: Pro
     catch (err) {
       if (err instanceof ValidationError) setIssues(err.issues);
       else if (err instanceof DuplicateIdError) setIssues([{ field: 'id', message: 'ID นี้มีอยู่แล้ว' }]);
+      else if (err instanceof PermissionError) setFormError('ไม่มีสิทธิ์ทำรายการนี้');
       else setFormError((err as Error).message);
     } finally { setBusy(false); }
   };
@@ -92,7 +95,7 @@ export function EntryForm({ category, entry, validate, onSubmit, onCancel }: Pro
       {formError && <div className={s.formError} role="alert">{formError}</div>}
       <Input label="ID *" value={id} disabled={!!entry} error={byField.get('id')} onChange={(e) => setId(e.target.value.trim())}
         hint={entry ? 'ID แก้ไขไม่ได้' : 'a-z, 0-9, -, _ — ใช้เป็นตัวระบุถาวร'} />
-      <Select label="สถานะ" value={status} onChange={(e) => setStatus(e.target.value as EntryStatus)}
+      <Select label="สถานะ" value={status} disabled={!canPublish} onChange={(e) => setStatus(e.target.value as EntryStatus)}
         options={[{ value: 'draft', label: 'ฉบับร่าง (ไม่แสดงหน้าเว็บ)' }, { value: 'published', label: 'เผยแพร่' }]} />
       {category.fields.map((def) => (
         <FieldInput key={def.key} def={def} value={values[def.key]} error={byField.get(def.key)}

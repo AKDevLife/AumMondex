@@ -7,8 +7,8 @@
 | 0 — ตรวจสอบและวางแผน | ✅ เสร็จ |
 | 1 — Data Foundation | ✅ ผ่านเกณฑ์ (อนุมัติแล้ว) |
 | 2 — Public UI | ✅ ผ่านเกณฑ์ (อนุมัติแล้ว) |
-| 3 — Local Admin | ✅ ผ่านเกณฑ์ — **รอผู้ใช้ตรวจสอบ/อนุมัติ** |
-| 4 — Production Admin | ⏸ แผนอนาคต (ต้องอนุมัติแยก) |
+| 3 — Local Admin | ✅ ผ่านเกณฑ์ (อนุมัติแล้ว) |
+| 4 — Production Admin | ✅ พัฒนา+ทดสอบบน AumMondex-Dev ผ่าน — **ยังไม่ deploy, รอตรวจสอบ** |
 
 ## Phase 0 — ตรวจสอบและวางแผน
 - [x] ตรวจ repo: มีเพียง `README.md` (ไม่มีโค้ดเดิม, ไม่มี CLAUDE.md, ไม่พบ Master Project Prompt ใน repo)
@@ -136,5 +136,38 @@ Stack: React 19 + Vite 8 + CSS Modules + design tokens (CSS variables). ไม�
 - เขียนไฟล์แบบ atomic แต่ไม่ล็อกข้าม process (อย่ารัน Admin หลายตัวพร้อมกัน); ไม่มี undo/ประวัติ — ใช้ git หรือ Export เป็น backup
 - Admin UI ออกแบบสำหรับ desktop เป็นหลัก (ตารางเลื่อนแนวนอนได้บนจอเล็ก)
 
-## Phase 4+
-ยังไม่เริ่ม — ต้องได้รับอนุมัติแยก
+## Phase 4 — Production Admin (Supabase)
+ขอบเขตที่อนุมัติ: Supabase, **พัฒนาและทดสอบเท่านั้น ไม่ deploy**. Project ใหม่ `AumMondex-Dev` (แยกจากแอปเกม)
+
+### Checklist
+- [x] ฐานข้อมูลจริง: Postgres (`entries`, `admin_roles`, `audit_log`, `category_schemas`) — migrations ใน `supabase/migrations`
+- [x] Authentication: Supabase Auth (email/password) — รหัสผ่านไม่ถูกเก็บฝั่ง client, ล้างทันทีหลังส่ง
+- [x] Session: supabase-js ใน `sessionStorage` (ปิดแท็บ = ออก), auto-refresh, sign-out ล้าง session
+- [x] RBAC: viewer / editor / admin บังคับด้วย RLS; UI ซ่อนปุ่มเพื่อ UX เท่านั้น
+- [x] Server-side validation: trigger `validate_entry` (mirror ของ TS registry, schema sync จาก registry, parity test)
+- [x] Audit log: trigger append-only (insert/update/publish/unpublish/delete + role changes) พร้อม actor
+- [x] Backup: `npm run db:backup` (admin login จาก env → `backups/*.json`, import กลับได้) + คำแนะนำ dashboard
+- [x] `SupabaseRepository` implements `EntryRepository` เดิม (UI/admin ไม่ต้องรู้ storage); domain error ใหม่ `PermissionError`
+- [x] Admin UI เดิม + `AuthGate` (login, role, audit log) — `npm run admin:prod` / `npm run build:admin` → `dist/admin` (มี CSP)
+- [x] Security advisor: 0 findings (ย้าย role helper ไป schema `app_private`)
+
+### ผลทดสอบ (รันจริง 2026-11-30)
+| ชุด | ผล |
+|---|---|
+| `npm test` | 62 passed (+7 integration skipped เมื่อไม่มี env) |
+| `supabase/tests/rls_test.sql` (บน Dev, rollback) | **33/33 pass** |
+| `npm run test:integration` (Dev จริง, 3 role) | **7/7 pass** — RLS, PermissionError, Duplicate/Validation, parity กับ TS validator, audit actor, import ผ่าน RLS |
+| `scripts/admin-prod-e2e.mjs` (built bundle + CSP, Dev จริง) | **13/13 pass** — login ผิด/ถูก, role UX, ไม่มีรหัสผ่านใน storage, sign-out, publish/audit/delete, ไม่มี console error |
+| `npm run db:backup` | ผ่าน (entries/roles/audit/schemas) |
+| typecheck / build / public build clean / audit | ผ่าน / ผ่าน / clean / 0 vulnerabilities |
+| Regression: browser-check, admin-e2e (local) | ALL PASSED |
+
+บั๊กที่พบและแก้ระหว่างทดสอบ: audit trigger อ้าง `old.status` บนตาราง `admin_roles` (migration `..._fix_audit_trigger`)
+
+### ข้อจำกัด / ต้องทำก่อนออนไลน์ (ต้องอนุมัติ deploy แยก)
+- ตั้งค่าใน dashboard: ปิด public sign-up, leaked-password protection, MFA (แนะนำ), Site URL — ดู `supabase/README.md`
+- Free plan ไม่มี backup อัตโนมัติที่ดาวน์โหลดได้ → ตั้ง `db:backup` ตามรอบ หรือ upgrade
+- Hosting ต้องส่ง security headers (`frame-ancestors`, HSTS ฯลฯ — ใส่ใน `<meta>` ไม่ได้)
+- validation ฝั่ง DB เป็น mirror ของ TS (มี parity test) — แก้ registry แล้วต้อง `db:sync-categories` และเพิ่ม migration ถ้ากติกาเปลี่ยน
+- หน้าเว็บสาธารณะยังอ่าน `data/*.json` (สลับเป็น `SupabaseRepository` ได้ที่ `createAppData.ts` จุดเดียว — ยังไม่ทำ)
+- ยังไม่มีหน้าจัดการผู้ใช้/role ใน UI (ทำผ่าน SQL `supabase/bootstrap_admin.sql`)

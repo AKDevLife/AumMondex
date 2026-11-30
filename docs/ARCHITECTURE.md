@@ -54,3 +54,12 @@ admin/src (React, ApiRepository implements EntryRepository) ──fetch──►
 - `admin/server/plugin.ts`: `apply: 'serve'` + guard (loopback socket/Host/Origin + header `x-aummondex-admin`)
 - ไม่มี build target สำหรับ admin; `scripts/check-public-build.mjs` ตรวจว่า `dist/web` ไม่มีโค้ด admin
 - Import ใช้ `importEntries` (dry-run → confirm) ตัวเดียวกับที่ Import Jobs ในอนาคตจะใช้
+
+## Production Admin (Phase 4, Supabase)
+```
+admin/src/supabase/AuthGate → SupabaseAdminApi → SupabaseRepository (EntryRepository) → PostgREST
+                                                         Postgres: RLS (role) · trigger validate_entry · trigger audit_write
+```
+- Single source of truth ยังเป็น TS registry → `scripts/db-sync-categories.mjs` → `category_schemas`; `validate_entry` (plpgsql) mirror กติกา + parity test
+- Role helper อยู่ใน schema `app_private` (ไม่ถูกเปิดผ่าน API)
+- Client ใช้ publishable key เท่านั้น; session ใน sessionStorage

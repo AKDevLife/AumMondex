@@ -32,6 +32,7 @@
     "admin",
     "src",
     "vite.config.ts",
-    "vite.admin.config.ts"
+    "vite.admin.config.ts",
+    "vite.admin.prod.config.ts"
   ]
 }

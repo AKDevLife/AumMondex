@@ -13,3 +13,4 @@ export { StaticRepository, ReadOnlyRepositoryError } from './repository/StaticRe
 export * from './services/numberRandomizer.js';
 export { CategoryFileRepository } from './repository/CategoryFileRepository.js';
 export * from './services/importExport.js';
+export { SupabaseRepository, mapSupabaseError } from './repository/SupabaseRepository.js';

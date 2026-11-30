@@ -15,3 +15,7 @@ export class NotFoundError extends Error {
 export class RegistryError extends Error {
   constructor(msg: string) { super(msg); this.name = 'RegistryError'; }
 }
+/** The server refused the operation for the current user (RLS / role). */
+export class PermissionError extends Error {
+  constructor(msg = 'Permission denied') { super(msg); this.name = 'PermissionError'; }
+}

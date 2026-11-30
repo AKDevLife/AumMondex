@@ -1,0 +1,104 @@
+import { useCallback, useEffect, useState, type FormEvent } from 'react';
+import type { Session, SupabaseClient } from '@supabase/supabase-js';
+import type { CategoryRegistry } from '@core';
+import { Button } from '../../../web/src/ui/Button';
+import { Card } from '../../../web/src/ui/Card';
+import { Input } from '../../../web/src/ui/Field';
+import { Modal } from '../../../web/src/ui/Modal';
+import { EmptyState, LoadingState } from '../../../web/src/ui/States';
+import { AdminApp } from '../AdminApp';
+import s from '../admin.module.css';
+import { SupabaseAdminApi, permissionsFor, type AuditRow, type Role } from './SupabaseAdminApi';
+
+const ROLE_LABEL: Record<Role, string> = { viewer: 'ผู้ดู', editor: 'ผู้แก้ไข', admin: 'ผู้ดูแล' };
+
+function LoginForm({ db }: { db: SupabaseClient }) {
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const submit = async (e: FormEvent) => {
+    e.preventDefault(); setBusy(true); setError(null);
+    const { error } = await db.auth.signInWithPassword({ email, password });
+    setPassword(''); // never keep the password around
+    if (error) setError('อีเมลหรือรหัสผ่านไม่ถูกต้อง');
+    setBusy(false);
+  };
+  return (
+    <main className="container" style={{ maxWidth: 420, paddingBlock: 64 }}>
+      <Card as="section" aria-labelledby="login-title">
+        <form className={s.form} onSubmit={submit}>
+          <h1 id="login-title" className={s.brand}>AumMondex Admin</h1>
+          {error && <div className={s.formError} role="alert">{error}</div>}
+          <Input label="อีเมล" type="email" autoComplete="username" required value={email} onChange={(e) => setEmail(e.target.value)} />
+          <Input label="รหัสผ่าน" type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} />
+          <Button type="submit" variant="primary" block disabled={busy}>{busy ? 'กำลังเข้าสู่ระบบ…' : 'เข้าสู่ระบบ'}</Button>
+        </form>
+      </Card>
+    </main>
+  );
+}
+
+function AuditLog({ api }: { api: SupabaseAdminApi }) {
+  const [rows, setRows] = useState<AuditRow[] | null>(null);
+  const [err, setErr] = useState<string | null>(null);
+  useEffect(() => { api.auditLog().then(setRows, (e: Error) => setErr(e.message)); }, [api]);
+  if (err) return <EmptyState icon="⚠️" title="โหลด audit log ไม่สำเร็จ">{err}</EmptyState>;
+  if (!rows) return <LoadingState />;
+  if (!rows.length) return <EmptyState title="ยังไม่มีประวัติ" />;
+  return (
+    <div className={s.scroll}>
+      <table className={s.table}>
+        <thead><tr><th scope="col">เวลา</th><th scope="col">ผู้ทำ</th><th scope="col">การกระทำ</th><th scope="col">เป้าหมาย</th></tr></thead>
+        <tbody>{rows.map((r) => (
+          <tr key={r.id}><td className={s.meta}>{new Date(r.at).toLocaleString('th-TH')}</td><td>{r.actor_email ?? '-'}</td><td>{r.action}</td><td className={s.id}>{r.target_table}/{r.target_id}</td></tr>
+        ))}</tbody>
+      </table>
+    </div>
+  );
+}
+
+/** Auth + role gate. Every rule shown here is enforced again by RLS on the server. */
+export function AuthGate({ db, registry }: { db: SupabaseClient; registry: CategoryRegistry }) {
+  const [session, setSession] = useState<Session | null | undefined>(undefined);
+  const [role, setRole] = useState<Role | null | undefined>(undefined);
+  const [api] = useState(() => new SupabaseAdminApi(db, registry));
+  const [auditOpen, setAuditOpen] = useState(false);
+
+  useEffect(() => {
+    db.auth.getSession().then(({ data }) => setSession(data.session));
+    const { data } = db.auth.onAuthStateChange((_e, sess) => setSession(sess));
+    return () => data.subscription.unsubscribe();
+  }, [db]);
+  useEffect(() => {
+    if (!session) { setRole(undefined); return; }
+    setRole(undefined);
+    api.myRole().then(setRole, () => setRole(null));
+  }, [session, api]);
+  const signOut = useCallback(() => { void db.auth.signOut(); }, [db]);
+
+  if (session === undefined) return <LoadingState label="กำลังตรวจสอบการเข้าสู่ระบบ…" />;
+  if (!session) return <LoginForm db={db} />;
+  if (role === undefined) return <LoadingState label="กำลังตรวจสอบสิทธิ์…" />;
+  if (role === null) {
+    return <EmptyState icon="🔒" title="บัญชีนี้ยังไม่ได้รับสิทธิ์" action={<Button onClick={signOut}>ออกจากระบบ</Button>}>
+      ติดต่อผู้ดูแลเพื่อขอสิทธิ์ ({session.user.email})
+    </EmptyState>;
+  }
+  return (
+    <>
+      <AdminApp registry={registry} api={api} permissions={permissionsFor(role)}
+        banner="Production Admin · ทุกการเปลี่ยนแปลงถูกตรวจสิทธิ์และบันทึก audit log ที่ฐานข้อมูล"
+        headerExtra={() => (
+          <div className={s.actions} style={{ alignItems: 'center' }}>
+            <span className={s.meta}>{session.user.email} · {ROLE_LABEL[role]}</span>
+            {role === 'admin' && <Button size="sm" onClick={() => setAuditOpen(true)}>Audit log</Button>}
+            <Button size="sm" variant="ghost" onClick={signOut}>ออกจากระบบ</Button>
+          </div>
+        )} />
+      <Modal open={auditOpen} size="lg" title="Audit log (100 รายการล่าสุด)" onClose={() => setAuditOpen(false)}>
+        {auditOpen && <AuditLog api={api} />}
+      </Modal>
+    </>
+  );
+}
