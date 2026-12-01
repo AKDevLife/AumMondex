@@ -8,7 +8,7 @@
 | 1 — Data Foundation | ✅ ผ่านเกณฑ์ (อนุมัติแล้ว) |
 | 2 — Public UI | ✅ ผ่านเกณฑ์ (อนุมัติแล้ว) |
 | 3 — Local Admin | ✅ ผ่านเกณฑ์ (อนุมัติแล้ว) |
-| 4 — Production Admin | ✅ พัฒนา+ทดสอบบน AumMondex-Dev ผ่าน — **ยังไม่ deploy, รอตรวจสอบ** |
+| 4 — Production Admin | ✅ Deploy แล้ว (Vercel + AumMondex-Dev) — เจ้าของล็อกอิน admin ได้ (2026-12-01) |
 
 ## Phase 0 — ตรวจสอบและวางแผน
 - [x] ตรวจ repo: มีเพียง `README.md` (ไม่มีโค้ดเดิม, ไม่มี CLAUDE.md, ไม่พบ Master Project Prompt ใน repo)
