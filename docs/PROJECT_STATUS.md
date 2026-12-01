@@ -187,3 +187,9 @@ Stack: React 19 + Vite 8 + CSS Modules + design tokens (CSS variables). ไม�
 - Admin: เพิ่มหน้า "ตั้งรหัสผ่าน" สำหรับลิงก์ invite/recovery (+ test)
 - **Admin deployed:** https://aum-mon-dex-admin.vercel.app (project `aum-mon-dex-admin`, root `deploy/admin`, env = Supabase URL + publishable key) — CSP/HSTS/noindex ครบ, ล็อกอินผิดถูกปฏิเสธ, ไม่มี console error
 - Supabase Site URL + redirect allow-list = โดเมน admin; ส่ง invite ให้เจ้าของแล้ว + ให้ role `admin` (audit บันทึก)
+
+## Data → Supabase (2026-12-01)
+- ย้าย `data/*.json` 29 รายการเข้า `public.entries` (ผ่าน validation trigger ครบ: แบด 8, อาหาร 12, หนัง 9)
+- หน้าเว็บสาธารณะอ่านจาก Supabase (`VITE_DATA_SOURCE=supabase`, publishable key, RLS → เฉพาะ published) — เลือกที่ `createAppData.ts` จุดเดียว; ค่าเริ่มต้น/tests ยังใช้ `data/*.json`
+- **Source of truth = Supabase** (แก้ผ่าน Production Admin). `data/*.json` เป็น seed/fallback; Local Admin (Phase 3) แก้ไฟล์นี้เท่านั้น ไม่ sync กับ Supabase
+- CSP หน้าเว็บเพิ่ม `connect-src` ไปยัง Supabase; browser-check (3 viewports) ผ่านกับข้อมูลจาก Supabase

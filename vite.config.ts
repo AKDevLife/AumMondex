@@ -6,6 +6,7 @@ const core = fileURLToPath(new URL('./src', import.meta.url));
 
 export default defineConfig({
   root: 'web',
+  envDir: '..',
   base: './',
   plugins: [react()],
   resolve: { alias: [{ find: /^@core$/, replacement: `${core}/browser.ts` }, { find: /^@core\/(.*)$/, replacement: `${core}/$1` }] },

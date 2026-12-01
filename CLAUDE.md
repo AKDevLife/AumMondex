@@ -15,7 +15,7 @@
 - `src/registry` — CategoryRegistry: schema, fields, filters, display, validation จากจุดเดียว
 - `src/repository` — `EntryRepository` interface; `BaseRepository` (validation+CRUD), `LocalFileRepository` (JSON), `InMemoryRepository`
 - `src/services` — filtering/sort, comparison, random (ไม่ขึ้นกับ UI)
-- `src/categories` — นิยามหมวดของแอป; ข้อมูลอยู่ `data/*.json`
+- `src/categories` — นิยามหมวดของแอป; production data อยู่ Supabase (`data/*.json` = seed/fallback)
 - `web/src` — React UI; รับ registry+repository ผ่าน `DataProvider` (สลับ repo ที่ `app/createAppData.ts`)
 - UI ห้าม import implementation ของ repository โดยตรง (ยกเว้น `createAppData.ts`) และห้าม hardcode หมวด/ฟิลเตอร์/ฟิลด์/ข้อมูล
 - `admin/` — Local Admin (dev-only, 127.0.0.1); ห้ามรวมใน public build และห้ามเปิดออนไลน์ (Phase 4 ต้องอนุมัติแยก)
