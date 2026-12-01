@@ -193,3 +193,6 @@ Stack: React 19 + Vite 8 + CSS Modules + design tokens (CSS variables). ไม�
 - หน้าเว็บสาธารณะอ่านจาก Supabase (`VITE_DATA_SOURCE=supabase`, publishable key, RLS → เฉพาะ published) — เลือกที่ `createAppData.ts` จุดเดียว; ค่าเริ่มต้น/tests ยังใช้ `data/*.json`
 - **Source of truth = Supabase** (แก้ผ่าน Production Admin). `data/*.json` เป็น seed/fallback; Local Admin (Phase 3) แก้ไฟล์นี้เท่านั้น ไม่ sync กับ Supabase
 - CSP หน้าเว็บเพิ่ม `connect-src` ไปยัง Supabase; browser-check (3 viewports) ผ่านกับข้อมูลจาก Supabase
+
+## Deferred
+- Backup schedule: เลื่อนไปทำตอนขึ้นระบบจริงแบบเสียเงิน (Pro plan) — ตามที่ผู้ใช้กำหนด 2026-12-01
