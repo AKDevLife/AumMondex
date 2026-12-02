@@ -100,3 +100,17 @@ describe('comparison winners (compareBetter)', () => {
     expect(compareEntries(badminton, [e('a', 1), e('b', 2)]).rows.find((r) => r.key === 'brand')!.winners).toEqual([]);
   });
 });
+
+describe('searchCategories', () => {
+  it('partial, case/space-insensitive over label, id, description', async () => {
+    const { searchCategories } = await import('../src/index.js');
+    const { appCategories } = await import('../src/categories/index.js');
+    const ids = (q: string) => searchCategories(appCategories, q).map((c) => c.id);
+    expect(ids('')).toEqual(appCategories.map((c) => c.id));
+    expect(ids('หนัง')).toEqual(['movie']);
+    expect(ids('แบด')).toEqual(['badminton']);
+    expect(ids('FOOD')).toEqual(['food']);
+    expect(ids('กิน อะไร')).toEqual(['food']);
+    expect(ids('zzz')).toEqual([]);
+  });
+});

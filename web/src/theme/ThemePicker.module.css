@@ -1,4 +1,4 @@
-.trigger { margin-left: auto; }
+.trigger { flex-shrink: 0; }
 .dot { width: 14px; height: 14px; border-radius: 50%; box-shadow: 0 0 0 2px var(--color-surface-solid), 0 0 0 3px var(--color-border-strong); }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: var(--space-3); }
 .swatch {
@@ -12,3 +12,4 @@
 .preview { display: flex; gap: 4px; }
 .preview span { width: 26px; height: 26px; border-radius: 50%; border: 2px solid transparent; }
 .name { white-space: nowrap; }
+@media (max-width: 639px) { .trigger { margin-left: auto; } }

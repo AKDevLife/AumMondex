@@ -205,3 +205,4 @@ Stack: React 19 + Vite 8 + CSS Modules + design tokens (CSS variables). ไม�
 - Compare: `FieldDefinition.compareBetter` (เช่น ราคา lower = "ถูกที่สุด") → ไฮไลต์ช่องที่ชนะสีเขียว (+ test)
 - ตัวเลือกสีธีม 10 แบบ (ปุ่ม "สีธีม" ที่หัวเว็บ) เปลี่ยนเฉพาะ brand-color tokens, จำค่าใน localStorage ต่ออุปกรณ์, ทุกธีมผ่าน WCAG AA (test อัตโนมัติ)
 - เอาข้อความอธิบายออกจากหน้าเว็บ (tagline, คำอธิบายหมวด, footer, legend ตารางเทียบ, คำแนะนำใน empty state/สุ่มตัวเลข/ธีม) — ให้ UI สื่อสารเอง; คำอธิบายหมวดยังอยู่ใน registry
+- หน้าแรก = การ์ดเลือกหมวด (จาก registry) + ช่องค้นหาหมวดที่หัวเว็บ (ค้นบางส่วนได้, Enter เมื่อเหลือหมวดเดียวจะเปิดเลย) แทนแท็บหมวด; หน้าหมวดมีปุ่ม "หมวดหมู่ทั้งหมด"; `searchCategories` อยู่ใน core (+ tests)

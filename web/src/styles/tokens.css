@@ -62,5 +62,5 @@
   --shadow-accent: none;
   --duration: 160ms;
   --container: 1200px;
-  --header-h: 117px; /* brand row + category nav (sticky) */
+  --header-h: 80px; /* sticky header height (desktop) */
 }

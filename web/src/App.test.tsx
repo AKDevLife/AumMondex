@@ -12,21 +12,39 @@ import { createAppData } from './app/createAppData';
 beforeEach(() => { window.location.hash = ''; });
 afterEach(cleanup);
 
-const nav = () => screen.getByRole('navigation', { name: 'หมวดหมู่' });
+const home = () => screen.getByRole('region', { name: 'เลือกหมวดหมู่' });
+const cardLinks = () => within(home()).getAllByRole('link');
 const count = () => screen.getByText(/รายการ/, { selector: 'p' }).textContent;
 const filters = () => screen.getByRole('complementary', { name: 'ตัวกรอง' });
 
 describe('App shell & category registry', () => {
-  it('renders nav from registry and switches category with active state', async () => {
+  it('home shows one card per registry category; clicking opens it; back returns home', async () => {
     const u = userEvent.setup();
     render(<App data={createAppData()} />);
-    const tabs = within(nav()).getAllByRole('link');
-    expect(tabs.map((t) => t.textContent)).toEqual(appCategories.map((c) => `${c.icon}${c.label}`));
-    expect(tabs[0]).toHaveProperty('ariaCurrent', 'page');
-    await u.click(tabs[1]!);
+    expect(cardLinks().map((t) => t.textContent)).toEqual(appCategories.map((c) => `${c.icon}${c.label}`));
+    await u.click(cardLinks()[1]!);
     expect(screen.getByRole('heading', { level: 1 }).textContent).toContain(appCategories[1]!.label);
-    expect(within(nav()).getAllByRole('link')[1]).toHaveProperty('ariaCurrent', 'page');
     expect(window.location.hash).toBe(`#/${appCategories[1]!.id}`);
+    await u.click(screen.getByRole('button', { name: 'หมวดหมู่ทั้งหมด' }));
+    expect(cardLinks()).toHaveLength(appCategories.length);
+    expect(window.location.hash).toBe('#/');
+  });
+
+  it('header search filters categories by partial text; Enter opens a single match; no-match state', async () => {
+    const u = userEvent.setup();
+    render(<App data={createAppData()} />);
+    const search = screen.getByRole('searchbox', { name: 'ค้นหาหมวดหมู่' });
+    await u.type(search, 'หนัง');
+    expect(cardLinks().map((a) => a.textContent)).toEqual(['🎬ดูหนังอะไรดี']);
+    await u.clear(search); await u.type(search, 'xyz');
+    expect(screen.getByText('ไม่พบหมวดหมู่ “xyz”')).toBeTruthy();
+    await u.click(screen.getByRole('button', { name: 'ดูทั้งหมด' }));
+    expect(cardLinks()).toHaveLength(appCategories.length);
+    await u.type(search, 'แบด{Enter}');
+    expect(window.location.hash).toBe('#/badminton');
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toContain('ไม้แบดมินตัน');
+    await u.type(screen.getByRole('searchbox', { name: 'ค้นหาหมวดหมู่' }), 'สุ่ม'); // typing on a category page goes home
+    expect(cardLinks().map((a) => a.textContent)).toEqual(['🎲สุ่มตัวเลข']);
   });
 
   it('a new category added only via registry is rendered (nav, filters, cards)', async () => {
@@ -43,7 +61,8 @@ describe('App shell & category registry', () => {
     const reg = new CategoryRegistry([plant]);
     const mk = (id: string, name: string, light: string): Entry => ({ id, categoryId: 'plant', status: 'published', fields: { name, light }, createdAt: '', updatedAt: '' });
     render(<App data={{ registry: reg, repository: new StaticRepository(reg, [mk('p1', 'ไทรใบสัก', 'high'), mk('p2', 'พลูด่าง', 'low')]) }} />);
-    expect(within(nav()).getByRole('link').textContent).toContain('ต้นไม้');
+    expect(cardLinks().map((a) => a.textContent)).toEqual(['🌱ต้นไม้']);
+    await u.click(cardLinks()[0]!);
     expect(await screen.findByRole('article', { name: 'ไทรใบสัก' })).toBeTruthy();
     await u.click(within(filters()).getByRole('button', { name: 'แสงน้อย' }));
     expect(screen.queryByRole('article', { name: 'ไทรใบสัก' })).toBeNull();
@@ -51,6 +70,7 @@ describe('App shell & category registry', () => {
   });
 
   it('hides draft entries', async () => {
+    window.location.hash = '#/food';
     const reg = new CategoryRegistry([appCategories[1]!]);
     const e = (id: string, status: Entry['status']): Entry => ({ id, categoryId: 'food', status, fields: { name: id }, createdAt: '', updatedAt: '' });
     render(<App data={{ registry: reg, repository: new StaticRepository(reg, [e('pub', 'published'), e('drf', 'draft')]) }} />);
@@ -121,7 +141,8 @@ describe('Catalog features (food sample data)', () => {
     const dietRow = within(table).getByRole('rowheader', { name: 'ข้อจำกัดอาหาร' }).closest('tr')!;
     expect(within(dietRow).getAllByRole('cell').map((c) => c.textContent)).toEqual(['-', 'ไม่มีหมู']);
     await u.keyboard('{Escape}');
-    await u.click(within(nav()).getAllByRole('link')[0]!);
+    await u.click(screen.getByRole('button', { name: 'หมวดหมู่ทั้งหมด' }));
+    await u.click(cardLinks()[0]!);
     expect(screen.queryByRole('region', { name: 'รายการเปรียบเทียบ' })).toBeNull();
   });
 
