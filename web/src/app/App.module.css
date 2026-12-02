@@ -1,4 +1,4 @@
-.header { position: sticky; top: 0; z-index: 30; background: var(--color-surface); border-bottom: var(--glass-border); box-shadow: var(--shadow-sm); }
+.header { position: sticky; top: 0; z-index: 30; background: rgba(255, 255, 255, 0.62); border-bottom: var(--glass-border); box-shadow: var(--shadow-sm), 0 1px 0 rgba(226, 232, 240, 0.7); backdrop-filter: var(--glass-blur); }
 .headerInner { display: flex; align-items: center; gap: var(--space-4); min-height: 60px; }
 .brand { display: flex; align-items: center; gap: var(--space-3); text-decoration: none; color: inherit; min-width: 0; }
 .logo { display: grid; place-items: center; width: 36px; height: 36px; border-radius: var(--radius-sm); background: var(--color-primary); color: #fff; font-weight: 800; font-size: var(--text-sm); flex-shrink: 0; }
@@ -11,12 +11,12 @@
 .nav::-webkit-scrollbar { display: none; }
 .tab {
   display: inline-flex; align-items: center; gap: var(--space-2); min-height: 40px; padding: 0 var(--space-4);
-  border-radius: var(--radius-full); border: var(--glass-border); background: var(--color-surface);
+  border-radius: var(--radius-full); border: var(--glass-border); background: var(--color-surface-strong); box-shadow: var(--shadow-sm), var(--glass-outline), var(--glass-highlight);
   color: var(--color-text); font-size: var(--text-sm); font-weight: 600; cursor: pointer; white-space: nowrap; text-decoration: none;
   transition: background var(--duration), border-color var(--duration), color var(--duration);
 }
-.tab:hover { color: var(--color-primary); border-color: var(--color-primary); }
-.tab[aria-current="page"] { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
+.tab:hover { color: var(--color-primary); box-shadow: var(--shadow-sm), 0 0 0 1px var(--color-primary); }
+.tab[aria-current="page"] { background: var(--color-primary); border-color: var(--color-primary); color: #fff; box-shadow: var(--shadow-primary); }
 .main { padding: var(--space-6) 0 var(--space-10); }
 @media (min-width: 768px) { .main { padding-top: var(--space-8); } }
 .footer { border-top: var(--glass-border); padding: var(--space-6) 0; color: var(--color-text-muted); font-size: var(--text-xs); text-align: center; }

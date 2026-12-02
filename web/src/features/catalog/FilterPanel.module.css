@@ -8,12 +8,12 @@
 .chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
 .chip {
   min-height: 40px; padding: 0 var(--space-4); border-radius: var(--radius-full);
-  border: var(--glass-border); background: var(--color-surface); color: var(--color-text);
+  border: var(--glass-border); background: var(--color-surface-strong); color: var(--color-text); box-shadow: var(--shadow-sm), var(--glass-outline), var(--glass-highlight);
   font-size: var(--text-sm); font-weight: 500; cursor: pointer;
   transition: background var(--duration), border-color var(--duration), color var(--duration), box-shadow var(--duration);
 }
 .chip:hover { border-color: var(--color-primary); color: var(--color-primary); }
-.chip[aria-pressed="true"] { background: var(--color-primary); border-color: var(--color-primary); color: #fff; font-weight: 600; }
+.chip[aria-pressed="true"] { background: var(--color-primary); border-color: var(--color-primary); color: #fff; font-weight: 600; box-shadow: var(--shadow-primary); }
 @media (max-width: 899px) { .chip { min-height: 44px; } }
 
 /* Dual range slider */

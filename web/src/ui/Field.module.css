@@ -2,9 +2,9 @@
 .label { font-size: var(--text-sm); font-weight: 600; color: var(--color-text); }
 .control {
   width: 100%; min-height: 44px; padding: 0 var(--space-4); border-radius: var(--radius-full);
-  border: var(--glass-border); background: var(--color-surface-strong); transition: border-color var(--duration), box-shadow var(--duration);
+  border: var(--glass-border); background: var(--color-surface-strong); box-shadow: var(--shadow-sm), var(--glass-outline), var(--glass-highlight); backdrop-filter: var(--glass-blur); transition: border-color var(--duration), box-shadow var(--duration);
 }
-.control:hover { border-color: var(--color-border-strong); }
+.control:hover { box-shadow: var(--shadow-md), var(--glass-outline), var(--glass-highlight); }
 .control:focus-visible { outline: none; border-color: var(--color-primary); box-shadow: 0 0 0 3px var(--color-primary-soft); }
 .invalid { border-color: var(--color-danger); }
 .error { font-size: var(--text-xs); color: var(--color-danger); }

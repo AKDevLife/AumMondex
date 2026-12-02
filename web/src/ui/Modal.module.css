@@ -2,11 +2,12 @@
   position: fixed; inset: 0; z-index: 50; background: var(--color-overlay);
   display: flex; align-items: flex-end; justify-content: center; padding: 0;
   animation: fade var(--duration) ease-out;
+  animation-name: dim;
 }
 @media (min-width: 640px) { .backdrop { align-items: center; padding: var(--space-6); } }
 .dialog {
-  background: var(--color-surface); border: var(--glass-border); width: 100%; max-height: 92vh; display: flex; flex-direction: column;
-  border-radius: var(--radius-lg) var(--radius-lg) 0 0; box-shadow: var(--shadow-lg);
+  background: rgba(255, 255, 255, 0.78); border: var(--glass-border); box-shadow: var(--shadow-lg), var(--glass-highlight); backdrop-filter: var(--glass-blur); width: 100%; max-height: 92vh; display: flex; flex-direction: column;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
   animation: rise 200ms ease-out;
 }
 @media (min-width: 640px) { .dialog { border-radius: var(--radius-lg); } }
@@ -17,6 +18,7 @@
 .body { padding: var(--space-5); overflow: auto; min-width: 0; }
 .foot { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-2); padding: var(--space-4) var(--space-5); border-top: 1px solid var(--color-border); }
 @keyframes fade { from { opacity: 0; } }
+@keyframes dim { from { background-color: transparent; } }
 @keyframes rise { from { opacity: 0; transform: translateY(12px); } }
 
 /* Bottom sheet variant */
