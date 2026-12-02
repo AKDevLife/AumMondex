@@ -7,9 +7,9 @@ import { EmptyState, LoadingState } from '../../ui/States';
 import { CompareTable } from './CompareTable';
 import { CompareToolbar } from './CompareToolbar';
 import { FieldList, entrySubtitle, entryTitle } from './FieldList';
-import { FilterPanel } from './FilterPanel';
+import { FilterSheet, FilterSidebar } from './FilterPanel';
 import { resolveCardRenderer } from './SpecCard';
-import { useCategoryEntries, useCompareSelection, useFilteredEntries } from './hooks';
+import { useCategoryEntries, useCompareSelection, useFilteredEntries, useMediaQuery } from './hooks';
 import s from './CatalogView.module.css';
 
 let rng: ReturnType<typeof cryptoRng> | null = null;
@@ -38,7 +38,8 @@ export function CatalogView({ category }: { category: CategoryDefinition }) {
 }
 
 function CatalogBody({ category, entries }: { category: CategoryDefinition; entries: Entry[] }) {
-  const { state, setFilter, reset, results, activeCount } = useFilteredEntries(category, entries);
+  const { state, setFilter, reset, replace, results, activeCount } = useFilteredEntries(category, entries);
+  const isMobile = useMediaQuery('(max-width: 899px)');
   const compare = useCompareSelection();
   const [detailId, setDetailId] = useState<string | null>(null);
   const [picked, setPicked] = useState<Entry | null>(null);
@@ -61,7 +62,9 @@ function CatalogBody({ category, entries }: { category: CategoryDefinition; entr
 
   return (
     <div className={[s.layout, selected.length > 0 && s.withBar].filter(Boolean).join(' ')}>
-      <FilterPanel category={category} entries={entries} state={state} activeCount={activeCount} onChange={setFilter} onReset={reset} />
+      {isMobile
+        ? <FilterSheet category={category} entries={entries} state={state} activeCount={activeCount} onApply={replace} />
+        : <FilterSidebar category={category} entries={entries} state={state} activeCount={activeCount} onChange={setFilter} onReset={reset} />}
       <div className={s.results}>
         <div className={s.toolbar}>
           <p className={s.count} aria-live="polite">

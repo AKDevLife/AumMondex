@@ -33,12 +33,22 @@ for (const [name, opts] of viewports) {
   // interaction flow on food
   await page.goto(`${url}#/food`);
   await page.waitForSelector('article');
-  const toggle = page.getByRole('button', { name: /แสดงตัวกรอง/ });
-  if (await toggle.isVisible()) {
-    if (await page.locator('aside input[type=checkbox]').first().isVisible()) fail('filters should start collapsed on small screens');
-    await toggle.click();
-  } else if (name === 'mobile') fail('mobile should show filter toggle');
-  await page.getByLabel('ญี่ปุ่น').check();
+  const sheetBtn = page.getByRole('button', { name: /^ตัวกรอง/ });
+  if (await sheetBtn.isVisible()) {
+    await sheetBtn.click();
+    const sheet = page.getByRole('dialog', { name: 'ตัวกรอง' });
+    await sheet.waitFor();
+    await page.waitForTimeout(300);
+    const sb = await sheet.boundingBox();
+    if (!sb || sb.width > page.viewportSize().width + 1) fail('filter sheet wider than viewport');
+    await sheet.getByRole('button', { name: 'ญี่ปุ่น' }).click();
+    if (shotDir) await page.screenshot({ path: `${shotDir}/${name}-sheet.png` });
+    await sheet.getByRole('button', { name: /ใช้ตัวกรอง/ }).click();
+    await sheet.waitFor({ state: 'detached' });
+  } else {
+    if (name === 'mobile') fail('mobile should use the filter sheet');
+    await page.getByRole('complementary', { name: 'ตัวกรอง' }).getByRole('button', { name: 'ญี่ปุ่น' }).click();
+  }
   const n = await page.locator('article').count();
   if (n !== 2) fail(`filter result expected 2, got ${n}`);
   await page.getByRole('button', { name: 'สุ่มเลือกให้ 1 อย่าง' }).click();

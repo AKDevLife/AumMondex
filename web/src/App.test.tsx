@@ -45,7 +45,7 @@ describe('App shell & category registry', () => {
     render(<App data={{ registry: reg, repository: new StaticRepository(reg, [mk('p1', 'ไทรใบสัก', 'high'), mk('p2', 'พลูด่าง', 'low')]) }} />);
     expect(within(nav()).getByRole('link').textContent).toContain('ต้นไม้');
     expect(await screen.findByRole('article', { name: 'ไทรใบสัก' })).toBeTruthy();
-    await u.click(within(filters()).getByLabelText('แสงน้อย'));
+    await u.click(within(filters()).getByRole('button', { name: 'แสงน้อย' }));
     expect(screen.queryByRole('article', { name: 'ไทรใบสัก' })).toBeNull();
     expect(count()).toContain('พบ 1 รายการ');
   });
@@ -69,19 +69,19 @@ describe('Catalog features (food sample data)', () => {
     const total = screen.getAllByRole('article').length;
     expect(count()).toBe(`ทั้งหมด ${total} รายการ`);
     const f = filters();
-    await u.click(within(f).getByLabelText('ญี่ปุ่น'));
+    await u.click(within(f).getByRole('button', { name: 'ญี่ปุ่น' }));
     expect(count()).toBe('พบ 2 รายการที่ตรงเงื่อนไข');
-    await u.click(within(f).getByLabelText('เกาหลี')); // OR within same filter
+    await u.click(within(f).getByRole('button', { name: 'เกาหลี' })); // OR within same filter
     expect(count()).toBe('พบ 3 รายการที่ตรงเงื่อนไข');
-    await u.click(within(f).getByLabelText('ไม่เผ็ด')); // AND across filters
+    await u.click(within(f).getByRole('button', { name: 'ไม่เผ็ด' })); // AND across filters
     expect(count()).toBe('พบ 1 รายการที่ตรงเงื่อนไข');
     expect(screen.getByRole('article', { name: 'ชุดซูชิรวม' })).toBeTruthy();
-    await u.click(within(f).getByLabelText('เฉพาะมังสวิรัติ'));
+    await u.click(within(f).getByRole('button', { name: 'เฉพาะมังสวิรัติ' }));
     expect(screen.getByText('ไม่พบรายการที่ตรงเงื่อนไข')).toBeTruthy();
     expect(screen.getByRole('button', { name: 'สุ่มเลือกให้ 1 อย่าง' })).toHaveProperty('disabled', true);
     await u.click(screen.getByRole('button', { name: 'รีเซ็ต' }));
     expect(screen.getAllByRole('article')).toHaveLength(total);
-    expect((within(f).getByLabelText('ญี่ปุ่น') as HTMLInputElement).checked).toBe(false);
+    expect(within(f).getByRole('button', { name: 'ญี่ปุ่น' }).getAttribute('aria-pressed')).toBe('false');
   });
 
   it('Pick One picks only from filtered results', async () => {
@@ -184,5 +184,53 @@ describe('No hardcoded categories/data in UI', () => {
       // toolId mapping key is allowed (extension point), category ids/labels/data are not
       expect(hits).toEqual([]);
     });
+  });
+});
+
+describe('Mobile filter bottom sheet', () => {
+  beforeEach(() => {
+    window.location.hash = '#/food';
+    window.matchMedia = ((q: string) => ({ matches: q.includes('max-width'), media: q, addEventListener() {}, removeEventListener() {} })) as unknown as typeof window.matchMedia;
+  });
+  afterEach(() => { delete (window as { matchMedia?: unknown }).matchMedia; });
+
+  it('edits a draft, previews the count, applies on confirm, discards on close', async () => {
+    const u = userEvent.setup();
+    render(<App data={createAppData()} />);
+    const total = (await screen.findAllByRole('article')).length;
+    expect(screen.queryByRole('complementary', { name: 'ตัวกรอง' })).toBeNull();
+    await u.click(screen.getByRole('button', { name: 'ตัวกรอง' }));
+    let sheet = screen.getByRole('dialog', { name: 'ตัวกรอง' });
+    await u.click(within(sheet).getByRole('button', { name: 'ญี่ปุ่น' }));
+    expect(within(sheet).getByRole('button', { name: /ใช้ตัวกรอง · 2 รายการ/ })).toBeTruthy();
+    expect(screen.getAllByRole('article')).toHaveLength(total); // not applied yet
+    await u.keyboard('{Escape}'); // discard draft
+    expect(screen.getAllByRole('article')).toHaveLength(total);
+    await u.click(screen.getByRole('button', { name: 'ตัวกรอง' }));
+    sheet = screen.getByRole('dialog', { name: 'ตัวกรอง' });
+    expect(within(sheet).getByRole('button', { name: 'ญี่ปุ่น' }).getAttribute('aria-pressed')).toBe('false');
+    await u.click(within(sheet).getByRole('button', { name: 'ญี่ปุ่น' }));
+    await u.click(within(sheet).getByRole('button', { name: /ใช้ตัวกรอง/ }));
+    expect(screen.getAllByRole('article')).toHaveLength(2);
+    expect(screen.getByRole('button', { name: 'ตัวกรอง (1)' })).toBeTruthy();
+    await u.click(screen.getByRole('button', { name: 'ตัวกรอง (1)' }));
+    sheet = screen.getByRole('dialog', { name: 'ตัวกรอง' });
+    await u.click(within(sheet).getByRole('button', { name: 'เฉพาะมังสวิรัติ' }));
+    expect(within(sheet).getByRole('button', { name: 'ไม่พบรายการ' })).toHaveProperty('disabled', true);
+  });
+
+  it('range slider filters by price (badminton)', async () => {
+    window.location.hash = '#/badminton';
+    const u = userEvent.setup();
+    render(<App data={createAppData()} />);
+    await screen.findAllByRole('article');
+    await u.click(screen.getByRole('button', { name: 'ตัวกรอง' }));
+    const sheet = screen.getByRole('dialog', { name: 'ตัวกรอง' });
+    const max = within(sheet).getByRole('slider', { name: 'ราคา (บาท) สูงสุด' }) as HTMLInputElement;
+    const { fireEvent } = await import('@testing-library/react');
+    fireEvent.change(max, { target: { value: '1000' } });
+    expect(within(sheet).getByText('790 – 1,000')).toBeTruthy();
+    await u.click(within(sheet).getByRole('button', { name: /ใช้ตัวกรอง · 2 รายการ/ }));
+    expect(screen.getAllByRole('article')).toHaveLength(2);
   });
 });

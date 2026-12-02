@@ -18,3 +18,9 @@
 .foot { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-2); padding: var(--space-4) var(--space-5); border-top: 1px solid var(--color-border); }
 @keyframes fade { from { opacity: 0; } }
 @keyframes rise { from { opacity: 0; transform: translateY(12px); } }
+
+/* Bottom sheet variant */
+.sheet { transition: transform 200ms ease-out; }
+.sheet .head { position: relative; padding-top: var(--space-6); touch-action: none; cursor: grab; }
+.handle { position: absolute; top: var(--space-2); left: 50%; transform: translateX(-50%); width: 40px; height: 4px; border-radius: var(--radius-full); background: var(--color-border); }
+.sheet .foot { padding-bottom: calc(var(--space-4) + env(safe-area-inset-bottom)); }

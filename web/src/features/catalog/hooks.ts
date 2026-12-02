@@ -36,13 +36,14 @@ export function useFilteredEntries(category: CategoryDefinition, entries: readon
   const [state, setState] = useState<FilterState>({});
   const setFilter = useCallback((id: string, v: FilterValue) => setState((s) => ({ ...s, [id]: v })), []);
   const reset = useCallback(() => setState({}), []);
+  const replace = useCallback((next: FilterState) => setState(next), []);
   const active = useMemo(() => Object.fromEntries(Object.entries(state).filter(([, v]) => isActiveFilter(v))), [state]);
   const results = useMemo(() => {
     const filtered = applyFilters(category, entries, active);
     const sort = category.display.defaultSort;
     return sort ? sortEntries(filtered, sort.field, sort.direction) : filtered;
   }, [category, entries, active]);
-  return { state, setFilter, reset, results, activeCount: Object.keys(active).length };
+  return { state, setFilter, reset, replace, results, activeCount: Object.keys(active).length };
 }
 
 export const MAX_COMPARE = 3;
@@ -54,4 +55,24 @@ export function useCompareSelection(max = MAX_COMPARE) {
   const remove = useCallback((id: string) => setIds((xs) => xs.filter((x) => x !== id)), []);
   const clear = useCallback(() => setIds([]), []);
   return { ids, add, remove, clear, isFull: ids.length >= max, max };
+}
+
+/** Only the filters that actually constrain results (empty values dropped). */
+export function activeFilters(state: FilterState): FilterState {
+  return Object.fromEntries(Object.entries(state).filter(([, v]) => isActiveFilter(v)));
+}
+
+/** Matches a CSS media query; false where matchMedia is unavailable (SSR/tests → desktop layout). */
+export function useMediaQuery(query: string): boolean {
+  const get = () => typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia(query).matches;
+  const [match, setMatch] = useState(get);
+  useEffect(() => {
+    if (typeof window.matchMedia !== 'function') return;
+    const mq = window.matchMedia(query);
+    const on = () => setMatch(mq.matches);
+    on();
+    mq.addEventListener('change', on);
+    return () => mq.removeEventListener('change', on);
+  }, [query]);
+  return match;
 }
