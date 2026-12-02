@@ -241,4 +241,4 @@ Stack: React 19 + Vite 8 + CSS Modules + design tokens (CSS variables). ไม�
 - Fitness catalog: ตัวกรอง ระดับ/อุปกรณ์/ในบ้าน-นอกบ้าน/ระยะเวลา 5–45 นาที/ประเภท; ทุกรายการมีวิธีปฏิบัติ ระยะเวลา ระดับ อุปกรณ์ ข้อควรระวัง + "หยุดทันทีหากมีอาการผิดปกติ"; ใช้สุ่ม/รายการโปรด/แชร์เดิม — ข้อมูลเขียนเองทั้งหมด
 - Safety: ทุกเครื่องมือแสดง disclaimer (ไม่ใช่การวินิจฉัย) + แหล่งอ้างอิงในส่วน "สูตรและข้อจำกัด"; คำนวณในเบราว์เซอร์ทั้งหมด ไม่ส่ง/ไม่เก็บข้อมูลสุขภาพ
 - Tests: health 12 ชุด (ค่าตามตำรา/ขอบเขต/ผิด, ข้อมูล fitness ผ่าน registry validation) + UI 1 ชุด → **132 passed**; typecheck/build ผ่าน + public build clean; browser-check 3 viewports (23 routes) ALL PASSED
-- ค้าง (ต้องอนุมัติ): seed `category_schemas` + entries ของ `fitness-activities`/`fitness-moves` ลง Supabase Dev (ไม่เปลี่ยน schema) — ก่อน seed ถ้าเว็บใช้ Supabase หมวด fitness จะว่าง; เครื่องมือคำนวณใช้ได้ทันที
+- Supabase (Dev, อนุมัติแล้ว): เพิ่ม `category_schemas` 11 แถว (health/fitness, ผ่าน `npm run db:sync-categories`) + entries 36 รายการ published (activities 20 / moves 16) ผ่าน validation trigger — ไม่เปลี่ยน schema
