@@ -242,3 +242,12 @@ Stack: React 19 + Vite 8 + CSS Modules + design tokens (CSS variables). ไม�
 - Safety: ทุกเครื่องมือแสดง disclaimer (ไม่ใช่การวินิจฉัย) + แหล่งอ้างอิงในส่วน "สูตรและข้อจำกัด"; คำนวณในเบราว์เซอร์ทั้งหมด ไม่ส่ง/ไม่เก็บข้อมูลสุขภาพ
 - Tests: health 12 ชุด (ค่าตามตำรา/ขอบเขต/ผิด, ข้อมูล fitness ผ่าน registry validation) + UI 1 ชุด → **132 passed**; typecheck/build ผ่าน + public build clean; browser-check 3 viewports (23 routes) ALL PASSED
 - Supabase (Dev, อนุมัติแล้ว): เพิ่ม `category_schemas` 11 แถว (health/fitness, ผ่าน `npm run db:sync-categories`) + entries 36 รายการ published (activities 20 / moves 16) ผ่าน validation trigger — ไม่เปลี่ยน schema
+
+## Expansion — Phase 4: Data Architecture & Commercial License (2026-12-02)
+- Audit: สถาปัตยกรรมเดิมตรงหลักการอยู่แล้ว (local data → Supabase ผ่าน `EntryRepository`, คำนวณใน TS, หมวดจาก registry) — ไม่ต้องแก้โค้ด runtime
+- `docs/DATA_SOURCES.md`: ทะเบียนข้อมูลทุกไฟล์ (เขียนเองทั้งหมด 108 รายการ), แหล่งอ้างอิงสูตร, licenses, แม่แบบบันทึกแหล่งภายนอก
+- `npm run check:licenses` (`scripts/check-licenses.mjs`, offline): production deps 12 ตัว MIT/0BSD ✅; dev-only มี MPL-2.0 (build tool, ไม่ ship)
+- `tests/phase4-data.test.ts`: (1) โค้ดหน้าเว็บไม่มี fetch/XHR/WebSocket/URL ภายนอก (2) data file ทุกไฟล์ต้องอยู่ใน DATA_SOURCES.md และผ่าน registry validation · CSP `connect-src` จำกัดเฉพาะ Supabase (มีอยู่แล้ว)
+- ไม่มีรูปภาพ/ฟอนต์/API ภายนอก, ไม่มีค่าใช้จ่ายเพิ่ม
+- Tests: **134 passed**; typecheck/build ผ่าน + public build clean
+- Known issue: Supabase Dev ยังมี badminton 8 / movie 9 รายการเก่า (ลบตอนขึ้นเว็บใหม่)

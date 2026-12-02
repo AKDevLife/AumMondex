@@ -1,0 +1,41 @@
+# Data Sources & Licenses
+
+ตรวจสอบล่าสุด: 2026-12-02 · สถานะ: **ไม่มีข้อมูลหรือ API ภายนอก** — ใช้เชิงพาณิชย์ได้
+
+## หลักการ
+1. Local data เป็นหลัก: `data/*.json` (seed/fallback) → Supabase (production) ผ่าน `EntryRepository` เดียวกัน
+2. คำนวณด้วย TypeScript ในเบราว์เซอร์ (`src/calculators`) — ไม่ส่งข้อมูลผู้ใช้ไปที่ใด
+3. ข้อมูลแยกจาก UI: หมวด/ฟิลด์/ฟิลเตอร์อยู่ใน `CategoryRegistry`; เพิ่มหมวด = เพิ่ม `CategoryDefinition` + data file (หรือ `CalculatorSpec`) ไม่ต้องแก้ UI
+4. ห้าม scrape, ห้ามใช้ภาพ/ข้อความที่มีลิขสิทธิ์, ห้าม API ที่มีเงื่อนไข non-commercial
+5. API ภายนอกที่อนุญาต: Supabase (backend ของโปรเจกต์เอง) เท่านั้น — บังคับด้วย CSP `connect-src 'self' https://<project>.supabase.co` (`deploy/web/vercel.json`) และ test `tests/phase4-data.test.ts`
+
+## ข้อมูลในระบบ
+| ไฟล์ | หมวด | จำนวน | ที่มา | License |
+|---|---|---|---|---|
+| `data/food.json` | กินอะไรดี | 12 | เขียนเอง (ชื่อเมนูทั่วไป) | ของโปรเจกต์ |
+| `data/ideas-daily.json` | วันนี้ทำอะไรดี | 15 | เขียนเอง | ของโปรเจกต์ |
+| `data/ideas-social.json` | กิจกรรมกับคนอื่น | 15 | เขียนเอง | ของโปรเจกต์ |
+| `data/ideas-creative.json` | ไอเดียสร้างสรรค์ | 15 | เขียนเอง | ของโปรเจกต์ |
+| `data/ideas-challenge.json` | ชาเลนจ์ | 15 | เขียนเอง | ของโปรเจกต์ |
+| `data/fitness-activities.json` | สุ่มกิจกรรมออกกำลังกาย | 20 | เขียนเอง | ของโปรเจกต์ |
+| `data/fitness-moves.json` | สุ่มท่าออกกำลังกาย | 16 | เขียนเอง | ของโปรเจกต์ |
+
+ไม่มีรูปภาพ ฟอนต์ภายนอก หรือ icon pack (ใช้ emoji ของระบบ)
+
+## สูตรคำนวณ
+สูตรคณิตศาสตร์/การเงิน/สุขภาพเป็นข้อเท็จจริงทางวิชาการ (ไม่มีลิขสิทธิ์) — เขียนโค้ดเอง และอ้างอิงงานต้นทางใน UI ("สูตรและข้อจำกัด") และ `docs/FORMULAS.md` (WHO, Mifflin-St Jeor, Tanaka, Karvonen, Devine, Compendium of Physical Activities — ใช้เฉพาะค่าตัวเลข MET ไม่ได้คัดลอกข้อความ)
+
+## Dependencies
+- ตรวจด้วย `npm run check:licenses` (ไม่ต้องใช้เน็ต) — allowlist: MIT, ISC, 0BSD, BSD-2/3, Apache-2.0, BlueOak-1.0.0, CC0, Unlicense
+- Production (ที่อยู่ใน bundle): 12 แพ็กเกจ — MIT 11, 0BSD 1 ✅
+- Dev-only (ไม่ส่งถึงผู้ใช้): MIT/Apache-2.0/ISC/BSD/BlueOak + MPL-2.0 ×3 (lightningcss — ใช้เชิงพาณิชย์ได้, เป็น build tool)
+- บริการที่มีค่าใช้จ่าย: Supabase Free plan, Vercel — ไม่มี API รายเดือนเพิ่ม
+
+## แม่แบบเมื่อเพิ่มแหล่งข้อมูลภายนอก (ต้องได้รับอนุมัติก่อน)
+| ชื่อแหล่ง | URL | License | Attribution | วันที่ตรวจสิทธิ์ | ขอบเขตเชิงพาณิชย์ |
+|---|---|---|---|---|---|
+| — | — | — | — | — | — |
+และเพิ่ม `source`/`license` ใน entry (ดู `ImportSource` ในประวัติ git `3a355ae`)
+
+## ข้อมูลเก่าที่ต้องจัดการ
+- Supabase Dev ยังมี `badminton` 8 / `movie` 9 รายการจากระบบเดิม (หมวดถูกลบจากโค้ดแล้ว ไม่แสดงบนเว็บ) — ลบตอนขึ้นเว็บใหม่ตามที่ผู้ใช้กำหนด

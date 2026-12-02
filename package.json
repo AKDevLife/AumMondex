@@ -13,6 +13,7 @@
     "admin:prod": "vite --config vite.admin.prod.config.ts",
     "build:admin": "vite build --config vite.admin.prod.config.ts",
     "db:sync-categories": "npm run build && node scripts/db-sync-categories.mjs",
+    "check:licenses": "node scripts/check-licenses.mjs",
     "db:backup": "node scripts/db-backup.mjs",
     "check:admin-prod": "npm run build:admin && node scripts/admin-prod-e2e.mjs",
     "test:integration": "vitest run tests/supabase.integration.test.ts --hookTimeout 30000"
