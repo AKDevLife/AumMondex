@@ -41,9 +41,8 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!assets/|sitemap.xml|robots.txt).*)",
+      "source": "/(.*)",
       "destination": "/index.html"
     }
-  ],
-  "cleanUrls": true
+  ]
 }
