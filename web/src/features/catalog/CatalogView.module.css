@@ -1,6 +1,5 @@
 .intro { display: flex; flex-direction: column; gap: var(--space-2); margin-bottom: var(--space-6); }
 .heading { display: flex; align-items: center; gap: var(--space-3); font-size: var(--text-2xl); font-weight: 700; line-height: 1.3; }
-.desc { color: var(--color-text-muted); max-width: 70ch; }
 .layout { display: grid; gap: var(--space-5); grid-template-columns: minmax(0, 1fr); align-items: start; }
 @media (min-width: 900px) { .layout { grid-template-columns: 280px minmax(0, 1fr); gap: var(--space-6); } }
 .results { min-width: 0; display: flex; flex-direction: column; gap: var(--space-4); }
@@ -15,4 +14,4 @@
 .withBar { padding-bottom: 120px; }
 .picked { display: flex; flex-direction: column; gap: var(--space-4); }
 .pickedTitle { font-size: var(--text-xl); font-weight: 700; color: var(--color-primary-strong); }
-.pickedLabel { font-size: var(--text-sm); color: var(--color-accent-text); font-weight: 600; }
+.desc { color: var(--color-text-muted); }

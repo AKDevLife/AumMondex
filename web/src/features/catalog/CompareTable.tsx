@@ -49,7 +49,6 @@ export function CompareTable({ category, entries, onRemove }: { category: Catego
           </tbody>
         </table>
       </div>
-      <p className={s.legend}>แถวที่มีพื้นหลังคือคุณสมบัติที่แตกต่างกัน · สีเขียวคือค่าที่ดีที่สุด · "-" หมายถึงไม่มีข้อมูล</p>
     </>
   );
 }

@@ -204,3 +204,4 @@ Stack: React 19 + Vite 8 + CSS Modules + design tokens (CSS variables). ไม�
 - แก้บั๊ก build: CSS minifier ตัด `backdrop-filter` (เหลือแต่ `-webkit-`) → Chrome ไม่เบลอ; เขียนเฉพาะ unprefixed ให้ build ใส่ prefix เอง
 - Compare: `FieldDefinition.compareBetter` (เช่น ราคา lower = "ถูกที่สุด") → ไฮไลต์ช่องที่ชนะสีเขียว (+ test)
 - ตัวเลือกสีธีม 10 แบบ (ปุ่ม "สีธีม" ที่หัวเว็บ) เปลี่ยนเฉพาะ brand-color tokens, จำค่าใน localStorage ต่ออุปกรณ์, ทุกธีมผ่าน WCAG AA (test อัตโนมัติ)
+- เอาข้อความอธิบายออกจากหน้าเว็บ (tagline, คำอธิบายหมวด, footer, legend ตารางเทียบ, คำแนะนำใน empty state/สุ่มตัวเลข/ธีม) — ให้ UI สื่อสารเอง; คำอธิบายหมวดยังอยู่ใน registry

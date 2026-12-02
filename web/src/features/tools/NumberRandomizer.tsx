@@ -44,7 +44,7 @@ export function NumberRandomizer() {
             <Input label="ค่าสูงสุด (Max)" type="number" inputMode="numeric" step={1} value={form.max} onChange={set('max')} error={err('max')} />
           </div>
           <Input label="จำนวนตัวเลข" type="number" inputMode="numeric" min={1} max={MAX_NUMBERS_PER_DRAW} step={1}
-            value={form.count} onChange={set('count')} error={err('count')} hint={`สูงสุด ${MAX_NUMBERS_PER_DRAW} ตัวต่อครั้ง`} />
+            value={form.count} onChange={set('count')} error={err('count')} />
           <Checkbox label="ห้ามซ้ำ" checked={unique} onChange={(e) => setUnique(e.target.checked)} />
           <Button type="submit" variant="primary" size="lg" icon="shuffle" block>{result ? 'สุ่มอีกครั้ง' : 'สุ่มตัวเลข'}</Button>
         </form>
@@ -65,7 +65,7 @@ export function NumberRandomizer() {
           <ol className={s.list} aria-live="polite" aria-label="ตัวเลขที่สุ่มได้">
             {result.numbers.map((n, i) => <li key={`${result.roll}-${i}`} className={s.num}>{n}</li>)}
           </ol>
-        ) : <EmptyState icon="🎲" title="ยังไม่มีผลลัพธ์">กำหนดค่าแล้วกด "สุ่มตัวเลข"</EmptyState>}
+        ) : <EmptyState icon="🎲" title="ยังไม่มีผลลัพธ์" />}
       </Card>
     </div>
   );

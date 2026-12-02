@@ -19,7 +19,6 @@ export function CategoryIntro({ category }: { category: CategoryDefinition }) {
   return (
     <div className={s.intro}>
       <h1 id="cat-title" className={s.heading}>{category.icon && <span aria-hidden="true">{category.icon}</span>}{category.label}</h1>
-      {category.description && <p className={s.desc}>{category.description}</p>}
     </div>
   );
 }
@@ -76,7 +75,7 @@ function CatalogBody({ category, entries }: { category: CategoryDefinition; entr
           </div>
         </div>
         {results.length === 0 ? (
-          <Card><EmptyState title="ไม่พบรายการที่ตรงเงื่อนไข" action={<Button onClick={reset} icon="reset">ล้างตัวกรอง</Button>}>ลองลดเงื่อนไขบางอย่างแล้วค้นหาใหม่</EmptyState></Card>
+          <Card><EmptyState title="ไม่พบรายการที่ตรงเงื่อนไข" action={<Button onClick={reset} icon="reset">ล้างตัวกรอง</Button>} /></Card>
         ) : (
           <ul className={s.grid}>
             {results.map((e) => (
@@ -100,7 +99,6 @@ function CatalogBody({ category, entries }: { category: CategoryDefinition; entr
         {picked && (
           <div className={s.picked} aria-live="polite">
             <div>
-              <p className={s.pickedLabel}>จาก {results.length} รายการที่ตรงเงื่อนไข</p>
               <p className={s.pickedTitle} data-testid="picked-title">{entryTitle(category, picked)}</p>
               {entrySubtitle(category, picked) && <p className={s.desc}>{entrySubtitle(category, picked)}</p>}
             </div>

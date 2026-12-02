@@ -55,10 +55,7 @@ function Shell() {
         <div className={`container ${s.headerInner}`}>
           <a href={categories[0] ? `#/${categories[0].id}` : '#'} className={s.brand} aria-label="AumMondex หน้าแรก">
             <span className={s.logo} aria-hidden="true">AM</span>
-            <span>
-              <span className={s.name}>AumMondex</span><br />
-              <span className={s.tagline}>ข้อมูลชัดเจน เลือกได้ง่ายขึ้น</span>
-            </span>
+            <span className={s.name}>AumMondex</span>
           </a>
           <ThemePicker />
         </div>
@@ -67,9 +64,6 @@ function Shell() {
       <main id="main" className={`container ${s.main}`} tabIndex={-1}>
         {current ? <CategoryPage category={current} /> : <EmptyState title="ยังไม่มีหมวดหมู่" />}
       </main>
-      <footer className={s.footer}>
-        <div className="container">AumMondex · ข้อมูลในเว็บไซต์นี้เป็นข้อมูลตัวอย่างเพื่อการทดสอบ</div>
-      </footer>
     </>
   );
 }

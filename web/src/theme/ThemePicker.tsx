@@ -29,7 +29,6 @@ export function ThemePicker() {
             </button>
           ))}
         </div>
-        <p className={s.note}>เปลี่ยนเฉพาะสี ฟอนต์และการจัดวางเหมือนเดิม · จำค่าไว้ในอุปกรณ์นี้</p>
       </Modal>
     </>
   );
