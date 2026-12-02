@@ -1,0 +1,496 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "fit-a-brisk-walk",
+      "categoryId": "fitness-activities",
+      "status": "published",
+      "fields": {
+        "name": "เดินเร็ว 30 นาที",
+        "summary": "เดินเร็วจนหายใจแรงขึ้นแต่ยังพูดเป็นประโยคได้ เป็นคาร์ดิโอที่เริ่มง่ายที่สุด",
+        "steps": "อบอุ่นด้วยการเดินช้า 5 นาที → เดินเร็ว 20 นาที → เดินช้าลง 5 นาที",
+        "caution": "ใส่รองเท้าที่รองรับเท้า เลี่ยงช่วงแดดจัด ดื่มน้ำ · หยุดทันทีหากเจ็บหน้าอก หน้ามืด หายใจไม่ทัน หรือเจ็บข้อต่อ",
+        "equipment": [
+          "รองเท้าผ้าใบ",
+          "น้ำดื่ม"
+        ],
+        "topic": [
+          "exercise"
+        ],
+        "level": "beginner",
+        "gear": "none",
+        "place": [
+          "outside"
+        ],
+        "duration": "30"
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "fit-a-walk-in-place",
+      "categoryId": "fitness-activities",
+      "status": "published",
+      "fields": {
+        "name": "เดินย่ำอยู่กับที่ 10 นาที",
+        "summary": "ทางเลือกเมื่อออกไปข้างนอกไม่ได้ ทำหน้าทีวีหรือระหว่างพักงานได้",
+        "steps": "ย่ำเท้า 2 นาที → ยกเข่าสูงขึ้น 6 นาที แกว่งแขนด้วย → ย่ำช้าลง 2 นาที",
+        "caution": "ทำบนพื้นไม่ลื่น · หยุดทันทีหากเจ็บหน้าอก หน้ามืด หายใจไม่ทัน หรือเจ็บข้อต่อ",
+        "equipment": [],
+        "topic": [
+          "exercise"
+        ],
+        "level": "beginner",
+        "gear": "none",
+        "place": [
+          "home"
+        ],
+        "duration": "10"
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "fit-a-jog-intervals",
+      "categoryId": "fitness-activities",
+      "status": "published",
+      "fields": {
+        "name": "วิ่งสลับเดิน",
+        "summary": "วิ่งเหยาะสลับเดินเป็นช่วงๆ เหมาะสำหรับคนเริ่มวิ่ง",
+        "steps": "เดิน 5 นาที → วิ่งเหยาะ 1 นาที สลับเดิน 2 นาที ทำ 7 รอบ → เดินคูลดาวน์ 4 นาที",
+        "caution": "ค่อยๆ เพิ่มช่วงวิ่ง อย่าเพิ่มระยะเกิน 10% ต่อสัปดาห์ · หยุดทันทีหากเจ็บหน้าอก หน้ามืด หายใจไม่ทัน หรือเจ็บข้อต่อ",
+        "equipment": [
+          "รองเท้าวิ่ง"
+        ],
+        "topic": [
+          "exercise"
+        ],
+        "level": "intermediate",
+        "gear": "none",
+        "place": [
+          "outside"
+        ],
+        "duration": "30"
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "fit-a-bike-ride",
+      "categoryId": "fitness-activities",
+      "status": "published",
+      "fields": {
+        "name": "ปั่นจักรยานรอบละแวกบ้าน",
+        "summary": "ปั่นจักรยานสบายๆ แรงกระแทกต่ำ ถนอมข้อเข่า",
+        "steps": "ปรับเบาะให้เข่างอเล็กน้อยเมื่อลูกบิดอยู่ล่างสุด ปั่นเบาๆ 5 นาที แล้วปั่นต่อเนื่องจนครบเวลา",
+        "caution": "สวมหมวกกันน็อก เลือกเส้นทางที่ปลอดภัย · หยุดทันทีหากเจ็บหน้าอก หน้ามืด หายใจไม่ทัน หรือเจ็บข้อต่อ",
+        "equipment": [
+          "จักรยาน",
+          "หมวกกันน็อก"
+        ],
+        "topic": [
+          "exercise"
+        ],
+        "level": "beginner",
+        "gear": "equipment",
+        "place": [
+          "outside"
+        ],
+        "duration": "45"
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "fit-a-jump-rope",
+      "categoryId": "fitness-activities",
+      "status": "published",
+      "fields": {
+        "name": "กระโดดเชือกเป็นเซต",
+        "summary": "คาร์ดิโอเข้มข้นในพื้นที่เล็ก ใช้เวลาไม่นาน",
+        "steps": "กระโดด 30 วินาที พัก 30 วินาที ทำ 10 รอบ ลงน้ำหนักที่ปลายเท้าเบาๆ",
+        "caution": "แรงกระแทกสูง งดหากเจ็บเข่า/ข้อเท้า ทำบนพื้นที่ไม่แข็งเกินไป · หยุดทันทีหากเจ็บหน้าอก หน้ามืด หายใจไม่ทัน หรือเจ็บข้อต่อ",
+        "equipment": [
+          "เชือกกระโดด"
+        ],
+        "topic": [
+          "exercise"
+        ],
+        "level": "advanced",
+        "gear": "equipment",
+        "place": [
+          "home",
+          "outside"
+        ],
+        "duration": "10"
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "fit-a-dance-cardio",
+      "categoryId": "fitness-activities",
+      "status": "published",
+      "fields": {
+        "name": "เต้นตามเพลง 15 นาที",
+        "summary": "เปิดเพลงที่ชอบแล้วขยับตัวต่อเนื่อง สนุกและได้เหงื่อ",
+        "steps": "เพลงแรกเต้นเบาๆ → 2–3 เพลงกลางเต้นเต็มที่ → เพลงสุดท้ายช้าลงและยืดเหยียด",
+        "caution": "จัดพื้นที่ให้โล่ง ระวังสะดุด · หยุดทันทีหากเจ็บหน้าอก หน้ามืด หายใจไม่ทัน หรือเจ็บข้อต่อ",
+        "equipment": [],
+        "topic": [
+          "exercise"
+        ],
+        "level": "beginner",
+        "gear": "none",
+        "place": [
+          "home"
+        ],
+        "duration": "15"
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "fit-a-stairs",
+      "categoryId": "fitness-activities",
+      "status": "published",
+      "fields": {
+        "name": "เดินขึ้นบันได",
+        "summary": "เดินขึ้นลงบันไดเป็นรอบ ช่วยเสริมกล้ามเนื้อขาและหัวใจ",
+        "steps": "เดินขึ้นช้าๆ 1 ชั้น ลงช้าๆ ทำซ้ำ 5–10 รอบ จับราวบันไดได้",
+        "caution": "จับราวทุกครั้งตอนลง งดหากมีปัญหาเข่า · หยุดทันทีหากเจ็บหน้าอก หน้ามืด หายใจไม่ทัน หรือเจ็บข้อต่อ",
+        "equipment": [],
+        "topic": [
+          "exercise"
+        ],
+        "level": "intermediate",
+        "gear": "none",
+        "place": [
+          "home",
+          "outside"
+        ],
+        "duration": "15"
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "fit-a-swim",
+      "categoryId": "fitness-activities",
+      "status": "published",
+      "fields": {
+        "name": "ว่ายน้ำสบายๆ",
+        "summary": "ว่ายน้ำท่าที่ถนัด แรงกระแทกต่ำ ใช้กล้ามเนื้อทั้งตัว",
+        "steps": "ว่าย 1 รอบสระ พัก 30 วินาที ทำต่อเนื่องจนครบเวลา",
+        "caution": "ว่ายในสระที่มีผู้ดูแล งดว่ายหลังกินอิ่มทันที · หยุดทันทีหากเจ็บหน้าอก หน้ามืด หายใจไม่ทัน หรือเจ็บข้อต่อ",
+        "equipment": [
+          "ชุดว่ายน้ำ",
+          "แว่นตาว่ายน้ำ"
+        ],
+        "topic": [
+          "exercise"
+        ],
+        "level": "intermediate",
+        "gear": "equipment",
+        "place": [
+          "outside"
+        ],
+        "duration": "45"
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "fit-a-walk-7day",
+      "categoryId": "fitness-activities",
+      "status": "published",
+      "fields": {
+        "name": "Walking Challenge 7 วัน",
+        "summary": "เดินให้ได้มากขึ้นทุกวันตลอด 7 วัน เริ่มจากที่ทำได้จริง",
+        "steps": "วันที่ 1 เดิน 3,000 ก้าว แล้วเพิ่มวันละ 1,000 ก้าว จนวันที่ 7 ได้ 9,000 ก้าว บันทึกจำนวนก้าวทุกวัน",
+        "caution": "ถ้าเมื่อยมากให้คงจำนวนเดิม ไม่ต้องเพิ่ม · หยุดทันทีหากเจ็บหน้าอก หน้ามืด หายใจไม่ทัน หรือเจ็บข้อต่อ",
+        "equipment": [
+          "รองเท้าผ้าใบ",
+          "แอปนับก้าว (ถ้ามี)"
+        ],
+        "topic": [
+          "walking",
+          "challenge"
+        ],
+        "level": "beginner",
+        "gear": "none",
+        "place": [
+          "outside"
+        ],
+        "duration": "45"
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "fit-a-walk-after-meal",
+      "categoryId": "fitness-activities",
+      "status": "published",
+      "fields": {
+        "name": "เดินหลังอาหาร 10 นาที",
+        "summary": "เดินเบาๆ หลังมื้ออาหารทุกมื้อ สร้างนิสัยขยับตัวที่ทำได้ทุกวัน",
+        "steps": "หลังกินเสร็จพัก 5 นาที แล้วเดินช้าๆ 10 นาที ทำให้ครบ 3 มื้อต่อวัน",
+        "caution": "เดินช้าพอสบาย ไม่ต้องเร่ง · หยุดทันทีหากเจ็บหน้าอก หน้ามืด หายใจไม่ทัน หรือเจ็บข้อต่อ",
+        "equipment": [],
+        "topic": [
+          "walking",
+          "challenge"
+        ],
+        "level": "beginner",
+        "gear": "none",
+        "place": [
+          "home",
+          "outside"
+        ],
+        "duration": "10"
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "fit-a-walk-10k",
+      "categoryId": "fitness-activities",
+      "status": "published",
+      "fields": {
+        "name": "Walking Challenge 10,000 ก้าว",
+        "summary": "ท้าตัวเองเดินให้ครบ 10,000 ก้าวในหนึ่งวัน",
+        "steps": "แบ่งเป็น 3–4 ช่วง เช่น เช้า 3,000 กลางวัน 2,000 เย็น 4,000 และเก็บเพิ่มระหว่างวัน",
+        "caution": "ถ้ายังไม่เคยเดินเกิน 5,000 ก้าว/วัน ให้เริ่มจาก Walking Challenge 7 วันก่อน · หยุดทันทีหากเจ็บหน้าอก หน้ามืด หายใจไม่ทัน หรือเจ็บข้อต่อ",
+        "equipment": [
+          "รองเท้าผ้าใบ",
+          "แอปนับก้าว (ถ้ามี)"
+        ],
+        "topic": [
+          "walking",
+          "challenge"
+        ],
+        "level": "intermediate",
+        "gear": "none",
+        "place": [
+          "outside"
+        ],
+        "duration": "45"
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "fit-a-daily-5min",
+      "categoryId": "fitness-activities",
+      "status": "published",
+      "fields": {
+        "name": "ขยับ 5 นาทีทุกวัน",
+        "summary": "ชาเลนจ์ขั้นต่ำที่สุด: ออกกำลังกาย 5 นาทีทุกวันติดต่อกัน 7 วัน",
+        "steps": "ทำสควอท 1 นาที → ย่ำเท้า 1 นาที → วอลล์พุชอัพ 1 นาที → แพลงก์ 30 วินาที × 2 → ยืดเหยียด 1 นาที",
+        "caution": "ทำช้าๆ ตามจังหวะของตัวเอง · หยุดทันทีหากเจ็บหน้าอก หน้ามืด หายใจไม่ทัน หรือเจ็บข้อต่อ",
+        "equipment": [],
+        "topic": [
+          "challenge"
+        ],
+        "level": "beginner",
+        "gear": "none",
+        "place": [
+          "home"
+        ],
+        "duration": "5"
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "fit-a-squat-challenge",
+      "categoryId": "fitness-activities",
+      "status": "published",
+      "fields": {
+        "name": "สควอทชาเลนจ์ 7 วัน",
+        "summary": "เพิ่มจำนวนสควอททุกวันเพื่อเสริมขาและก้น",
+        "steps": "วันที่ 1 ทำ 3 เซต × 10 ครั้ง แล้วเพิ่มเซตละ 2 ครั้งทุกวัน พักระหว่างเซต 1 นาที",
+        "caution": "เข่าชี้ทางเดียวกับปลายเท้า หลังตรง งดหากเจ็บเข่า · หยุดทันทีหากเจ็บหน้าอก หน้ามืด หายใจไม่ทัน หรือเจ็บข้อต่อ",
+        "equipment": [],
+        "topic": [
+          "challenge"
+        ],
+        "level": "intermediate",
+        "gear": "none",
+        "place": [
+          "home"
+        ],
+        "duration": "10"
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "fit-a-plank-challenge",
+      "categoryId": "fitness-activities",
+      "status": "published",
+      "fields": {
+        "name": "แพลงก์ชาเลนจ์",
+        "summary": "ค้างท่าแพลงก์ให้นานขึ้นทุกวัน เสริมแกนกลางลำตัว",
+        "steps": "วันแรกค้าง 20 วินาที × 3 เซต แล้วเพิ่มวันละ 5 วินาที",
+        "caution": "อย่าแอ่นหลังหรือยกก้นสูง หยุดถ้าปวดหลังล่าง · หยุดทันทีหากเจ็บหน้าอก หน้ามืด หายใจไม่ทัน หรือเจ็บข้อต่อ",
+        "equipment": [],
+        "topic": [
+          "challenge"
+        ],
+        "level": "intermediate",
+        "gear": "none",
+        "place": [
+          "home"
+        ],
+        "duration": "5"
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "fit-a-hiit-15",
+      "categoryId": "fitness-activities",
+      "status": "published",
+      "fields": {
+        "name": "HIIT 15 นาที",
+        "summary": "วงจรเข้มข้นสูงสลับพักสั้น สำหรับผู้ที่ออกกำลังกายสม่ำเสมออยู่แล้ว",
+        "steps": "อบอุ่น 3 นาที → จัมปิงแจ็ค เบอร์พี จัมป์สควอท เมาน์เทนไคลม์เบอร์ ท่าละ 40 วินาที พัก 20 วินาที 2 รอบ → คูลดาวน์ 4 นาที",
+        "caution": "ความหนักสูงมาก — ไม่เหมาะกับผู้เริ่มต้น ผู้มีโรคหัวใจ ความดัน หรือปัญหาข้อ ควรปรึกษาแพทย์ก่อน · หยุดทันทีหากเจ็บหน้าอก หน้ามืด หายใจไม่ทัน หรือเจ็บข้อต่อ",
+        "equipment": [],
+        "topic": [
+          "challenge",
+          "exercise"
+        ],
+        "level": "advanced",
+        "gear": "none",
+        "place": [
+          "home"
+        ],
+        "duration": "15"
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "fit-a-stretch-morning",
+      "categoryId": "fitness-activities",
+      "status": "published",
+      "fields": {
+        "name": "ยืดเหยียดตอนเช้า 5 นาที",
+        "summary": "คลายความตึงหลังตื่นนอน ทำได้บนเตียงหรือพื้น",
+        "steps": "ยืดแขนเหนือศีรษะ 30 วินาที → เอียงคอซ้ายขวา → หมุนไหล่ → ก้มแตะปลายเท้า → บิดลำตัวซ้ายขวา",
+        "caution": "ยืดถึงจุดตึงพอสบาย ห้ามกระตุกหรือฝืนจนเจ็บ · หยุดทันทีหากเจ็บหน้าอก หน้ามืด หายใจไม่ทัน หรือเจ็บข้อต่อ",
+        "equipment": [],
+        "topic": [
+          "stretch"
+        ],
+        "level": "beginner",
+        "gear": "none",
+        "place": [
+          "home"
+        ],
+        "duration": "5"
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "fit-a-stretch-desk",
+      "categoryId": "fitness-activities",
+      "status": "published",
+      "fields": {
+        "name": "ยืดเหยียดสำหรับคนนั่งทำงาน",
+        "summary": "ลดอาการตึงคอ บ่า ไหล่ หลัง จากการนั่งนาน",
+        "steps": "ยืดคอ 4 ทิศ → ประสานมือดันไปด้านหน้า → ดึงแขนข้ามลำตัว → บิดตัวบนเก้าอี้ → ยืดข้อมือ ท่าละ 20–30 วินาที",
+        "caution": "ถ้ามีอาการชาร้าวลงแขนให้หยุดและปรึกษาแพทย์ · หยุดทันทีหากเจ็บหน้าอก หน้ามืด หายใจไม่ทัน หรือเจ็บข้อต่อ",
+        "equipment": [],
+        "topic": [
+          "stretch"
+        ],
+        "level": "beginner",
+        "gear": "none",
+        "place": [
+          "home"
+        ],
+        "duration": "10"
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "fit-a-stretch-night",
+      "categoryId": "fitness-activities",
+      "status": "published",
+      "fields": {
+        "name": "ยืดเหยียดก่อนนอน",
+        "summary": "ยืดช้าๆ พร้อมหายใจลึก ช่วยผ่อนคลายก่อนนอน",
+        "steps": "ท่าเด็ก (Child's pose) → ยืดต้นขาด้านหลัง → ยืดสะโพก (ท่าเลข 4) → บิดตัวนอนหงาย ท่าละ 1–2 นาที",
+        "caution": "เคลื่อนไหวช้าๆ หายใจตลอด · หยุดทันทีหากเจ็บหน้าอก หน้ามืด หายใจไม่ทัน หรือเจ็บข้อต่อ",
+        "equipment": [
+          "เสื่อโยคะ (ถ้ามี)"
+        ],
+        "topic": [
+          "stretch"
+        ],
+        "level": "beginner",
+        "gear": "none",
+        "place": [
+          "home"
+        ],
+        "duration": "15"
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "fit-a-stretch-after-run",
+      "categoryId": "fitness-activities",
+      "status": "published",
+      "fields": {
+        "name": "ยืดเหยียดหลังวิ่ง",
+        "summary": "คูลดาวน์และยืดกล้ามเนื้อขาหลังวิ่งหรือเดินไกล",
+        "steps": "ยืดน่องกับกำแพง → ยืดต้นขาด้านหน้า → ยืดต้นขาด้านหลัง → ยืดสะโพก ข้างละ 30 วินาที",
+        "caution": "ทำหลังร่างกายอุ่นแล้วเท่านั้น · หยุดทันทีหากเจ็บหน้าอก หน้ามืด หายใจไม่ทัน หรือเจ็บข้อต่อ",
+        "equipment": [],
+        "topic": [
+          "stretch"
+        ],
+        "level": "beginner",
+        "gear": "none",
+        "place": [
+          "outside",
+          "home"
+        ],
+        "duration": "10"
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "fit-a-resistance-band",
+      "categoryId": "fitness-activities",
+      "status": "published",
+      "fields": {
+        "name": "เวทยางยืดทั้งตัว",
+        "summary": "ออกกำลังกายต้านแรงด้วยยางยืด เบาต่อข้อต่อ พกพาสะดวก",
+        "steps": "ดึงยางกางแขน, โรว์, สควอทเหยียบยาง, กดยางเหนือศีรษะ ท่าละ 12 ครั้ง × 3 รอบ",
+        "caution": "ตรวจยางว่าไม่ขาดก่อนใช้ ยึดยางให้แน่น · หยุดทันทีหากเจ็บหน้าอก หน้ามืด หายใจไม่ทัน หรือเจ็บข้อต่อ",
+        "equipment": [
+          "ยางยืดออกกำลังกาย"
+        ],
+        "topic": [
+          "exercise"
+        ],
+        "level": "intermediate",
+        "gear": "equipment",
+        "place": [
+          "home"
+        ],
+        "duration": "30"
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    }
+  ]
+}

@@ -233,3 +233,12 @@ Stack: React 19 + Vite 8 + CSS Modules + design tokens (CSS variables). ไม�
 - สูตรทั้งหมด: `docs/FORMULAS.md`
 - Tests: 36 สูตร (ค่าปกติ/ขอบเขต/ผิด, ค่าตามตำรา เช่น ค่างวด 100,000 @12% 12 งวด = 8,884.88) + UI 3 ชุด → รวม 118 passed; browser-check 3 viewports (15 routes) ผ่าน
 - ข้อจำกัด: วันทำการยังไม่หักวันหยุดนักขัตฤกษ์; ไม่มี DB change (เครื่องมือไม่มี entries)
+
+## Expansion — Phase 3: Health & Fitness (2026-12-02)
+- โครง: section `health` → `health-calc` (8 เครื่องมือ) + `fitness-activities` (20 รายการ) + `fitness-moves` (16 ท่า) + `fitness-routine` (tool)
+- เครื่องมือสุขภาพใช้ engine `CalculatorSpec` เดิม (`src/calculators/health.ts`, group `health` แยกออกจากหมวดเครื่องคำนวณ): BMI (เกณฑ์เอเชีย + ช่วงน้ำหนักปกติ + ข้อจำกัด), BMR (Mifflin-St Jeor), TDEE (ตัวคูณกิจกรรม 5 ระดับ), น้ำต่อวัน (30–35 มล./กก., ข้อยกเว้นผู้มีโรค), น้ำหนักที่เหมาะสม (BMI 22 + Devine), โซนหัวใจ (Tanaka + Karvonen), แคลอรี (MET, Compendium 2011), ก้าว→ระยะทาง
+- Workout Routine: สร้างวงจรตามระดับ/อุปกรณ์/เวลา (5–45 นาที) แบบ deterministic, มีอบอุ่น–คูลดาวน์, ท่าเสี่ยงมีคำเตือน
+- Fitness catalog: ตัวกรอง ระดับ/อุปกรณ์/ในบ้าน-นอกบ้าน/ระยะเวลา 5–45 นาที/ประเภท; ทุกรายการมีวิธีปฏิบัติ ระยะเวลา ระดับ อุปกรณ์ ข้อควรระวัง + "หยุดทันทีหากมีอาการผิดปกติ"; ใช้สุ่ม/รายการโปรด/แชร์เดิม — ข้อมูลเขียนเองทั้งหมด
+- Safety: ทุกเครื่องมือแสดง disclaimer (ไม่ใช่การวินิจฉัย) + แหล่งอ้างอิงในส่วน "สูตรและข้อจำกัด"; คำนวณในเบราว์เซอร์ทั้งหมด ไม่ส่ง/ไม่เก็บข้อมูลสุขภาพ
+- Tests: health 12 ชุด (ค่าตามตำรา/ขอบเขต/ผิด, ข้อมูล fitness ผ่าน registry validation) + UI 1 ชุด → **132 passed**; typecheck/build ผ่าน + public build clean; browser-check 3 viewports (23 routes) ALL PASSED
+- ค้าง (ต้องอนุมัติ): seed `category_schemas` + entries ของ `fitness-activities`/`fitness-moves` ลง Supabase Dev (ไม่เปลี่ยน schema) — ก่อน seed ถ้าเว็บใช้ Supabase หมวด fitness จะว่าง; เครื่องมือคำนวณใช้ได้ทันที

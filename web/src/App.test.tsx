@@ -305,3 +305,20 @@ describe('Calculators', () => {
     expect(screen.getByLabelText('นิพจน์').textContent).toBe('0');
   });
 });
+
+describe('Health & Fitness', () => {
+  it('section → health calc → BMI with disclaimer', async () => {
+    const u = userEvent.setup();
+    go('/health');
+    render(<App data={createAppData()} />);
+    expect(cardLinks('สุขภาพและกิจกรรม').map((a) => a.textContent)).toEqual(['📊คำนวณสุขภาพ', '🤸สุ่มกิจกรรมออกกำลังกาย', '💪สุ่มท่าออกกำลังกาย', '🏋️สร้าง Workout Routine']);
+    await u.click(within(region('สุขภาพและกิจกรรม')).getByRole('link', { name: /คำนวณสุขภาพ/ }));
+    expect(cardLinks('คำนวณสุขภาพ')).toHaveLength(8);
+    await u.click(within(region('คำนวณสุขภาพ')).getByRole('link', { name: /BMI/ }));
+    await u.type(screen.getByLabelText('ส่วนสูง (ซม.)'), '170');
+    await u.type(screen.getByLabelText('น้ำหนัก (กก.)'), '65');
+    expect(within(screen.getByRole('region', { name: 'ผลลัพธ์' })).getByText('22.5')).toBeTruthy();
+    expect(screen.getByText(/ไม่ใช่การวินิจฉัยโรค/)).toBeTruthy();
+  });
+});
+
