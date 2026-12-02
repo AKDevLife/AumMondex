@@ -206,3 +206,11 @@ Stack: React 19 + Vite 8 + CSS Modules + design tokens (CSS variables). ไม�
 - ตัวเลือกสีธีม 10 แบบ (ปุ่ม "สีธีม" ที่หัวเว็บ) เปลี่ยนเฉพาะ brand-color tokens, จำค่าใน localStorage ต่ออุปกรณ์, ทุกธีมผ่าน WCAG AA (test อัตโนมัติ)
 - เอาข้อความอธิบายออกจากหน้าเว็บ (tagline, คำอธิบายหมวด, footer, legend ตารางเทียบ, คำแนะนำใน empty state/สุ่มตัวเลข/ธีม) — ให้ UI สื่อสารเอง; คำอธิบายหมวดยังอยู่ใน registry
 - หน้าแรก = การ์ดเลือกหมวด (จาก registry) + ช่องค้นหาหมวดที่หัวเว็บ (ค้นบางส่วนได้, Enter เมื่อเหลือหมวดเดียวจะเปิดเลย) แทนแท็บหมวด; หน้าหมวดมีปุ่ม "หมวดหมู่ทั้งหมด"; `searchCategories` อยู่ใน core (+ tests)
+
+## Import Job (2026-12-02)
+- `src/import/`: `ImportSource` (deterministic ids, license), `runImportJob` → `importEntries` (validation เดียวกัน) — **บังคับเป็น draft เสมอ**, ค่าเริ่มต้น dry-run + mode `skip` (ไม่ทับรายการที่คนแก้/เผยแพร่แล้ว)
+- แหล่งข้อมูล (CC0): `wikidata-thai-films` → movie (ชื่อไทย, ปี, ความยาว, แนว, ภาษา), `wikidata-thai-dishes` → food (ชื่อไทย, ประเภท=ไทย; ตัดเครื่องปรุง/ซอส) — ฟิลด์อื่นให้ admin เติมก่อนเผยแพร่
+- ไม้แบด: ไม่มีแหล่งเปิด → กรอกผ่าน Admin
+- รัน: `npm run import` (dry run) · `npm run import -- --apply` (ต้องมี env importer) — ใช้บัญชี importer สิทธิ์ editor (RLS: สร้าง draft ได้อย่างเดียว)
+- Dry run จริง: films 120 / dishes 40 ผ่าน validation ทั้งหมด (0 error); tests 3 ชุด
+- ค้าง: สร้างบัญชี importer (ระบบความปลอดภัยของ session ไม่อนุญาตให้ใช้ service key สร้างผู้ใช้) → ผู้ใช้สร้างใน dashboard แล้วให้ role editor
