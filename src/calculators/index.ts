@@ -1,0 +1,24 @@
+import { datetimeCalculators } from './datetime.js';
+import { everydayCalculators } from './everyday.js';
+import { financeCalculators } from './finance.js';
+import type { CalcGroup, CalculatorSpec } from './types.js';
+import { unitCalculators } from './units.js';
+
+export * from './types.js';
+export { evaluateExpression } from './expression.js';
+export { changeBreakdown } from './everyday.js';
+export { fvAnnuity, loanPayment } from './finance.js';
+export { parseDate, ymd } from './datetime.js';
+export { convertLinear, convertTemperature } from './units.js';
+export { num, fmt, round } from './util.js';
+
+/** Every spec-driven calculator (the basic keypad calculator is a separate tool). */
+export const calculators: readonly CalculatorSpec[] = [...everydayCalculators, ...financeCalculators, ...datetimeCalculators, ...unitCalculators];
+export const findCalculator = (id: string) => calculators.find((c) => c.id === id);
+
+export const CALC_GROUPS: Record<CalcGroup, { label: string; icon: string; description: string }> = {
+  everyday: { label: 'คำนวณทั่วไป', icon: '🧮', description: 'เครื่องคิดเลข เปอร์เซ็นต์ ส่วนลด VAT หารบิล เงินทอน ค่าเฉลี่ย อัตราส่วน' },
+  finance: { label: 'การเงิน', icon: '💰', description: 'ดอกเบี้ย เงินออม เป้าหมายออมเงิน ค่างวดผ่อน ผลตอบแทนการลงทุน' },
+  datetime: { label: 'วันและเวลา', icon: '📅', description: 'อายุ จำนวนวัน นับถอยหลัง ระยะเวลา วันครบกำหนด' },
+  units: { label: 'แปลงหน่วย', icon: '📐', description: 'ความยาว น้ำหนัก อุณหภูมิ ปริมาตร ความเร็ว พื้นที่ เวลา' },
+};

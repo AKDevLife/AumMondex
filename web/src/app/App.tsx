@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { searchCategories, type CategoryDefinition } from '@core';
 import { CatalogView, CategoryIntro } from '../features/catalog/CatalogView';
 import { HomeView } from '../features/home/HomeView';
-import { toolRegistry } from '../features/tools/toolRegistry';
+import { resolveTool } from '../features/tools/toolRegistry';
 import { ThemePicker } from '../theme/ThemePicker';
 import { Button } from '../ui/Button';
 import { Input } from '../ui/Field';
@@ -16,7 +16,7 @@ import s from './App.module.css';
 /** Picks the view by category kind; no category-id branching. */
 function CategoryPage({ category, item, onItemChange }: { category: CategoryDefinition; item: string | null; onItemChange: (id: string | null) => void }) {
   if (category.kind === 'tool') {
-    const Tool = category.toolId ? toolRegistry[category.toolId] : undefined;
+    const Tool = resolveTool(category.toolId);
     return (
       <section aria-labelledby="cat-title">
         <CategoryIntro category={category} />

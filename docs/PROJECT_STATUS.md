@@ -224,3 +224,12 @@ Stack: React 19 + Vite 8 + CSS Modules + design tokens (CSS variables). ไม�
 - หมวดที่ไม่มี `compareFields` จะไม่แสดง UI เปรียบเทียบ
 - Supabase (Dev): เพิ่ม `category_schemas` 4 หมวด + entries 60 รายการ (ผ่าน validation trigger) — ไม่กระทบเว็บจริงปัจจุบัน
 - Tests: 79 passed; browser-check 3 viewports ผ่าน (รวม landing/หมวดย่อย/อาหาร/สุ่มตัวเลข)
+
+## Expansion — Phase 2: Calculators (2026-12-02)
+- โครง: section `calculators` → 4 กลุ่ม (ทั่วไป/การเงิน/วันและเวลา/แปลงหน่วย) → **26 เครื่องมือ** (เครื่องคิดเลขปุ่มกด + 25 spec) สร้างหมวดจาก spec อัตโนมัติ (`src/categories/calculators.ts`)
+- Engine: `CalculatorSpec` (inputs + pure `compute` + formula/assumptions/disclaimer) → `CalculatorView` ตัวเดียว (ผลลัพธ์สด, ตรวจค่า, คำนวณ/ล้าง, "สูตรและข้อจำกัด" พับเก็บ); `resolveTool('calc:<id>')`
+- เครื่องคิดเลข: parser ปลอดภัย (ไม่ใช้ eval), รองรับคีย์บอร์ด
+- การเงินทุกตัวแสดงสมมติฐาน + "ไม่ใช่คำแนะนำการลงทุนหรือสินเชื่อ"; วันที่แบบไทย (พ.ศ.), เงินบาท, หน่วยไทย (วา, ตารางวา/งาน/ไร่, บาททองคำ)
+- สูตรทั้งหมด: `docs/FORMULAS.md`
+- Tests: 36 สูตร (ค่าปกติ/ขอบเขต/ผิด, ค่าตามตำรา เช่น ค่างวด 100,000 @12% 12 งวด = 8,884.88) + UI 3 ชุด → รวม 118 passed; browser-check 3 viewports (15 routes) ผ่าน
+- ข้อจำกัด: วันทำการยังไม่หักวันหยุดนักขัตฤกษ์; ไม่มี DB change (เครื่องมือไม่มี entries)

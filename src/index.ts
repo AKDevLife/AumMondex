@@ -16,3 +16,4 @@ export * from './services/importExport.js';
 export { SupabaseRepository, mapSupabaseError } from './repository/SupabaseRepository.js';
 export * from './services/categorySearch.js';
 export * from './services/personal.js';
+export * from './calculators/index.js';

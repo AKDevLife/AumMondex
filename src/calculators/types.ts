@@ -1,0 +1,34 @@
+/** Declarative calculator spec: inputs + pure compute + formula text. Rendered by one generic UI. */
+export type CalcValue = string; // raw input text; compute() parses/validates
+
+export interface CalcInput {
+  key: string;
+  label: string;
+  type: 'number' | 'date' | 'time' | 'select' | 'list';
+  unit?: string;
+  placeholder?: string;
+  /** Default raw value; use `@today` for dates. */
+  default?: string;
+  options?: readonly { value: string; label: string }[];
+  optional?: boolean;
+}
+
+export interface CalcOutput { label: string; value: string; primary?: boolean }
+export type CalcResult = { ok: true; outputs: CalcOutput[]; steps?: string[] } | { ok: false; errors: Record<string, string> };
+
+export type CalcGroup = 'everyday' | 'finance' | 'datetime' | 'units';
+
+export interface CalculatorSpec {
+  id: string;
+  group: CalcGroup;
+  label: string;
+  icon: string;
+  description: string;
+  inputs: readonly CalcInput[];
+  compute(values: Record<string, CalcValue>, now?: Date): CalcResult;
+  /** How it is calculated (shown in a collapsible section). */
+  formula: string;
+  assumptions?: readonly string[];
+  /** One-line notice shown with results (finance/health). */
+  disclaimer?: string;
+}

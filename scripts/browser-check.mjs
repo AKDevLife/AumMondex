@@ -11,7 +11,7 @@ const viewports = [
   ['tablet', { viewport: { width: 820, height: 1180 } }],
   ['mobile', devices['iPhone 13']],
 ];
-const routes = ['', 'ideas', 'ideas-daily', 'ideas-social', 'ideas-creative', 'ideas-challenge', 'food', 'random-number'];
+const routes = ['', 'ideas', 'ideas-daily', 'ideas-social', 'ideas-creative', 'ideas-challenge', 'food', 'random-number', 'calculators', 'calc-finance', 'calc-basic', 'calc-loan', 'calc-age', 'calc-unit-area', 'calc-change'];
 let failed = 0;
 const fail = (m) => { failed++; console.log('  ✗', m); };
 

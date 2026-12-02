@@ -259,3 +259,49 @@ describe('No hardcoded categories/data in UI', () => {
     });
   });
 });
+
+describe('Calculators', () => {
+  it('section → group → tool navigation (generated from specs)', async () => {
+    const u = userEvent.setup();
+    go('/calculators');
+    render(<App data={createAppData()} />);
+    expect(cardLinks('เครื่องคำนวณ').map((a) => a.textContent)).toEqual(['🧮คำนวณทั่วไป', '💰การเงิน', '📅วันและเวลา', '📐แปลงหน่วย']);
+    await u.click(within(region('เครื่องคำนวณ')).getByRole('link', { name: /การเงิน/ }));
+    expect(cardLinks('การเงิน')).toHaveLength(6);
+    await u.click(within(region('การเงิน')).getByRole('link', { name: /ค่างวดผ่อนชำระ/ }));
+    expect(location.pathname).toBe('/calc-loan');
+    expect(screen.getByText(/ไม่ใช่คำแนะนำการลงทุนหรือสินเชื่อ/)).toBeTruthy(); // disclaimer
+  });
+
+  it('generic calculator: live result, validation, clear, formula', async () => {
+    const u = userEvent.setup();
+    go('/calc-vat');
+    render(<App data={createAppData()} />);
+    const amount = screen.getByLabelText('ราคา (บาท)');
+    await u.type(amount, '100');
+    expect(within(screen.getByRole('region', { name: 'ผลลัพธ์' })).getByText('107.00 บาท')).toBeTruthy();
+    await u.selectOptions(screen.getByLabelText('ราคาที่กรอก'), 'inclusive');
+    await u.clear(amount); await u.type(amount, '107');
+    expect(within(screen.getByRole('region', { name: 'ผลลัพธ์' })).getByText('100.00 บาท')).toBeTruthy();
+    await u.clear(amount); await u.type(amount, '12a');
+    expect(screen.getByRole('alert').textContent).toBe('ต้องเป็นตัวเลข');
+    await u.click(screen.getByRole('button', { name: 'ล้างข้อมูล' }));
+    expect((screen.getByLabelText('ราคา (บาท)') as HTMLInputElement).value).toBe('');
+    expect(screen.queryByRole('alert')).toBeNull();
+    expect(screen.getByText('สูตรและข้อจำกัด')).toBeTruthy();
+  });
+
+  it('basic keypad calculator (buttons + keyboard, safe evaluation)', async () => {
+    const u = userEvent.setup();
+    go('/calc-basic');
+    render(<App data={createAppData()} />);
+    for (const k of ['1', '2', '+', '3', '×', '2']) await u.click(screen.getByRole('button', { name: k }));
+    expect(screen.getByLabelText('นิพจน์').textContent).toBe('12+3×2');
+    await u.click(screen.getByRole('button', { name: 'เท่ากับ' }));
+    expect(screen.getByLabelText('นิพจน์').textContent).toBe('18');
+    await u.keyboard('/0{Enter}');
+    expect(screen.getByText('หารด้วยศูนย์ไม่ได้')).toBeTruthy();
+    await u.keyboard('{Escape}');
+    expect(screen.getByLabelText('นิพจน์').textContent).toBe('0');
+  });
+});
