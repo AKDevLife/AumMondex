@@ -26,3 +26,4 @@
 .sheet .head { position: relative; padding-top: var(--space-6); touch-action: none; cursor: grab; }
 .handle { position: absolute; top: var(--space-2); left: 50%; transform: translateX(-50%); width: 40px; height: 4px; border-radius: var(--radius-full); background: var(--color-border); }
 .sheet .foot { padding-bottom: calc(var(--space-4) + env(safe-area-inset-bottom)); }
+@media (max-width: 639px) { .foot > * { flex: 1 1 auto; } }

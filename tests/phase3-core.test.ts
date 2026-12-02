@@ -10,12 +10,13 @@ let dir: string;
 beforeEach(async () => { dir = await mkdtemp(join(tmpdir(), 'aum-p3-')); });
 afterEach(async () => { await rm(dir, { recursive: true, force: true }); });
 const food = (id: string, name = id) => ({ id, categoryId: 'food', fields: { name } });
+const IDEA = { name: 'I', summary: 's', topic: ['home'], budget: 'free', duration: 'lt15', people: ['1'] };
 
 describe('CategoryFileRepository', () => {
   it('writes one file per category and survives restart', async () => {
     const a = new CategoryFileRepository(registry, dir);
     await a.create(food('f1'));
-    await a.create({ id: 'm1', categoryId: 'movie', status: 'published', fields: { name: 'M' } });
+    await a.create({ id: 'm1', categoryId: 'ideas-daily', status: 'published', fields: IDEA });
     await a.update('f1', { status: 'published' });
     const b = new CategoryFileRepository(registry, dir);
     expect((await b.list()).map((e) => [e.id, e.status]).sort()).toEqual([['f1', 'published'], ['m1', 'published']]);
@@ -26,13 +27,13 @@ describe('CategoryFileRepository', () => {
   it('rejects duplicate ids across categories, invalid data and tool categories', async () => {
     const r = new CategoryFileRepository(registry, dir);
     await r.create(food('x'));
-    await expect(r.create({ id: 'x', categoryId: 'movie', fields: { name: 'M' } })).rejects.toThrow(DuplicateIdError);
+    await expect(r.create({ id: 'x', categoryId: 'ideas-daily', fields: IDEA })).rejects.toThrow(DuplicateIdError);
     await expect(r.create({ id: 'y', categoryId: 'food', fields: { name: 'Y', spice: 'volcano' } })).rejects.toThrow(ValidationError);
     await expect(r.create({ id: 'z', categoryId: 'random-number', fields: {} })).rejects.toThrow(ValidationError);
   });
   it('reads the real data directory', async () => {
     const r = new CategoryFileRepository(registry, join(import.meta.dirname, '..', 'data'));
-    expect((await r.list({ categoryId: 'badminton' })).length).toBeGreaterThan(0);
+    expect((await r.list({ categoryId: 'ideas-daily' })).length).toBeGreaterThan(0);
   });
 });
 
@@ -54,7 +55,7 @@ describe('import / export', () => {
     expect((await r.get('a'))!.fields.name).toBe('old');
     await importEntries(registry, r, [{ ...food('a', 'new'), status: 'published' }], { mode: 'overwrite', dryRun: false });
     expect((await r.get('a'))!).toMatchObject({ status: 'published', fields: { name: 'new' } });
-    const mis = await importEntries(registry, r, [{ id: 'a', categoryId: 'movie', fields: { name: 'x' } }], { mode: 'overwrite', dryRun: true });
+    const mis = await importEntries(registry, r, [{ id: 'a', categoryId: 'ideas-daily', fields: IDEA }], { mode: 'overwrite', dryRun: true });
     expect(mis.items[0]!.action).toBe('error');
     await expect(importEntries(registry, r, { nope: 1 }, { mode: 'skip', dryRun: true })).rejects.toThrow(ValidationError);
   });

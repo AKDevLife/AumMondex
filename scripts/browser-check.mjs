@@ -11,7 +11,7 @@ const viewports = [
   ['tablet', { viewport: { width: 820, height: 1180 } }],
   ['mobile', devices['iPhone 13']],
 ];
-const routes = ['badminton', 'food', 'movie', 'random-number'];
+const routes = ['', 'ideas', 'ideas-daily', 'ideas-social', 'ideas-creative', 'ideas-challenge', 'food', 'random-number'];
 let failed = 0;
 const fail = (m) => { failed++; console.log('  ✗', m); };
 
@@ -24,14 +24,14 @@ for (const [name, opts] of viewports) {
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
   page.on('pageerror', (e) => errors.push(e.message));
   for (const r of routes) {
-    await page.goto(`${url}#/${r}`);
+    await page.goto(`${url}${r}`);
     await page.waitForSelector('h1');
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     if (overflow > 0) fail(`${r}: horizontal overflow ${overflow}px`);
-    if (shotDir) await page.screenshot({ path: `${shotDir}/${name}-${r}.png`, fullPage: false });
+    if (shotDir) await page.screenshot({ path: `${shotDir}/${name}-${r || 'home'}.png`, fullPage: false });
   }
   // interaction flow on food
-  await page.goto(`${url}#/food`);
+  await page.goto(`${url}food`);
   await page.waitForSelector('article');
   const sheetBtn = page.getByRole('button', { name: /^ตัวกรอง/ });
   if (await sheetBtn.isVisible()) {
@@ -68,7 +68,7 @@ for (const [name, opts] of viewports) {
   await page.keyboard.press('Escape');
   // keyboard: Tab reaches skip link with visible focus
   await page.goto('about:blank');
-  await page.goto(`${url}#/badminton`);
+  await page.goto(`${url}ideas-daily`);
   await page.waitForSelector('article');
   await page.keyboard.press('Tab');
   const focused = await page.evaluate(() => ({ text: document.activeElement?.textContent, outline: getComputedStyle(document.activeElement).outlineStyle }));

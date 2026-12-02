@@ -54,6 +54,11 @@ export function validateFields(cat: CategoryDefinition, fields: unknown): Valida
 export function validateCategoryDefinition(cat: CategoryDefinition): string[] {
   const errs: string[] = [];
   if (!isValidId(cat.id)) errs.push(`invalid category id "${cat.id}"`);
+  if (cat.kind === 'section') {
+    if (cat.toolId) errs.push('section must not have toolId');
+    if (cat.fields.length || cat.filters.length) errs.push('section must not define fields or filters');
+    return errs;
+  }
   if (cat.kind === 'tool') {
     if (!cat.toolId) errs.push('tool category needs toolId');
     if (cat.fields.length || cat.filters.length) errs.push('tool category must not define fields or filters');

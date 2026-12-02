@@ -13,15 +13,21 @@ const loadAll = (): Entry[] => readdirSync(dataDir).filter((f) => f.endsWith('.j
   .flatMap((f) => (JSON.parse(readFileSync(join(dataDir, f), 'utf8')) as { entries: Entry[] }).entries);
 
 describe('app categories & sample data', () => {
-  it('registers 4 categories in order with icons', () => {
+  it('registers sections, sub-categories and tools with icons; hierarchy is consistent', () => {
     const r = createAppRegistry();
-    expect(r.list().map((c) => c.id)).toEqual(['badminton', 'food', 'movie', 'random-number']);
+    expect(r.roots().map((c) => c.id)).toEqual(['ideas', 'food', 'random-number']);
+    expect(r.children('ideas').map((c) => c.id)).toEqual(['ideas-daily', 'ideas-social', 'ideas-creative', 'ideas-challenge']);
     expect(r.list().every((c) => c.icon && c.description)).toBe(true);
+  });
+  it('rejects a child whose parent is missing or not a section', async () => {
+    const { food } = await import('../src/categories/food.js');
+    expect(() => new CategoryRegistry([{ ...food, id: 'x', parent: 'nope' }])).toThrow(/parent/);
+    expect(() => new CategoryRegistry([food, { ...food, id: 'y', parent: 'food' }])).toThrow(/not a section/);
   });
   it('every data file is valid against the registry and has data for every catalog category', async () => {
     const r = createAppRegistry();
     const repo = new StaticRepository(r, loadAll());
-    for (const c of appCategories.filter((c) => c.kind !== 'tool')) {
+    for (const c of appCategories.filter((c) => (c.kind ?? 'catalog') === 'catalog')) {
       expect((await repo.list({ categoryId: c.id, status: 'published' })).length).toBeGreaterThanOrEqual(5);
     }
   });

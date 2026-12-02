@@ -1,19 +1,20 @@
 import { useState } from 'react';
 import { searchCategories, type CategoryDefinition } from '@core';
 import { CatalogView, CategoryIntro } from '../features/catalog/CatalogView';
-import { toolRegistry } from '../features/tools/toolRegistry';
-import { EmptyState } from '../ui/States';
 import { HomeView } from '../features/home/HomeView';
+import { toolRegistry } from '../features/tools/toolRegistry';
+import { ThemePicker } from '../theme/ThemePicker';
 import { Button } from '../ui/Button';
 import { Input } from '../ui/Field';
+import { EmptyState } from '../ui/States';
 import { ToastProvider } from '../ui/Toast';
 import { DataProvider, useAppData, type AppData } from './DataContext';
-import { useCategoryRoute } from './useCategoryRoute';
-import { ThemePicker } from '../theme/ThemePicker';
+import { useDocumentMeta } from './useDocumentMeta';
+import { useRoute } from './useRoute';
 import s from './App.module.css';
 
 /** Picks the view by category kind; no category-id branching. */
-function CategoryPage({ category }: { category: CategoryDefinition }) {
+function CategoryPage({ category, item, onItemChange }: { category: CategoryDefinition; item: string | null; onItemChange: (id: string | null) => void }) {
   if (category.kind === 'tool') {
     const Tool = category.toolId ? toolRegistry[category.toolId] : undefined;
     return (
@@ -24,46 +25,58 @@ function CategoryPage({ category }: { category: CategoryDefinition }) {
     );
   }
   // key resets filters, compare selection and modals when switching category
-  return <CatalogView key={category.id} category={category} />;
+  return <CatalogView key={category.id} category={category} item={item} onItemChange={onItemChange} />;
 }
 
 function Shell() {
   const { registry } = useAppData();
-  const categories = registry.list();
-  const [currentId, navigate] = useCategoryRoute(registry);
+  const { route, navigate, setItem } = useRoute(registry);
   const [query, setQuery] = useState('');
-  const current = currentId ? registry.get(currentId) : undefined;
-  const goHome = () => navigate('');
+  const current = route.categoryId ? registry.get(route.categoryId) : undefined;
+  const parent = current?.parent ? registry.get(current.parent) : undefined;
+  useDocumentMeta(current?.label ?? null, current?.description);
+
   const open = (id: string) => { setQuery(''); navigate(id); };
+  const searching = query.trim() !== '';
+  // Search covers every level (sections, sub-categories, tools); browsing shows one level at a time.
+  const cards = searching ? searchCategories(registry.list(), query) : null;
 
   return (
     <>
       <a href="#main" className={s.skip}>ข้ามไปยังเนื้อหา</a>
       <header className={s.header}>
         <div className={`container ${s.headerInner}`}>
-          <a href="#/" className={s.brand} aria-label="AumMondex หน้าแรก" onClick={(e) => { e.preventDefault(); setQuery(''); goHome(); }}>
+          <a href="/" className={s.brand} aria-label="AumMondex หน้าแรก" onClick={(e) => { e.preventDefault(); setQuery(''); navigate(''); }}>
             <span className={s.logo} aria-hidden="true">AM</span>
             <span className={s.name}>AumMondex</span>
           </a>
           <form role="search" className={s.search} onSubmit={(e) => {
             e.preventDefault();
-            const hits = searchCategories(categories, query);
+            const hits = searchCategories(registry.list(), query);
             if (hits.length === 1) open(hits[0]!.id); // Enter on a single match opens it
           }}>
             <Input type="search" label="ค้นหาหมวดหมู่" hideLabel placeholder="ค้นหาหมวดหมู่…" value={query}
-              onChange={(e) => { setQuery(e.target.value); if (current) goHome(); }} />
+              onChange={(e) => setQuery(e.target.value)} />
           </form>
           <ThemePicker />
         </div>
       </header>
       <main id="main" className={`container ${s.main}`} tabIndex={-1}>
-        {current ? (
-          <>
-            <Button variant="ghost" size="sm" icon="chevron" className={s.back} onClick={goHome}>หมวดหมู่ทั้งหมด</Button>
-            <CategoryPage category={current} />
-          </>
+        {cards ? (
+          <HomeView categories={cards} query={query} onOpen={open} onClearQuery={() => setQuery('')} />
+        ) : !current ? (
+          <HomeView categories={registry.roots()} query="" onOpen={open} onClearQuery={() => setQuery('')} />
         ) : (
-          <HomeView categories={categories} query={query} onOpen={open} onClearQuery={() => setQuery('')} />
+          <>
+            <Button variant="ghost" size="sm" icon="chevron" className={s.back} onClick={() => navigate(parent?.id ?? '')}>
+              {parent ? parent.label : 'หมวดหมู่ทั้งหมด'}
+            </Button>
+            {current.kind === 'section' ? (
+              <HomeView title={current} categories={registry.children(current.id)} query="" onOpen={open} onClearQuery={() => setQuery('')} />
+            ) : (
+              <CategoryPage category={current} item={route.item} onItemChange={setItem} />
+            )}
+          </>
         )}
       </main>
     </>

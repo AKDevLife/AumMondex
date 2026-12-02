@@ -4,7 +4,7 @@ import { writeFileSync } from 'node:fs';
 import { appCategories } from '../dist/categories/index.js';
 
 const q = (s) => `'${String(s).replace(/'/g, "''")}'`;
-const rows = appCategories.map((c) => {
+const rows = appCategories.filter((c) => c.kind !== 'section').map((c) => { // sections hold no entries
   // Only what validation needs; display/filter config stays in the frontend registry.
   const fields = c.fields.map(({ key, type, required, options, min, max, pattern }) =>
     Object.fromEntries(Object.entries({ key, type, required, options, min, max, pattern }).filter(([, v]) => v !== undefined)));

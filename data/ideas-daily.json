@@ -1,0 +1,383 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "idea-d-walk-new-route",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "เดินเล่นเส้นทางใหม่",
+        "summary": "ออกไปเดินในซอยหรือสวนที่ยังไม่เคยไป สังเกตร้าน ต้นไม้ และสิ่งรอบตัว",
+        "steps": "เลือกจุดหมายใกล้บ้านไม่เกิน 2 กม. เปิดแผนที่ดูเส้นทาง แล้วเดินแบบไม่รีบ",
+        "topic": [
+          "today",
+          "outside",
+          "free"
+        ],
+        "budget": "free",
+        "duration": "30-60",
+        "people": [
+          "1",
+          "2"
+        ],
+        "equipment": [
+          "รองเท้าใส่สบาย",
+          "น้ำดื่ม"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-d-declutter-drawer",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "จัดลิ้นชัก 1 ช่อง",
+        "summary": "เลือกลิ้นชักหรือชั้นวางหนึ่งช่อง แล้วจัดให้เป็นระเบียบ เห็นผลเร็วและรู้สึกโล่ง",
+        "steps": "เทของออกทั้งหมด แยกเป็นเก็บ ทิ้ง บริจาค แล้วใส่กลับเฉพาะของที่ใช้จริง",
+        "topic": [
+          "today",
+          "home"
+        ],
+        "budget": "free",
+        "duration": "15-30",
+        "people": [
+          "1"
+        ],
+        "equipment": [
+          "ถุงขยะ",
+          "กล่องแบ่งของ"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-d-cook-new-recipe",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "ทำเมนูที่ไม่เคยทำ",
+        "summary": "เลือกเมนูง่าย ๆ ที่ยังไม่เคยลอง แล้วทำกินเองที่บ้าน",
+        "steps": "เลือกเมนูที่ใช้วัตถุดิบไม่เกิน 6 อย่าง จดรายการ ซื้อของ แล้วทำตามขั้นตอนทีละข้อ",
+        "topic": [
+          "home",
+          "holiday"
+        ],
+        "budget": "100-300",
+        "duration": "1-3h",
+        "people": [
+          "1",
+          "2",
+          "3-5"
+        ],
+        "equipment": [
+          "วัตถุดิบ",
+          "อุปกรณ์ครัว"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-d-sunrise",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "ตื่นดูพระอาทิตย์ขึ้น",
+        "summary": "ตั้งปลุกเช้ากว่าปกติแล้วไปดูพระอาทิตย์ขึ้นจากระเบียงหรือที่โล่งใกล้บ้าน",
+        "steps": "เช็กเวลาพระอาทิตย์ขึ้นของวันพรุ่งนี้ ตั้งปลุกก่อน 20 นาที เตรียมเครื่องดื่มอุ่น ๆ",
+        "topic": [
+          "today",
+          "outside"
+        ],
+        "budget": "free",
+        "duration": "30-60",
+        "people": [
+          "1",
+          "2"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-d-library",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "ไปห้องสมุดหรือร้านหนังสือ",
+        "summary": "เดินดูหนังสือแบบไม่มีเป้าหมาย แล้วเลือกเล่มที่สะดุดตามาอ่านสักบท",
+        "steps": "เลือกหมวดที่ไม่เคยอ่าน หยิบมา 3 เล่ม อ่านคำนำแล้วเลือกเล่มเดียวอ่านต่อ",
+        "topic": [
+          "free",
+          "outside",
+          "holiday"
+        ],
+        "budget": "free",
+        "duration": "1-3h",
+        "people": [
+          "1"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-d-plant",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "ปลูกต้นไม้ในกระถาง",
+        "summary": "เริ่มปลูกพืชเลี้ยงง่ายอย่างโหระพาหรือว่านหางจระเข้ไว้ริมหน้าต่าง",
+        "steps": "เลือกกระถางที่มีรูระบายน้ำ ใส่ดิน ปลูก รดน้ำ แล้ววางในที่มีแดดรำไร",
+        "topic": [
+          "home",
+          "holiday"
+        ],
+        "budget": "lt100",
+        "duration": "15-30",
+        "people": [
+          "1",
+          "2"
+        ],
+        "equipment": [
+          "กระถาง",
+          "ดินปลูก",
+          "ต้นกล้าหรือเมล็ด"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-d-photo-walk",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "เดินถ่ายรูปธีมเดียว",
+        "summary": "ออกไปถ่ายรูปโดยกำหนดธีม เช่น สีเหลือง วงกลม หรือเงา",
+        "steps": "ตั้งธีม 1 อย่าง ถ่ายให้ได้ 10 รูป แล้วเลือกรูปที่ชอบที่สุด 3 รูป",
+        "topic": [
+          "free",
+          "outside"
+        ],
+        "budget": "free",
+        "duration": "30-60",
+        "people": [
+          "1",
+          "2"
+        ],
+        "equipment": [
+          "มือถือหรือกล้อง"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-d-picnic",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "ปิกนิกในสวนสาธารณะ",
+        "summary": "ห่ออาหารง่าย ๆ ไปนั่งกินกลางแจ้ง พักจากหน้าจอ",
+        "steps": "เตรียมแซนด์วิชหรือผลไม้ ผ้าปู และน้ำ เลือกช่วงเช้าหรือเย็นที่แดดไม่แรง",
+        "topic": [
+          "holiday",
+          "outside"
+        ],
+        "budget": "100-300",
+        "duration": "1-3h",
+        "people": [
+          "2",
+          "3-5",
+          "6+"
+        ],
+        "equipment": [
+          "ผ้าปู",
+          "อาหารว่าง",
+          "ถุงขยะ"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-d-movie-night",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "คืนดูหนังที่บ้าน",
+        "summary": "จัดมุมดูหนังให้เหมือนโรงหนังเล็ก ๆ ที่บ้าน",
+        "steps": "เลือกหนังไว้ล่วงหน้า ปิดไฟ เตรียมขนม และวางมือถือไว้ห่างตัว",
+        "topic": [
+          "home",
+          "holiday"
+        ],
+        "budget": "lt100",
+        "duration": "1-3h",
+        "people": [
+          "1",
+          "2",
+          "3-5"
+        ],
+        "equipment": [
+          "ขนม",
+          "ผ้าห่ม"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-d-journal",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "เขียนบันทึก 3 เรื่องดี ๆ",
+        "summary": "เขียน 3 เรื่องที่ทำให้วันนี้ดี แม้จะเป็นเรื่องเล็ก",
+        "steps": "ใช้สมุดหรือแอปโน้ต เขียนเรื่องละ 1–2 บรรทัด พร้อมเหตุผลว่าทำไมถึงดี",
+        "topic": [
+          "today",
+          "home",
+          "free"
+        ],
+        "budget": "free",
+        "duration": "lt15",
+        "people": [
+          "1"
+        ],
+        "equipment": [
+          "สมุด",
+          "ปากกา"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-d-bike",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "ปั่นจักรยานรอบเมือง",
+        "summary": "ปั่นจักรยานไปตามเส้นทางที่ปลอดภัย แวะร้านกาแฟหรือจุดชมวิว",
+        "steps": "ตรวจลมยางและเบรก สวมหมวกกันน็อก เลือกเส้นทางที่มีทางจักรยานหรือรถน้อย",
+        "topic": [
+          "outside",
+          "holiday"
+        ],
+        "budget": "free",
+        "duration": "1-3h",
+        "people": [
+          "1",
+          "2",
+          "3-5"
+        ],
+        "equipment": [
+          "จักรยาน",
+          "หมวกกันน็อก",
+          "น้ำดื่ม"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-d-market",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "เดินตลาดนัดหรือตลาดเช้า",
+        "summary": "ไปเดินตลาดท้องถิ่น ลองอาหารที่ไม่เคยกิน",
+        "steps": "ตั้งงบไว้ก่อน พกเงินสดและถุงผ้า ลองของใหม่อย่างน้อย 1 อย่าง",
+        "topic": [
+          "holiday",
+          "outside"
+        ],
+        "budget": "100-300",
+        "duration": "1-3h",
+        "people": [
+          "1",
+          "2",
+          "3-5"
+        ],
+        "equipment": [
+          "ถุงผ้า",
+          "เงินสด"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-d-digital-detox",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "ชั่วโมงไม่แตะหน้าจอ",
+        "summary": "พักจากมือถือและจอทุกชนิด 1 ชั่วโมง แล้วทำอย่างอื่นแทน",
+        "steps": "ปิดการแจ้งเตือน วางมือถือไว้อีกห้อง เลือกทำ 1 อย่าง เช่น อ่านหนังสือหรือเดินเล่น",
+        "topic": [
+          "today",
+          "home",
+          "free"
+        ],
+        "budget": "free",
+        "duration": "30-60",
+        "people": [
+          "1"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-d-room-refresh",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "ย้ายเฟอร์นิเจอร์ใหม่",
+        "summary": "ลองจัดวางโต๊ะหรือเตียงใหม่ ให้ห้องเดิมดูสดใหม่",
+        "steps": "วาดผังห้องคร่าว ๆ ก่อน ย้ายของชิ้นใหญ่ทีละชิ้น ระวังหลังเวลายกของหนัก",
+        "topic": [
+          "home",
+          "holiday"
+        ],
+        "budget": "free",
+        "duration": "1-3h",
+        "people": [
+          "1",
+          "2"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-d-museum",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "เที่ยวพิพิธภัณฑ์",
+        "summary": "ไปพิพิธภัณฑ์หรือหอศิลป์ใกล้บ้าน หลายแห่งเข้าชมฟรีหรือราคาถูก",
+        "steps": "เช็กวันและเวลาเปิดก่อนไป เลือกดูเฉพาะห้องที่สนใจ แล้วจดสิ่งที่ประทับใจ 1 อย่าง",
+        "topic": [
+          "holiday",
+          "outside"
+        ],
+        "budget": "lt100",
+        "duration": "1-3h",
+        "people": [
+          "1",
+          "2",
+          "3-5"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    }
+  ]
+}

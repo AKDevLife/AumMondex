@@ -214,3 +214,13 @@ Stack: React 19 + Vite 8 + CSS Modules + design tokens (CSS variables). ไม�
 - รัน: `npm run import` (dry run) · `npm run import -- --apply` (ต้องมี env importer) — ใช้บัญชี importer สิทธิ์ editor (RLS: สร้าง draft ได้อย่างเดียว)
 - Dry run จริง: films 120 / dishes 40 ผ่าน validation ทั้งหมด (0 error); tests 3 ชุด
 - ค้าง: สร้างบัญชี importer (ระบบความปลอดภัยของ session ไม่อนุญาตให้ใช้ service key สร้างผู้ใช้) → ผู้ใช้สร้างใน dashboard แล้วให้ role editor
+
+## Expansion — Phase 1: Ideas & Activities (2026-12-02)
+- ลบหมวดไม้แบดมินตัน/หนัง (โค้ด + data), Wikidata import, Local Admin (`npm run admin`) — **ข้อมูลไม้แบด/หนังใน Supabase จะลบตอนขึ้นเว็บใหม่** (ตามที่ผู้ใช้กำหนด)
+- Registry: `kind: 'section'` + `parent` (หมวดหลัก → หมวดย่อย), `roots()`/`children()`; landing page สร้างจาก registry
+- Routing: path (`/ideas`, `/ideas-daily?item=<id>`), redirect `#/…` เดิม, Vercel SPA rewrite, `<title>`/meta ต่อหน้า, `sitemap.xml` + `robots.txt` ตอน build
+- หมวด 💡 ไอเดียและกิจกรรม: 4 หมวดย่อย (วันนี้ทำอะไรดี / กิจกรรมกับคนอื่น / ไอเดียสร้างสรรค์ / ชาเลนจ์) × 15 รายการ = 60 รายการ เขียนเองทั้งหมด; ตัวกรอง งบ/เวลา/จำนวนคน/ประเภท ตามสเปก; สุ่มแสดงรายละเอียดครบ (คำอธิบาย วิธีเริ่ม เวลา งบ คน อุปกรณ์)
+- รายการโปรด + ประวัติการสุ่ม (localStorage ต่ออุปกรณ์, ไม่ส่งขึ้น server), แชร์ (Web Share API / คัดลอกลิงก์), ลิงก์ตรงไปยังรายการ (`?item=`) — ใช้ได้กับทุกหมวด catalog
+- หมวดที่ไม่มี `compareFields` จะไม่แสดง UI เปรียบเทียบ
+- Supabase (Dev): เพิ่ม `category_schemas` 4 หมวด + entries 60 รายการ (ผ่าน validation trigger) — ไม่กระทบเว็บจริงปัจจุบัน
+- Tests: 79 passed; browser-check 3 viewports ผ่าน (รวม landing/หมวดย่อย/อาหาร/สุ่มตัวเลข)

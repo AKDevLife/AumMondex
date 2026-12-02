@@ -38,7 +38,7 @@ interface Props {
 
 export function AdminApp({ registry, api, permissions: perm = FULL_PERMISSIONS, headerExtra, banner }: Props) {
   const toast = useToast();
-  const categories = useMemo(() => registry.list().filter((c) => c.kind !== 'tool'), [registry]);
+  const categories = useMemo(() => registry.list().filter((c) => (c.kind ?? 'catalog') === 'catalog'), [registry]);
   const [categoryId, setCategoryId] = useState(categories[0]?.id ?? '');
   const category = registry.get(categoryId);
   const [entries, setEntries] = useState<Entry[] | null>(null);

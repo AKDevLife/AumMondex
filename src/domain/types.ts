@@ -56,8 +56,8 @@ export interface DisplayDefinition {
   defaultSort?: { field: string; direction: 'asc' | 'desc' };
 }
 
-/** `catalog` = entries + filters + cards; `tool` = standalone tool rendered by `toolId`. */
-export type CategoryKind = 'catalog' | 'tool';
+/** `catalog` = entries + filters + cards; `tool` = standalone tool rendered by `toolId`; `section` = groups child categories (landing page). */
+export type CategoryKind = 'catalog' | 'tool' | 'section';
 
 export interface CategoryDefinition {
   id: string;
@@ -71,6 +71,8 @@ export interface CategoryDefinition {
   toolId?: string;
   /** Display order in navigation (ascending). */
   order?: number;
+  /** Id of the parent `section` category (omit for top level). */
+  parent?: string;
   fields: readonly FieldDefinition[];
   filters: readonly FilterDefinition[];
   display: DisplayDefinition;

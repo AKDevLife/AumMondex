@@ -57,9 +57,9 @@ describe.skipIf(!enabled)('Supabase integration (RLS / validation / audit)', { t
       expect(err, JSON.stringify(fields)).toBeInstanceOf(ValidationError);
       expect((err as ValidationError).issues).toEqual(expected);
     }
-    const bad = { name: 'x', price: -1, maxTension: 99, playStyle: ['attack', 'zzz'] };
-    const err = await editor.create({ id: id('vb'), categoryId: 'badminton', fields: bad }).catch((e) => e);
-    expect((err as ValidationError).issues).toEqual(registry.validate('badminton', bad));
+    const bad = { name: 'x', summary: '', budget: 'cheap', people: ['1', '99'], topic: 'home' };
+    const err = await editor.create({ id: id('vb'), categoryId: 'ideas-daily', fields: bad as never }).catch((e) => e);
+    expect((err as ValidationError).issues).toEqual(registry.validate('ideas-daily', bad));
   });
 
   it('ids: duplicate and invalid are rejected', async () => {
@@ -95,7 +95,7 @@ describe.skipIf(!enabled)('Supabase integration (RLS / validation / audit)', { t
   });
 
   it('core importEntries works through RLS (editor → drafts)', async () => {
-    const r = await importEntries(registry, editor, [{ id: id('i1'), categoryId: 'movie', fields: { name: 'M' } }, { id: id('i2'), categoryId: 'movie', status: 'published', fields: { name: 'P' } }], { mode: 'skip', dryRun: false });
+    const r = await importEntries(registry, editor, [{ id: id('i1'), categoryId: 'food', fields: { name: 'M' } }, { id: id('i2'), categoryId: 'food', status: 'published', fields: { name: 'P' } }], { mode: 'skip', dryRun: false });
     expect(r.counts).toMatchObject({ create: 1, error: 1 });
   });
 });

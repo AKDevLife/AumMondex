@@ -15,6 +15,4 @@ export { CategoryFileRepository } from './repository/CategoryFileRepository.js';
 export * from './services/importExport.js';
 export { SupabaseRepository, mapSupabaseError } from './repository/SupabaseRepository.js';
 export * from './services/categorySearch.js';
-export * from './import/types.js';
-export * from './import/wikidata.js';
-export * from './import/runImportJob.js';
+export * from './services/personal.js';

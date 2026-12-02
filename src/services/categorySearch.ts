@@ -9,5 +9,6 @@ const norm = (s: string) => s.normalize('NFC').toLocaleLowerCase().replace(/\s+/
 export function searchCategories(categories: readonly CategoryDefinition[], query: string): CategoryDefinition[] {
   const q = norm(query);
   if (!q) return [...categories];
+  // `categories` may include sections and their children; callers decide which levels to search.
   return categories.filter((c) => [c.label, c.id, c.description ?? ''].some((t) => norm(t).includes(q)));
 }

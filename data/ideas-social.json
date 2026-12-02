@@ -1,0 +1,389 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "idea-s-board-game",
+      "categoryId": "ideas-social",
+      "status": "published",
+      "fields": {
+        "name": "คืนบอร์ดเกม",
+        "summary": "รวมเพื่อนมาเล่นบอร์ดเกมหรือการ์ดเกมที่บ้าน",
+        "steps": "เลือกเกมที่เล่นได้ตามจำนวนคน อธิบายกติกาสั้น ๆ แล้วเล่นรอบทดลองก่อน",
+        "topic": [
+          "friends",
+          "group",
+          "family"
+        ],
+        "budget": "lt100",
+        "duration": "1-3h",
+        "people": [
+          "3-5",
+          "6+"
+        ],
+        "equipment": [
+          "บอร์ดเกมหรือไพ่",
+          "ขนม"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-s-potluck",
+      "categoryId": "ideas-social",
+      "status": "published",
+      "fields": {
+        "name": "ปาร์ตี้พอตลัค",
+        "summary": "ทุกคนนำอาหารมาคนละอย่างแล้วกินด้วยกัน ประหยัดและได้ลองหลายเมนู",
+        "steps": "สร้างกลุ่มแชต ให้แต่ละคนแจ้งเมนูล่วงหน้าเพื่อไม่ให้ซ้ำ เตรียมจานและแก้ว",
+        "topic": [
+          "friends",
+          "family",
+          "group"
+        ],
+        "budget": "100-300",
+        "duration": "1-3h",
+        "people": [
+          "3-5",
+          "6+"
+        ],
+        "equipment": [
+          "อาหารคนละ 1 อย่าง",
+          "จานและแก้ว"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-s-cook-together",
+      "categoryId": "ideas-social",
+      "status": "published",
+      "fields": {
+        "name": "ทำอาหารด้วยกัน",
+        "summary": "เลือกเมนูแล้วช่วยกันทำ แบ่งหน้าที่หั่น ผัด และจัดจาน",
+        "steps": "เลือกเมนูที่มีหลายขั้นตอนให้ทุกคนได้ช่วย แบ่งหน้าที่ก่อนเริ่ม",
+        "topic": [
+          "couple",
+          "family",
+          "friends"
+        ],
+        "budget": "100-300",
+        "duration": "1-3h",
+        "people": [
+          "2",
+          "3-5"
+        ],
+        "equipment": [
+          "วัตถุดิบ",
+          "อุปกรณ์ครัว"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-s-two-truths",
+      "categoryId": "ideas-social",
+      "status": "published",
+      "fields": {
+        "name": "สองจริงหนึ่งโกหก",
+        "summary": "แต่ละคนเล่าเรื่องตัวเอง 3 เรื่อง ที่เหลือทายว่าเรื่องไหนไม่จริง",
+        "steps": "ให้เวลาคิด 1 นาที เล่าทีละคน คนอื่นโหวต แล้วเฉลยพร้อมเล่าที่มา",
+        "topic": [
+          "icebreaker",
+          "group",
+          "friends"
+        ],
+        "budget": "free",
+        "duration": "15-30",
+        "people": [
+          "3-5",
+          "6+"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-s-question-cards",
+      "categoryId": "ideas-social",
+      "status": "published",
+      "fields": {
+        "name": "การ์ดคำถามชวนคุย",
+        "summary": "ผลัดกันตอบคำถามเชิงลึก เช่น ความทรงจำที่ชอบที่สุด หรือเป้าหมายปีนี้",
+        "steps": "เขียนคำถามใส่กระดาษ 10–20 ใบ ผลัดกันจับและตอบ ใครไม่อยากตอบข้ามได้",
+        "topic": [
+          "couple",
+          "family",
+          "friends",
+          "icebreaker"
+        ],
+        "budget": "free",
+        "duration": "30-60",
+        "people": [
+          "2",
+          "3-5"
+        ],
+        "equipment": [
+          "กระดาษ",
+          "ปากกา"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-s-picnic-date",
+      "categoryId": "ideas-social",
+      "status": "published",
+      "fields": {
+        "name": "เดตปิกนิก",
+        "summary": "ห่ออาหารไปนั่งกินในสวนสาธารณะด้วยกัน",
+        "steps": "เตรียมของกินที่ทั้งคู่ชอบ ผ้าปู และเพลย์ลิสต์เพลงเบา ๆ",
+        "topic": [
+          "couple"
+        ],
+        "budget": "100-300",
+        "duration": "1-3h",
+        "people": [
+          "2"
+        ],
+        "equipment": [
+          "ผ้าปู",
+          "อาหาร"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-s-family-album",
+      "categoryId": "ideas-social",
+      "status": "published",
+      "fields": {
+        "name": "ดูอัลบั้มรูปครอบครัว",
+        "summary": "เปิดรูปเก่าแล้วผลัดกันเล่าความทรงจำ",
+        "steps": "เลือกอัลบั้มหรือโฟลเดอร์รูป ให้ผู้ใหญ่เล่าเรื่องเบื้องหลัง แล้วเลือกรูปโปรดคนละรูป",
+        "topic": [
+          "family"
+        ],
+        "budget": "free",
+        "duration": "30-60",
+        "people": [
+          "3-5",
+          "6+"
+        ],
+        "equipment": [
+          "อัลบั้มรูปหรือมือถือ"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-s-scavenger",
+      "categoryId": "ideas-social",
+      "status": "published",
+      "fields": {
+        "name": "ล่าสมบัติในบ้าน",
+        "summary": "ซ่อนของแล้วเขียนคำใบ้ให้ทีมตามหา เหมาะกับเด็กและผู้ใหญ่",
+        "steps": "ซ่อนของ 5–10 ชิ้น เขียนคำใบ้เป็นลำดับ ให้แต่ละทีมเริ่มจากคำใบ้แรก",
+        "topic": [
+          "family",
+          "group"
+        ],
+        "budget": "free",
+        "duration": "30-60",
+        "people": [
+          "3-5",
+          "6+"
+        ],
+        "equipment": [
+          "กระดาษ",
+          "ของสำหรับซ่อน"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-s-karaoke",
+      "categoryId": "ideas-social",
+      "status": "published",
+      "fields": {
+        "name": "คาราโอเกะที่บ้าน",
+        "summary": "เปิดคาราโอเกะจากทีวีหรือมือถือ ผลัดกันเลือกเพลง",
+        "steps": "ต่อเสียงกับลำโพง ทำคิวเพลงให้ทุกคนได้ร้อง อาจตั้งธีมเพลงยุค 90",
+        "topic": [
+          "friends",
+          "family",
+          "group"
+        ],
+        "budget": "free",
+        "duration": "1-3h",
+        "people": [
+          "3-5",
+          "6+"
+        ],
+        "equipment": [
+          "ลำโพง",
+          "ไมค์ (ถ้ามี)"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-s-volunteer",
+      "categoryId": "ideas-social",
+      "status": "published",
+      "fields": {
+        "name": "อาสาทำความดีด้วยกัน",
+        "summary": "ชวนเพื่อนหรือครอบครัวไปเป็นอาสาสมัคร เช่น เก็บขยะชายหาดหรือช่วยศูนย์พักพิงสัตว์",
+        "steps": "หาโครงการอาสาใกล้บ้าน ลงทะเบียนล่วงหน้า และแต่งกายให้เหมาะกับงาน",
+        "topic": [
+          "friends",
+          "family",
+          "group"
+        ],
+        "budget": "free",
+        "duration": "gt3h",
+        "people": [
+          "2",
+          "3-5",
+          "6+"
+        ],
+        "equipment": [
+          "ถุงมือ",
+          "น้ำดื่ม"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-s-name-chain",
+      "categoryId": "ideas-social",
+      "status": "published",
+      "fields": {
+        "name": "เกมจำชื่อต่อกัน",
+        "summary": "แนะนำตัวพร้อมคำคุณศัพท์ที่ขึ้นต้นด้วยเสียงเดียวกับชื่อ คนต่อไปต้องทวนของคนก่อนหน้า",
+        "steps": "นั่งเป็นวง เริ่มจากคนแรก คนถัดไปทวนทุกคนก่อนหน้าแล้วต่อของตัวเอง",
+        "topic": [
+          "icebreaker",
+          "group"
+        ],
+        "budget": "free",
+        "duration": "lt15",
+        "people": [
+          "6+"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-s-memory-jar",
+      "categoryId": "ideas-social",
+      "status": "published",
+      "fields": {
+        "name": "โหลความทรงจำ",
+        "summary": "เขียนเรื่องดี ๆ ที่ทำด้วยกันใส่กระดาษเก็บในโหล แล้วเปิดอ่านตอนสิ้นปี",
+        "steps": "เตรียมโหลและกระดาษ ทุกครั้งที่มีเรื่องดีให้เขียนพร้อมวันที่แล้วพับใส่",
+        "topic": [
+          "couple",
+          "family"
+        ],
+        "budget": "lt100",
+        "duration": "lt15",
+        "people": [
+          "2",
+          "3-5"
+        ],
+        "equipment": [
+          "โหล",
+          "กระดาษโน้ต"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-s-sports-day",
+      "categoryId": "ideas-social",
+      "status": "published",
+      "fields": {
+        "name": "กีฬาสีเล็ก ๆ",
+        "summary": "แบ่งทีมเล่นเกมง่าย ๆ อย่างวิ่งผลัด ชักเย่อ หรือโยนบอลลงตะกร้า",
+        "steps": "หาลานกว้าง แบ่งทีมให้สมดุล เตรียมน้ำดื่ม และวอร์มอัปก่อนเล่น",
+        "topic": [
+          "group",
+          "friends",
+          "family"
+        ],
+        "budget": "lt100",
+        "duration": "1-3h",
+        "people": [
+          "6+"
+        ],
+        "equipment": [
+          "เชือก",
+          "ลูกบอล",
+          "น้ำดื่ม"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-s-quiz-night",
+      "categoryId": "ideas-social",
+      "status": "published",
+      "fields": {
+        "name": "ควิซไนต์",
+        "summary": "แบ่งทีมตอบคำถามความรู้ทั่วไป ทีมที่ได้คะแนนสูงสุดเลือกเมนูมื้อถัดไป",
+        "steps": "เตรียมคำถาม 20 ข้อ แบ่ง 4 หมวด ให้แต่ละทีมเขียนคำตอบลงกระดาษ",
+        "topic": [
+          "friends",
+          "group",
+          "family"
+        ],
+        "budget": "free",
+        "duration": "30-60",
+        "people": [
+          "3-5",
+          "6+"
+        ],
+        "equipment": [
+          "กระดาษ",
+          "ปากกา"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-s-sunset-ride",
+      "categoryId": "ideas-social",
+      "status": "published",
+      "fields": {
+        "name": "นั่งรถชมพระอาทิตย์ตก",
+        "summary": "ขับรถหรือปั่นจักรยานไปจุดชมวิวช่วงเย็น",
+        "steps": "เช็กเวลาพระอาทิตย์ตก ออกก่อน 1 ชั่วโมง เลือกจุดจอดที่ปลอดภัย",
+        "topic": [
+          "couple",
+          "friends"
+        ],
+        "budget": "lt100",
+        "duration": "1-3h",
+        "people": [
+          "2",
+          "3-5"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    }
+  ]
+}

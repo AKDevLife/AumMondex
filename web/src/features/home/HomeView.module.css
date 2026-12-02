@@ -13,3 +13,4 @@
 .icon { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; background: var(--color-primary-soft); font-size: 2.25rem; line-height: 1; }
 .label { font-size: var(--text-lg); font-weight: 700; }
 @media (max-width: 639px) { .icon { width: 60px; height: 60px; font-size: 1.9rem; } .label { font-size: var(--text-base); } }
+.title { display: flex; align-items: center; gap: var(--space-3); font-size: var(--text-2xl); font-weight: 700; margin-bottom: var(--space-5); }

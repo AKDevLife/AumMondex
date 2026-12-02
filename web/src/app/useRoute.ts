@@ -1,0 +1,41 @@
+import { useCallback, useEffect, useState } from 'react';
+import type { CategoryRegistry } from '@core';
+
+export interface Route { categoryId: string; item: string | null }
+
+/** Legacy `#/<id>` links (before path routing) → `/<id>` without a reload. */
+function migrateHash() {
+  const m = window.location.hash.match(/^#\/?([^?]*)/);
+  if (m && window.location.pathname === '/') {
+    history.replaceState(null, '', `/${m[1] ?? ''}${window.location.search}`);
+  }
+}
+
+function parse(registry: CategoryRegistry): Route {
+  const id = decodeURIComponent(window.location.pathname.replace(/^\/+|\/+$/g, ''));
+  const item = new URLSearchParams(window.location.search).get('item');
+  return registry.has(id) ? { categoryId: id, item } : { categoryId: '', item: null };
+}
+
+/** Path routes: `/` = home, `/<categoryId>` = section/category, `?item=<entryId>` opens an entry. */
+export function useRoute(registry: CategoryRegistry) {
+  const [route, setRoute] = useState<Route>(() => { migrateHash(); return parse(registry); });
+  useEffect(() => {
+    const on = () => setRoute(parse(registry));
+    window.addEventListener('popstate', on);
+    return () => window.removeEventListener('popstate', on);
+  }, [registry]);
+  const navigate = useCallback((categoryId: string, item?: string | null) => {
+    const url = `/${encodeURIComponent(categoryId)}${item ? `?item=${encodeURIComponent(item)}` : ''}`;
+    if (url !== window.location.pathname + window.location.search) history.pushState(null, '', url);
+    setRoute(parse(registry));
+    if (window.scrollY > 0) window.scrollTo({ top: 0 });
+  }, [registry]);
+  /** Update `?item=` in place (opening/closing an entry should not add history noise). */
+  const setItem = useCallback((item: string | null) => {
+    const url = `${window.location.pathname}${item ? `?item=${encodeURIComponent(item)}` : ''}`;
+    history.replaceState(null, '', url);
+    setRoute(parse(registry));
+  }, [registry]);
+  return { route, navigate, setItem };
+}

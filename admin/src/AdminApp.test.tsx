@@ -22,10 +22,12 @@ function fakeApi() {
 }
 const setup = async () => {
   const ctx = fakeApi();
-  await ctx.repo.create({ id: 'f-old', categoryId: 'badminton', status: 'published', fields: { name: 'เดิม' } });
+  await ctx.repo.create({ id: 'f-old', categoryId: 'food', status: 'published', fields: { name: 'เดิม' } });
   render(<ToastProvider><AdminApp registry={ctx.registry} api={ctx.api} /></ToastProvider>);
+  const u = userEvent.setup();
+  await u.selectOptions(screen.getByLabelText('หมวดหมู่'), 'food');
   await screen.findByText('เดิม');
-  return { ...ctx, u: userEvent.setup() };
+  return { ...ctx, u };
 };
 
 describe('Local admin', () => {
@@ -38,14 +40,13 @@ describe('Local admin', () => {
     await u.click(within(form).getByRole('button', { name: 'บันทึก' }));
     expect(within(form).getByText(/ข้อมูลไม่ถูกต้อง/)).toBeTruthy();
     expect(within(form).getByText('is required')).toBeTruthy(); // name required, from shared registry validation
-    await u.clear(id); await u.type(id, 'new-racket');
-    await u.type(within(form).getByLabelText('รุ่น *'), 'ไม้ใหม่');
-    await u.selectOptions(within(form).getByLabelText('น้ำหนัก'), '4U');
-    await u.click(within(form).getByLabelText('บุก'));
-    await u.type(within(form).getByLabelText('ราคาโดยประมาณ (บาท)'), '1500');
+    await u.clear(id); await u.type(id, 'new-menu');
+    await u.type(within(form).getByLabelText('เมนู *'), 'เมนูใหม่');
+    await u.selectOptions(within(form).getByLabelText('ความเผ็ด'), 'mild');
+    await u.click(within(form).getByLabelText('เช้า'));
     await u.click(within(form).getByRole('button', { name: 'บันทึก' }));
-    await screen.findByText('ไม้ใหม่');
-    expect(await repo.get('new-racket')).toMatchObject({ status: 'draft', fields: { name: 'ไม้ใหม่', weight: '4U', playStyle: ['attack'], price: 1500 } });
+    await screen.findByText('เมนูใหม่');
+    expect(await repo.get('new-menu')).toMatchObject({ status: 'draft', fields: { name: 'เมนูใหม่', spice: 'mild', meal: ['breakfast'] } });
   });
 
   it('duplicate id is rejected by the repository', async () => {
@@ -54,7 +55,7 @@ describe('Local admin', () => {
     const form = screen.getByRole('form', { name: 'เพิ่มรายการ' });
     const id = within(form).getByLabelText('ID *');
     await u.clear(id); await u.type(id, 'f-old');
-    await u.type(within(form).getByLabelText('รุ่น *'), 'ซ้ำ');
+    await u.type(within(form).getByLabelText('เมนู *'), 'ซ้ำ');
     await u.click(within(form).getByRole('button', { name: 'บันทึก' }));
     expect(await within(form).findByText('ID นี้มีอยู่แล้ว')).toBeTruthy();
   });
@@ -62,7 +63,7 @@ describe('Local admin', () => {
   it('edits, toggles publish, searches and filters by status', async () => {
     const { u, repo } = await setup();
     await u.click(screen.getByRole('button', { name: 'แก้ไข เดิม' }));
-    const name = within(screen.getByRole('form', { name: 'แก้ไขรายการ' })).getByLabelText('รุ่น *');
+    const name = within(screen.getByRole('form', { name: 'แก้ไขรายการ' })).getByLabelText('เมนู *');
     await u.clear(name); await u.type(name, 'แก้แล้ว');
     await u.click(screen.getByRole('button', { name: 'บันทึก' }));
     await screen.findByText('แก้แล้ว');
@@ -89,7 +90,7 @@ describe('Local admin', () => {
   it('import: dry-run preview then confirm', async () => {
     const { u, repo } = await setup();
     await u.click(screen.getByRole('button', { name: 'นำเข้า' }));
-    const file = new File([JSON.stringify({ entries: [{ id: 'imp-1', categoryId: 'badminton', fields: { name: 'นำเข้า1' } }, { id: 'bad', categoryId: 'badminton', fields: {} }] })], 'x.json', { type: 'application/json' });
+    const file = new File([JSON.stringify({ entries: [{ id: 'imp-1', categoryId: 'food', fields: { name: 'นำเข้า1' } }, { id: 'bad', categoryId: 'food', fields: {} }] })], 'x.json', { type: 'application/json' });
     await u.upload(screen.getByLabelText('ไฟล์ JSON'), file);
     expect(await screen.findByText('ผลตรวจสอบ (ยังไม่บันทึก)')).toBeTruthy();
     expect(screen.getByText('เพิ่มใหม่ 1')).toBeTruthy();
@@ -104,10 +105,13 @@ describe('Local admin', () => {
 describe('Local admin — races', () => {
   it('a slow response for the previous category never overwrites the current one', async () => {
     const ctx = fakeApi();
-    await ctx.repo.create({ id: 'b1', categoryId: 'badminton', fields: { name: 'แบดช้า' } });
+    const first = ctx.registry.list().find((c) => (c.kind ?? 'catalog') === 'catalog')!.id;
+    await ctx.repo.create({ id: 'b1', categoryId: 'food', fields: { name: 'แบดช้า' } }).then(() => ctx.repo.delete('b1'));
+    const slow = { id: 'slow-1', categoryId: first, fields: { name: 'แบดช้า', summary: 'x', topic: [ctx.registry.get(first).fields.find((f) => f.key === 'topic')!.options![0]!], budget: 'free', duration: 'lt15', people: ['1'] } };
+    await ctx.repo.create(slow as never);
     await ctx.repo.create({ id: 'f1', categoryId: 'food', fields: { name: 'อาหารเร็ว' } });
     const list = ctx.api.list.bind(ctx.api);
-    ctx.api.list = async (q) => { const r = await list(q); if (q?.categoryId === 'badminton') await new Promise((res) => setTimeout(res, 150)); return r; };
+    ctx.api.list = async (q) => { const r = await list(q); if (q?.categoryId === first) await new Promise((res) => setTimeout(res, 150)); return r; };
     render(<ToastProvider><AdminApp registry={ctx.registry} api={ctx.api} /></ToastProvider>);
     const u = userEvent.setup();
     await u.selectOptions(screen.getByLabelText('หมวดหมู่'), 'food');

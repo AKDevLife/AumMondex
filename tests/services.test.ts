@@ -91,8 +91,13 @@ describe('extensibility', () => {
 
 describe('comparison winners (compareBetter)', () => {
   it('marks the lowest price as winner, none when all equal', async () => {
-    const { badminton } = await import('../src/categories/badminton.js');
-    const e = (id: string, price: number): Entry => ({ id, categoryId: 'badminton', status: 'published', fields: { name: id, price }, createdAt: '', updatedAt: '' });
+    const badminton: CategoryDefinition = {
+      id: 'gear', label: 'Gear', fields: [
+        { key: 'name', label: 'Name', type: 'string', required: true }, { key: 'brand', label: 'Brand', type: 'string' },
+        { key: 'price', label: 'Price', type: 'number', compareBetter: { better: 'lower', label: 'ถูกที่สุด' } },
+      ], filters: [], display: { titleField: 'name', cardFields: [], detailFields: [], compareFields: ['brand', 'price'] },
+    };
+    const e = (id: string, price: number): Entry => ({ id, categoryId: 'gear', status: 'published', fields: { name: id, price }, createdAt: '', updatedAt: '' });
     const row = compareEntries(badminton, [e('a', 2000), e('b', 990), e('c', 990)]).rows.find((r) => r.key === 'price')!;
     expect(row.winners).toEqual([1, 2]);
     expect(row.winnerLabel).toBe('ถูกที่สุด');
@@ -107,8 +112,8 @@ describe('searchCategories', () => {
     const { appCategories } = await import('../src/categories/index.js');
     const ids = (q: string) => searchCategories(appCategories, q).map((c) => c.id);
     expect(ids('')).toEqual(appCategories.map((c) => c.id));
-    expect(ids('หนัง')).toEqual(['movie']);
-    expect(ids('แบด')).toEqual(['badminton']);
+    expect(ids('ชาเลนจ์')).toEqual(['ideas-challenge']);
+    expect(ids('คู่รัก')).toContain('ideas-social');
     expect(ids('FOOD')).toEqual(['food']);
     expect(ids('กิน อะไร')).toEqual(['food']);
     expect(ids('zzz')).toEqual([]);

@@ -8,13 +8,15 @@ interface Props extends ButtonHTMLAttributes<HTMLButtonElement> {
   icon?: IconName;
   iconOnly?: boolean;
   block?: boolean;
+  /** Render the icon filled (e.g. an active favorite heart). */
+  iconFilled?: boolean;
 }
 
-export function Button({ variant = 'secondary', size = 'md', icon, iconOnly, block, className, children, type = 'button', ...rest }: Props) {
+export function Button({ variant = 'secondary', size = 'md', icon, iconOnly, block, iconFilled, className, children, type = 'button', ...rest }: Props) {
   const cls = [s.btn, s[variant], size !== 'md' && s[size], iconOnly && s.icon, block && s.block, className].filter(Boolean).join(' ');
   return (
     <button type={type} className={cls} {...rest}>
-      {icon && <Icon name={icon} size={size === 'sm' ? 14 : 18} />}
+      {icon && <Icon name={icon} size={size === 'sm' ? 14 : 18} filled={iconFilled} />}
       {iconOnly ? <span className="sr-only">{children}</span> : children}
     </button>
   );

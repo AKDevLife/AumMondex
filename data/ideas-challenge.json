@@ -1,0 +1,357 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "idea-x-water-day",
+      "categoryId": "ideas-challenge",
+      "status": "published",
+      "fields": {
+        "name": "ดื่มน้ำครบทั้งวัน",
+        "summary": "ท้าตัวเองให้ดื่มน้ำเป็นระยะตลอดวัน แทนน้ำหวาน",
+        "steps": "เตรียมขวดน้ำ ตั้งเตือนทุก 2 ชั่วโมง แล้วจดว่าดื่มกี่แก้ว",
+        "topic": [
+          "daily"
+        ],
+        "budget": "free",
+        "duration": "lt15",
+        "people": [
+          "1"
+        ],
+        "equipment": [
+          "ขวดน้ำ"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-x-no-sugar-7",
+      "categoryId": "ideas-challenge",
+      "status": "published",
+      "fields": {
+        "name": "7 วันลดน้ำหวาน",
+        "summary": "งดเครื่องดื่มใส่น้ำตาล 7 วัน แล้วสังเกตความรู้สึก",
+        "steps": "เลือกเครื่องดื่มทดแทน เช่น น้ำเปล่าหรือชาไม่หวาน ทำตารางติ๊กทุกวัน",
+        "topic": [
+          "week",
+          "self"
+        ],
+        "budget": "free",
+        "duration": "lt15",
+        "people": [
+          "1",
+          "2"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-x-walk-7",
+      "categoryId": "ideas-challenge",
+      "status": "published",
+      "fields": {
+        "name": "เดิน 7 วันติด",
+        "summary": "เดินอย่างน้อย 20 นาทีทุกวันเป็นเวลา 7 วัน",
+        "steps": "กำหนดเวลาเดินที่ทำได้จริง เช่น หลังอาหารเย็น ทำตารางติ๊ก และชวนเพื่อนเป็นบัดดี้",
+        "topic": [
+          "week",
+          "self"
+        ],
+        "budget": "free",
+        "duration": "15-30",
+        "people": [
+          "1",
+          "2"
+        ],
+        "equipment": [
+          "รองเท้าผ้าใบ"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-x-compliment",
+      "categoryId": "ideas-challenge",
+      "status": "published",
+      "fields": {
+        "name": "ชมคนอื่น 3 คน",
+        "summary": "ชมคนรอบตัวอย่างจริงใจ 3 คนภายในวันนี้",
+        "steps": "สังเกตสิ่งที่คนอื่นทำได้ดี แล้วบอกให้เจาะจง เช่น ชอบวิธีที่คุณอธิบายงาน",
+        "topic": [
+          "daily"
+        ],
+        "budget": "free",
+        "duration": "lt15",
+        "people": [
+          "1"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-x-30-ideas",
+      "categoryId": "ideas-challenge",
+      "status": "published",
+      "fields": {
+        "name": "คิด 30 ไอเดียใน 10 นาที",
+        "summary": "เลือกโจทย์ 1 ข้อ แล้วเขียนไอเดียให้ได้ 30 ข้อใน 10 นาทีโดยไม่ตัดสิน",
+        "steps": "จับเวลา 10 นาที เขียนทุกอย่างที่คิดได้ แม้จะดูแปลก แล้ววงไอเดียที่ชอบ 3 ข้อ",
+        "topic": [
+          "think"
+        ],
+        "budget": "free",
+        "duration": "lt15",
+        "people": [
+          "1",
+          "2",
+          "3-5"
+        ],
+        "equipment": [
+          "กระดาษ",
+          "ปากกา",
+          "นาฬิกาจับเวลา"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-x-tidy-7",
+      "categoryId": "ideas-challenge",
+      "status": "published",
+      "fields": {
+        "name": "จัดบ้าน 7 วัน 7 จุด",
+        "summary": "จัดบ้านวันละ 1 จุด เช่น ตู้รองเท้า ตู้เย็น โต๊ะทำงาน",
+        "steps": "เขียนรายการ 7 จุด จัดวันละจุดไม่เกิน 30 นาที ถ่ายรูปก่อนและหลัง",
+        "topic": [
+          "week"
+        ],
+        "budget": "free",
+        "duration": "15-30",
+        "people": [
+          "1",
+          "2"
+        ],
+        "equipment": [
+          "ถุงขยะ",
+          "กล่อง"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-x-early-bird",
+      "categoryId": "ideas-challenge",
+      "status": "published",
+      "fields": {
+        "name": "ตื่นเช้า 7 วัน",
+        "summary": "ตื่นเร็วขึ้น 30 นาทีทุกวัน แล้วใช้เวลานั้นทำสิ่งที่ชอบ",
+        "steps": "เลื่อนเวลาเข้านอนให้เร็วขึ้นตาม ตั้งปลุกไกลเตียง เตรียมกิจกรรมเช้าไว้ล่วงหน้า",
+        "topic": [
+          "week",
+          "self"
+        ],
+        "budget": "free",
+        "duration": "30-60",
+        "people": [
+          "1"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-x-reverse-design",
+      "categoryId": "ideas-challenge",
+      "status": "published",
+      "fields": {
+        "name": "ออกแบบของใช้แบบกลับด้าน",
+        "summary": "เลือกของใช้ 1 อย่าง แล้วคิดว่าถ้าออกแบบให้ใช้ยากที่สุดจะเป็นอย่างไร จากนั้นกลับด้านเป็นไอเดียปรับปรุง",
+        "steps": "เขียนจุดที่ทำให้ใช้ยาก 5 ข้อ แล้วแปลงแต่ละข้อเป็นวิธีแก้",
+        "topic": [
+          "think"
+        ],
+        "budget": "free",
+        "duration": "15-30",
+        "people": [
+          "1",
+          "2",
+          "3-5"
+        ],
+        "equipment": [
+          "กระดาษ",
+          "ปากกา"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-x-cold-shower",
+      "categoryId": "ideas-challenge",
+      "status": "published",
+      "fields": {
+        "name": "อาบน้ำเย็น 30 วินาที",
+        "summary": "ปิดท้ายการอาบน้ำด้วยน้ำเย็น 30 วินาที ฝึกความอดทน ผู้มีโรคหัวใจหรือความดันควรปรึกษาแพทย์ก่อน",
+        "steps": "เริ่มจาก 10 วินาที เพิ่มทีละน้อย หายใจช้า ๆ ถ้ารู้สึกไม่สบายให้หยุดทันที",
+        "topic": [
+          "self",
+          "daily"
+        ],
+        "budget": "free",
+        "duration": "lt15",
+        "people": [
+          "1"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-x-read-7",
+      "categoryId": "ideas-challenge",
+      "status": "published",
+      "fields": {
+        "name": "อ่านหนังสือวันละ 10 หน้า",
+        "summary": "อ่านหนังสือวันละ 10 หน้าติดกัน 7 วัน",
+        "steps": "เลือกหนังสือ 1 เล่ม วางไว้ข้างเตียง อ่านก่อนนอนแทนการเล่นมือถือ",
+        "topic": [
+          "week",
+          "self"
+        ],
+        "budget": "free",
+        "duration": "15-30",
+        "people": [
+          "1"
+        ],
+        "equipment": [
+          "หนังสือ"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-x-story-3-words",
+      "categoryId": "ideas-challenge",
+      "status": "published",
+      "fields": {
+        "name": "แต่งเรื่องจาก 3 คำ",
+        "summary": "สุ่ม 3 คำที่ไม่เกี่ยวกัน แล้วแต่งเรื่องสั้นที่ใช้ทั้ง 3 คำ",
+        "steps": "ให้คนอื่นตั้ง 3 คำ หรือเปิดหนังสือสุ่มหน้า เขียนเรื่องไม่เกิน 10 บรรทัด",
+        "topic": [
+          "think",
+          "daily"
+        ],
+        "budget": "free",
+        "duration": "15-30",
+        "people": [
+          "1",
+          "2",
+          "3-5"
+        ],
+        "equipment": [
+          "กระดาษ",
+          "ปากกา"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-x-no-spend",
+      "categoryId": "ideas-challenge",
+      "status": "published",
+      "fields": {
+        "name": "1 วันไม่ใช้เงิน",
+        "summary": "ใช้ชีวิต 1 วันโดยไม่ซื้ออะไรเลย นอกจากค่าใช้จ่ายจำเป็นที่ตกลงไว้ก่อน",
+        "steps": "วางแผนอาหารจากของที่มีในบ้าน เลือกกิจกรรมฟรี แล้วจดว่าอยากซื้ออะไรแต่ไม่ได้ซื้อ",
+        "topic": [
+          "daily",
+          "self"
+        ],
+        "budget": "free",
+        "duration": "gt3h",
+        "people": [
+          "1",
+          "2"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-x-gratitude-7",
+      "categoryId": "ideas-challenge",
+      "status": "published",
+      "fields": {
+        "name": "ขอบคุณ 7 วัน",
+        "summary": "ส่งข้อความขอบคุณคนละคนทุกวันเป็นเวลา 7 วัน",
+        "steps": "ทำรายชื่อ 7 คนที่อยากขอบคุณ ส่งข้อความวันละคน ระบุเรื่องที่ขอบคุณให้ชัด",
+        "topic": [
+          "week"
+        ],
+        "budget": "free",
+        "duration": "lt15",
+        "people": [
+          "1"
+        ],
+        "equipment": [
+          "มือถือ"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-x-plank",
+      "categoryId": "ideas-challenge",
+      "status": "published",
+      "fields": {
+        "name": "แพลงก์สะสมเวลา",
+        "summary": "ฝึกท่าแพลงก์ทุกวัน เพิ่มเวลาวันละ 5 วินาที หยุดทันทีหากเจ็บหลังหรือไหล่",
+        "steps": "เริ่มจาก 20 วินาที รักษาลำตัวให้ตรง หายใจปกติ จดเวลาของแต่ละวัน",
+        "topic": [
+          "self",
+          "week"
+        ],
+        "budget": "free",
+        "duration": "lt15",
+        "people": [
+          "1",
+          "2"
+        ],
+        "equipment": [
+          "เสื่อโยคะ"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-x-new-route",
+      "categoryId": "ideas-challenge",
+      "status": "published",
+      "fields": {
+        "name": "ไปทางใหม่ทุกวัน",
+        "summary": "เปลี่ยนเส้นทางไปทำงานหรือเรียนเล็กน้อยทุกวัน เพื่อกระตุ้นการสังเกต",
+        "steps": "เลือกเส้นทางที่ปลอดภัย เผื่อเวลา แล้วจดสิ่งใหม่ที่เจอวันละ 1 อย่าง",
+        "topic": [
+          "think",
+          "daily"
+        ],
+        "budget": "free",
+        "duration": "15-30",
+        "people": [
+          "1"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    }
+  ]
+}

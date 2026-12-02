@@ -1,0 +1,373 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "idea-c-zine",
+      "categoryId": "ideas-creative",
+      "status": "published",
+      "fields": {
+        "name": "ทำนิตยสารเล่มจิ๋ว",
+        "summary": "พับกระดาษ A4 เป็นหนังสือ 8 หน้า แล้ววาดหรือเขียนเรื่องที่ชอบ",
+        "steps": "พับกระดาษเป็น 8 ช่อง ตัดตรงกลาง พับเป็นเล่ม แล้วกำหนดธีมก่อนเริ่มวาด",
+        "topic": [
+          "creative",
+          "hobby"
+        ],
+        "budget": "free",
+        "duration": "30-60",
+        "people": [
+          "1",
+          "2"
+        ],
+        "equipment": [
+          "กระดาษ A4",
+          "ปากกาหรือสี"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-c-short-video",
+      "categoryId": "ideas-creative",
+      "status": "published",
+      "fields": {
+        "name": "คลิปสั้น 30 วินาที",
+        "summary": "เล่าเรื่องในชีวิตประจำวันเป็นคลิปสั้น 30 วินาที",
+        "steps": "เขียนโครง 3 ฉาก ถ่ายฉากละ 10 วินาที ตัดต่อในมือถือ แล้วใส่ซับไตเติล",
+        "topic": [
+          "content",
+          "creative"
+        ],
+        "budget": "free",
+        "duration": "30-60",
+        "people": [
+          "1",
+          "2"
+        ],
+        "equipment": [
+          "มือถือ"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-c-learn-skill",
+      "categoryId": "ideas-creative",
+      "status": "published",
+      "fields": {
+        "name": "เรียนทักษะใหม่ 20 นาที",
+        "summary": "เลือกทักษะเล็ก ๆ เช่น ผูกเงื่อน พับกระดาษ หรือคีย์ลัดคอมพิวเตอร์ แล้วฝึกวันละ 20 นาที",
+        "steps": "ตั้งเป้าหมายให้ชัด เช่น ผูกเงื่อนได้ 3 แบบ จับเวลา 20 นาที แล้วจดความคืบหน้า",
+        "topic": [
+          "growth",
+          "hobby"
+        ],
+        "budget": "free",
+        "duration": "15-30",
+        "people": [
+          "1"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-c-sketch-daily",
+      "categoryId": "ideas-creative",
+      "status": "published",
+      "fields": {
+        "name": "สเก็ตช์ภาพวันละรูป",
+        "summary": "วาดสิ่งของรอบตัววันละรูป ไม่ต้องสวย เน้นความสม่ำเสมอ",
+        "steps": "ใช้สมุดเล่มเดียว วาดของ 1 ชิ้นใน 10 นาที ลงวันที่ทุกรูป",
+        "topic": [
+          "hobby",
+          "creative"
+        ],
+        "budget": "lt100",
+        "duration": "lt15",
+        "people": [
+          "1"
+        ],
+        "equipment": [
+          "สมุดวาดรูป",
+          "ดินสอ"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-c-blog-post",
+      "categoryId": "ideas-creative",
+      "status": "published",
+      "fields": {
+        "name": "เขียนบทความแชร์ประสบการณ์",
+        "summary": "เขียนเรื่องที่ตัวเองรู้ดีเป็นบทความสั้น 500 คำ",
+        "steps": "เลือกหัวข้อ วางโครง 3 หัวข้อย่อย เขียนร่างแรกโดยไม่แก้ แล้วค่อยเกลาทีหลัง",
+        "topic": [
+          "content",
+          "growth"
+        ],
+        "budget": "free",
+        "duration": "1-3h",
+        "people": [
+          "1"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-c-personal-website",
+      "categoryId": "ideas-creative",
+      "status": "published",
+      "fields": {
+        "name": "ทำเว็บไซต์ส่วนตัว",
+        "summary": "สร้างหน้าเว็บแนะนำตัวหรือผลงานด้วยเครื่องมือฟรี",
+        "steps": "เลือกแพลตฟอร์มสร้างเว็บฟรี เขียนประวัติสั้น ๆ ใส่ผลงาน 3 ชิ้น แล้วแชร์ลิงก์",
+        "topic": [
+          "project",
+          "content"
+        ],
+        "budget": "free",
+        "duration": "gt3h",
+        "people": [
+          "1"
+        ],
+        "equipment": [
+          "คอมพิวเตอร์"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-c-recipe-book",
+      "categoryId": "ideas-creative",
+      "status": "published",
+      "fields": {
+        "name": "สมุดสูตรอาหารประจำบ้าน",
+        "summary": "รวบรวมสูตรอาหารของครอบครัวเป็นสมุดหรือไฟล์",
+        "steps": "สัมภาษณ์คนในบ้านเรื่องเมนูประจำ จดวัตถุดิบ ขั้นตอน และถ่ายรูปประกอบ",
+        "topic": [
+          "project",
+          "creative"
+        ],
+        "budget": "free",
+        "duration": "gt3h",
+        "people": [
+          "1",
+          "2",
+          "3-5"
+        ],
+        "equipment": [
+          "สมุดหรือคอมพิวเตอร์"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-c-upcycle",
+      "categoryId": "ideas-creative",
+      "status": "published",
+      "fields": {
+        "name": "ดัดแปลงของเหลือใช้",
+        "summary": "เปลี่ยนขวด กล่อง หรือเสื้อเก่าให้เป็นของใช้ใหม่",
+        "steps": "เลือกของ 1 ชิ้น หาไอเดียว่าจะทำเป็นอะไร ทำความสะอาด แล้วลงมือตกแต่ง",
+        "topic": [
+          "creative",
+          "hobby"
+        ],
+        "budget": "lt100",
+        "duration": "1-3h",
+        "people": [
+          "1",
+          "2"
+        ],
+        "equipment": [
+          "ของเหลือใช้",
+          "กาว",
+          "กรรไกร"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-c-podcast",
+      "categoryId": "ideas-creative",
+      "status": "published",
+      "fields": {
+        "name": "อัดพอดแคสต์ตอนแรก",
+        "summary": "คุยเรื่องที่สนใจกับเพื่อน 15 นาทีแล้วอัดเสียงไว้",
+        "steps": "ตั้งหัวข้อและคำถาม 5 ข้อ หาห้องเงียบ อัดด้วยมือถือ แล้วตัดช่วงที่ไม่ต้องการ",
+        "topic": [
+          "content",
+          "project"
+        ],
+        "budget": "free",
+        "duration": "30-60",
+        "people": [
+          "1",
+          "2"
+        ],
+        "equipment": [
+          "มือถือ",
+          "หูฟัง"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-c-language",
+      "categoryId": "ideas-creative",
+      "status": "published",
+      "fields": {
+        "name": "ฝึกภาษาใหม่ 15 นาที",
+        "summary": "เรียนคำศัพท์และประโยคพื้นฐานของภาษาที่อยากรู้",
+        "steps": "เลือก 10 คำต่อวัน พูดออกเสียง เขียนประโยคตัวอย่าง แล้วทบทวนคำเมื่อวาน",
+        "topic": [
+          "growth"
+        ],
+        "budget": "free",
+        "duration": "lt15",
+        "people": [
+          "1"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-c-goal-map",
+      "categoryId": "ideas-creative",
+      "status": "published",
+      "fields": {
+        "name": "ทำแผนเป้าหมาย 3 เดือน",
+        "summary": "เขียนเป้าหมายที่อยากทำให้สำเร็จใน 3 เดือน แล้วแบ่งเป็นขั้นตอนเล็ก ๆ",
+        "steps": "เลือกเป้าหมาย 1–3 ข้อ แตกเป็นงานรายสัปดาห์ แล้วกำหนดวันทบทวนทุกวันอาทิตย์",
+        "topic": [
+          "growth",
+          "project"
+        ],
+        "budget": "free",
+        "duration": "30-60",
+        "people": [
+          "1"
+        ],
+        "equipment": [
+          "สมุด",
+          "ปากกา"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-c-photo-series",
+      "categoryId": "ideas-creative",
+      "status": "published",
+      "fields": {
+        "name": "ซีรีส์รูปถ่าย 7 วัน",
+        "summary": "ถ่ายรูปเรื่องเดียวกันทุกวัน 7 วัน เช่น ท้องฟ้าจากหน้าต่าง",
+        "steps": "เลือกเวลาและมุมเดิม ถ่ายวันละรูป แล้วนำมาเรียงต่อกันในวันสุดท้าย",
+        "topic": [
+          "content",
+          "creative"
+        ],
+        "budget": "free",
+        "duration": "lt15",
+        "people": [
+          "1"
+        ],
+        "equipment": [
+          "มือถือหรือกล้อง"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-c-diy-gift",
+      "categoryId": "ideas-creative",
+      "status": "published",
+      "fields": {
+        "name": "ทำของขวัญเอง",
+        "summary": "ทำการ์ด ที่คั่นหนังสือ หรือขนมให้คนที่ใส่ใจ",
+        "steps": "เลือกคนรับและของที่เขาน่าจะชอบ เตรียมอุปกรณ์ เขียนข้อความสั้น ๆ แนบไปด้วย",
+        "topic": [
+          "creative",
+          "hobby"
+        ],
+        "budget": "lt100",
+        "duration": "1-3h",
+        "people": [
+          "1",
+          "2"
+        ],
+        "equipment": [
+          "กระดาษ",
+          "สี",
+          "อุปกรณ์ตกแต่ง"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-c-mini-garden",
+      "categoryId": "ideas-creative",
+      "status": "published",
+      "fields": {
+        "name": "สวนขวดแก้ว",
+        "summary": "จัดสวนจิ๋วในโหลแก้วด้วยหิน ดิน และพืชอวบน้ำ",
+        "steps": "ใส่หินรองก้น ตามด้วยดิน ปลูกพืช แล้วตกแต่งด้วยหินสี วางในที่มีแสงรำไร",
+        "topic": [
+          "hobby",
+          "project"
+        ],
+        "budget": "100-300",
+        "duration": "30-60",
+        "people": [
+          "1",
+          "2"
+        ],
+        "equipment": [
+          "โหลแก้ว",
+          "หินและดิน",
+          "พืชอวบน้ำ"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-c-read-summary",
+      "categoryId": "ideas-creative",
+      "status": "published",
+      "fields": {
+        "name": "อ่านแล้วสรุป 1 บท",
+        "summary": "อ่านหนังสือ 1 บท แล้วสรุปเป็นข้อความสั้นหรือแผนภาพ",
+        "steps": "อ่านจบบทโดยไม่จด แล้วปิดหนังสือเขียนสรุปจากความจำ ค่อยกลับไปเช็กสิ่งที่ตกหล่น",
+        "topic": [
+          "growth"
+        ],
+        "budget": "free",
+        "duration": "30-60",
+        "people": [
+          "1"
+        ],
+        "equipment": [
+          "หนังสือ",
+          "สมุด"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    }
+  ]
+}
