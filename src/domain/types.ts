@@ -30,6 +30,8 @@ export interface FieldDefinition {
   unit?: string;
   /** Number display: thousands separators (default) or plain (e.g. years). */
   numberFormat?: 'grouped' | 'plain';
+  /** Comparison: which numeric value wins (highlighted), with a short label, e.g. { better: 'lower', label: 'ถูกที่สุด' }. */
+  compareBetter?: { better: 'higher' | 'lower'; label: string };
   /** Human labels for enum/tags option values. */
   optionLabels?: Readonly<Record<string, string>>;
 }

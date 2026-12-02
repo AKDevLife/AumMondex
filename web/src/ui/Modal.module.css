@@ -5,7 +5,7 @@
 }
 @media (min-width: 640px) { .backdrop { align-items: center; padding: var(--space-6); } }
 .dialog {
-  background: rgba(250, 248, 255, 0.985); border: var(--glass-border); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); width: 100%; max-height: 92vh; display: flex; flex-direction: column;
+  background: var(--color-surface); border: var(--glass-border); width: 100%; max-height: 92vh; display: flex; flex-direction: column;
   border-radius: var(--radius-lg) var(--radius-lg) 0 0; box-shadow: var(--shadow-lg);
   animation: rise 200ms ease-out;
 }

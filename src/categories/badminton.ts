@@ -17,7 +17,7 @@ export const badminton: CategoryDefinition = {
     { key: 'playStyle', label: 'สไตล์การเล่น', type: 'tags', options: ['attack', 'defense', 'control', 'all-round'],
       optionLabels: { attack: 'บุก', defense: 'รับ', control: 'คุมเกม', 'all-round': 'รอบด้าน' } },
     { key: 'maxTension', label: 'แรงตึงเอ็นสูงสุด', type: 'number', min: 10, max: 40, unit: 'lbs' },
-    { key: 'price', label: 'ราคาโดยประมาณ', type: 'number', min: 0, unit: 'บาท' },
+    { key: 'price', label: 'ราคาโดยประมาณ', type: 'number', min: 0, unit: 'บาท', compareBetter: { better: 'lower', label: 'ถูกที่สุด' } },
     { key: 'description', label: 'รายละเอียด', type: 'text', max: 1000 },
   ],
   filters: [

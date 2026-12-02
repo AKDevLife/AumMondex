@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { compareEntries, type CategoryDefinition, type Entry } from '@core';
 import { BadgeList } from '../../ui/Badge';
 import { Button } from '../../ui/Button';
+import { Icon } from '../../ui/Icon';
 import { formatValue } from './format';
 import { entryTitle } from './FieldList';
 import s from './CompareTable.module.css';
@@ -36,8 +37,9 @@ export function CompareTable({ category, entries, onRemove }: { category: Catego
                   {row.values.map((v, i) => {
                     const f = formatValue(def, v);
                     return (
-                      <td key={cmp.entryIds[i]}>
+                      <td key={cmp.entryIds[i]} className={row.winners.includes(i) ? s.win : undefined}>
                         {!f ? '-' : f.kind === 'tags' ? <BadgeList items={f.items} /> : f.text}
+                        {row.winners.includes(i) && <span className={s.winTag}><Icon name="check" size={12} />{row.winnerLabel}</span>}
                       </td>
                     );
                   })}
@@ -47,7 +49,7 @@ export function CompareTable({ category, entries, onRemove }: { category: Catego
           </tbody>
         </table>
       </div>
-      <p className={s.legend}>แถวที่มีพื้นหลังคือคุณสมบัติที่แตกต่างกัน · "-" หมายถึงไม่มีข้อมูล</p>
+      <p className={s.legend}>แถวที่มีพื้นหลังคือคุณสมบัติที่แตกต่างกัน · สีเขียวคือค่าที่ดีที่สุด · "-" หมายถึงไม่มีข้อมูล</p>
     </>
   );
 }

@@ -199,4 +199,5 @@ Stack: React 19 + Vite 8 + CSS Modules + design tokens (CSS variables). ไม�
 
 ## UI updates (2026-12-02, ตามคำขอผู้ใช้)
 - Filter: bottom sheet บนมือถือ (draft + จำนวนผลล่วงหน้า + ปุ่มใช้ตัวกรอง, ปัดลงเพื่อปิด), chip toggle, slider ช่วงสองหัว
-- Theme "Liquid Glass" แทนพาเลตเดิม: พื้นหลังพาสเทลไล่สี, การ์ด/หัว/อินพุตกระจกฝ้า, ปุ่ม pill ม่วง (gradient) / มิ้นต์ — ทั้งหมดผ่าน design tokens; contrast ข้อความทุกคู่ ≥ 4.5:1 (ตรวจแล้ว)
+- Theme: พาเลตเปรียบเทียบ 60-30-10 (พื้น #F8FAFC + การ์ดขาว · ตัวอักษร #1E293B/#475569 + เส้น #E2E8F0 · CTA น้ำเงิน #2563EB + เขียว #10B981 สำหรับค่าที่ชนะ), ทรงโค้ง/ปุ่ม pill — ผ่าน design tokens; contrast ทุกคู่ ≥ 4.5:1
+- Compare: `FieldDefinition.compareBetter` (เช่น ราคา lower = "ถูกที่สุด") → ไฮไลต์ช่องที่ชนะสีเขียว (+ test)

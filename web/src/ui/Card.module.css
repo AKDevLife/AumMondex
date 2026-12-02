@@ -1,9 +1,8 @@
 .card {
   background: var(--color-surface); border: var(--glass-border); border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-md), var(--glass-highlight); padding: var(--space-5); min-width: 0;
-  backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--shadow-sm); padding: var(--space-5); min-width: 0;
   transition: box-shadow var(--duration), border-color var(--duration);
 }
-.interactive:hover { box-shadow: var(--shadow-lg), var(--glass-highlight); transform: translateY(-2px); }
+.interactive:hover { box-shadow: var(--shadow-md); border-color: var(--color-border-strong); }
 .interactive { transition: box-shadow var(--duration), transform var(--duration), border-color var(--duration); }
 .highlight { border-color: var(--color-accent); box-shadow: 0 0 0 3px var(--color-accent-soft), var(--shadow-md); }

@@ -88,3 +88,15 @@ describe('extensibility', () => {
     expect(compareEntries(reg.get('book'), books).rows[0]!.highest).toEqual([1]);
   });
 });
+
+describe('comparison winners (compareBetter)', () => {
+  it('marks the lowest price as winner, none when all equal', async () => {
+    const { badminton } = await import('../src/categories/badminton.js');
+    const e = (id: string, price: number): Entry => ({ id, categoryId: 'badminton', status: 'published', fields: { name: id, price }, createdAt: '', updatedAt: '' });
+    const row = compareEntries(badminton, [e('a', 2000), e('b', 990), e('c', 990)]).rows.find((r) => r.key === 'price')!;
+    expect(row.winners).toEqual([1, 2]);
+    expect(row.winnerLabel).toBe('ถูกที่สุด');
+    expect(compareEntries(badminton, [e('a', 5), e('b', 5)]).rows.find((r) => r.key === 'price')!.winners).toEqual([]);
+    expect(compareEntries(badminton, [e('a', 1), e('b', 2)]).rows.find((r) => r.key === 'brand')!.winners).toEqual([]);
+  });
+});

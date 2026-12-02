@@ -8,3 +8,5 @@ thead .rowHead { background: var(--color-bg); z-index: 1; }
 .diff td { background: var(--color-row-diff); }
 .colHead { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-2); }
 .legend { margin-top: var(--space-3); font-size: var(--text-xs); color: var(--color-text-muted); }
+.win { background: var(--color-accent-soft) !important; color: var(--color-accent-text); font-weight: 700; }
+.winTag { display: inline-flex; align-items: center; gap: 2px; margin-left: var(--space-2); padding: 0 var(--space-2); border-radius: var(--radius-full); background: var(--color-accent-text); color: #fff; font-size: var(--text-xs); font-weight: 700; white-space: nowrap; }

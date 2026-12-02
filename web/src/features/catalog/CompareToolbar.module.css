@@ -1,6 +1,6 @@
 .bar {
-  position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: rgba(255, 255, 255, 0.7);
-  border-top: var(--glass-border); box-shadow: var(--shadow-md); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: var(--color-surface);
+  border-top: var(--glass-border); box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.06);
   padding: var(--space-3) 0 calc(var(--space-3) + env(safe-area-inset-bottom));
   animation: up 180ms ease-out;
 }
