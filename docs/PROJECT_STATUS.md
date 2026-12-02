@@ -196,3 +196,7 @@ Stack: React 19 + Vite 8 + CSS Modules + design tokens (CSS variables). ไม�
 
 ## Deferred
 - Backup schedule: เลื่อนไปทำตอนขึ้นระบบจริงแบบเสียเงิน (Pro plan) — ตามที่ผู้ใช้กำหนด 2026-12-01
+
+## UI updates (2026-12-02, ตามคำขอผู้ใช้)
+- Filter: bottom sheet บนมือถือ (draft + จำนวนผลล่วงหน้า + ปุ่มใช้ตัวกรอง, ปัดลงเพื่อปิด), chip toggle, slider ช่วงสองหัว
+- Theme "Liquid Glass" แทนพาเลตเดิม: พื้นหลังพาสเทลไล่สี, การ์ด/หัว/อินพุตกระจกฝ้า, ปุ่ม pill ม่วง (gradient) / มิ้นต์ — ทั้งหมดผ่าน design tokens; contrast ข้อความทุกคู่ ≥ 4.5:1 (ตรวจแล้ว)

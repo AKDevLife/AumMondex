@@ -1,7 +1,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body {
-  margin: 0; background: var(--color-bg); color: var(--color-text);
+  margin: 0; background-color: var(--color-bg); background-image: var(--bg-gradient); background-attachment: fixed; color: var(--color-text); min-height: 100vh;
   font-family: var(--font-sans); font-size: var(--text-base); line-height: var(--leading);
   -webkit-font-smoothing: antialiased; overflow-x: hidden;
 }

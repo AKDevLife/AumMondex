@@ -1,14 +1,14 @@
 .field { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; }
 .label { font-size: var(--text-sm); font-weight: 600; color: var(--color-text); }
 .control {
-  width: 100%; min-height: 40px; padding: 0 var(--space-3); border-radius: var(--radius-md);
-  border: 1px solid var(--color-border); background: var(--color-surface); transition: border-color var(--duration);
+  width: 100%; min-height: 44px; padding: 0 var(--space-4); border-radius: var(--radius-full);
+  border: var(--glass-border); background: var(--color-surface-strong); box-shadow: var(--shadow-sm), var(--glass-highlight); transition: border-color var(--duration), box-shadow var(--duration);
 }
-.control:hover { border-color: #cbd5e1; }
+.control:hover { box-shadow: var(--shadow-md), var(--glass-highlight); }
 .control:focus-visible { outline: none; border-color: var(--color-primary); box-shadow: 0 0 0 3px var(--color-primary-soft); }
 .invalid { border-color: var(--color-danger); }
 .error { font-size: var(--text-xs); color: var(--color-danger); }
 .hint { font-size: var(--text-xs); color: var(--color-text-muted); }
 .check { display: flex; align-items: center; gap: var(--space-2); min-height: 32px; font-size: var(--text-sm); cursor: pointer; }
 .check input { width: 18px; height: 18px; margin: 0; accent-color: var(--color-primary); cursor: pointer; flex-shrink: 0; }
-.textarea { padding: var(--space-2) var(--space-3); min-height: 96px; resize: vertical; line-height: var(--leading); }
+.textarea { padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); min-height: 96px; resize: vertical; line-height: var(--leading); }

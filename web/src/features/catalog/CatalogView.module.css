@@ -14,5 +14,5 @@
 @media (min-width: 1100px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .withBar { padding-bottom: 120px; }
 .picked { display: flex; flex-direction: column; gap: var(--space-4); }
-.pickedTitle { font-size: var(--text-xl); font-weight: 700; color: var(--color-primary); }
+.pickedTitle { font-size: var(--text-xl); font-weight: 700; color: var(--color-primary-strong); }
 .pickedLabel { font-size: var(--text-sm); color: var(--color-accent-text); font-weight: 600; }
