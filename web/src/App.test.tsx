@@ -234,3 +234,23 @@ describe('Mobile filter bottom sheet', () => {
     expect(screen.getAllByRole('article')).toHaveLength(2);
   });
 });
+
+describe('Theme picker', () => {
+  it('applies a color theme instantly and remembers it', async () => {
+    localStorage.clear();
+    const u = userEvent.setup();
+    render(<App data={createAppData()} />);
+    await u.click(screen.getByRole('button', { name: 'สีธีม' }));
+    const dlg = screen.getByRole('dialog', { name: 'เลือกสีธีม' });
+    expect(within(dlg).getAllByRole('radio')).toHaveLength(10);
+    await u.click(within(dlg).getByRole('radio', { name: 'ม่วง' }));
+    expect(document.documentElement.dataset.theme).toBe('violet');
+    expect(document.documentElement.style.getPropertyValue('--color-primary')).toBe('#7c3aed');
+    expect(within(dlg).getByRole('radio', { name: 'ม่วง' }).getAttribute('aria-checked')).toBe('true');
+    expect(localStorage.getItem('aummondex.theme')).toBe('violet');
+    cleanup();
+    render(<App data={createAppData()} />);
+    expect(document.documentElement.dataset.theme).toBe('violet');
+    localStorage.clear();
+  });
+});

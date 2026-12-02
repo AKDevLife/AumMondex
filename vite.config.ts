@@ -11,5 +11,5 @@ export default defineConfig({
   plugins: [react()],
   resolve: { alias: [{ find: /^@core$/, replacement: `${core}/browser.ts` }, { find: /^@core\/(.*)$/, replacement: `${core}/$1` }] },
   build: { outDir: '../dist/web', emptyOutDir: true },
-  test: { root: '.', include: ['tests/**/*.test.ts', 'web/**/*.test.tsx', 'admin/**/*.test.{ts,tsx}'] },
+  test: { root: '.', include: ['tests/**/*.test.ts', 'web/**/*.test.{ts,tsx}', 'admin/**/*.test.{ts,tsx}'] },
 });

@@ -6,6 +6,7 @@ import { EmptyState } from '../ui/States';
 import { ToastProvider } from '../ui/Toast';
 import { DataProvider, useAppData, type AppData } from './DataContext';
 import { useCategoryRoute } from './useCategoryRoute';
+import { ThemePicker } from '../theme/ThemePicker';
 import s from './App.module.css';
 
 const CategoryNav = memo(function CategoryNav({ categories, current, onSelect }: {
@@ -59,6 +60,7 @@ function Shell() {
               <span className={s.tagline}>ข้อมูลชัดเจน เลือกได้ง่ายขึ้น</span>
             </span>
           </a>
+          <ThemePicker />
         </div>
         <CategoryNav categories={categories} current={currentId} onSelect={navigate} />
       </header>
