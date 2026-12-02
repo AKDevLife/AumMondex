@@ -5,9 +5,10 @@ import { useAppData } from '../../app/DataContext';
 type Load = { status: 'loading' } | { status: 'error'; error: string } | { status: 'ready'; entries: Entry[] };
 
 /** Loads published entries of a category via the injected repository. */
-export function useCategoryEntries(categoryId: string): Load {
+export function useCategoryEntries(categoryId: string): Load & { retry: () => void } {
   const { repository } = useAppData();
   const [state, setState] = useState<Load>({ status: 'loading' });
+  const [attempt, setAttempt] = useState(0);
   useEffect(() => {
     let alive = true;
     setState({ status: 'loading' });
@@ -15,8 +16,8 @@ export function useCategoryEntries(categoryId: string): Load {
       .then((entries) => alive && setState({ status: 'ready', entries }))
       .catch((e: unknown) => alive && setState({ status: 'error', error: e instanceof Error ? e.message : String(e) }));
     return () => { alive = false; };
-  }, [repository, categoryId]);
-  return state;
+  }, [repository, categoryId, attempt]);
+  return { ...state, retry: () => setAttempt((n) => n + 1) };
 }
 
 /** Is a filter value doing anything? Empty values are dropped before calling the core service. */

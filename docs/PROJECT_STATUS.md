@@ -251,3 +251,12 @@ Stack: React 19 + Vite 8 + CSS Modules + design tokens (CSS variables). ไม�
 - ไม่มีรูปภาพ/ฟอนต์/API ภายนอก, ไม่มีค่าใช้จ่ายเพิ่ม
 - Tests: **134 passed**; typecheck/build ผ่าน + public build clean
 - Known issue: Supabase Dev ยังมี badminton 8 / movie 9 รายการเก่า (ลบตอนขึ้นเว็บใหม่)
+
+## Expansion — Phase 5: UI/UX & Design System (2026-12-02)
+- Audit (ภาพหน้าจอจริง desktop/tablet/mobile ทุก route): ทุกหมวดมี landing page + category cards จาก registry, ค้นหาหมวด, ตัวกรอง (sidebar / bottom sheet มือถือ), empty state, loading skeleton, ปุ่มกลับไปหมวดแม่ — ใช้ design system เดิมทั้งหมด ไม่เพิ่ม animation
+- เติมส่วนที่ขาด:
+  - หน้า 404 (`/<ไม่มีหมวดนี้>`) แทนการเด้งกลับหน้าแรกเงียบๆ + `<title>` "ไม่พบหน้านี้" + ปุ่มกลับหน้าแรก
+  - Error state โหลดข้อมูลไม่สำเร็จมีปุ่ม "ลองใหม่"
+  - `ErrorBoundary` ต่อหน้า — render error ไม่ทำให้ทั้งแอปล่ม (header/ค้นหายังใช้ได้), reset เมื่อเปลี่ยนหน้า
+  - ไอคอน `home` ใน design system
+- Tests: **135 passed** (+404, +retry); typecheck/build ผ่าน + public build clean; browser-check 3 viewports (24 routes รวม 404) ALL PASSED

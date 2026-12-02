@@ -39,13 +39,17 @@ describe('Navigation: home → section → category (path routes)', () => {
     expect(location.pathname).toBe('/');
   });
 
-  it('legacy #/ links redirect to path routes; unknown paths fall back to home', async () => {
+  it('legacy #/ links redirect to path routes; unknown paths show not-found with a way home', async () => {
     go('/#/food');
     render(<App data={createAppData()} />);
     expect(location.pathname).toBe('/food');
     expect(await screen.findAllByRole('article')).not.toHaveLength(0);
     cleanup(); go('/nope');
     render(<App data={createAppData()} />);
+    expect(screen.getAllByText('ไม่พบหน้านี้').length).toBeGreaterThan(0);
+    expect(document.title).toContain('ไม่พบหน้านี้');
+    await userEvent.setup().click(screen.getByRole('button', { name: 'กลับหน้าแรก' }));
+    expect(location.pathname).toBe('/');
     expect(cardLinks()).toHaveLength(roots.length);
   });
 
@@ -319,6 +323,19 @@ describe('Health & Fitness', () => {
     await u.type(screen.getByLabelText('น้ำหนัก (กก.)'), '65');
     expect(within(screen.getByRole('region', { name: 'ผลลัพธ์' })).getByText('22.5')).toBeTruthy();
     expect(screen.getByText(/ไม่ใช่การวินิจฉัยโรค/)).toBeTruthy();
+  });
+});
+
+describe('Error states', () => {
+  it('load error shows retry that reloads', async () => {
+    let calls = 0;
+    const data = createAppData();
+    const repository = { ...data.repository, list: async (...a: Parameters<typeof data.repository.list>) => { calls++; if (calls === 1) throw new Error('network down'); return data.repository.list(...a); } } as typeof data.repository;
+    go('/food');
+    render(<App data={{ registry: data.registry, repository }} />);
+    expect(await screen.findByText('โหลดข้อมูลไม่สำเร็จ')).toBeTruthy();
+    await userEvent.setup().click(screen.getByRole('button', { name: 'ลองใหม่' }));
+    expect(await screen.findAllByRole('article')).not.toHaveLength(0);
   });
 });
 

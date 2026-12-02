@@ -7,6 +7,7 @@ import { ThemePicker } from '../theme/ThemePicker';
 import { Button } from '../ui/Button';
 import { Input } from '../ui/Field';
 import { EmptyState } from '../ui/States';
+import { ErrorBoundary } from '../ui/ErrorBoundary';
 import { ToastProvider } from '../ui/Toast';
 import { DataProvider, useAppData, type AppData } from './DataContext';
 import { useDocumentMeta } from './useDocumentMeta';
@@ -34,7 +35,7 @@ function Shell() {
   const [query, setQuery] = useState('');
   const current = route.categoryId ? registry.get(route.categoryId) : undefined;
   const parent = current?.parent ? registry.get(current.parent) : undefined;
-  useDocumentMeta(current?.label ?? null, current?.description);
+  useDocumentMeta(route.notFound ? 'ไม่พบหน้านี้' : current?.label ?? null, current?.description);
 
   const open = (id: string) => { setQuery(''); navigate(id); };
   const searching = query.trim() !== '';
@@ -62,8 +63,14 @@ function Shell() {
         </div>
       </header>
       <main id="main" className={`container ${s.main}`} tabIndex={-1}>
+        <ErrorBoundary key={`${route.categoryId}|${route.notFound ? '404' : ''}`} onHome={() => navigate('')}>
         {cards ? (
           <HomeView categories={cards} query={query} onOpen={open} onClearQuery={() => setQuery('')} />
+        ) : route.notFound ? (
+          <section aria-labelledby="nf-title">
+            <h1 id="nf-title" className="sr-only">ไม่พบหน้านี้</h1>
+            <EmptyState icon="🧭" title="ไม่พบหน้านี้" action={<Button icon="home" onClick={() => navigate('')}>กลับหน้าแรก</Button>}>ลิงก์อาจผิดหรือหน้านี้ถูกย้ายแล้ว</EmptyState>
+          </section>
         ) : !current ? (
           <HomeView categories={registry.roots()} query="" onOpen={open} onClearQuery={() => setQuery('')} />
         ) : (
@@ -78,6 +85,7 @@ function Shell() {
             )}
           </>
         )}
+        </ErrorBoundary>
       </main>
     </>
   );

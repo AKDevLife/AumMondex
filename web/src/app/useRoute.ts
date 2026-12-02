@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { CategoryRegistry } from '@core';
 
-export interface Route { categoryId: string; item: string | null }
+export interface Route { categoryId: string; item: string | null; notFound?: boolean }
 
 /** Legacy `#/<id>` links (before path routing) → `/<id>` without a reload. */
 function migrateHash() {
@@ -14,7 +14,8 @@ function migrateHash() {
 function parse(registry: CategoryRegistry): Route {
   const id = decodeURIComponent(window.location.pathname.replace(/^\/+|\/+$/g, ''));
   const item = new URLSearchParams(window.location.search).get('item');
-  return registry.has(id) ? { categoryId: id, item } : { categoryId: '', item: null };
+  if (registry.has(id)) return { categoryId: id, item };
+  return id ? { categoryId: '', item: null, notFound: true } : { categoryId: '', item: null };
 }
 
 /** Path routes: `/` = home, `/<categoryId>` = section/category, `?item=<entryId>` opens an entry. */

@@ -34,7 +34,7 @@ export function CatalogView({ category, item = null, onItemChange }: Props) {
     <section aria-labelledby="cat-title">
       <CategoryIntro category={category} />
       {load.status === 'loading' && <LoadingState />}
-      {load.status === 'error' && <EmptyState icon="⚠️" title="โหลดข้อมูลไม่สำเร็จ">{load.error}</EmptyState>}
+      {load.status === 'error' && <EmptyState icon="⚠️" title="โหลดข้อมูลไม่สำเร็จ" action={<Button icon="reset" onClick={load.retry}>ลองใหม่</Button>}>{load.error}</EmptyState>}
       {load.status === 'ready' && <CatalogBody category={category} entries={load.entries} item={item} onItemChange={onItemChange} />}
     </section>
   );
