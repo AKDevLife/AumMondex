@@ -35,3 +35,19 @@ export function splitTeams<T>(items: readonly T[], teams: number, rng: Rng): T[]
   shuffle(items, rng).forEach((it, i) => out[i % k]!.push(it));
   return out;
 }
+
+export const MAX_WHEEL_ITEMS = 24;
+/**
+ * Wheel rotation (degrees, clockwise) that lands segment `index` under a pointer at 12 o'clock.
+ * Segment i spans [i*seg, (i+1)*seg) measured clockwise from 12 o'clock; `jitter` ∈ [0,1) offsets within it.
+ */
+export function wheelRotation(current: number, index: number, n: number, jitter: number, turns = 5): number {
+  const seg = 360 / n;
+  const target = 360 - (index + 0.15 + 0.7 * jitter) * seg; // keep away from segment edges
+  return current + turns * 360 + (((target - current) % 360) + 360) % 360;
+}
+/** Which segment is under the pointer for a given rotation (inverse of wheelRotation). */
+export function wheelIndexAt(rotation: number, n: number): number {
+  const a = (((360 - rotation) % 360) + 360) % 360;
+  return Math.floor(a / (360 / n)) % n;
+}

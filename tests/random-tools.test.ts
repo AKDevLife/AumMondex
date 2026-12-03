@@ -51,3 +51,16 @@ describe('featured quick links', () => {
     expect(appCategories.filter((c) => c.featured).length).toBe(FEATURED.length);
   });
 });
+
+import { wheelIndexAt, wheelRotation } from '../src/index.js';
+describe('wheel', () => {
+  it('rotation lands on the chosen segment and always spins forward', () => {
+    let rot = 0;
+    for (const [i, n, j] of [[0, 2, 0], [3, 7, 0.99], [11, 12, 0.5], [5, 6, 0.01]] as const) {
+      const next = wheelRotation(rot, i, n, j);
+      expect(next - rot).toBeGreaterThanOrEqual(5 * 360);
+      expect(wheelIndexAt(next, n)).toBe(i);
+      rot = next;
+    }
+  });
+});

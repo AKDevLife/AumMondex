@@ -1,6 +1,6 @@
-import { useMemo, useState, type FormEvent, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import {
-  COIN_LABEL, DICE_SIDES, MAX_COINS, MAX_DICE, cryptoRng, flipCoins, parseList, pickRandomMany, rollDice, shuffle, splitTeams, type Coin,
+  COIN_LABEL, DICE_SIDES, MAX_COINS, MAX_DICE, cryptoRng, flipCoins, parseList, pickRandomMany, rollDice, shuffle, splitTeams, MAX_WHEEL_ITEMS, wheelIndexAt, wheelRotation, type Coin,
 } from '@core';
 import { Button } from '../../ui/Button';
 import { Card } from '../../ui/Card';
@@ -133,5 +133,85 @@ export function ListPicker() {
       ) : res.mode === 'pick' ? (
         <ol className={[s.items, res.v.length === 1 ? s.big : ''].join(' ')} aria-label="ผลการสุ่ม">{res.v.map((x, i) => <li key={i} className={s.item}>{x}</li>)}</ol>
       ) : <ol className={s.order} aria-label="ลำดับใหม่">{res.v.map((x, i) => <li key={i}>{x}</li>)}</ol>)} />
+  );
+}
+
+const WHEEL_COLORS = ['#ef4444', '#f59e0b', '#10b981', '#3b82f6', '#8b5cf6', '#ec4899', '#14b8a6', '#f97316'];
+
+export function Wheel() {
+  const rng = useMemo(() => cryptoRng(), []);
+  const [text, setText] = useState('');
+  const [removeWinner, setRemoveWinner] = useState(false);
+  const [rotation, setRotation] = useState(0);
+  const [spinning, setSpinning] = useState(false);
+  const [winner, setWinner] = useState<string | null>(null);
+  const box = useRef<HTMLDivElement>(null);
+  const items = parseList(text).slice(0, MAX_WHEEL_ITEMS);
+  const n = items.length;
+  const err = n < 2 ? 'ใส่อย่างน้อย 2 ตัวเลือก' : undefined;
+
+  const spin = () => {
+    if (err || spinning) return;
+    const i = Math.floor(rng() * n);
+    setWinner(null); setSpinning(true);
+    box.current?.scrollIntoView?.({ behavior: 'smooth', block: 'center' });
+    setRotation((r) => wheelRotation(r, i, n, rng()));
+  };
+  const done = () => {
+    if (!spinning) return;
+    setSpinning(false);
+    const w = items[wheelIndexAt(rotation, n)] ?? null;
+    setWinner(w);
+  };
+  // Fallback if transitionend never fires (hidden tab, no CSS transitions).
+  useEffect(() => {
+    if (!spinning) return;
+    const t = window.setTimeout(done, 4600);
+    return () => window.clearTimeout(t);
+  });
+  const removeIt = () => {
+    if (!winner) return;
+    const lines = text.split('\n'); const k = lines.findIndex((l) => l.trim() === winner);
+    if (k >= 0) lines.splice(k, 1);
+    setText(lines.join('\n')); setWinner(null);
+  };
+  const reset = () => { setText(''); setWinner(null); setRotation(0); setSpinning(false); };
+
+  const seg = 360 / Math.max(n, 1), R = 100;
+  const pt = (deg: number, r = R) => { const a = ((deg - 90) * Math.PI) / 180; return `${(R + r * Math.cos(a)).toFixed(2)} ${(R + r * Math.sin(a)).toFixed(2)}`; };
+
+  return (
+    <div className={s.wrap}>
+      <Card as="section" aria-label="ตัวเลือกบนวงล้อ">
+        <div className={s.form}>
+          <Textarea label={`ตัวเลือก (${n}/${MAX_WHEEL_ITEMS})`} rows={8} value={text} disabled={spinning}
+            placeholder={'ตัวเลือก 1\nตัวเลือก 2\nตัวเลือก 3'} onChange={(e) => { setText(e.target.value); setWinner(null); }} error={n > 0 ? err : undefined} hint="บรรทัดละ 1 ตัวเลือก หรือคั่นด้วยจุลภาค" />
+          <label className={s.meta}><input type="checkbox" checked={removeWinner} onChange={(e) => setRemoveWinner(e.target.checked)} /> ตัดตัวที่ถูกเลือกออกหลังหมุน</label>
+          <Button variant="primary" size="lg" icon="shuffle" block onClick={spin} disabled={!!err || spinning}>{spinning ? 'กำลังหมุน…' : 'หมุนวงล้อ'}</Button>
+          <Button variant="ghost" icon="reset" onClick={reset} disabled={spinning}>รีเซ็ต</Button>
+        </div>
+      </Card>
+      <Card as="section" aria-labelledby="wheel-result">
+        <h2 id="wheel-result" className={s.title}>วงล้อ</h2>
+        <div className={s.wheelBox} ref={box}>
+          <span className={s.pointer} aria-hidden="true" />
+          <svg viewBox="0 0 200 200" className={s.wheel} style={{ transform: `rotate(${rotation}deg)` }} onTransitionEnd={done} role="img" aria-label={`วงล้อ ${n} ตัวเลือก`}>
+            {n < 2 ? <circle cx={R} cy={R} r={R} fill="var(--color-surface-strong)" /> : items.map((it, i) => {
+              const a0 = i * seg, a1 = (i + 1) * seg, mid = a0 + seg / 2;
+              const label = it.length > 14 ? `${it.slice(0, 13)}…` : it;
+              return (
+                <g key={i}>
+                  <path d={`M${R} ${R} L${pt(a0)} A${R} ${R} 0 ${seg > 180 ? 1 : 0} 1 ${pt(a1)} Z`} fill={WHEEL_COLORS[(i + (n % WHEEL_COLORS.length === 1 && i === n - 1 ? 1 : 0)) % WHEEL_COLORS.length]} stroke="#fff" strokeWidth="0.6" />
+                  <text x={R} y={R} transform={`rotate(${mid - 90} ${R} ${R}) translate(${R * 0.58} 0)`} fill="#fff" fontSize={n > 12 ? 6 : 8} fontWeight={700} textAnchor="middle" dominantBaseline="middle">{label}</text>
+                </g>
+              );
+            })}
+            <circle cx={R} cy={R} r={9} fill="#fff" stroke="rgb(0 0 0 / .15)" />
+          </svg>
+        </div>
+        <p className={s.winner} aria-live="polite">{winner ? `🎉 ${winner}` : spinning ? '' : 'กด "หมุนวงล้อ"'}</p>
+        {winner && removeWinner && <div className={s.actions} style={{ justifyContent: 'center' }}><Button size="sm" icon="trash" onClick={removeIt}>ตัด “{winner}” ออก</Button></div>}
+      </Card>
+    </div>
   );
 }

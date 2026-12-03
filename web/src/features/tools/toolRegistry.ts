@@ -3,7 +3,7 @@ import { findCalculator } from '@core';
 import { BasicCalculator } from '../calculators/BasicCalculator';
 import { CalculatorView } from '../calculators/CalculatorView';
 import { NumberRandomizer } from './NumberRandomizer';
-import { CoinFlip, Dice, ListPicker } from './RandomTools';
+import { CoinFlip, Dice, ListPicker, Wheel } from './RandomTools';
 import { Countdown, FocusTimer, Stopwatch, TimeZoneConverter } from './TimeTools';
 
 /** Extension point: tool categories (kind: 'tool') resolve their UI by `toolId`. */
@@ -17,6 +17,7 @@ const tools: Readonly<Record<string, ComponentType>> = {
   dice: Dice,
   coin: CoinFlip,
   'list-picker': ListPicker,
+  wheel: Wheel,
 };
 
 // Stable component per calculator id (a new component each render would reset the user's inputs).

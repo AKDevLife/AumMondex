@@ -451,3 +451,23 @@ describe('Random tools, time zone, quick links', () => {
     expect(location.pathname).toBe(`/${featured[0]!.id}`);
   });
 });
+
+describe('Wheel', () => {
+  it('needs 2 options, spins to a listed winner, can remove it', async () => {
+    go('/random-wheel');
+    const u = userEvent.setup();
+    render(<App data={createAppData()} />);
+    const spin = await screen.findByRole('button', { name: 'หมุนวงล้อ' });
+    expect(spin).toHaveProperty('disabled', true);
+    await u.type(screen.getByRole('textbox'), 'a{Enter}b{Enter}c');
+    expect(screen.getByRole('img', { name: 'วงล้อ 3 ตัวเลือก' })).toBeTruthy();
+    await u.click(screen.getByRole('checkbox'));
+    await u.click(spin);
+    fireEvent.transitionEnd(screen.getByRole('img', { name: /วงล้อ/ }));
+    const w = (await screen.findByText(/^🎉 /)).textContent!.slice(3);
+    expect(['a', 'b', 'c']).toContain(w);
+    await u.click(screen.getByRole('button', { name: `ตัด “${w}” ออก` }));
+    expect(screen.getByRole('img', { name: 'วงล้อ 2 ตัวเลือก' })).toBeTruthy();
+    expect(localStorage.length).toBe(0);
+  });
+});
