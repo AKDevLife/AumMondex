@@ -19,7 +19,8 @@
     "check:admin-prod": "npm run build:admin && node scripts/admin-prod-e2e.mjs",
     "test:integration": "vitest run tests/supabase.integration.test.ts --hookTimeout 30000",
     "check:health": "node scripts/health-check.mjs",
-    "og:images": "node scripts/og-images.mjs"
+    "og:images": "node scripts/og-images.mjs",
+    "admin:preview": "vite --config vite.admin.prod.config.ts --open /preview.html"
   },
   "devDependencies": {
     "@testing-library/react": "^16.3.3",

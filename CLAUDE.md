@@ -32,4 +32,4 @@
 - `npm run dev` · `npm test` · `npm run typecheck` · `npm run build`
 - Health (production): `npm run check:health` (หลัง proxy ใช้ `NODE_USE_ENV_PROXY=1`)
 - Browser check: `npx vite preview --port 4173` แล้ว `npm run check:browser`
-- Admin: `npm run admin:prod` (dev 127.0.0.1:5175) · `npm run build:admin` · `npm run check:admin-prod` · `npm run test:integration` (ต้องมี env `SUPABASE_IT_*`, ใช้ `NODE_USE_ENV_PROXY=1` หลัง proxy)
+- Admin: `npm run admin:preview` (ข้อมูลตัวอย่าง ไม่ต้อง login, dev เท่านั้น) · `npm run admin:prod` (dev 127.0.0.1:5175) · `npm run build:admin` · `npm run check:admin-prod` · `npm run test:integration` (ต้องมี env `SUPABASE_IT_*`, ใช้ `NODE_USE_ENV_PROXY=1` หลัง proxy)

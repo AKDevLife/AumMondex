@@ -23,7 +23,7 @@ function fakeApi() {
 const setup = async () => {
   const ctx = fakeApi();
   await ctx.repo.create({ id: 'f-old', categoryId: 'food', status: 'published', fields: { name: 'เดิม' } });
-  render(<ToastProvider><AdminApp registry={ctx.registry} api={ctx.api} /></ToastProvider>);
+  render(<ToastProvider><AdminApp registry={ctx.registry} api={ctx.api} initialView="entries" /></ToastProvider>);
   const u = userEvent.setup();
   await u.selectOptions(screen.getByLabelText('หมวดหมู่'), 'food');
   await screen.findByText('เดิม');
@@ -112,12 +112,65 @@ describe('Local admin — races', () => {
     await ctx.repo.create({ id: 'f1', categoryId: 'food', fields: { name: 'อาหารเร็ว' } });
     const list = ctx.api.list.bind(ctx.api);
     ctx.api.list = async (q) => { const r = await list(q); if (q?.categoryId === first) await new Promise((res) => setTimeout(res, 150)); return r; };
-    render(<ToastProvider><AdminApp registry={ctx.registry} api={ctx.api} /></ToastProvider>);
+    render(<ToastProvider><AdminApp registry={ctx.registry} api={ctx.api} initialView="entries" /></ToastProvider>);
     const u = userEvent.setup();
     await u.selectOptions(screen.getByLabelText('หมวดหมู่'), 'food');
     await screen.findByText('อาหารเร็ว');
     await new Promise((res) => setTimeout(res, 250));
     expect(screen.getByText('อาหารเร็ว')).toBeTruthy();
     expect(screen.queryByText('แบดช้า')).toBeNull();
+  });
+});
+
+describe('Admin dashboard', () => {
+  const seed = async () => {
+    const ctx = fakeApi();
+    await ctx.repo.create({ id: 'f-pub', categoryId: 'food', status: 'published', fields: { name: 'ข้าวผัดทดสอบ' } });
+    await ctx.repo.create({ id: 'f-draft', categoryId: 'food', status: 'draft', fields: { name: 'ร่างทดสอบ' } });
+    return ctx;
+  };
+
+  it('opens on the overview: totals, categories, and what needs attention', async () => {
+    const ctx = await seed();
+    render(<ToastProvider><AdminApp registry={ctx.registry} api={ctx.api} /></ToastProvider>);
+    const kpis = await screen.findByRole('region', { name: 'สรุปตัวเลข' });
+    const kpi = (label: string) => within(kpis).getByText(label).parentElement!.textContent;
+    expect(kpi('รายการทั้งหมด')).toMatch(/2/);
+    expect(kpi('เผยแพร่แล้ว')).toMatch(/1/);
+    expect(kpi('ฉบับร่าง')).toMatch(/1/);
+    const todo = screen.getByRole('region', { name: /ต้องดูแล/ });
+    expect(within(todo).getByText('ร่างทดสอบ')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'ภาพรวม' }).getAttribute('aria-current')).toBe('page');
+  });
+
+  it('publishes a draft from "ต้องดูแล" and jumps to a category from "จัดการ"', async () => {
+    const ctx = await seed();
+    const u = userEvent.setup();
+    render(<ToastProvider><AdminApp registry={ctx.registry} api={ctx.api} /></ToastProvider>);
+    await u.click(await screen.findByRole('button', { name: 'เผยแพร่ ร่างทดสอบ' }));
+    expect(await screen.findByText(/ทุกอย่างเรียบร้อยดี/)).toBeTruthy();
+    expect((await ctx.repo.get('f-draft'))?.status).toBe('published');
+    await u.click(screen.getByRole('button', { name: `จัดการ ${ctx.registry.get('food').label}` }));
+    expect((screen.getByLabelText('หมวดหมู่') as HTMLSelectElement).value).toBe('food');
+    expect(await screen.findByText('ข้าวผัดทดสอบ')).toBeTruthy();
+  });
+
+  it('viewer sees no create/publish actions; the history tab appears only with an audit feed', async () => {
+    const ctx = await seed();
+    const viewer = { canCreate: false, canEdit: () => false, canPublish: false, canDelete: false, canImport: false };
+    const { unmount } = render(<ToastProvider><AdminApp registry={ctx.registry} api={ctx.api} permissions={viewer} /></ToastProvider>);
+    await screen.findByRole('region', { name: 'สรุปตัวเลข' });
+    expect(screen.queryByRole('button', { name: 'เพิ่มรายการ' })).toBeNull();
+    expect(screen.queryByRole('button', { name: /^เผยแพร่ / })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'ประวัติการแก้ไข' })).toBeNull();
+    unmount();
+    const feed = async () => [{ id: 1, at: new Date().toISOString(), actor: 'a@x.test', action: 'UPDATE', target: 'entries/f-pub' }];
+    const u = userEvent.setup();
+    render(<ToastProvider><AdminApp registry={ctx.registry} api={ctx.api} activity={feed} user={{ email: 'a@x.test', roleLabel: 'ผู้ดูแล' }} /></ToastProvider>);
+    expect(await screen.findByText('สวัสดี a 👋')).toBeTruthy();
+    expect(await screen.findByText('entries/f-pub')).toBeTruthy(); // dashboard feed
+    await u.click(screen.getByRole('button', { name: 'ประวัติการแก้ไข' }));
+    expect(screen.getByRole('heading', { name: /ประวัติการแก้ไข/ })).toBeTruthy();
+    expect(screen.getByRole('cell', { name: 'a@x.test' })).toBeTruthy();
   });
 });

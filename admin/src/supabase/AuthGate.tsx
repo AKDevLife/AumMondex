@@ -4,13 +4,14 @@ import type { CategoryRegistry } from '@core';
 import { Button } from '../../../web/src/ui/Button';
 import { Card } from '../../../web/src/ui/Card';
 import { Input } from '../../../web/src/ui/Field';
-import { Modal } from '../../../web/src/ui/Modal';
 import { EmptyState, LoadingState } from '../../../web/src/ui/States';
 import { AdminApp } from '../AdminApp';
 import s from '../admin.module.css';
 import { MfaGate, sessionAal } from './MfaGate';
-import { SupabaseAdminApi, permissionsFor, type AuditRow, type Role } from './SupabaseAdminApi';
+import { SupabaseAdminApi, permissionsFor, type Role } from './SupabaseAdminApi';
 
+const LOGO = new URL('../../../web/public/icons/icon.svg', import.meta.url).href;
+const SITE_URL = 'https://aum-mon-dex.vercel.app';
 const ROLE_LABEL: Record<Role, string> = { viewer: 'ผู้ดู', editor: 'ผู้แก้ไข', admin: 'ผู้ดูแล' };
 
 function LoginForm({ db }: { db: SupabaseClient }) {
@@ -29,7 +30,11 @@ function LoginForm({ db }: { db: SupabaseClient }) {
     <main className="container" style={{ maxWidth: 420, paddingBlock: 64 }}>
       <Card as="section" aria-labelledby="login-title">
         <form className={s.form} onSubmit={submit}>
-          <h1 id="login-title" className={s.brand}>AumMondex Admin</h1>
+          <div className={s.loginHead}>
+            <img src={LOGO} alt="" width={56} height={56} className={s.logo} />
+            <h1 id="login-title" className={s.loginTitle}>AumMondex <span className={s.brandSub}>Admin</span></h1>
+            <p className={s.meta}>สำหรับผู้ดูแลข้อมูลเท่านั้น · ยืนยันตัวตน 2 ขั้นตอน</p>
+          </div>
           {error && <div className={s.formError} role="alert">{error}</div>}
           <Input label="อีเมล" type="email" autoComplete="username" required value={email} onChange={(e) => setEmail(e.target.value)} />
           <Input label="รหัสผ่าน" type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} />
@@ -75,31 +80,11 @@ export function SetPasswordForm({ db, onDone }: { db: SupabaseClient; onDone: ()
 /** Invite / recovery links arrive as `#...&type=invite|recovery`; read before supabase-js consumes the hash. */
 const LINK_TYPE = typeof window !== 'undefined' ? new URLSearchParams(window.location.hash.slice(1)).get('type') : null;
 
-function AuditLog({ api }: { api: SupabaseAdminApi }) {
-  const [rows, setRows] = useState<AuditRow[] | null>(null);
-  const [err, setErr] = useState<string | null>(null);
-  useEffect(() => { api.auditLog().then(setRows, (e: Error) => setErr(e.message)); }, [api]);
-  if (err) return <EmptyState icon="⚠️" title="โหลด audit log ไม่สำเร็จ">{err}</EmptyState>;
-  if (!rows) return <LoadingState />;
-  if (!rows.length) return <EmptyState title="ยังไม่มีประวัติ" />;
-  return (
-    <div className={s.scroll}>
-      <table className={s.table}>
-        <thead><tr><th scope="col">เวลา</th><th scope="col">ผู้ทำ</th><th scope="col">การกระทำ</th><th scope="col">เป้าหมาย</th></tr></thead>
-        <tbody>{rows.map((r) => (
-          <tr key={r.id}><td className={s.meta}>{new Date(r.at).toLocaleString('th-TH')}</td><td>{r.actor_email ?? '-'}</td><td>{r.action}</td><td className={s.id}>{r.target_table}/{r.target_id}</td></tr>
-        ))}</tbody>
-      </table>
-    </div>
-  );
-}
-
 /** Auth + role gate. Every rule shown here is enforced again by RLS on the server. */
 export function AuthGate({ db, registry }: { db: SupabaseClient; registry: CategoryRegistry }) {
   const [session, setSession] = useState<Session | null | undefined>(undefined);
   const [role, setRole] = useState<Role | null | undefined>(undefined);
   const [api] = useState(() => new SupabaseAdminApi(db, registry));
-  const [auditOpen, setAuditOpen] = useState(false);
   const [aal, setAal] = useState<string | null | undefined>(undefined);
   const [needPassword, setNeedPassword] = useState(LINK_TYPE === 'invite' || LINK_TYPE === 'recovery');
 
@@ -121,6 +106,10 @@ export function AuthGate({ db, registry }: { db: SupabaseClient; registry: Categ
     sessionAal(db).then(setAal, () => setAal(null));
   }, [session, db]);
   const signOut = useCallback(() => { void db.auth.signOut(); }, [db]);
+  // Stable reference: the dashboard re-fetches whenever this function changes.
+  const auditFeed = useCallback(async () => (await api.auditLog()).map((r) => ({
+    id: r.id, at: r.at, actor: r.actor_email, action: r.action, target: `${r.target_table}/${r.target_id}`,
+  })), [api]);
 
   if (session === undefined) return <LoadingState label="กำลังตรวจสอบการเข้าสู่ระบบ…" />;
   if (!session) return <LoginForm db={db} />;
@@ -133,20 +122,10 @@ export function AuthGate({ db, registry }: { db: SupabaseClient; registry: Categ
       ติดต่อผู้ดูแลเพื่อขอสิทธิ์ ({session.user.email})
     </EmptyState>;
   }
+  const activity = role === 'admin' ? auditFeed : undefined;
   return (
-    <>
-      <AdminApp registry={registry} api={api} permissions={permissionsFor(role)}
-        banner="Production Admin · ทุกการเปลี่ยนแปลงถูกตรวจสิทธิ์และบันทึก audit log ที่ฐานข้อมูล"
-        headerExtra={() => (
-          <div className={s.actions} style={{ alignItems: 'center' }}>
-            <span className={s.meta}>{session.user.email} · {ROLE_LABEL[role]}</span>
-            {role === 'admin' && <Button size="sm" onClick={() => setAuditOpen(true)}>Audit log</Button>}
-            <Button size="sm" variant="ghost" onClick={signOut}>ออกจากระบบ</Button>
-          </div>
-        )} />
-      <Modal open={auditOpen} size="lg" title="Audit log (100 รายการล่าสุด)" onClose={() => setAuditOpen(false)}>
-        {auditOpen && <AuditLog api={api} />}
-      </Modal>
-    </>
+    <AdminApp registry={registry} api={api} permissions={permissionsFor(role)}
+      user={{ email: session.user.email ?? '', roleLabel: ROLE_LABEL[role] }} onSignOut={signOut} activity={activity} siteUrl={SITE_URL}
+      banner="Production Admin · ทุกการเปลี่ยนแปลงถูกตรวจสิทธิ์และบันทึก audit log ที่ฐานข้อมูล" />
   );
 }

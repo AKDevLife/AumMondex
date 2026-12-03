@@ -7,10 +7,13 @@ import { Modal } from '../../web/src/ui/Modal';
 import { EmptyState, LoadingState } from '../../web/src/ui/States';
 import { useToast } from '../../web/src/ui/Toast';
 import type { AdminApi } from './ApiRepository';
+import { Dashboard, type ActivityRow } from './Dashboard';
+import { relativeTime } from './time';
 import { EntryForm } from './EntryForm';
 import { ImportDialog } from './ImportDialog';
 import s from './admin.module.css';
 
+const LOGO = new URL('../../web/public/icons/icon.svg', import.meta.url).href;
 const norm = (x: string) => x.normalize('NFC').toLocaleLowerCase();
 type Editing = { mode: 'create' } | { mode: 'edit'; entry: Entry } | null;
 
@@ -27,21 +30,32 @@ export interface AdminPermissions {
 }
 export const FULL_PERMISSIONS: AdminPermissions = { canCreate: true, canEdit: () => true, canPublish: true, canDelete: true, canImport: true };
 
+export type AdminView = 'dashboard' | 'entries' | 'activity';
+
 interface Props {
   registry: CategoryRegistry;
   api: AdminApi;
   permissions?: AdminPermissions;
-  /** Shown at the right of the header (e.g. user + sign out). */
+  /** Signed-in user shown in the header. */
+  user?: { email: string; roleLabel: string };
+  onSignOut?: () => void;
+  /** Audit trail (admins only): adds the "ประวัติการแก้ไข" tab and the dashboard activity feed. */
+  activity?: () => Promise<ActivityRow[]>;
+  /** Public site, linked from the header and dashboard. */
+  siteUrl?: string;
+  /** Extra header content (local/dev tools). */
   headerExtra?: (categoryId: string) => ReactNode;
   banner?: ReactNode;
+  initialView?: AdminView;
 }
 
-export function AdminApp({ registry, api, permissions: perm = FULL_PERMISSIONS, headerExtra, banner }: Props) {
+export function AdminApp({ registry, api, permissions: perm = FULL_PERMISSIONS, user, onSignOut, activity, siteUrl, headerExtra, banner, initialView = 'dashboard' }: Props) {
   const toast = useToast();
   const categories = useMemo(() => registry.list().filter((c) => (c.kind ?? 'catalog') === 'catalog'), [registry]);
+  const [view, setView] = useState<AdminView>(initialView);
   const [categoryId, setCategoryId] = useState(categories[0]?.id ?? '');
   const category = registry.get(categoryId);
-  const [entries, setEntries] = useState<Entry[] | null>(null);
+  const [all, setAll] = useState<Entry[] | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [query, setQuery] = useState('');
   const [status, setStatus] = useState<'' | EntryStatus>('');
@@ -49,24 +63,30 @@ export function AdminApp({ registry, api, permissions: perm = FULL_PERMISSIONS, 
   const [deleting, setDeleting] = useState<Entry | null>(null);
   const [importing, setImporting] = useState(false);
 
-  // Ignore responses from superseded requests (e.g. slow list of the previous category).
+  // One list for every view (dashboard totals + per-category table); ignore responses from superseded requests.
   const latest = useRef(0);
   const reload = useCallback(async () => {
     const req = ++latest.current;
     setLoadError(null);
     try {
-      const list = await api.list({ categoryId });
-      if (req === latest.current) setEntries(list);
+      const list = await api.list({});
+      if (req === latest.current) setAll(list);
     } catch (e) { if (req === latest.current) setLoadError((e as Error).message); }
-  }, [api, categoryId]);
-  useEffect(() => { setEntries(null); void reload(); }, [reload]);
+  }, [api]);
+  useEffect(() => { void reload(); }, [reload]);
 
-  const title = useCallback((e: Entry) => String(e.fields[category.display.titleField] ?? e.id), [category]);
+  const entries = useMemo(() => (all ? all.filter((e) => e.categoryId === categoryId) : null), [all, categoryId]);
+  const countOf = useCallback((id: string) => (all ?? []).filter((e) => e.categoryId === id).length, [all]);
+  const titleOf = useCallback((e: Entry) => {
+    const c = registry.has(e.categoryId) ? registry.get(e.categoryId) : category;
+    return String(e.fields[c.display.titleField] ?? e.id);
+  }, [registry, category]);
   const visible = useMemo(() => (entries ?? [])
     .filter((e) => !status || e.status === status)
-    .filter((e) => !query.trim() || norm(`${title(e)} ${e.id}`).includes(norm(query.trim())))
-    .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)), [entries, status, query, title]);
+    .filter((e) => !query.trim() || norm(`${titleOf(e)} ${e.id}`).includes(norm(query.trim())))
+    .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)), [entries, status, query, titleOf]);
 
+  const editingCategory = editing?.mode === 'edit' ? registry.get(editing.entry.categoryId) : category;
   const save = async (d: { id: string; status: EntryStatus; fields: Entry['fields'] }) => {
     if (editing?.mode === 'edit') await api.update(d.id, { status: d.status, fields: d.fields });
     else await api.create({ id: d.id, categoryId, status: d.status, fields: d.fields });
@@ -86,43 +106,81 @@ export function AdminApp({ registry, api, permissions: perm = FULL_PERMISSIONS, 
     try { await api.delete(deleting.id); toast('ลบรายการแล้ว'); setDeleting(null); await reload(); }
     catch (err) { toast(`ลบไม่สำเร็จ: ${(err as Error).message}`, 'error'); }
   };
-  const exportJson = async () => {
+  const exportJson = async (cat?: string) => {
     try {
-      const file = await api.exportAll(categoryId);
+      const file = await api.exportAll(cat);
       const url = URL.createObjectURL(new Blob([JSON.stringify(file, null, 2)], { type: 'application/json' }));
-      const a = Object.assign(document.createElement('a'), { href: url, download: `aummondex-${categoryId}-${file.exportedAt.slice(0, 10)}.json` });
+      const a = Object.assign(document.createElement('a'), { href: url, download: `aummondex-${cat ?? 'all'}-${file.exportedAt.slice(0, 10)}.json` });
       a.click(); URL.revokeObjectURL(url);
       toast(`ส่งออก ${file.entries.length} รายการ`);
     } catch (err) { toast(`ส่งออกไม่สำเร็จ: ${(err as Error).message}`, 'error'); }
   };
+  const pickCategory = (id: string) => { setCategoryId(id); setQuery(''); setStatus(''); };
+  const manage = (id: string) => { pickCategory(id); setView('entries'); };
 
   const published = entries?.filter((e) => e.status === 'published').length ?? 0;
+  const drafts = (entries?.length ?? 0) - published;
+  const tabs: { id: AdminView; label: string; icon: string }[] = [
+    { id: 'dashboard', label: 'ภาพรวม', icon: '📊' }, { id: 'entries', label: 'จัดการข้อมูล', icon: '🗂️' },
+    ...(activity ? [{ id: 'activity' as const, label: 'ประวัติการแก้ไข', icon: '🕘' }] : []),
+  ];
+  const userName = user?.email.split('@')[0];
+
   return (
     <>
       <header className={s.header}>
         <div className={`container ${s.headerInner}`}>
-          <span className={s.brand}>AumMondex Admin</span>
-          {headerExtra ? headerExtra(categoryId) : <span className={s.meta}>บันทึกลง <code>data/{categoryId}.json</code></span>}
+          <span className={s.brand}>
+            <img src={LOGO} alt="" width={32} height={32} className={s.logo} />
+            <span>AumMondex <span className={s.brandSub}>Admin</span></span>
+          </span>
+          <nav className={s.tabs} aria-label="เมนูผู้ดูแล">
+            {tabs.map((t) => (
+              <button key={t.id} type="button" className={s.tab} aria-current={view === t.id ? 'page' : undefined} onClick={() => setView(t.id)}>
+                <span aria-hidden="true">{t.icon}</span>{t.label}
+              </button>
+            ))}
+          </nav>
+          <div className={s.userBox}>
+            {siteUrl && <a className={s.siteLink} href={siteUrl} target="_blank" rel="noopener noreferrer" aria-label="ดูเว็บไซต์ (เปิดแท็บใหม่)"><span className={s.siteText}>ดูเว็บไซต์ </span>↗</a>}
+            {user && <span className={s.user}><span className={s.avatar} aria-hidden="true">{user.email[0]?.toUpperCase()}</span><span className={s.userText}><span>{user.email}</span><span className={s.role}>{user.roleLabel}</span></span></span>}
+            {onSignOut && <Button size="sm" variant="ghost" onClick={onSignOut}>ออกจากระบบ</Button>}
+            {headerExtra?.(categoryId)}
+          </div>
         </div>
         <div className={s.banner}><div className="container">{banner ?? 'เครื่องมือภายในเครื่องเท่านั้น (127.0.0.1) · ไม่มีระบบยืนยันตัวตน ห้ามเปิดสู่เครือข่ายภายนอก'}</div></div>
       </header>
       <main className={`container ${s.main}`}>
-        <div className={s.toolbar}>
-          <Select label="หมวดหมู่" value={categoryId} onChange={(e) => { setCategoryId(e.target.value); setQuery(''); setStatus(''); }}
-            options={categories.map((c) => ({ value: c.id, label: `${c.icon ?? ''} ${c.label}`.trim() }))} />
-          <Input label="ค้นหา" type="search" placeholder="ชื่อหรือ ID" value={query} onChange={(e) => setQuery(e.target.value)} />
-          <Select label="สถานะ" value={status} onChange={(e) => setStatus(e.target.value as '' | EntryStatus)}
-            options={[{ value: '', label: 'ทั้งหมด' }, { value: 'draft', label: 'ฉบับร่าง' }, { value: 'published', label: 'เผยแพร่' }]} />
+        {view === 'dashboard' && (
+          <Dashboard registry={registry} categories={categories} entries={all} loadError={loadError} permissions={perm} userName={userName}
+            activity={activity} siteUrl={siteUrl} onManage={manage}
+            onCreate={(id) => { pickCategory(id); setView('entries'); setEditing({ mode: 'create' }); }}
+            onEdit={(e) => setEditing({ mode: 'edit', entry: e })} onPublish={toggleStatus}
+            onImport={() => setImporting(true)} onExportAll={() => exportJson()} onShowActivity={activity ? () => setView('activity') : undefined} />
+        )}
+
+        {view === 'activity' && activity && <ActivityTable load={activity} />}
+
+        {view === 'entries' && <>
+        <div className={s.pageHead}>
+          <h1 className={s.pageTitle}><span aria-hidden="true">{category.icon}</span>{category.label}</h1>
           <div className={s.actions}>
             {perm.canCreate && <Button variant="primary" icon="plus" onClick={() => setEditing({ mode: 'create' })}>เพิ่มรายการ</Button>}
             {perm.canImport && <Button onClick={() => setImporting(true)}>นำเข้า</Button>}
-            <Button icon="copy" onClick={exportJson}>ส่งออก</Button>
+            <Button icon="copy" onClick={() => exportJson(categoryId)}>ส่งออก</Button>
           </div>
         </div>
-        {entries && <p className={s.meta} aria-live="polite">แสดง {visible.length} จาก {entries.length} รายการ · เผยแพร่ {published} · ฉบับร่าง {entries.length - published}</p>}
-        {loadError ? <EmptyState icon="⚠️" title="โหลดข้อมูลไม่สำเร็จ">{loadError}</EmptyState>
+        <div className={s.toolbar}>
+          <Select label="หมวดหมู่" value={categoryId} onChange={(e) => pickCategory(e.target.value)}
+            options={categories.map((c) => ({ value: c.id, label: `${c.icon ?? ''} ${c.label}${all ? ` (${countOf(c.id)})` : ''}`.trim() }))} />
+          <Input label="ค้นหา" type="search" placeholder="ชื่อหรือ ID" value={query} onChange={(e) => setQuery(e.target.value)} />
+          <Select label="สถานะ" value={status} onChange={(e) => setStatus(e.target.value as '' | EntryStatus)}
+            options={[{ value: '', label: `ทั้งหมด${entries ? ` (${entries.length})` : ''}` }, { value: 'draft', label: `ฉบับร่าง${entries ? ` (${drafts})` : ''}` }, { value: 'published', label: `เผยแพร่${entries ? ` (${published})` : ''}` }]} />
+        </div>
+        {entries && <p className={s.meta} aria-live="polite">แสดง {visible.length} จาก {entries.length} รายการ · เผยแพร่ {published} · ฉบับร่าง {drafts}</p>}
+        {loadError ? <EmptyState icon="⚠️" title="โหลดข้อมูลไม่สำเร็จ" action={<Button icon="reset" onClick={() => void reload()}>ลองใหม่</Button>}>{loadError}</EmptyState>
           : !entries ? <LoadingState />
-          : !visible.length ? <EmptyState title="ไม่พบรายการ" />
+          : !visible.length ? <EmptyState title="ไม่พบรายการ" action={(query || status) ? <Button icon="reset" onClick={() => { setQuery(''); setStatus(''); }}>ล้างตัวกรอง</Button> : undefined} />
           : (
             <div className={s.scroll}>
               <table className={s.table}>
@@ -130,17 +188,17 @@ export function AdminApp({ registry, api, permissions: perm = FULL_PERMISSIONS, 
                 <tbody>
                   {visible.map((e) => (
                     <tr key={e.id}>
-                      <td>{title(e)}</td>
-                      <td className={s.id}>{e.id}</td>
-                      <td><Badge tone={e.status === 'published' ? 'accent' : 'neutral'}>{e.status === 'published' ? 'เผยแพร่' : 'ฉบับร่าง'}</Badge></td>
-                      <td className={s.meta}>{new Date(e.updatedAt).toLocaleString('th-TH', { dateStyle: 'short', timeStyle: 'short' })}</td>
+                      <td className={s.titleCell}>{titleOf(e)}</td>
+                      <td className={s.id} data-label="ID">{e.id}</td>
+                      <td data-label="สถานะ"><Badge tone={e.status === 'published' ? 'accent' : 'neutral'}>{e.status === 'published' ? 'เผยแพร่' : 'ฉบับร่าง'}</Badge></td>
+                      <td className={s.meta} data-label="แก้ไขล่าสุด" title={new Date(e.updatedAt).toLocaleString('th-TH')}>{relativeTime(e.updatedAt)}</td>
                       <td>
                         <div className={s.rowActions}>
-                          {perm.canEdit(e) && <Button size="sm" onClick={() => setEditing({ mode: 'edit', entry: e })} aria-label={`แก้ไข ${title(e)}`}>แก้ไข</Button>}
-                          {perm.canPublish && <Button size="sm" variant="ghost" onClick={() => toggleStatus(e)} aria-label={`${e.status === 'published' ? 'ยกเลิกเผยแพร่' : 'เผยแพร่'} ${title(e)}`}>
+                          {perm.canEdit(e) && <Button size="sm" onClick={() => setEditing({ mode: 'edit', entry: e })} aria-label={`แก้ไข ${titleOf(e)}`}>แก้ไข</Button>}
+                          {perm.canPublish && <Button size="sm" variant="ghost" onClick={() => toggleStatus(e)} aria-label={`${e.status === 'published' ? 'ยกเลิกเผยแพร่' : 'เผยแพร่'} ${titleOf(e)}`}>
                             {e.status === 'published' ? 'ยกเลิกเผยแพร่' : 'เผยแพร่'}
                           </Button>}
-                          {perm.canDelete && <Button size="sm" variant="ghost" icon="trash" onClick={() => setDeleting(e)} aria-label={`ลบ ${title(e)}`}>ลบ</Button>}
+                          {perm.canDelete && <Button size="sm" variant="ghost" icon="trash" onClick={() => setDeleting(e)} aria-label={`ลบ ${titleOf(e)}`}>ลบ</Button>}
                         </div>
                       </td>
                     </tr>
@@ -149,21 +207,51 @@ export function AdminApp({ registry, api, permissions: perm = FULL_PERMISSIONS, 
               </table>
             </div>
           )}
+        </>}
       </main>
 
-      <Modal open={!!editing} size="lg" title={editing?.mode === 'edit' ? `แก้ไข: ${title(editing.entry)}` : `เพิ่มรายการ: ${category.label}`} onClose={() => setEditing(null)}>
-        {editing && <EntryForm key={editing.mode === 'edit' ? editing.entry.id : 'new'} category={category} entry={editing.mode === 'edit' ? editing.entry : null}
-          validate={(f) => registry.validate(categoryId, f)} canPublish={perm.canPublish} onSubmit={save} onCancel={() => setEditing(null)} />}
+      <Modal open={!!editing} size="lg" title={editing?.mode === 'edit' ? `แก้ไข: ${titleOf(editing.entry)}` : `เพิ่มรายการ: ${category.label}`} onClose={() => setEditing(null)}>
+        {editing && <EntryForm key={editing.mode === 'edit' ? editing.entry.id : 'new'} category={editingCategory} entry={editing.mode === 'edit' ? editing.entry : null}
+          validate={(f) => registry.validate(editingCategory.id, f)} canPublish={perm.canPublish} onSubmit={save} onCancel={() => setEditing(null)} />}
       </Modal>
 
       <Modal open={!!deleting} title="ยืนยันการลบ" onClose={() => setDeleting(null)}
         footer={<><Button onClick={() => setDeleting(null)}>ยกเลิก</Button><Button className={s.danger} icon="trash" onClick={confirmDelete}>ลบถาวร</Button></>}>
-        {deleting && <p>ต้องการลบ <strong>{title(deleting)}</strong> (<code>{deleting.id}</code>) ใช่หรือไม่? การลบไม่สามารถย้อนกลับได้</p>}
+        {deleting && <p>ต้องการลบ <strong>{titleOf(deleting)}</strong> (<code>{deleting.id}</code>) ใช่หรือไม่? การลบไม่สามารถย้อนกลับได้</p>}
       </Modal>
 
       <Modal open={importing} size="lg" title="นำเข้าข้อมูล (JSON)" onClose={() => setImporting(false)}>
         {importing && <ImportDialog runImport={(d, m, dry) => api.import(d, m, dry)} onDone={() => { toast('นำเข้าเรียบร้อย'); void reload(); }} onCancel={() => setImporting(false)} />}
       </Modal>
+    </>
+  );
+}
+
+const ACTION_LABEL: Record<string, string> = { INSERT: 'เพิ่ม', UPDATE: 'แก้ไข', DELETE: 'ลบ', insert: 'เพิ่ม', update: 'แก้ไข', delete: 'ลบ' };
+
+/** Full audit trail (admins). */
+function ActivityTable({ load }: { load: () => Promise<ActivityRow[]> }) {
+  const [rows, setRows] = useState<ActivityRow[] | null>(null);
+  const [err, setErr] = useState<string | null>(null);
+  useEffect(() => { load().then(setRows, (e: Error) => setErr(e.message)); }, [load]);
+  return (
+    <>
+      <div className={s.pageHead}><h1 className={s.pageTitle}><span aria-hidden="true">🕘</span>ประวัติการแก้ไข</h1><span className={s.meta}>100 รายการล่าสุด · บันทึกโดยฐานข้อมูล แก้ไขไม่ได้</span></div>
+      {err ? <EmptyState icon="⚠️" title="โหลดประวัติไม่สำเร็จ">{err}</EmptyState> : !rows ? <LoadingState /> : !rows.length ? <EmptyState title="ยังไม่มีประวัติ" /> : (
+        <div className={s.scroll}>
+          <table className={s.table}>
+            <thead><tr><th scope="col">เวลา</th><th scope="col">ผู้ทำ</th><th scope="col">การกระทำ</th><th scope="col">เป้าหมาย</th></tr></thead>
+            <tbody>{rows.map((r) => (
+              <tr key={r.id}>
+                <td className={s.meta} data-label="เวลา" title={new Date(r.at).toLocaleString('th-TH')}>{relativeTime(r.at)}</td>
+                <td data-label="ผู้ทำ">{r.actor ?? '-'}</td>
+                <td data-label="การกระทำ"><Badge tone={/delete/i.test(r.action) ? 'neutral' : 'primary'}>{ACTION_LABEL[r.action] ?? r.action}</Badge></td>
+                <td className={s.id} data-label="เป้าหมาย">{r.target}</td>
+              </tr>
+            ))}</tbody>
+          </table>
+        </div>
+      )}
     </>
   );
 }
