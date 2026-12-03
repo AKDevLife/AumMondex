@@ -1,6 +1,7 @@
 # Supabase (Phase 4 — Production Admin backend)
 
-Project: **AumMondex-Dev** (`prilbkomcgeyiimwhtdm`, ap-northeast-1). No production project / deployment yet.
+Project: **AumMondex-Dev** (`prilbkomcgeyiimwhtdm`, ap-northeast-1) — **this is PRODUCTION** (decided 2026-12-03; Free plan allows 2 projects, no separate prod).
+Before any migration: test it inside `begin … rollback` together with `tests/rls_test.sql`, run the `db-backup` workflow, then apply.
 
 | File | Purpose |
 |---|---|

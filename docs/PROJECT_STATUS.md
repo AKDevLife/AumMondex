@@ -325,3 +325,8 @@ Stack: React 19 + Vite 8 + CSS Modules + design tokens (CSS variables). ไม�
 - ไม่เพิ่ม tracking/analytics ในเว็บ (คง CSP 0 third-party)
 - ผลรันจริงกับ production: ALL OK (6/6, Supabase 146 published); ทดสอบกรณีล้มเหลว (MIN_ENTRIES=1000, URL ผิด) → แจ้ง FAILED ถูกต้อง
 - merge → `main` (3883528); GitHub Actions รัน health-check ครั้งแรกสำเร็จ (run 47028734583: ALL OK 6/6) — รันอัตโนมัติทุก 30 นาที
+
+## Production database (2026-12-03)
+- ผู้ใช้เลือก "ทาง B": ใช้ `prilbkomcgeyiimwhtdm` (AumMondex-Dev) เป็น production — แผนฟรีมี 2 project แล้ว (AumMon-Dev + AumMondex-Dev)
+- อัปเดต `CLAUDE.md`, `supabase/README.md`, `docs/DEPLOYMENT.md`: ขั้นตอนบังคับก่อนแก้ฐานข้อมูล (อนุมัติ → ทดสอบ rollback + rls_test → backup → apply → health-check)
+- ไม่มีการเปลี่ยน schema/ข้อมูลในขั้นนี้

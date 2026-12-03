@@ -21,7 +21,8 @@
 - `web/src` — React UI; รับ registry+repository ผ่าน `DataProvider` (สลับ repo ที่ `app/createAppData.ts`)
 - UI ห้าม import implementation ของ repository โดยตรง (ยกเว้น `createAppData.ts`) และห้าม hardcode หมวด/ฟิลเตอร์/ฟิลด์/ข้อมูล
 - `admin/` — Local Admin (dev-only, 127.0.0.1); ห้ามรวมใน public build และห้ามเปิดออนไลน์ (Phase 4 ต้องอนุมัติแยก)
-- `supabase/` — Phase 4 backend (AumMondex-Dev เท่านั้น); สิทธิ์ทั้งหมดอยู่ใน RLS; ห้ามใช้ service-role key ใน frontend
+- `supabase/` — backend = project `prilbkomcgeyiimwhtdm` (ชื่อ AumMondex-Dev) **ซึ่งเป็น production** (ไม่มี project แยก — แผนฟรีจำกัด 2 project); สิทธิ์ทั้งหมดอยู่ใน RLS
+- แก้ฐานข้อมูล = แก้ของจริง: migration ต้อง (1) อนุมัติ (2) ทดสอบใน transaction ที่ rollback + `supabase/tests/rls_test.sql` ก่อน (3) รัน workflow `db-backup` ก่อน apply; ข้อมูลทดสอบต้อง rollback เสมอ; ห้ามใช้ service-role key ใน frontend
 - รายละเอียด: `docs/ARCHITECTURE.md`
 
 ## คำสั่ง

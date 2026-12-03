@@ -8,7 +8,7 @@
 | Public | https://aum-mon-dex.vercel.app | `deploy/web` | `VITE_DATA_SOURCE=supabase`, `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY` |
 | Admin | https://aum-mon-dex-admin.vercel.app | `deploy/admin` | `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY` |
 
-Supabase: AumMondex-Dev (`prilbkomcgeyiimwhtdm`). **ห้ามใช้ service-role key ใน frontend**
+Supabase: AumMondex-Dev (`prilbkomcgeyiimwhtdm`) = **production** (ไม่มี project แยก). **ห้ามใช้ service-role key ใน frontend**
 
 ## ขั้นตอน release
 1. ผ่าน [TESTING.md](TESTING.md) ส่วนอัตโนมัติ
@@ -23,7 +23,9 @@ Supabase: AumMondex-Dev (`prilbkomcgeyiimwhtdm`). **ห้ามใช้ servic
 ## Migration
 เพิ่มไฟล์ใหม่ใน `supabase/migrations/` (timestamp) — ห้ามแก้ไฟล์เดิม · ต้องอธิบายและได้รับอนุมัติก่อน apply
 
-## ก่อนเปิดใช้จริง (production)
-- สร้าง Supabase project production แยกจาก Dev, apply migrations ตามลำดับ, seed, `bootstrap_admin.sql`
-- Auth: ปิด sign-up, leaked-password protection (Pro), MFA สำหรับ admin, Site URL = โดเมน admin
-- Backup: `npm run db:backup` ตามรอบ หรือ Pro plan (daily/PITR)
+## Production database (ตัดสินใจ 2026-12-03)
+ใช้ `prilbkomcgeyiimwhtdm` เป็น production เลย เพราะแผนฟรีมีได้ 2 project (อีกอันคือ AumMon-Dev ของโปรเจกต์อื่น)
+- ทำแล้ว: ปิด sign-up, รหัสผ่าน ≥10 ตัว, MFA บังคับที่ RLS, backup เข้ารหัสรายวัน, health-check ทุก 30 นาที
+- ขั้นตอนแก้ฐานข้อมูล: อนุมัติ → ทดสอบใน `begin … rollback` + `rls_test.sql` → รัน workflow `db-backup` → apply → `npm run check:health`
+- ยังต้องใช้ Pro: leaked-password protection, PITR/daily backup ของ Supabase, project staging แยก
+- (ทางเลือก) เปลี่ยนชื่อ project เป็น AumMondex ใน Supabase Dashboard → Project Settings → General — ไม่กระทบ URL/key
