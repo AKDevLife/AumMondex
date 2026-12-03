@@ -3,6 +3,7 @@ import { findTheme, themeVars } from './themes';
 
 const KEY = 'aummondex.theme';
 // Per-viewer convenience only; storage may be unavailable (private mode) → fall back silently.
+export const loadTheme = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
 const load = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
 const save = (id: string) => { try { localStorage.setItem(KEY, id); } catch { /* ignore */ } };
 

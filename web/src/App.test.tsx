@@ -253,7 +253,7 @@ describe('Theme picker', () => {
     render(<App data={createAppData()} />);
     await u.click(screen.getByRole('button', { name: 'สีธีม' }));
     const dlg = screen.getByRole('dialog', { name: 'เลือกสีธีม' });
-    expect(within(dlg).getAllByRole('radio')).toHaveLength(10);
+    expect(within(within(dlg).getByRole('radiogroup', { name: 'สีธีม' })).getAllByRole('radio')).toHaveLength(10);
     await u.click(within(dlg).getByRole('radio', { name: 'ม่วง' }));
     expect(document.documentElement.dataset.theme).toBe('violet');
     expect(document.documentElement.style.getPropertyValue('--color-primary')).toBe('#7c3aed');
@@ -262,6 +262,24 @@ describe('Theme picker', () => {
     cleanup();
     render(<App data={createAppData()} />);
     expect(document.documentElement.dataset.theme).toBe('violet');
+    localStorage.clear();
+  });
+
+  it('switches light/dark mode and remembers it ("auto" follows the device)', async () => {
+    localStorage.clear();
+    const u = userEvent.setup();
+    render(<App data={createAppData()} />);
+    await u.click(screen.getByRole('button', { name: 'สีธีม' }));
+    const modes = within(screen.getByRole('dialog', { name: 'เลือกสีธีม' })).getByRole('radiogroup', { name: 'โหมดสี' });
+    expect(within(modes).getByRole('radio', { name: /ตามเครื่อง/ }).getAttribute('aria-checked')).toBe('true');
+    expect(document.documentElement.dataset.mode).toBeUndefined();
+    await u.click(within(modes).getByRole('radio', { name: /มืด/ }));
+    expect(document.documentElement.dataset.mode).toBe('dark');
+    expect(localStorage.getItem('aummondex.mode')).toBe('dark');
+    await u.click(within(modes).getByRole('radio', { name: /สว่าง/ }));
+    expect(document.documentElement.dataset.mode).toBe('light');
+    await u.click(within(modes).getByRole('radio', { name: /ตามเครื่อง/ }));
+    expect(document.documentElement.dataset.mode).toBeUndefined();
     localStorage.clear();
   });
 });

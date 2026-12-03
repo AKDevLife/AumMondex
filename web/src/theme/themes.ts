@@ -33,8 +33,9 @@ export function themeVars(t: ColorTheme): Record<string, string> {
   return {
     '--color-primary': t.primary,
     '--color-primary-hover': t.hover,
-    '--color-primary-strong': t.strong,
-    '--color-primary-soft': t.soft,
+    // soft/strong are light-mode tints; tokens.css derives dark-mode equivalents from --primary-rgb instead.
+    '--theme-strong': t.strong,
+    '--theme-soft': t.soft,
     '--color-focus': t.primary,
     '--primary-rgb': rgb(t.primary),
   };

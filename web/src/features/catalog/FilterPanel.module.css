@@ -25,9 +25,9 @@
 .slider input::-webkit-slider-runnable-track { background: none; }
 .slider input::-webkit-slider-thumb {
   -webkit-appearance: none; pointer-events: auto; width: 24px; height: 24px; border-radius: 50%;
-  background: #fff; border: 3px solid var(--color-primary); box-shadow: var(--shadow-sm); cursor: grab;
+  background: var(--color-surface-solid); border: 3px solid var(--color-primary); box-shadow: var(--shadow-sm); cursor: grab;
 }
-.slider input::-moz-range-thumb { pointer-events: auto; width: 20px; height: 20px; border-radius: 50%; background: #fff; border: 3px solid var(--color-primary); cursor: grab; }
+.slider input::-moz-range-thumb { pointer-events: auto; width: 20px; height: 20px; border-radius: 50%; background: var(--color-surface-solid); border: 3px solid var(--color-primary); cursor: grab; }
 .slider input::-moz-range-track { background: none; }
 .slider input:focus-visible { outline: none; }
 .slider input:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px var(--color-primary-soft); }

@@ -4,6 +4,12 @@ import { App } from './app/App';
 import { createAppData, type DataSource } from './app/createAppData';
 import './styles/tokens.css';
 import './styles/base.css';
+import { applyMode, loadMode } from './theme/useColorMode';
+import { applyTheme, loadTheme } from './theme/useTheme';
+
+// Apply saved theme + light/dark mode before the first render (no flash of the default look).
+applyTheme(loadTheme() ?? '');
+applyMode(loadMode());
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode><App data={createAppData((import.meta.env.VITE_DATA_SOURCE as DataSource | undefined) ?? 'static', import.meta.env)} /></StrictMode>,

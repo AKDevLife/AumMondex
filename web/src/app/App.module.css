@@ -1,4 +1,4 @@
-.header { position: sticky; top: 0; z-index: 30; background: rgba(255, 255, 255, 0.62); border-bottom: var(--glass-border); box-shadow: var(--shadow-sm), 0 1px 0 rgba(226, 232, 240, 0.7); backdrop-filter: var(--glass-blur); }
+.header { position: sticky; top: 0; z-index: 30; background: var(--header-bg); border-bottom: var(--glass-border); box-shadow: var(--shadow-sm), 0 1px 0 rgba(226, 232, 240, 0.7); backdrop-filter: var(--glass-blur); }
 /* Touch devices: frosted header via a ::before layer (the header holds the search field; see tokens.css). */
 @media (hover: none) and (pointer: coarse) {
   .header::before { content: ''; position: absolute; inset: 0; z-index: -1; backdrop-filter: var(--glass-layer-blur); }
