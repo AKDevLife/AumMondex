@@ -64,3 +64,12 @@
   --container: 1200px;
   --header-h: 80px; /* sticky header height (desktop) */
 }
+
+/*
+ * Touch devices: no backdrop blur. iOS/WebKit draws the text caret at a stale position inside
+ * (or under) backdrop-filter layers once the on-screen keyboard opens and the page scrolls.
+ * Surfaces become slightly more opaque instead, so contrast is unchanged.
+ */
+@media (hover: none) and (pointer: coarse) {
+  :root { --glass-blur: none; --color-surface: rgba(255, 255, 255, 0.9); }
+}
