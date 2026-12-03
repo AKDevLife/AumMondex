@@ -57,6 +57,9 @@ export function Modal({ open, title, onClose, children, footer, size = 'md', she
 
   if (!open) return null;
   return createPortal(
+    <>
+    {/* Frosted layer behind the dialog: a sibling, not an ancestor, of the dialog's fields (iOS caret bug). */}
+    <div className={s.frost} aria-hidden="true" />
     <div className={s.backdrop} onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
       <div ref={ref} role="dialog" aria-modal="true" aria-labelledby={titleId}
         className={[s.dialog, s[size], sheet && s.sheet].filter(Boolean).join(' ')}
@@ -69,7 +72,8 @@ export function Modal({ open, title, onClose, children, footer, size = 'md', she
         <div className={s.body}>{children}</div>
         {footer && <div className={s.foot}>{footer}</div>}
       </div>
-    </div>,
+    </div>
+    </>,
     document.body,
   );
 }

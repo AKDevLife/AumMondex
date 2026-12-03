@@ -4,9 +4,10 @@
   animation: fade var(--duration) ease-out;
   animation-name: dim;
 }
+.frost { position: fixed; inset: 0; z-index: 49; backdrop-filter: var(--glass-layer-blur); animation: fade var(--duration) ease-out; }
 @media (min-width: 640px) { .backdrop { align-items: center; padding: var(--space-6); } }
 .dialog {
-  background: rgba(255, 255, 255, 0.78); border: var(--glass-border); box-shadow: var(--shadow-lg), var(--glass-highlight); backdrop-filter: var(--glass-blur); width: 100%; max-height: 92vh; display: flex; flex-direction: column;
+  background: var(--glass-dialog-bg); border: var(--glass-border); box-shadow: var(--shadow-lg), var(--glass-highlight); backdrop-filter: var(--glass-blur); width: 100%; max-height: 92vh; display: flex; flex-direction: column;
   border-radius: var(--radius-lg) var(--radius-lg) 0 0;
   animation: rise 200ms ease-out;
 }

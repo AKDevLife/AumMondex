@@ -13,6 +13,7 @@
   --color-surface: rgba(255, 255, 255, 0.68);
   --color-surface-strong: rgba(255, 255, 255, 0.86);
   --color-surface-solid: #ffffff;
+  --glass-dialog-bg: rgba(255, 255, 255, 0.78);
   --glass-blur: blur(18px) saturate(160%);
   --glass-border: 1px solid rgba(255, 255, 255, 0.85);
   --glass-outline: 0 0 0 1px rgba(226, 232, 240, 0.7);
@@ -71,5 +72,7 @@
  * Surfaces become slightly more opaque instead, so contrast is unchanged.
  */
 @media (hover: none) and (pointer: coarse) {
-  :root { --glass-blur: none; --color-surface: rgba(255, 255, 255, 0.9); }
+  :root { --glass-blur: none; --color-surface: rgba(255, 255, 255, 0.9); --glass-dialog-bg: rgba(255, 255, 255, 0.94); }
 }
+/* Frosted layer drawn by a ::before sibling (never an ancestor of a text field), safe on touch devices too. */
+:root { --glass-layer-blur: blur(16px) saturate(160%); }
