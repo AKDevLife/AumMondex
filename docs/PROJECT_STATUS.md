@@ -10,6 +10,8 @@
 | งานบนแผนฟรี: MFA · backup รายวัน · วันหยุด ธปท. · รายการโปรดหน้าแรก · เพิ่มข้อมูล · monitoring · ตัดสินใจ production DB | ✅ |
 | งานที่ต้องใช้ Supabase Pro | ⏸ รอตัดสินใจ |
 
+ทิศทางปัจจุบัน: Everyday Utility Platform — ดู `docs/PRODUCT_DIRECTION.md`
+
 ## ระบบที่ใช้งานจริง
 - Public: https://aum-mon-dex.vercel.app · Admin: https://aum-mon-dex-admin.vercel.app — deploy อัตโนมัติจาก `main`
 - Database: Supabase `prilbkomcgeyiimwhtdm` (ชื่อ AumMondex-Dev) = **production** — แผนฟรีมีได้ 2 project
@@ -45,5 +47,7 @@
 - Leaked-password protection · backup รายวัน/PITR ของ Supabase · project staging แยก
 
 ## Future improvements
+- หมวด Time & Focus (เครื่องมือเวลา — ทำงานฝั่ง browser ล้วน)
+- ตัดสินใจเรื่อง `PickHistory` (ขัดหลักการไม่บันทึกประวัติอัตโนมัติ)
 - Import Jobs จาก Open Data (ดู `docs/ARCHITECTURE.md`; ต้องอนุมัติ + ตรวจ license)
 - รูปภาพประกอบ (ต้องตรวจลิขสิทธิ์) · เพิ่มข้อมูลต่อเนื่องผ่าน Admin

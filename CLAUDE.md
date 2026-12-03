@@ -12,6 +12,9 @@
 - ใช้โมเดลและ effort ระดับประหยัดสำหรับงานทั่วไป เพิ่มระดับเฉพาะงานซับซ้อน
 - หากติดปัญหา ให้ตรวจสอบโค้ดและเอกสารก่อนถามผู้ใช้
 
+## ทิศทางผลิตภัณฑ์
+- Everyday Utility Platform: เครื่องมือเล็ก ใช้ทันที ไม่ต้องสมัคร — **ห้าม** To-do/Task Management/Personal Dashboard/บันทึกประวัติอัตโนมัติ/Cloud Sync/DB ใหม่สำหรับเครื่องมือ local โดยไม่ได้รับอนุมัติ; ดู `docs/PRODUCT_DIRECTION.md`
+
 ## สถาปัตยกรรม (Architecture-First)
 - `src/domain` — types/errors ไม่มี I/O
 - `src/registry` — CategoryRegistry: schema, fields, filters, display, validation จากจุดเดียว
