@@ -14,3 +14,13 @@
 .label { font-size: var(--text-lg); font-weight: 700; }
 @media (max-width: 639px) { .icon { width: 60px; height: 60px; font-size: 1.9rem; } .label { font-size: var(--text-base); } }
 .title { display: flex; align-items: center; gap: var(--space-3); font-size: var(--text-2xl); font-weight: 700; margin-bottom: var(--space-5); }
+.favs { margin-top: var(--space-6); }
+.favTitle { font-size: var(--text-lg); font-weight: 700; margin-bottom: var(--space-3); }
+.favList { display: flex; flex-wrap: wrap; gap: var(--space-2); list-style: none; margin: 0; padding: 0; }
+.favChip {
+  display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; padding: var(--space-2) var(--space-4);
+  border-radius: 999px; border: var(--glass-border); background: var(--color-surface); color: var(--color-text); text-decoration: none;
+  box-shadow: var(--shadow-sm, none); max-width: 100%; overflow-wrap: anywhere;
+}
+.favChip:hover { box-shadow: 0 0 0 2px var(--color-primary); }
+.favChip:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--color-primary); }

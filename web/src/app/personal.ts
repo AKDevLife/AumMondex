@@ -16,6 +16,11 @@ export function useFavorites(categoryId: string) {
   return { ids, toggle };
 }
 
+/** All favorites across categories (read once per mount). */
+export function useAllFavorites() {
+  return useMemo(() => new Favorites(browserStore()).all(), []);
+}
+
 export function usePickHistory(categoryId: string) {
   const hist = useMemo(() => new PickHistory(browserStore()), []);
   const [items, setItems] = useState(() => hist.all(categoryId));

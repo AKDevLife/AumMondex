@@ -256,6 +256,371 @@
       },
       "createdAt": "2026-11-30T00:00:00.000Z",
       "updatedAt": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "id": "khao-pad",
+      "categoryId": "food",
+      "status": "published",
+      "fields": {
+        "name": "ข้าวผัดหมู",
+        "cuisine": "thai",
+        "meal": [
+          "lunch",
+          "dinner"
+        ],
+        "spice": "none",
+        "budget": "budget",
+        "vegetarian": false,
+        "description": "ข้าวผัดไฟแรง ใส่ไข่ บีบมะนาว"
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "pad-thai",
+      "categoryId": "food",
+      "status": "published",
+      "fields": {
+        "name": "ผัดไทยกุ้งสด",
+        "cuisine": "thai",
+        "meal": [
+          "lunch",
+          "dinner"
+        ],
+        "spice": "mild",
+        "budget": "mid",
+        "vegetarian": false,
+        "description": "เส้นจันท์ผัดซอสมะขาม ถั่วงอก กุ้งสด",
+        "diet": [
+          "seafood"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "khao-soi",
+      "categoryId": "food",
+      "status": "published",
+      "fields": {
+        "name": "ข้าวซอยไก่",
+        "cuisine": "thai",
+        "meal": [
+          "lunch"
+        ],
+        "spice": "mild",
+        "budget": "budget",
+        "vegetarian": false,
+        "description": "บะหมี่แกงกะทิสไตล์เหนือ ไก่ตุ๋นนุ่ม",
+        "diet": [
+          "no-pork"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "kuay-teow-ruea",
+      "categoryId": "food",
+      "status": "published",
+      "fields": {
+        "name": "ก๋วยเตี๋ยวเรือ",
+        "cuisine": "thai",
+        "meal": [
+          "lunch",
+          "late-night"
+        ],
+        "spice": "hot",
+        "budget": "budget",
+        "vegetarian": false,
+        "description": "น้ำซุปเข้มข้น ชามเล็ก สั่งได้หลายชาม"
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "green-curry",
+      "categoryId": "food",
+      "status": "published",
+      "fields": {
+        "name": "แกงเขียวหวานไก่",
+        "cuisine": "thai",
+        "meal": [
+          "lunch",
+          "dinner"
+        ],
+        "spice": "hot",
+        "budget": "budget",
+        "vegetarian": false,
+        "description": "แกงกะทิหอมพริกแกง กินกับข้าวสวยหรือขนมจีน",
+        "diet": [
+          "no-pork"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "moo-ping",
+      "categoryId": "food",
+      "status": "published",
+      "fields": {
+        "name": "หมูปิ้งข้าวเหนียว",
+        "cuisine": "thai",
+        "meal": [
+          "breakfast"
+        ],
+        "spice": "none",
+        "budget": "budget",
+        "vegetarian": false,
+        "description": "มื้อเช้าเร่งด่วน หมูหมักหวานปิ้งถ่าน"
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "tofu-veg-soup",
+      "categoryId": "food",
+      "status": "published",
+      "fields": {
+        "name": "แกงจืดเต้าหู้ผักรวม",
+        "cuisine": "thai",
+        "meal": [
+          "lunch",
+          "dinner"
+        ],
+        "spice": "none",
+        "budget": "budget",
+        "vegetarian": true,
+        "description": "ซุปใส ร้อน ๆ เบาท้อง (ใช้น้ำซุปผัก)",
+        "diet": [
+          "vegetarian"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "kai-jeow",
+      "categoryId": "food",
+      "status": "published",
+      "fields": {
+        "name": "ข้าวไข่เจียว",
+        "cuisine": "thai",
+        "meal": [
+          "breakfast",
+          "late-night"
+        ],
+        "spice": "none",
+        "budget": "budget",
+        "vegetarian": false,
+        "description": "ง่ายที่สุด ทำเองได้ใน 5 นาที"
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "nam-tok",
+      "categoryId": "food",
+      "status": "published",
+      "fields": {
+        "name": "น้ำตกหมู",
+        "cuisine": "isan",
+        "meal": [
+          "lunch",
+          "dinner"
+        ],
+        "spice": "hot",
+        "budget": "budget",
+        "vegetarian": false,
+        "description": "หมูย่างคลุกข้าวคั่ว พริกป่น สมุนไพร"
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "gai-yang",
+      "categoryId": "food",
+      "status": "published",
+      "fields": {
+        "name": "ไก่ย่างข้าวเหนียว",
+        "cuisine": "isan",
+        "meal": [
+          "lunch",
+          "dinner"
+        ],
+        "spice": "mild",
+        "budget": "budget",
+        "vegetarian": false,
+        "description": "ไก่ย่างหนังกรอบ จิ้มแจ่ว",
+        "diet": [
+          "no-pork"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "katsu-don",
+      "categoryId": "food",
+      "status": "published",
+      "fields": {
+        "name": "ข้าวหน้าหมูทอดทงคัตสึ",
+        "cuisine": "japanese",
+        "meal": [
+          "lunch",
+          "dinner"
+        ],
+        "spice": "none",
+        "budget": "mid",
+        "vegetarian": false,
+        "description": "หมูชุบเกล็ดขนมปังทอด ราดไข่และซอส"
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "udon",
+      "categoryId": "food",
+      "status": "published",
+      "fields": {
+        "name": "อุด้งน้ำซุปใส",
+        "cuisine": "japanese",
+        "meal": [
+          "lunch",
+          "dinner"
+        ],
+        "spice": "none",
+        "budget": "mid",
+        "vegetarian": false,
+        "description": "เส้นหนานุ่ม น้ำซุปดาชิ ร้อน ๆ สบายท้อง",
+        "diet": [
+          "no-pork"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "tteokbokki",
+      "categoryId": "food",
+      "status": "published",
+      "fields": {
+        "name": "ต๊อกบกกี",
+        "cuisine": "korean",
+        "meal": [
+          "late-night"
+        ],
+        "spice": "hot",
+        "budget": "budget",
+        "vegetarian": true,
+        "description": "แป้งต๊อกในซอสโคชูจัง หวานเผ็ด (เลือกแบบไม่ใส่ฟิชเค้ก)",
+        "diet": [
+          "vegetarian"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "korean-bbq",
+      "categoryId": "food",
+      "status": "published",
+      "fields": {
+        "name": "หมูย่างเกาหลี",
+        "cuisine": "korean",
+        "meal": [
+          "dinner"
+        ],
+        "spice": "mild",
+        "budget": "premium",
+        "vegetarian": false,
+        "description": "ย่างเองบนโต๊ะ กินกับผักและเครื่องเคียง"
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "dim-sum",
+      "categoryId": "food",
+      "status": "published",
+      "fields": {
+        "name": "ติ่มซำ",
+        "cuisine": "chinese",
+        "meal": [
+          "breakfast",
+          "lunch"
+        ],
+        "spice": "none",
+        "budget": "mid",
+        "vegetarian": false,
+        "description": "ขนมจีบ ฮะเก๋า ซาลาเปา จิบชาร้อน"
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "mapo-tofu",
+      "categoryId": "food",
+      "status": "published",
+      "fields": {
+        "name": "เต้าหู้หมาโผว",
+        "cuisine": "chinese",
+        "meal": [
+          "lunch",
+          "dinner"
+        ],
+        "spice": "hot",
+        "budget": "mid",
+        "vegetarian": false,
+        "description": "เต้าหู้นิ่มในซอสพริกเสฉวน ชาลิ้นนิด ๆ"
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "salad-bowl",
+      "categoryId": "food",
+      "status": "published",
+      "fields": {
+        "name": "สลัดอกไก่",
+        "cuisine": "western",
+        "meal": [
+          "lunch"
+        ],
+        "spice": "none",
+        "budget": "mid",
+        "vegetarian": false,
+        "description": "ผักสด อกไก่ย่าง น้ำสลัดแยก มื้อเบา ๆ",
+        "diet": [
+          "no-pork"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "burger",
+      "categoryId": "food",
+      "status": "published",
+      "fields": {
+        "name": "เบอร์เกอร์เนื้อ",
+        "cuisine": "western",
+        "meal": [
+          "lunch",
+          "dinner",
+          "late-night"
+        ],
+        "spice": "none",
+        "budget": "mid",
+        "vegetarian": false,
+        "description": "เนื้อบด ชีส ผักกาด กินคู่เฟรนช์ฟรายส์",
+        "diet": [
+          "no-pork"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
     }
   ]
 }

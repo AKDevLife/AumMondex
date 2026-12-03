@@ -352,6 +352,127 @@
       },
       "createdAt": "2026-12-02T00:00:00.000Z",
       "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-x-no-sugar-drink-day",
+      "categoryId": "ideas-challenge",
+      "status": "published",
+      "fields": {
+        "name": "1 วันไม่ดื่มเครื่องดื่มหวาน",
+        "summary": "ดื่มน้ำเปล่า ชา หรือกาแฟไม่ใส่น้ำตาลทั้งวัน",
+        "steps": "บอกตัวเองตั้งแต่เช้า พกขวดน้ำ ถ้าอยากหวานให้เลือกผลไม้แทน",
+        "topic": [
+          "daily",
+          "self"
+        ],
+        "budget": "free",
+        "duration": "gt3h",
+        "people": [
+          "1"
+        ],
+        "equipment": [
+          "ขวดน้ำ"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-x-seven-day-sketch",
+      "categoryId": "ideas-challenge",
+      "status": "published",
+      "fields": {
+        "name": "7 วันวาดของรอบตัว",
+        "summary": "วาดสิ่งของรอบตัววันละ 1 ชิ้น ครบ 7 วัน",
+        "steps": "ตั้งเวลา 10 นาทีต่อวัน วาดของที่อยู่ตรงหน้า เทียบภาพวันแรกกับวันสุดท้าย",
+        "topic": [
+          "week",
+          "think"
+        ],
+        "budget": "free",
+        "duration": "lt15",
+        "people": [
+          "1"
+        ],
+        "equipment": [
+          "สมุดวาดรูป",
+          "ดินสอ"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-x-random-word-story",
+      "categoryId": "ideas-challenge",
+      "status": "published",
+      "fields": {
+        "name": "เรื่องสั้น 100 คำ",
+        "summary": "เขียนเรื่องสั้นให้ได้พอดี 100 คำจากหัวข้อสุ่ม",
+        "steps": "สุ่มหัวข้อ เขียนรวดเดียว 15 นาที แล้วตัดหรือเติมให้พอดี 100 คำ",
+        "topic": [
+          "daily",
+          "think"
+        ],
+        "budget": "free",
+        "duration": "15-30",
+        "people": [
+          "1"
+        ],
+        "equipment": [
+          "กระดาษหรือแอปโน้ต"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-x-stairs-week",
+      "categoryId": "ideas-challenge",
+      "status": "published",
+      "fields": {
+        "name": "ขึ้นบันไดแทนลิฟต์ 7 วัน",
+        "summary": "เลือกขึ้นบันไดทุกครั้งที่ขึ้นได้ไม่เกิน 4 ชั้น",
+        "steps": "ตั้งกฎชั้นที่ขึ้นบันได จดจำนวนชั้นต่อวัน ถ้ามีปัญหาเข่าให้ปรับเป็นเดินแทน",
+        "topic": [
+          "week",
+          "self"
+        ],
+        "budget": "free",
+        "duration": "lt15",
+        "people": [
+          "1"
+        ],
+        "equipment": [
+          "รองเท้าใส่สบาย"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-x-digital-sunset",
+      "categoryId": "ideas-challenge",
+      "status": "published",
+      "fields": {
+        "name": "ปิดจอก่อนนอน 1 ชั่วโมง",
+        "summary": "งดมือถือและจอทุกชนิด 1 ชั่วโมงก่อนนอน",
+        "steps": "ตั้งนาฬิกาปลุกแบบไม่ใช้มือถือ วางมือถือนอกห้องนอน ใช้เวลาอ่านหนังสือหรือยืดเหยียดแทน",
+        "topic": [
+          "daily",
+          "self"
+        ],
+        "budget": "free",
+        "duration": "30-60",
+        "people": [
+          "1"
+        ],
+        "equipment": [
+          "หนังสือ"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
     }
   ]
 }

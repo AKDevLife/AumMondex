@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { searchCategories, type CategoryDefinition } from '@core';
 import { CatalogView, CategoryIntro } from '../features/catalog/CatalogView';
+import { FavoritesStrip } from '../features/home/FavoritesStrip';
 import { HomeView } from '../features/home/HomeView';
 import { resolveTool } from '../features/tools/toolRegistry';
 import { ThemePicker } from '../theme/ThemePicker';
@@ -72,7 +73,10 @@ function Shell() {
             <EmptyState icon="🧭" title="ไม่พบหน้านี้" action={<Button icon="home" onClick={() => navigate('')}>กลับหน้าแรก</Button>}>ลิงก์อาจผิดหรือหน้านี้ถูกย้ายแล้ว</EmptyState>
           </section>
         ) : !current ? (
-          <HomeView categories={registry.roots()} query="" onOpen={open} onClearQuery={() => setQuery('')} />
+          <>
+            <HomeView categories={registry.roots()} query="" onOpen={open} onClearQuery={() => setQuery('')} />
+            <FavoritesStrip onOpenItem={(c, i) => navigate(c, i)} />
+          </>
         ) : (
           <>
             <Button variant="ghost" size="sm" icon="chevron" className={s.back} onClick={() => navigate(parent?.id ?? '')}>

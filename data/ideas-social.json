@@ -384,6 +384,139 @@
       },
       "createdAt": "2026-12-02T00:00:00.000Z",
       "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-s-movie-marathon",
+      "categoryId": "ideas-social",
+      "status": "published",
+      "fields": {
+        "name": "มาราธอนหนังภาคต่อ",
+        "summary": "ดูหนังทั้งชุดต่อกันกับเพื่อนหรือครอบครัว",
+        "steps": "เลือกหนัง 2–3 ภาค เตรียมของว่าง ตั้งเวลาพักระหว่างเรื่อง และคุยกันหลังจบ",
+        "topic": [
+          "friends",
+          "family",
+          "couple"
+        ],
+        "budget": "lt100",
+        "duration": "gt3h",
+        "people": [
+          "2",
+          "3-5"
+        ],
+        "equipment": [
+          "จอทีวีหรือโปรเจกเตอร์",
+          "ของว่าง"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-s-cook-off",
+      "categoryId": "ideas-social",
+      "status": "published",
+      "fields": {
+        "name": "แข่งทำอาหารเมนูเดียว",
+        "summary": "แบ่งทีมทำเมนูเดียวกันแล้วให้ทุกคนชิมโหวต",
+        "steps": "กำหนดเมนูและงบต่อทีม จำกัดเวลา 45 นาที แล้วชิมแบบไม่บอกว่าทีมไหนทำ",
+        "topic": [
+          "friends",
+          "group",
+          "family"
+        ],
+        "budget": "100-300",
+        "duration": "1-3h",
+        "people": [
+          "3-5",
+          "6+"
+        ],
+        "equipment": [
+          "วัตถุดิบตามเมนู",
+          "อุปกรณ์ครัว"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-s-letter-swap",
+      "categoryId": "ideas-social",
+      "status": "published",
+      "fields": {
+        "name": "เขียนจดหมายถึงกัน",
+        "summary": "เขียนจดหมายสั้น ๆ ถึงคนสำคัญแล้วแลกกันอ่าน",
+        "steps": "ให้ทุกคนเขียนเรื่องที่ประทับใจในอีกฝ่าย 5–10 บรรทัด แลกกันอ่านพร้อมกัน",
+        "topic": [
+          "couple",
+          "family",
+          "friends"
+        ],
+        "budget": "free",
+        "duration": "15-30",
+        "people": [
+          "2",
+          "3-5"
+        ],
+        "equipment": [
+          "กระดาษ",
+          "ปากกา"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-s-charades",
+      "categoryId": "ideas-social",
+      "status": "published",
+      "fields": {
+        "name": "เกมใบ้คำ",
+        "summary": "ทายคำจากท่าทางโดยห้ามพูด เหมาะกับทุกวัย",
+        "steps": "เขียนคำใส่กระดาษพับใส่โถ แบ่ง 2 ทีม ผลัดกันใบ้คนละ 1 นาที นับคะแนน",
+        "topic": [
+          "icebreaker",
+          "group",
+          "family"
+        ],
+        "budget": "free",
+        "duration": "30-60",
+        "people": [
+          "3-5",
+          "6+"
+        ],
+        "equipment": [
+          "กระดาษ",
+          "ปากกา",
+          "นาฬิกาจับเวลา"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-s-photo-walk-duo",
+      "categoryId": "ideas-social",
+      "status": "published",
+      "fields": {
+        "name": "เดินถ่ายรูปให้กัน",
+        "summary": "ผลัดกันเป็นช่างภาพถ่ายรูปให้อีกคนในย่านที่ชอบ",
+        "steps": "เลือกย่านที่มีสีสัน ตกลงธีมภาพ ผลัดกันถ่ายคนละ 20 นาที แล้วเลือกรูปที่ชอบที่สุด",
+        "topic": [
+          "couple",
+          "friends"
+        ],
+        "budget": "free",
+        "duration": "1-3h",
+        "people": [
+          "2"
+        ],
+        "equipment": [
+          "มือถือหรือกล้อง"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
     }
   ]
 }

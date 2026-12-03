@@ -368,6 +368,130 @@
       },
       "createdAt": "2026-12-02T00:00:00.000Z",
       "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-c-zine-poem",
+      "categoryId": "ideas-creative",
+      "status": "published",
+      "fields": {
+        "name": "เขียนกลอนสั้นวันละบท",
+        "summary": "ฝึกเขียนกลอนหรือไฮกุสั้น ๆ จากสิ่งที่เห็นในวันนั้น",
+        "steps": "เลือกภาพหรือเหตุการณ์ 1 อย่าง เขียน 3–4 บรรทัด ไม่ต้องสมบูรณ์แบบ เก็บไว้ในสมุดเดียว",
+        "topic": [
+          "creative",
+          "growth"
+        ],
+        "budget": "free",
+        "duration": "lt15",
+        "people": [
+          "1"
+        ],
+        "equipment": [
+          "สมุดหรือแอปโน้ต"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-c-upcycle-tshirt",
+      "categoryId": "ideas-creative",
+      "status": "published",
+      "fields": {
+        "name": "เปลี่ยนเสื้อเก่าเป็นถุงผ้า",
+        "summary": "ตัดเสื้อยืดเก่าทำถุงช้อปปิ้งแบบไม่ต้องเย็บ",
+        "steps": "ตัดแขนและคอเสื้อ กลับด้าน ตัดชายเป็นริ้วแล้วผูกปมปิดก้น กลับด้านอีกครั้ง",
+        "topic": [
+          "creative",
+          "hobby",
+          "project"
+        ],
+        "budget": "free",
+        "duration": "15-30",
+        "people": [
+          "1",
+          "2"
+        ],
+        "equipment": [
+          "เสื้อยืดเก่า",
+          "กรรไกร"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-c-timelapse",
+      "categoryId": "ideas-creative",
+      "status": "published",
+      "fields": {
+        "name": "ถ่ายไทม์แลปส์",
+        "summary": "ตั้งมือถือถ่ายเมฆ เงา หรือเมืองแบบไทม์แลปส์",
+        "steps": "วางมือถือให้นิ่ง เปิดโหมดไทม์แลปส์ ถ่าย 20–30 นาที แล้วตัดต่อใส่เพลง",
+        "topic": [
+          "content",
+          "creative"
+        ],
+        "budget": "free",
+        "duration": "30-60",
+        "people": [
+          "1"
+        ],
+        "equipment": [
+          "มือถือ",
+          "ขาตั้งหรือที่วางนิ่ง ๆ"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-c-learn-chords",
+      "categoryId": "ideas-creative",
+      "status": "published",
+      "fields": {
+        "name": "ฝึกคอร์ดเพลงแรก",
+        "summary": "เรียนคอร์ดพื้นฐาน 3–4 คอร์ดแล้วเล่นเพลงง่าย ๆ ได้ 1 เพลง",
+        "steps": "เลือกเพลงที่ใช้คอร์ดน้อย ฝึกเปลี่ยนคอร์ดช้า ๆ วันละ 15 นาที ต่อเนื่อง 1 สัปดาห์",
+        "topic": [
+          "hobby",
+          "growth"
+        ],
+        "budget": "free",
+        "duration": "15-30",
+        "people": [
+          "1"
+        ],
+        "equipment": [
+          "กีตาร์หรืออูคูเลเล่"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-c-budget-sheet",
+      "categoryId": "ideas-creative",
+      "status": "published",
+      "fields": {
+        "name": "ทำตารางรายรับรายจ่าย",
+        "summary": "สร้างสเปรดชีตบันทึกเงินเข้าออกของตัวเอง",
+        "steps": "แบ่งหมวดรายจ่ายหลัก บันทึกย้อนหลัง 1 สัปดาห์ แล้วตั้งเป้าลดหมวดที่เกินงบ",
+        "topic": [
+          "project",
+          "growth"
+        ],
+        "budget": "free",
+        "duration": "30-60",
+        "people": [
+          "1"
+        ],
+        "equipment": [
+          "คอมพิวเตอร์หรือมือถือ"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
     }
   ]
 }

@@ -134,6 +134,20 @@ describe('Ideas & Activities', () => {
     cleanup(); go('/ideas-social');
     render(<App data={createAppData()} />);
     expect(await screen.findByRole('button', { name: 'รายการโปรด (1)' })).toBeTruthy();
+    // home page lists favorites across categories and links to the entry
+    cleanup(); go('/');
+    render(<App data={createAppData()} />);
+    const strip = await screen.findByRole('region', { name: 'รายการโปรดของคุณ' });
+    await u.click(within(strip).getByRole('link', { name: new RegExp(name) }));
+    expect(window.location.pathname + window.location.search).toMatch(/^\/ideas-social\?item=/);
+    expect(await screen.findByRole('dialog')).toBeTruthy();
+  });
+
+  it('home shows no favorites section when none are saved', async () => {
+    go('/');
+    render(<App data={createAppData()} />);
+    await screen.findAllByRole('link');
+    expect(screen.queryByRole('region', { name: 'รายการโปรดของคุณ' })).toBeNull();
   });
 
   it('details are deep-linkable (?item=) and shareable (copy fallback)', async () => {
@@ -159,7 +173,7 @@ describe('Food (existing random menu still works)', () => {
     render(<App data={createAppData()} />);
     await screen.findAllByRole('article');
     await u.click(within(filters()).getByRole('button', { name: 'ญี่ปุ่น' }));
-    expect(count()).toBe('พบ 2 รายการที่ตรงเงื่อนไข');
+    expect(count()).toBe('พบ 4 รายการที่ตรงเงื่อนไข');
     await u.click(screen.getByRole('button', { name: 'รีเซ็ต' }));
     const add = (n: string) => u.click(within(screen.getByRole('article', { name: n })).getByRole('button', { name: /เทียบสเปก/ }));
     await add('ผัดกะเพราหมูสับไข่ดาว'); await add('ข้าวมันไก่');
@@ -184,8 +198,8 @@ describe('Mobile filter bottom sheet', () => {
     const sheet = screen.getByRole('dialog', { name: 'ตัวกรอง' });
     await u.click(within(sheet).getByRole('button', { name: 'ญี่ปุ่น' }));
     expect(screen.getAllByRole('article')).toHaveLength(total);
-    await u.click(within(sheet).getByRole('button', { name: /ใช้ตัวกรอง · 2 รายการ/ }));
-    expect(screen.getAllByRole('article')).toHaveLength(2);
+    await u.click(within(sheet).getByRole('button', { name: /ใช้ตัวกรอง · 4 รายการ/ }));
+    expect(screen.getAllByRole('article')).toHaveLength(4);
     expect(screen.getByRole('button', { name: 'ตัวกรอง (1)' })).toBeTruthy();
     void fireEvent;
   });
