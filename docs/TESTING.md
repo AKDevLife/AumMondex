@@ -11,7 +11,7 @@
 - [ ] `npm run check:admin-prod` — Admin e2e (build + preview; ต้องมี env `SUPABASE_IT_*` — ย้ายไปส่วน "ต้องมี env")
 
 ## ต้องมี env / Supabase
-- [ ] `npm run test:integration` (env `SUPABASE_IT_*`; หลัง proxy ใช้ `NODE_USE_ENV_PROXY=1`)
+- [ ] `npm run test:integration` (env `SUPABASE_IT_*` + `SUPABASE_IT_<ROLE>_TOTP_SECRET` จาก `node scripts/it-mfa-enroll.mjs <ROLE>`; หลัง proxy ใช้ `NODE_USE_ENV_PROXY=1`)
 - [ ] `supabase/tests/rls_test.sql` (33 checks, rollback)
 - [ ] Supabase security advisor
 

@@ -1,10 +1,11 @@
 // E2E for the Supabase-backed Production Admin (built bundle + CSP) against AumMondex-Dev.
-// Needs: npm run build:admin; env SUPABASE_IT_{ADMIN,EDITOR,VIEWER}_{EMAIL,PASSWORD}; proxy env if any.
+// Needs: npm run build:admin; env SUPABASE_IT_{ADMIN,EDITOR,VIEWER}_{EMAIL,PASSWORD,TOTP_SECRET} (TOTP: node scripts/it-mfa-enroll.mjs <ROLE>); proxy env if any.
 // Usage: node scripts/admin-prod-e2e.mjs
 import { spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { readFileSync, existsSync } from 'node:fs';
 import { createClient } from '@supabase/supabase-js';
+import { totp, verifyMfa } from './totp.mjs';
 const { chromium } = createRequire(import.meta.url)('playwright');
 
 const E = process.env;
@@ -30,6 +31,13 @@ async function login(who) {
   await page.getByLabel('อีเมล').fill(E[`SUPABASE_IT_${who}_EMAIL`]);
   await page.getByLabel('รหัสผ่าน').fill(E[`SUPABASE_IT_${who}_PASSWORD`]);
   await page.getByRole('button', { name: 'เข้าสู่ระบบ' }).click();
+  const code = page.getByLabel('รหัส 6 หลัก');
+  await code.waitFor({ timeout: 15000 }); // MFA step (enforced)
+  const secret = E[`SUPABASE_IT_${who}_TOTP_SECRET`];
+  if (!secret) throw new Error(`missing SUPABASE_IT_${who}_TOTP_SECRET (node scripts/it-mfa-enroll.mjs ${who})`);
+  await code.fill(totp(secret));
+  await page.getByRole('button', { name: 'ยืนยัน', exact: true }).click();
+  await page.getByRole('heading', { name: 'ยืนยันตัวตน 2 ขั้นตอน' }).waitFor({ state: 'detached', timeout: 15000 });
   await page.getByRole('button', { name: 'ออกจากระบบ' }).waitFor({ timeout: 15000 });
   return { ctx, page };
 }
@@ -103,7 +111,8 @@ try {
   const env = Object.fromEntries((existsSync(`${root}.env.local`) ? readFileSync(`${root}.env.local`, 'utf8') : '').split('\n').filter(Boolean).map((l) => l.split(/=(.*)/s).slice(0, 2)));
   const db = createClient(env.VITE_SUPABASE_URL, env.VITE_SUPABASE_PUBLISHABLE_KEY, { auth: { persistSession: false } });
   if (!(await db.auth.signInWithPassword({ email: E.SUPABASE_IT_ADMIN_EMAIL, password: E.SUPABASE_IT_ADMIN_PASSWORD })).error) {
-    await db.from('entries').delete().like('id', `${run}-%`);
+    try { await verifyMfa(db, E.SUPABASE_IT_ADMIN_TOTP_SECRET ?? ''); await db.from('entries').delete().like('id', `${run}-%`); }
+    catch (e) { console.log('  ✗ cleanup:', e.message); failed++; }
   }
 }
 console.log(failed ? `FAILED (${failed})` : 'ALL PASSED');

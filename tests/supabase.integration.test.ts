@@ -1,12 +1,14 @@
 /**
  * Integration tests against a REAL Supabase project (AumMondex-Dev). Skipped unless env is set:
- *   SUPABASE_IT_URL, SUPABASE_IT_KEY (publishable), SUPABASE_IT_{ADMIN,EDITOR,VIEWER}_EMAIL / _PASSWORD
+ *   SUPABASE_IT_URL, SUPABASE_IT_KEY (publishable), SUPABASE_IT_{ADMIN,EDITOR,VIEWER}_EMAIL / _PASSWORD / _TOTP_SECRET
+ *   (TOTP secret required since MFA is enforced — create with `node scripts/it-mfa-enroll.mjs <ROLE>`)
  * Verifies that RLS, server-side validation and audit behave as the domain layer expects.
  */
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { DuplicateIdError, NotFoundError, PermissionError, SupabaseRepository, ValidationError, importEntries } from '../src/index.js';
 import { createAppRegistry } from '../src/categories/index.js';
+import { verifyMfa } from '../scripts/totp.mjs';
 
 const E = process.env;
 const enabled = !!(E.SUPABASE_IT_URL && E.SUPABASE_IT_KEY && E.SUPABASE_IT_ADMIN_EMAIL);
@@ -19,6 +21,8 @@ async function client(who?: 'ADMIN' | 'EDITOR' | 'VIEWER'): Promise<SupabaseClie
   if (who) {
     const { error } = await c.auth.signInWithPassword({ email: E[`SUPABASE_IT_${who}_EMAIL`]!, password: E[`SUPABASE_IT_${who}_PASSWORD`]! });
     if (error) throw new Error(`sign-in ${who}: ${error.message}`);
+    const secret = E[`SUPABASE_IT_${who}_TOTP_SECRET`];
+    if (secret) await verifyMfa(c, secret); // RLS requires aal2 for role privileges
   }
   return c;
 }

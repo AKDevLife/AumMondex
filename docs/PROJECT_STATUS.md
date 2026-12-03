@@ -21,7 +21,7 @@
 ## ผลทดสอบล่าสุด (2026-12-03)
 | ตรวจ | ผล |
 |---|---|
-| `npm test` | 152 passed (7 integration skipped — ต้องมี env `SUPABASE_IT_*`) |
+| `npm test` | 160 passed (7 integration skipped — ต้องมี env `SUPABASE_IT_*`) |
 | `npm run typecheck` / `build` / `build:admin` | ผ่าน |
 | `npm run check:qa` / `check:browser` (Phase 6) | ALL PASSED (52 routes, 0 third-party request) |
 | `npm run check:licenses` / `npm audit` | OK / 0 vulnerabilities |
@@ -38,7 +38,7 @@
 - วันหยุดนักขัตฤกษ์มีข้อมูลปี 2567–2570 เท่านั้น (ปีอื่นแสดงหมายเหตุ)
 - ไม่มี project staging แยก — แก้ฐานข้อมูลคือแก้ production
 - `rls_test.sql` ข้อ "cannot remove last admin" / "admin grants role" ไม่ผ่านบนฐานข้อมูลที่มี admin จริง
-- Integration tests และ `check:admin-prod` ต้องมี env `SUPABASE_IT_*` และตั้งแต่บังคับ MFA บัญชีทดสอบต้องมี TOTP ด้วย — สคริปต์ยังไม่รองรับ MFA (ต้องอัปเดตก่อนใช้)
+- Integration tests และ `check:admin-prod` ต้องมี env `SUPABASE_IT_*` รวม `_TOTP_SECRET` (สร้างด้วย `node scripts/it-mfa-enroll.mjs <ROLE>`) — ยังไม่ได้รันกับบัญชีทดสอบจริง
 - `data/*.json` ไม่ sync อัตโนมัติกับ Supabase — ถ้าแก้ผ่าน Admin ให้ export แล้วอัปเดตไฟล์
 
 ## ต้องใช้ Supabase Pro ($25/เดือน)
