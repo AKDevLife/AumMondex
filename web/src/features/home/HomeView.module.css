@@ -42,3 +42,15 @@
   .scrollRow > li { flex-shrink: 0; scroll-snap-align: start; }
   .scrollRow .favChip { white-space: nowrap; }
 }
+/* Install-to-home-screen card */
+.install {
+  display: flex; align-items: center; gap: var(--space-4); margin-bottom: var(--space-5); padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-lg); border: var(--glass-border); background: var(--color-primary-soft);
+  box-shadow: var(--shadow-sm), var(--glass-outline);
+}
+.installIcon { font-size: 2rem; line-height: 1; flex-shrink: 0; }
+.installText { flex: 1; min-width: 0; }
+.installTitle { font-size: var(--text-base); font-weight: 700; color: var(--color-primary-strong); }
+.installSub { font-size: var(--text-sm); color: var(--color-text-muted); }
+.steps { margin: 0; padding-left: 1.4rem; display: flex; flex-direction: column; gap: var(--space-3); line-height: 1.6; }
+@media (max-width: 420px) { .install { flex-wrap: wrap; } .install > button { flex: 1 1 100%; } }

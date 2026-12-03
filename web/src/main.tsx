@@ -6,6 +6,9 @@ import './styles/tokens.css';
 import './styles/base.css';
 import { applyMode, loadMode } from './theme/useColorMode';
 import { applyTheme, loadTheme } from './theme/useTheme';
+import { startInstallCapture } from './app/install';
+
+startInstallCapture();
 
 // Apply saved theme + light/dark mode before the first render (no flash of the default look).
 applyTheme(loadTheme() ?? '');

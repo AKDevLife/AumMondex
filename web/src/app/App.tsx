@@ -3,6 +3,7 @@ import { searchCategories, type CategoryDefinition } from '@core';
 import { CatalogView, CategoryIntro } from '../features/catalog/CatalogView';
 import { FavoritesStrip } from '../features/home/FavoritesStrip';
 import { Hero, HomeView, RelatedTools } from '../features/home/HomeView';
+import { InstallCard } from '../features/home/InstallCard';
 import { QuickLinks } from '../features/home/QuickLinks';
 import { resolveTool } from '../features/tools/toolRegistry';
 import { ThemePicker } from '../theme/ThemePicker';
@@ -77,6 +78,7 @@ function Shell() {
         ) : !current ? (
           <>
             <Hero />
+            <InstallCard />
             <QuickLinks onOpen={open} />
             <FavoritesStrip onOpenItem={(c, i) => navigate(c, i)} />
             <h2 className={s.sectionTitle}>ทุกหมวด</h2>

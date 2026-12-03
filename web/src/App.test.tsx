@@ -530,3 +530,39 @@ describe('Text tools', () => {
     expect(stat('ตัวอักษร')).toBe('13');
   });
 });
+
+describe('Install to home screen', () => {
+  const realUA = navigator.userAgent;
+  const setUA = (v: string) => Object.defineProperty(navigator, 'userAgent', { value: v, configurable: true });
+  afterEach(() => setUA(realUA));
+
+  it('is hidden on desktop browsers without an install prompt', async () => {
+    render(<App data={createAppData()} />);
+    await screen.findAllByRole('link');
+    expect(screen.queryByRole('region', { name: 'ติดตั้งไว้ที่หน้าจอ' })).toBeNull();
+  });
+
+  it('iPhone: shows a step-by-step "Add to Home Screen" guide', async () => {
+    setUA('Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Version/18.0 Mobile/15E148 Safari/604.1');
+    const u = userEvent.setup();
+    render(<App data={createAppData()} />);
+    await u.click(within(await screen.findByRole('region', { name: 'ติดตั้งไว้ที่หน้าจอ' })).getByRole('button', { name: 'ติดตั้ง' }));
+    expect(within(screen.getByRole('dialog', { name: 'เพิ่มไว้ที่หน้าจอโฮม' })).getByText('เพิ่มไปยังหน้าจอโฮม')).toBeTruthy();
+  });
+
+  it('Chrome/Android: uses the browser install prompt', async () => {
+    const { startInstallCapture } = await import('./app/install');
+    startInstallCapture();
+    const u = userEvent.setup();
+    render(<App data={createAppData()} />);
+    let prompted = false;
+    const ev = Object.assign(new Event('beforeinstallprompt', { cancelable: true }), {
+      prompt: async () => { prompted = true; }, userChoice: Promise.resolve({ outcome: 'accepted' as const }),
+    });
+    window.dispatchEvent(ev);
+    await u.click(within(await screen.findByRole('region', { name: 'ติดตั้งไว้ที่หน้าจอ' })).getByRole('button', { name: 'ติดตั้ง' }));
+    expect(prompted).toBe(true);
+    expect(ev.defaultPrevented).toBe(true);
+    expect(await screen.findByText('ติดตั้งแล้ว — เปิดได้จากหน้าจอโฮม')).toBeTruthy();
+  });
+});
