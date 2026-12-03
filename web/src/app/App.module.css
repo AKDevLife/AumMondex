@@ -9,7 +9,7 @@
 .back { margin-bottom: var(--space-4); }
 .back svg { transform: rotate(90deg); }
 .brand { display: flex; align-items: center; gap: var(--space-3); text-decoration: none; color: inherit; min-width: 0; }
-.logo { display: grid; place-items: center; width: 36px; height: 36px; border-radius: var(--radius-sm); background: var(--color-primary); color: #fff; font-weight: 800; font-size: var(--text-sm); flex-shrink: 0; }
+.logo { display: block; width: 36px; height: 36px; border-radius: 10px; flex-shrink: 0; box-shadow: var(--shadow-sm); }
 .name { font-size: var(--text-lg); font-weight: 800; letter-spacing: -0.01em; color: var(--color-text-strong); line-height: 1.2; }
 .skip { position: absolute; left: var(--space-4); top: -100px; z-index: 100; background: var(--color-primary); color: #fff; padding: var(--space-2) var(--space-4); border-radius: var(--radius-md); }
 .skip:focus { top: var(--space-2); }

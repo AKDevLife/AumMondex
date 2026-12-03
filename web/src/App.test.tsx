@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { CategoryRegistry, StaticRepository, type CategoryDefinition, type Entry } from '@core';
@@ -564,5 +564,39 @@ describe('Install to home screen', () => {
     expect(prompted).toBe(true);
     expect(ev.defaultPrevented).toBe(true);
     expect(await screen.findByText('ติดตั้งแล้ว — เปิดได้จากหน้าจอโฮม')).toBeTruthy();
+  });
+});
+
+describe('Installed app: pull to refresh + update notice', () => {
+  it('pull-to-refresh shows progress and resets when released early (standalone only)', async () => {
+    const { PullToRefresh } = await import('./app/AppRefresh');
+    const touch = (type: string, y: number) => {
+      const e = new Event(type) as Event & { touches: { clientX: number; clientY: number }[] };
+      e.touches = type === 'touchend' ? [] : [{ clientX: 100, clientY: y }];
+      window.dispatchEvent(e);
+    };
+    render(<PullToRefresh enabled />);
+    touch('touchstart', 100);
+    touch('touchmove', 180); // 80px finger → 40px pull: below threshold
+    expect((await screen.findByRole('status')).textContent).toMatch('ดึงลงเพื่อรีเฟรช');
+    touch('touchmove', 260); // 80px pull: past threshold
+    expect(await screen.findByText('ปล่อยเพื่อรีเฟรช')).toBeTruthy();
+    touch('touchmove', 150);
+    touch('touchend', 0);
+    await waitFor(() => expect(screen.queryByRole('status')).toBeNull());
+    cleanup();
+    render(<PullToRefresh enabled={false} />);
+    touch('touchstart', 100); touch('touchmove', 300);
+    expect(screen.queryByRole('status')).toBeNull();
+  });
+
+  it('shows "new version" with an update button when a new service worker takes over', async () => {
+    const { UPDATE_EVENT } = await import('./app/AppRefresh');
+    render(<App data={createAppData()} />);
+    await screen.findAllByRole('link');
+    expect(screen.queryByText(/มีเวอร์ชันใหม่/)).toBeNull();
+    window.dispatchEvent(new Event(UPDATE_EVENT));
+    expect(await screen.findByText(/มีเวอร์ชันใหม่/)).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'อัปเดต' })).toBeTruthy();
   });
 });

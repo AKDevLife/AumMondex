@@ -12,13 +12,14 @@ const { HOME_DESCRIPTION } = await vite.ssrLoadModule('/scripts/sitemap-plugin.t
 await vite.close();
 
 const OUT = 'web/public/og';
+const ICON = (await import('node:fs')).readFileSync('web/public/icons/icon.svg').toString('base64');
 mkdirSync(OUT, { recursive: true });
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const page = (icon, title, desc, crumb) => `<!doctype html><html lang="th"><body style="margin:0">
 <div style="width:1200px;height:630px;box-sizing:border-box;padding:64px 72px;display:flex;flex-direction:column;justify-content:space-between;
   background:#1E3A8A;color:#fff;font-family:'Noto Sans Thai','Sarabun','Loma',Tahoma,sans-serif">
   <div style="display:flex;align-items:center;gap:20px;font-size:34px;font-weight:800">
-    <span style="display:grid;place-items:center;width:64px;height:64px;border-radius:16px;background:#fff;color:#1E3A8A;font:800 28px Arial,sans-serif">AM</span>
+    <img src="data:image/svg+xml;base64,${ICON}" width="64" height="64" style="border-radius:16px;box-shadow:0 4px 14px rgba(0,0,0,.25)" alt="">
     AumMondex${crumb ? `<span style="opacity:.7;font-weight:600">· ${esc(crumb)}</span>` : ''}
   </div>
   <div style="display:flex;align-items:center;gap:44px">
