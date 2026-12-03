@@ -111,7 +111,7 @@ describe('date & time', () => {
   it('days between (+ inclusive, business days)', () => {
     const r = run('calc-days-between', { from: '2026-01-01', to: '2026-01-31', inclusive: 'no' });
     expect(primary(r)).toBe('30 วัน');
-    expect(out(r, 'วันทำการ (จันทร์–ศุกร์)')).toBe('22 วัน');
+    expect(out(r, 'วันทำการ (จ–ศ ไม่รวมวันหยุด)')).toBe('20 วัน'); // 22 weekdays − 1–2 ม.ค. (BOT)
     expect(primary(run('calc-days-between', { from: '2026-01-31', to: '2026-01-01', inclusive: 'yes' }))).toBe('31 วัน');
   });
   it('countdown relative to now', () => {
@@ -127,8 +127,8 @@ describe('date & time', () => {
     expect(errs(run('calc-time-between', { start: '25:00', end: '10:00' }))).toHaveProperty('start');
   });
   it('due date skips weekends in business mode', () => {
-    expect(primary(run('calc-due-date', { start: '2026-12-04', days: '1', mode: 'business' }))).toContain('จันทร์');
-    expect(primary(run('calc-due-date', { start: '2026-12-04', days: '1', mode: 'business' }))).toContain('7 ธันวาคม 2569');
+    expect(primary(run('calc-due-date', { start: '2026-11-27', days: '1', mode: 'business' }))).toContain('จันทร์');
+    expect(primary(run('calc-due-date', { start: '2026-11-27', days: '1', mode: 'business' }))).toContain('30 พฤศจิกายน 2569');
     expect(primary(run('calc-due-date', { start: '2026-12-04', days: '1', mode: 'calendar' }))).toContain('5 ธันวาคม 2569');
   });
 });
@@ -165,5 +165,28 @@ describe('every calculator', () => {
       expect(() => c.compute(junk)).not.toThrow();
       expect(c.compute(junk).ok).toBe(false);
     }
+  });
+});
+
+describe('Thai holidays (BOT) in business-day calculators', () => {
+  it('days-between excludes bank holidays: Apr 2026 has Chakri + 3 Songkran on weekdays', () => {
+    const r = run('calc-days-between', { from: '2026-04-01', to: '2026-04-30', inclusive: 'yes' });
+    if (!r.ok) throw new Error();
+    // 22 weekdays in April 2026 − 4 holidays (6, 13, 14, 15)
+    expect(r.outputs.find((o) => o.label.startsWith('วันทำการ'))?.value).toBe('18 วัน');
+    expect(r.outputs.find((o) => o.label.startsWith('วันหยุดนักขัตฤกษ์'))?.value).toBe('4 วัน');
+    expect(r.outputs.some((o) => o.label === 'หมายเหตุ')).toBe(false);
+  });
+  it('due-date skips substitution day: Fri 29 May 2026 + 1 business day → Tue 2 Jun (Mon 1 Jun = ชดเชยวิสาขบูชา)', () => {
+    const r = run('calc-due-date', { start: '2026-05-29', days: '1', mode: 'business' });
+    if (!r.ok) throw new Error();
+    expect(r.outputs[0]!.value).toContain('อังคาร');
+    expect(r.outputs[0]!.value).toContain('2 มิถุนายน 2569');
+    expect(r.outputs[1]!.value).toContain('ชดเชยวันวิสาขบูชา');
+  });
+  it('warns when a year has no holiday data', () => {
+    const r = run('calc-days-between', { from: '2030-01-01', to: '2030-01-10', inclusive: 'no' });
+    if (!r.ok) throw new Error();
+    expect(r.outputs.find((o) => o.label === 'หมายเหตุ')?.value).toContain('2573');
   });
 });

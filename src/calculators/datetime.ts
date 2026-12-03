@@ -1,5 +1,6 @@
-import type { CalculatorSpec } from './types.js';
+import type { CalcOutput, CalculatorSpec } from './types.js';
 import { fail, fmt, parse } from './util.js';
+import { THAI_HOLIDAY_YEARS, THAI_HOLIDAYS } from './thaiHolidays.js';
 
 const DAY = 86_400_000;
 /** 'YYYY-MM-DD' → UTC midnight ms (calendar-day arithmetic is TZ-independent). */
@@ -15,6 +16,18 @@ export const todayUTC = (now = new Date()) => Date.UTC(now.getFullYear(), now.ge
 const thai = new Intl.DateTimeFormat('th-TH', { dateStyle: 'long', timeZone: 'UTC' });
 const thaiWeekday = new Intl.DateTimeFormat('th-TH', { weekday: 'long', timeZone: 'UTC' });
 export const thaiDate = (t: number) => thai.format(new Date(t));
+
+/** Bank-of-Thailand holiday name for a UTC-midnight timestamp, if any. */
+export const thaiHoliday = (t: number): string | undefined => THAI_HOLIDAYS[new Date(t).toISOString().slice(0, 10)];
+const isWeekday = (t: number) => { const wd = new Date(t).getUTCDay(); return wd !== 0 && wd !== 6; };
+/** Note when [s, e] reaches years without holiday data. */
+function coverageNote(s: number, e: number) {
+  const missing: number[] = [];
+  for (let y = new Date(s).getUTCFullYear(); y <= new Date(e).getUTCFullYear(); y++) if (!THAI_HOLIDAY_YEARS.includes(y)) missing.push(y + 543);
+  if (!missing.length) return [];
+  const list = missing.length > 3 ? `${missing[0]}–${missing[missing.length - 1]}` : missing.join(', ');
+  return [{ label: 'หมายเหตุ', value: `ยังไม่มีข้อมูลวันหยุดของปี ${list} — ไม่ได้หักวันหยุดนักขัตฤกษ์ในปีนั้น` }];
+}
 
 /** Calendar difference a→b (b ≥ a) in years, months, days. */
 export function ymd(a: number, b: number) {
@@ -60,15 +73,17 @@ export const daysBetween: CalculatorSpec = {
     if (b === null) return fail({ to: 'กรุณาเลือกวันที่' });
     const [s, e] = a <= b ? [a, b] : [b, a];
     const days = (e - s) / DAY + (v.inclusive === 'yes' ? 1 : 0);
-    let work = 0;
-    for (let t = s; t < s + days * DAY; t += DAY) { const wd = new Date(t).getUTCDay(); if (wd !== 0 && wd !== 6) work++; }
+    let work = 0, hol = 0;
+    for (let t = s; t < s + days * DAY; t += DAY) if (isWeekday(t)) { if (thaiHoliday(t)) hol++; else work++; }
     return { ok: true, outputs: [
       { label: 'จำนวนวัน', value: `${fmt(days, 0)} วัน`, primary: true },
       { label: 'เท่ากับ', value: `${Math.floor(days / 7)} สัปดาห์ ${days % 7} วัน` },
-      { label: 'วันทำการ (จันทร์–ศุกร์)', value: `${fmt(work, 0)} วัน` },
+      { label: 'วันทำการ (จ–ศ ไม่รวมวันหยุด)', value: `${fmt(work, 0)} วัน` },
+      { label: 'วันหยุดนักขัตฤกษ์ที่หักออก', value: `${fmt(hol, 0)} วัน` },
+      ...coverageNote(s, Math.max(s, s + (days - 1) * DAY)),
     ] };
   },
-  formula: 'จำนวนวัน = วันสิ้นสุด − วันเริ่ม (+1 ถ้านับรวมวันสุดท้าย) · วันทำการไม่รวมเสาร์–อาทิตย์ และยังไม่หักวันหยุดนักขัตฤกษ์',
+  formula: 'จำนวนวัน = วันสิ้นสุด − วันเริ่ม (+1 ถ้านับรวมวันสุดท้าย) · วันทำการ = วันจันทร์–ศุกร์ที่ไม่ใช่วันหยุดสถาบันการเงิน (ประกาศ ธปท. รวมวันชดเชย)',
 };
 
 export const countdown: CalculatorSpec = {
@@ -110,18 +125,26 @@ export const dueDate: CalculatorSpec = {
   id: 'calc-due-date', group: 'datetime', label: 'คำนวณวันครบกำหนด', icon: '📌',
   description: 'บวกจำนวนวันหรือวันทำการจากวันเริ่มต้น',
   inputs: [dateIn('start', 'วันเริ่มต้น', '@today'), { key: 'days', label: 'อีก', type: 'number', unit: 'วัน' },
-    { key: 'mode', label: 'นับแบบ', type: 'select', default: 'calendar', options: [{ value: 'calendar', label: 'ทุกวัน' }, { value: 'business', label: 'เฉพาะวันทำการ (จ–ศ)' }] }],
+    { key: 'mode', label: 'นับแบบ', type: 'select', default: 'calendar', options: [{ value: 'calendar', label: 'ทุกวัน' }, { value: 'business', label: 'เฉพาะวันทำการ (จ–ศ ไม่รวมวันหยุด)' }] }],
   compute(v) {
     const s = parseDate(v.start);
     if (s === null) return fail({ start: 'กรุณาเลือกวันที่' });
     const p = parse(v, { days: { int: true, min: 0, max: 36500 } });
     if (!p.ok) return p;
     let t = s;
-    if (v.mode === 'business') { let n = p.v.days; while (n > 0) { t += DAY; const wd = new Date(t).getUTCDay(); if (wd !== 0 && wd !== 6) n--; } }
-    else t = s + p.v.days * DAY;
-    return { ok: true, outputs: [{ label: 'ครบกำหนด', value: `${thaiWeekday.format(new Date(t))}ที่ ${thaiDate(t)}`, primary: true }] };
+    const skipped: string[] = [];
+    if (v.mode === 'business') {
+      let n = p.v.days;
+      while (n > 0) { t += DAY; if (!isWeekday(t)) continue; const h = thaiHoliday(t); if (h) skipped.push(`${thaiDate(t)} ${h}`); else n--; }
+    } else t = s + p.v.days * DAY;
+    const outputs: CalcOutput[] = [{ label: 'ครบกำหนด', value: `${thaiWeekday.format(new Date(t))}ที่ ${thaiDate(t)}`, primary: true }];
+    if (v.mode === 'business') {
+      outputs.push({ label: 'ข้ามวันหยุดนักขัตฤกษ์', value: skipped.length ? `${skipped.length} วัน: ${skipped.slice(0, 5).join(' · ')}${skipped.length > 5 ? ' …' : ''}` : 'ไม่มี' });
+      outputs.push(...coverageNote(s, t));
+    }
+    return { ok: true, outputs };
   },
-  formula: 'ทุกวัน: วันเริ่ม + จำนวนวัน · วันทำการ: เลื่อนไปทีละวันโดยข้ามเสาร์–อาทิตย์ (ยังไม่หักวันหยุดนักขัตฤกษ์)',
+  formula: 'ทุกวัน: วันเริ่ม + จำนวนวัน · วันทำการ: เลื่อนไปทีละวันโดยข้ามเสาร์–อาทิตย์และวันหยุดสถาบันการเงิน (ประกาศ ธปท. รวมวันชดเชย)',
 };
 
 export const datetimeCalculators = [age, daysBetween, countdown, timeBetween, dueDate];

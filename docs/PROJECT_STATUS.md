@@ -289,13 +289,12 @@ Stack: React 19 + Vite 8 + CSS Modules + design tokens (CSS variables). ไม�
 | Merge branch → `main` (auto-deploy Vercel) | ⏳ ยังไม่เริ่ม (ต้องอนุมัติ) |
 
 ### Known issues
-- วันทำการไม่หักวันหยุดนักขัตฤกษ์
+- วันหยุดนักขัตฤกษ์มีข้อมูลถึงปี 2570 — ต้องอัปเดต `src/calculators/thaiHolidays.ts` ทุกปีเมื่อ ธปท. ประกาศ
 - Leaked-password protection ปิดอยู่ (ต้อง Pro plan); ไม่มี backup อัตโนมัติ (Free plan)
 - Integration test ต้องรันในเครื่องที่มี env `SUPABASE_IT_*`
 - Local Admin แก้ `data/*.json` เท่านั้น ไม่ sync กับ Supabase
 
 ### Future improvements
-- วันหยุดนักขัตฤกษ์ไทยในเครื่องคำนวณวันทำการ
 - เพิ่มข้อมูล (อาหาร/ไอเดีย) ผ่าน Production Admin; รูปภาพประกอบ (ต้องตรวจลิขสิทธิ์)
 - บันทึกรายการโปรด/ประวัติการสุ่ม (localStorage)
 - MFA สำหรับ admin, backup schedule, monitoring
@@ -308,3 +307,8 @@ Stack: React 19 + Vite 8 + CSS Modules + design tokens (CSS variables). ไม�
 - **Backup:** `.github/workflows/db-backup.yml` รันทุกวัน 02:17 (ไทย) + กดรันเองได้ → `npm run db:backup` → เข้ารหัส AES-256 (openssl, pbkdf2 600k) → artifact เก็บ 30 วัน (repo เป็น public จึงห้ามอัปโหลด plaintext); `db-backup.mjs` รองรับ TOTP (`AUMMONDEX_ADMIN_TOTP_SECRET`, ทดสอบกับ RFC 6238 test vectors ผ่าน)
 - ต้องตั้ง GitHub Secrets: `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, `AUMMONDEX_ADMIN_EMAIL`, `AUMMONDEX_ADMIN_PASSWORD`, `AUMMONDEX_ADMIN_TOTP_SECRET`, `BACKUP_PASSPHRASE` (แนะนำบัญชี admin แยกสำหรับ backup)
 - 2026-12-03: ตั้ง GitHub Secrets ครบ + MFA ใหม่ของ admin; รัน `db-backup` ครั้งแรกสำเร็จ (run 47024286603: backup → encrypt → artifact 310 KB, หมดอายุ 2027-01-02) — ตารางอัตโนมัติทุกวัน 02:17 น.
+
+## วันหยุดนักขัตฤกษ์ไทยในเครื่องคำนวณวันทำการ (2026-12-03)
+- ข้อมูล: วันหยุดสถาบันการเงิน ธปท. ปี 2567–2570 (77 วัน รวมวันชดเชย/วันหยุดพิเศษ) → `src/calculators/thaiHolidays.ts` (ฝังในโค้ด ไม่เรียก API); บันทึกแหล่งใน `DATA_SOURCES.md`
+- `calc-days-between`: วันทำการหักวันหยุด + แสดงจำนวนวันหยุดที่หัก · `calc-due-date` (วันทำการ): ข้ามวันหยุดและแสดงรายการที่ข้าม · ปีที่ไม่มีข้อมูล → หมายเหตุ
+- ผลรันจริง: `npm test` 151 passed (7 integration skipped), typecheck/build ผ่าน; เทสใหม่: เม.ย. 2569 = 18 วันทำการ (หัก 4), 29 พ.ค. 2569 + 1 วันทำการ = อังคาร 2 มิ.ย. (ข้ามชดเชยวิสาขบูชา), ปี 2573 แสดงหมายเหตุ
