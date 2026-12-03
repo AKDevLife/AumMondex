@@ -276,3 +276,27 @@ Stack: React 19 + Vite 8 + CSS Modules + design tokens (CSS variables). ไม�
 - Regression: สุ่มตัวเลข, สุ่มเมนูอาหาร, routing เดิม (รวม `#/` legacy), navigation, responsive — ผ่าน (UI tests + browser-check)
 - 2026-12-03: ลบข้อมูลเก่าใน Supabase Dev ตามที่ผู้ใช้อนุมัติ — entries badminton 8 + movie 9 และ `category_schemas` 2 แถว (คงเหลือ 108 รายการ ตรงกับ `data/*.json`)
 - Known issues: วันทำการไม่หักวันหยุดนักขัตฤกษ์; integration test ต้องรันในเครื่องที่มี env
+
+## Expansion — Phase 7: Documentation & Handoff (2026-12-03)
+- เขียนใหม่ `README.md` (สารบัญเอกสาร); เพิ่ม `docs/FEATURES.md`, `docs/DATA_STRUCTURE.md`, `docs/TESTING.md`, `docs/DEPLOYMENT.md`; ใช้ของเดิม `ARCHITECTURE.md`, `FORMULAS.md`, `DATA_SOURCES.md`
+- ผลรันจริง: `npm test` 146 passed (7 integration skipped — ไม่มี env), typecheck ผ่าน, build ผ่าน, ลิงก์ในเอกสารไม่เสีย
+
+### สถานะรวม
+| Phase | สถานะ |
+|---|---|
+| 0 Audit · 1 Ideas · 2 Calculators · 3 Health · 4 Data/License · 5 UI/UX · 6 QA · 7 Docs | ✅ เสร็จ |
+| Production Supabase project แยกจาก Dev | ⏳ ยังไม่เริ่ม (ต้องอนุมัติ) |
+| Merge branch → `main` (auto-deploy Vercel) | ⏳ ยังไม่เริ่ม (ต้องอนุมัติ) |
+
+### Known issues
+- วันทำการไม่หักวันหยุดนักขัตฤกษ์
+- Leaked-password protection ปิดอยู่ (ต้อง Pro plan); ไม่มี backup อัตโนมัติ (Free plan)
+- Integration test ต้องรันในเครื่องที่มี env `SUPABASE_IT_*`
+- ชื่อหมวด `calc-unit-time` สะกดซ้ำ: "แปลงหน่วยหน่วยเวลา" (ยังไม่แก้ — รออนุมัติ)
+- Local Admin แก้ `data/*.json` เท่านั้น ไม่ sync กับ Supabase
+
+### Future improvements
+- วันหยุดนักขัตฤกษ์ไทยในเครื่องคำนวณวันทำการ
+- เพิ่มข้อมูล (อาหาร/ไอเดีย) ผ่าน Production Admin; รูปภาพประกอบ (ต้องตรวจลิขสิทธิ์)
+- บันทึกรายการโปรด/ประวัติการสุ่ม (localStorage)
+- MFA สำหรับ admin, backup schedule, monitoring
