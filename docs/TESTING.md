@@ -19,7 +19,7 @@
 - [ ] สุ่มทุก catalog ตามตัวกรอง ผลไม่หลุดเงื่อนไข
 - [ ] เครื่องคำนวณ: ค่าว่าง/ค่าติดลบ/ค่ามาก แสดงข้อความผิดพลาด ไม่ crash
 - [ ] หน้าสุขภาพมีคำเตือน · ธีมมืด · คีย์บอร์ด/Tab ใช้ได้
-- [ ] Production: `curl -sI` ตรวจ security headers (ดู DEPLOYMENT.md)
+- [ ] Production: `npm run check:health` (ตรวจ uptime, headers, RLS draft, จำนวนข้อมูล)
 - [ ] Admin: login ผิดถูกปฏิเสธ, editor publish ไม่ได้, audit log บันทึก
 
 ## เพิ่มหมวด/เครื่องคำนวณใหม่

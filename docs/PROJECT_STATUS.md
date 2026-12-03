@@ -318,3 +318,9 @@ Stack: React 19 + Vite 8 + CSS Modules + design tokens (CSS variables). ไม�
 - ข้อมูล: อาหาร 12 → 30, ไอเดีย 15 → 20 ต่อหมวด (เขียนเอง) ทั้ง `data/*.json` และ Supabase Dev (insert 38 รายการผ่าน validation trigger; รวม 146)
 - ผลรันจริง: `npm test` 152 passed (7 integration skipped), typecheck/build ผ่าน, licenses OK; ปรับเทสกรอง "ญี่ปุ่น" 2 → 4 รายการตามข้อมูลใหม่
 - 2026-12-03: merge → `main` (971cac2) แล้ว Vercel deploy สำเร็จ — ตรวจบน production: อาหาร 30 รายการ (จาก Supabase), รายการโปรดหน้าแรกทำงาน, bundle มีวันหยุด ธปท., 0 console error
+
+## Monitoring (2026-12-03, ฟรี)
+- `scripts/health-check.mjs` (`npm run check:health`, ไม่มี dependency): public site + deep link + sitemap (≥10 URL) + admin (HTTP 200 + security headers), Supabase มี published ≥ 100, anon มองไม่เห็น draft (ตรวจ RLS), ทุกข้อ < 5 วินาที
+- `.github/workflows/health-check.yml`: ทุก 30 นาที (retry 1 ครั้งกันแจ้งเตือนหลอก) — ล้มเหลว → GitHub ส่งอีเมลแจ้งเจ้าของ; ใช้ secrets เดิม (publishable key)
+- ไม่เพิ่ม tracking/analytics ในเว็บ (คง CSP 0 third-party)
+- ผลรันจริงกับ production: ALL OK (6/6, Supabase 146 published); ทดสอบกรณีล้มเหลว (MIN_ENTRIES=1000, URL ผิด) → แจ้ง FAILED ถูกต้อง

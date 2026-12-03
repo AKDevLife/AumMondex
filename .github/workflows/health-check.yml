@@ -1,0 +1,22 @@
+# Uptime / health monitoring (free): every 30 min. A failed run sends GitHub's failure email to the owner.
+# Uses the same repo secrets as db-backup (publishable key only).
+name: health-check
+on:
+  schedule: [{ cron: '11,41 * * * *' }]
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: health-check, cancel-in-progress: true }
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: scripts, sparse-checkout-cone-mode: true }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Health check (retry once to avoid flapping)
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
+        run: node scripts/health-check.mjs || { echo "retrying in 60s"; sleep 60; node scripts/health-check.mjs; }

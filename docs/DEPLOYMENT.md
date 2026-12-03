@@ -18,7 +18,7 @@ Supabase: AumMondex-Dev (`prilbkomcgeyiimwhtdm`). **ห้ามใช้ servic
    ```bash
    curl -sI https://aum-mon-dex.vercel.app/ | grep -iE 'content-security|strict-transport|x-frame|x-content-type'
    ```
-5. `npm run check:browser` / `check:qa` กับ URL production (ถ้าต้องการ)
+5. `npm run check:health` — และ workflow `health-check` รันอัตโนมัติทุก 30 นาที (ล้มเหลว → อีเมล)
 
 ## Migration
 เพิ่มไฟล์ใหม่ใน `supabase/migrations/` (timestamp) — ห้ามแก้ไฟล์เดิม · ต้องอธิบายและได้รับอนุมัติก่อน apply

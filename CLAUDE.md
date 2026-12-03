@@ -26,6 +26,7 @@
 
 ## คำสั่ง
 - `npm run dev` · `npm test` · `npm run typecheck` · `npm run build`
+- Health (production): `npm run check:health` (หลัง proxy ใช้ `NODE_USE_ENV_PROXY=1`)
 - Browser check: `npx vite preview --port 4173` แล้ว `npm run check:browser`
 - Admin: `npm run admin` (เขียน `data/` จริง) · `npm run check:admin` (e2e บนสำเนาข้อมูล)
 - Production Admin: `npm run admin:prod` · `npm run build:admin` · `npm run test:integration` (ต้องมี env `SUPABASE_IT_*`, ใช้ `NODE_USE_ENV_PROXY=1` หลัง proxy)
