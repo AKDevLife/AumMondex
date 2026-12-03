@@ -156,14 +156,14 @@ describe('units', () => {
 describe('every calculator', () => {
   it('has unique id, formula, valid group; never throws on empty or garbage input', () => {
     expect(new Set(calculators.map((c) => c.id)).size).toBe(calculators.length);
-    expect(calculators.length).toBe(37); // 28 calculators (+ keypad = 29 tools) + 8 health + workout routine
+    expect(calculators.length).toBe(40); // 28 calculators (+ keypad = 29 tools) + 3 Thai text + 8 health + workout routine
     for (const c of calculators) {
       expect(c.formula.length).toBeGreaterThan(10);
       const empty = Object.fromEntries(c.inputs.map((i) => [i.key, '']));
       const junk = Object.fromEntries(c.inputs.map((i) => [i.key, 'abc']));
       expect(() => c.compute(empty)).not.toThrow();
       expect(() => c.compute(junk)).not.toThrow();
-      expect(c.compute(junk).ok).toBe(false);
+      if (c.id !== 'text-thai-digits') expect(c.compute(junk).ok).toBe(false); // free-text input accepts any text
     }
   });
 });

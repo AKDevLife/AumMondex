@@ -32,3 +32,5 @@
 .op { color: var(--color-primary-strong); background: var(--color-primary-soft); }
 .eq { background: var(--color-primary); color: #fff; box-shadow: var(--shadow-primary); }
 .clear { color: var(--color-danger); }
+.resultHead { margin-bottom: var(--space-3); display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); flex-wrap: wrap; }
+.resultHead .resultTitle { margin-bottom: 0; }

@@ -16,7 +16,7 @@ export interface CalcInput {
 export interface CalcOutput { label: string; value: string; primary?: boolean }
 export type CalcResult = { ok: true; outputs: CalcOutput[]; steps?: string[] } | { ok: false; errors: Record<string, string> };
 
-export type CalcGroup = 'everyday' | 'finance' | 'datetime' | 'units' | 'health';
+export type CalcGroup = 'everyday' | 'finance' | 'datetime' | 'units' | 'health' | 'text';
 
 export interface CalculatorSpec {
   id: string;

@@ -27,7 +27,7 @@
 | Ideas & Activities | ✅ มีแล้ว |
 | Calculators | ✅ มีแล้ว |
 | Health & Fitness | ✅ มีแล้ว |
-| ข้อความและรหัส (`/text-tools`) — สร้างรหัสผ่าน · QR Code · นับคำ/ตัวอักษร | ✅ มีแล้ว (ประมวลผลในเครื่อง) |
+| ข้อความและรหัส (`/text-tools`) — สร้างรหัสผ่าน · QR Code · นับคำ/ตัวอักษร · คำอ่านจำนวนเงิน (บาท) · ปี พ.ศ.↔ค.ศ. · เลขไทย↔อารบิก | ✅ มีแล้ว (ประมวลผลในเครื่อง) |
 | Time & Focus (`/time-tools`) — นับถอยหลัง · จับเวลา (Lap) · Pomodoro · แปลงเขตเวลา | ✅ มีแล้ว (browser ล้วน ไม่บันทึกข้อมูล) |
 
 ## Data Strategy
@@ -41,7 +41,8 @@
 
 ## SEO & PWA
 - ทุก route มี HTML ของตัวเอง (`<id>.html`, title/description/canonical/OG) สร้างตอน build จาก registry; Vercel `cleanUrls`
-- PWA: `manifest.webmanifest` + `sw.js` (สร้างตอน build) — cache เฉพาะไฟล์ของเว็บ, ไม่ cache ข้อมูล Supabase/ข้อมูลผู้ใช้; หมวดที่ใช้ข้อมูลจาก Supabase ต้องออนไลน์
+- PWA: `manifest.webmanifest` + `sw.js` (สร้างตอน build) — cache ไฟล์ของเว็บ + ข้อมูลสาธารณะของหมวด (GET `/rest/v1/entries`, network-first) เพื่อใช้ออฟไลน์; ไม่ cache สิ่งที่ผู้ใช้กรอก
+- รูปแชร์ลิงก์ `web/public/og/<id>.jpg` 1200×630 สร้างด้วย `npm run og:images`
 
 ## หน้าแรก
 - "เครื่องมือยอดนิยม" = รายการคงที่ `FEATURED` ใน `src/categories/index.ts` (ไม่ติดตามการใช้งาน)

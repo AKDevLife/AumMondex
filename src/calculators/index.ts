@@ -7,6 +7,8 @@ import { unitCalculators } from './units.js';
 
 export * from './types.js';
 import { incomeTax, unitPrice, withholding } from './thaiTax.js';
+import { thaiTextCalculators } from './thaiText.js';
+export { bahtText, readThaiInteger, toArabicDigits, toThaiDigits, thaiTextCalculators } from './thaiText.js';
 export { PIT_BRACKETS, progressiveTax } from './thaiTax.js';
 export { evaluateExpression } from './expression.js';
 export { changeBreakdown } from './everyday.js';
@@ -17,10 +19,10 @@ export { num, fmt, round } from './util.js';
 export { bmiClass, bmrMifflin, buildRoutine, healthCalculators, fitnessTools, HEALTH_DISCLAIMER } from './health.js';
 
 /** Every spec-driven calculator (the basic keypad calculator is a separate tool). */
-export const calculators: readonly CalculatorSpec[] = [...everydayCalculators, unitPrice, ...financeCalculators, incomeTax, withholding, ...datetimeCalculators, ...unitCalculators, ...healthCalculators, ...fitnessTools];
+export const calculators: readonly CalculatorSpec[] = [...everydayCalculators, unitPrice, ...financeCalculators, incomeTax, withholding, ...datetimeCalculators, ...unitCalculators, ...healthCalculators, ...fitnessTools, ...thaiTextCalculators];
 export const findCalculator = (id: string) => calculators.find((c) => c.id === id);
 
-export const CALC_GROUPS: Record<Exclude<CalcGroup, 'health'>, { label: string; icon: string; description: string }> = {
+export const CALC_GROUPS: Record<Exclude<CalcGroup, 'health' | 'text'>, { label: string; icon: string; description: string }> = {
   everyday: { label: 'คำนวณทั่วไป', icon: '🧮', description: 'เครื่องคิดเลข เปอร์เซ็นต์ ส่วนลด VAT หารบิล เงินทอน ค่าเฉลี่ย อัตราส่วน' },
   finance: { label: 'การเงิน', icon: '💰', description: 'ดอกเบี้ย เงินออม เป้าหมายออมเงิน ค่างวดผ่อน ผลตอบแทนการลงทุน' },
   datetime: { label: 'วันและเวลา', icon: '📅', description: 'อายุ จำนวนวัน นับถอยหลัง ระยะเวลา วันครบกำหนด' },

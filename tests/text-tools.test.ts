@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { countText, generatePassword, passwordEntropy, qrMatrix, qrSvgPath, seededRng, strengthLabel, validatePassword, PASSWORD_SETS } from '../src/index.js';
+import { readdirSync } from 'node:fs';
+import { appCategories } from '../src/categories/index.js';
 import { pageHead, serviceWorker } from '../scripts/sitemap-plugin.js';
 
 describe('password generator', () => {
@@ -44,15 +46,24 @@ describe('QR', () => {
 });
 
 describe('SEO + PWA build output', () => {
+  it('every page has a share image (run `npm run og:images` after adding categories)', () => {
+    const have = new Set(readdirSync('web/public/og'));
+    const missing = ['home', ...appCategories.map((c) => c.id)].filter((id) => !have.has(`${id}.jpg`));
+    expect(missing).toEqual([]);
+  });
   it('page head escapes text and sets canonical/OG', () => {
     const h = pageHead('https://s', 'calc-vat', 'A "B" <C>', 'd & e');
     expect(h).toContain('<title>A &quot;B&quot; &lt;C&gt; | AumMondex</title>');
     expect(h).toContain('<link rel="canonical" href="https://s/calc-vat" />');
     expect(h).toContain('og:description" content="d &amp; e"');
+    expect(h).toContain('og:image" content="https://s/og/calc-vat.jpg"');
+    expect(pageHead('https://s', '', null, 'x')).toContain('og/home.jpg');
   });
   it('service worker only handles same-origin GET and versions its cache', () => {
     const sw = serviceWorker('abc', ['/', '/assets/x.js']);
     expect(sw).toContain("const CACHE = 'aummondex-abc'");
-    expect(sw).toContain("req.method !== 'GET' || url.origin !== self.location.origin");
+    expect(sw).toContain("if (req.method !== 'GET') return;");
+    expect(sw).toContain('const DATA_ORIGIN = null;');
+    expect(serviceWorker('abc', [], 'https://x.supabase.co')).toContain('const DATA_ORIGIN = "https://x.supabase.co";');
   });
 });

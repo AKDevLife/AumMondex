@@ -23,7 +23,11 @@ export function pageHead(site: string, path: string, title: string | null, descr
     `<meta property="og:title" content="${esc(full)}" />`,
     `<meta property="og:description" content="${esc(description)}" />`,
     `<meta property="og:url" content="${esc(url)}" />`,
-    `<meta name="twitter:card" content="summary" />`,
+    `<meta property="og:image" content="${esc(`${site}/og/${path || 'home'}.jpg`)}" />`,
+    `<meta property="og:image:width" content="1200" />`,
+    `<meta property="og:image:height" content="630" />`,
+    `<meta property="og:image:alt" content="${esc(full)}" />`,
+    `<meta name="twitter:card" content="summary_large_image" />`,
   ].join('\n    ');
 }
 
@@ -57,7 +61,7 @@ export function sitemapPlugin(site = process.env.SITE_URL ?? 'https://aum-mon-de
       const precache = ['/', ...walk(out).map((f) => `/${relative(out, f).split('\\').join('/')}`)
         .filter((u) => /^\/(assets|icons)\//.test(u) || u === '/manifest.webmanifest')].sort();
       const version = createHash('sha256').update(precache.join('\n') + readFileSync(join(out, 'index.html'))).digest('hex').slice(0, 12);
-      writeFileSync(join(out, 'sw.js'), serviceWorker(version, precache));
+      writeFileSync(join(out, 'sw.js'), serviceWorker(version, precache, dataOrigin(process.env.VITE_SUPABASE_URL)));
     },
   };
 }
@@ -73,18 +77,34 @@ const MANIFEST = {
   ],
 };
 
-/** Minimal service worker: cache-first for hashed assets, network-first for pages (offline → cached shell). Same-origin GET only. */
-export function serviceWorker(version: string, precache: readonly string[]): string {
+const dataOrigin = (url: string | undefined) => { try { return url ? new URL(url).origin : null; } catch { return null; } };
+
+/**
+ * Minimal service worker: cache-first for hashed assets, network-first for pages (offline → cached shell).
+ * Optional `data`: public catalog reads (GET <origin>/rest/v1/entries…) are network-first with the last good copy kept
+ * for offline use. Nothing the user types is cached; writes and other hosts pass through untouched.
+ */
+export function serviceWorker(version: string, precache: readonly string[], data: string | null = null): string {
   return `// Generated at build — do not edit.
 const CACHE = 'aummondex-${version}';
+const DATA_CACHE = 'aummondex-data-v1';
+const DATA_ORIGIN = ${JSON.stringify(data)};
 const PRECACHE = ${JSON.stringify(precache)};
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(PRECACHE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => {
-  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('aummondex-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('aummondex-') && k !== CACHE && k !== DATA_CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', (e) => {
   const req = e.request, url = new URL(req.url);
-  if (req.method !== 'GET' || url.origin !== self.location.origin) return;
+  if (req.method !== 'GET') return;
+  if (DATA_ORIGIN && url.origin === DATA_ORIGIN && url.pathname === '/rest/v1/entries') {
+    e.respondWith(fetch(req).then((res) => {
+      if (res.ok) { const copy = res.clone(); caches.open(DATA_CACHE).then((c) => c.put(req.url, copy)); }
+      return res;
+    }).catch(() => caches.open(DATA_CACHE).then((c) => c.match(req.url)).then((r) => r || Response.error())));
+    return;
+  }
+  if (url.origin !== self.location.origin) return;
   if (req.mode === 'navigate') {
     e.respondWith(fetch(req).catch(() => caches.match('/', { cacheName: CACHE, ignoreVary: true }).then((r) => r || Response.error())));
     return;

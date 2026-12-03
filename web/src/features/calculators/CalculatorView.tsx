@@ -3,6 +3,7 @@ import type { CalcInput, CalculatorSpec } from '@core';
 import { Button } from '../../ui/Button';
 import { Card } from '../../ui/Card';
 import { Input, Select, Textarea } from '../../ui/Field';
+import { useToast } from '../../ui/Toast';
 import s from './Calculator.module.css';
 
 const todayISO = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
@@ -45,7 +46,10 @@ export function CalculatorView({ spec }: { spec: CalculatorSpec }) {
         </form>
       </Card>
       <Card as="section" aria-labelledby={`${spec.id}-result`} className={s.resultCard}>
-        <h2 id={`${spec.id}-result`} className={s.resultTitle}>ผลลัพธ์</h2>
+        <div className={s.resultHead}>
+          <h2 id={`${spec.id}-result`} className={s.resultTitle}>ผลลัพธ์</h2>
+          {result.ok && (filled || touched) && <CopyResult text={result.outputs.find((o) => o.primary)?.value ?? result.outputs[0]?.value ?? ''} />}
+        </div>
         {result.ok && (filled || touched) ? (
           <dl className={s.outputs} aria-live="polite">
             {result.outputs.map((o) => (
@@ -64,4 +68,10 @@ export function CalculatorView({ spec }: { spec: CalculatorSpec }) {
       </Card>
     </div>
   );
+}
+
+function CopyResult({ text }: { text: string }) {
+  const toast = useToast();
+  const copy = async () => { try { await navigator.clipboard.writeText(text); toast('คัดลอกผลลัพธ์แล้ว'); } catch { toast('คัดลอกไม่สำเร็จ', 'error'); } };
+  return <Button size="sm" icon="copy" onClick={copy} disabled={!text}>คัดลอก</Button>;
 }

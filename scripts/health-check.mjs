@@ -31,6 +31,31 @@ const needHeaders = (r) => {
 
 await check('public site', async () => { const r = await get(`${SITE}/`); needHeaders(r); const html = await r.text(); if (!/<script[^>]+type="module"/.test(html)) throw new Error('app script missing'); return 'HTTP 200 + security headers'; });
 await check('public deep link', async () => { await get(`${SITE}/food`); return 'HTTP 200'; });
+// SEO pages: each route serves its own <title> (build-time HTML via cleanUrls), not the generic shell.
+await check('per-page titles', async () => {
+  for (const path of ['food', 'time-zone', 'calc-vat']) {
+    const t = ((await (await get(`${SITE}/${path}`)).text()).match(/<title>([^<]*)<\/title>/) || [])[1] || '';
+    if (!t.includes('|')) throw new Error(`/${path} title "${t}" is not page-specific`);
+  }
+  const og = ((await (await get(`${SITE}/time-zone`)).text()).match(/og:image" content="([^"]+)"/) || [])[1];
+  if (!og) throw new Error('og:image missing');
+  const img = await get(og);
+  if (!/image\//.test(img.headers.get('content-type') || '')) throw new Error(`og:image not an image: ${og}`);
+  return '3 pages + og:image';
+});
+// Unknown paths must fall back to the app shell (its own "not found" view), not the host's 404 page.
+await check('SPA fallback', async () => {
+  const r = await fetch(`${SITE}/__health-${Date.now()}`, { signal: AbortSignal.timeout(15000) });
+  if (r.status !== 200) throw new Error(`HTTP ${r.status}`);
+  if (!/<div id="root">/.test(await r.text())) throw new Error('not the app shell');
+  return 'app shell';
+});
+await check('PWA files', async () => {
+  const sw = await get(`${SITE}/sw.js`);
+  if (!/no-cache/.test(sw.headers.get('cache-control') || '')) throw new Error('sw.js must be served with Cache-Control: no-cache');
+  if (!(await get(`${SITE}/manifest.webmanifest`)).ok) throw new Error('manifest');
+  return 'sw.js + manifest';
+});
 await check('sitemap', async () => { const n = ((await (await get(`${SITE}/sitemap.xml`)).text()).match(/<loc>/g) || []).length; if (n < 10) throw new Error(`only ${n} URLs`); return `${n} URLs`; });
 await check('admin site', async () => { const r = await get(`${ADMIN}/`); needHeaders(r); return 'HTTP 200 + security headers'; });
 if (env.VITE_SUPABASE_URL && env.VITE_SUPABASE_PUBLISHABLE_KEY) {
