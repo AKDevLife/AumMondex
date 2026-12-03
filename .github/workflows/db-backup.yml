@@ -1,0 +1,38 @@
+# Daily logical backup of Supabase → encrypted GitHub Actions artifact (repo is public: never upload plaintext).
+# Secrets: VITE_SUPABASE_URL, VITE_SUPABASE_PUBLISHABLE_KEY, AUMMONDEX_ADMIN_EMAIL, AUMMONDEX_ADMIN_PASSWORD,
+#          AUMMONDEX_ADMIN_TOTP_SECRET (once MFA is enforced), BACKUP_PASSPHRASE
+# Decrypt: openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -in aummondex-*.json.enc -out backup.json
+name: db-backup
+on:
+  schedule: [{ cron: '17 19 * * *' }]   # 02:17 Asia/Bangkok
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: db-backup, cancel-in-progress: false }
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci --ignore-scripts
+      - name: Backup
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
+          AUMMONDEX_ADMIN_EMAIL: ${{ secrets.AUMMONDEX_ADMIN_EMAIL }}
+          AUMMONDEX_ADMIN_PASSWORD: ${{ secrets.AUMMONDEX_ADMIN_PASSWORD }}
+          AUMMONDEX_ADMIN_TOTP_SECRET: ${{ secrets.AUMMONDEX_ADMIN_TOTP_SECRET }}
+        run: npm run db:backup
+      - name: Encrypt
+        env: { BACKUP_PASSPHRASE: '${{ secrets.BACKUP_PASSPHRASE }}' }
+        run: |
+          test -n "$BACKUP_PASSPHRASE" || { echo "BACKUP_PASSPHRASE missing"; exit 1; }
+          for f in backups/*.json; do
+            openssl enc -aes-256-cbc -pbkdf2 -iter 600000 -salt -in "$f" -out "$f.enc" -pass env:BACKUP_PASSPHRASE
+            shred -u "$f"
+          done
+          ls -l backups
+      - uses: actions/upload-artifact@v4
+        with: { name: db-backup, path: backups/*.enc, retention-days: 30, if-no-files-found: error }

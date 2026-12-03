@@ -8,6 +8,7 @@ import { Modal } from '../../../web/src/ui/Modal';
 import { EmptyState, LoadingState } from '../../../web/src/ui/States';
 import { AdminApp } from '../AdminApp';
 import s from '../admin.module.css';
+import { MfaGate, sessionAal } from './MfaGate';
 import { SupabaseAdminApi, permissionsFor, type AuditRow, type Role } from './SupabaseAdminApi';
 
 const ROLE_LABEL: Record<Role, string> = { viewer: 'ผู้ดู', editor: 'ผู้แก้ไข', admin: 'ผู้ดูแล' };
@@ -99,6 +100,7 @@ export function AuthGate({ db, registry }: { db: SupabaseClient; registry: Categ
   const [role, setRole] = useState<Role | null | undefined>(undefined);
   const [api] = useState(() => new SupabaseAdminApi(db, registry));
   const [auditOpen, setAuditOpen] = useState(false);
+  const [aal, setAal] = useState<string | null | undefined>(undefined);
   const [needPassword, setNeedPassword] = useState(LINK_TYPE === 'invite' || LINK_TYPE === 'recovery');
 
   useEffect(() => {
@@ -114,11 +116,17 @@ export function AuthGate({ db, registry }: { db: SupabaseClient; registry: Categ
     setRole(undefined);
     api.myRole().then(setRole, () => setRole(null));
   }, [session, api]);
+  useEffect(() => {
+    if (!session) { setAal(undefined); return; }
+    sessionAal(db).then(setAal, () => setAal(null));
+  }, [session, db]);
   const signOut = useCallback(() => { void db.auth.signOut(); }, [db]);
 
   if (session === undefined) return <LoadingState label="กำลังตรวจสอบการเข้าสู่ระบบ…" />;
   if (!session) return <LoginForm db={db} />;
   if (needPassword) return <SetPasswordForm db={db} onDone={() => { setNeedPassword(false); history.replaceState(null, '', window.location.pathname); }} />;
+  if (aal === undefined) return <LoadingState label="กำลังตรวจสอบการเข้าสู่ระบบ…" />;
+  if (aal !== 'aal2') return <MfaGate db={db} onSignOut={signOut} />;
   if (role === undefined) return <LoadingState label="กำลังตรวจสอบสิทธิ์…" />;
   if (role === null) {
     return <EmptyState icon="🔒" title="บัญชีนี้ยังไม่ได้รับสิทธิ์" action={<Button onClick={signOut}>ออกจากระบบ</Button>}>

@@ -22,7 +22,7 @@ begin
   if p_uid is null then
     perform set_config('request.jwt.claims', '{"role":"anon"}', true); execute 'set local role anon';
   else
-    perform set_config('request.jwt.claims', json_build_object('sub', p_uid, 'role', 'authenticated', 'email', 'it@example.test')::text, true);
+    perform set_config('request.jwt.claims', json_build_object('sub', p_uid, 'role', 'authenticated', 'email', 'it@example.test', 'aal', 'aal2')::text, true);
     execute 'set local role authenticated';
   end if;
 end $$;
@@ -41,6 +41,13 @@ select pg_temp.ok('anon sees only published', (select array_agg(id order by id) 
 select pg_temp.ok('anon cannot insert', pg_temp.try($$insert into public.entries (id, category_id, fields) values ('it-x','food','{"name":"x"}')$$) = '42501');
 select pg_temp.ok('anon cannot read audit', (select count(*) from public.audit_log) = 0);
 select pg_temp.ok('anon cannot read roles', (select count(*) from public.admin_roles) = 0);
+-- MFA: admin with password-only session (aal1) has no privileges
+reset role;
+select set_config('request.jwt.claims', json_build_object('sub', '00000000-0000-0000-0000-00000000000a', 'role', 'authenticated', 'aal', 'aal1')::text, true);
+set local role authenticated;
+select pg_temp.ok('aal1 admin sees no drafts', (select count(*) from public.entries where status = 'draft') = 0);
+select pg_temp.ok('aal1 admin cannot insert', pg_temp.try($$insert into public.entries (id, category_id, status, fields) values ('it-aal1','food','draft','{"name":"x"}')$$) = '42501');
+select pg_temp.ok('aal1 admin cannot read audit', (select count(*) from public.audit_log) = 0);
 reset role;
 
 -- signed-in without role
