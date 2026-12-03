@@ -23,7 +23,7 @@ const Q: Record<string, { label: string; icon: string; base: string; units: Unit
     { value: 'cm2', label: 'ตารางเซนติเมตร', factor: 1e-4 }, { value: 'm2', label: 'ตารางเมตร (m²)', factor: 1 }, { value: 'km2', label: 'ตารางกิโลเมตร', factor: 1e6 },
     { value: 'ft2', label: 'ตารางฟุต', factor: 0.09290304 }, { value: 'ac', label: 'เอเคอร์', factor: 4046.8564224 }, { value: 'ha', label: 'เฮกตาร์', factor: 10000 },
     { value: 'sqwa', label: 'ตารางวา', factor: 4 }, { value: 'ngan', label: 'งาน', factor: 400 }, { value: 'rai', label: 'ไร่', factor: 1600 }] },
-  time: { label: 'หน่วยเวลา', icon: '⏱️', base: 's', units: [
+  time: { label: 'เวลา', icon: '⏱️', base: 's', units: [
     { value: 'ms', label: 'มิลลิวินาที', factor: 0.001 }, { value: 's', label: 'วินาที', factor: 1 }, { value: 'min', label: 'นาที', factor: 60 }, { value: 'h', label: 'ชั่วโมง', factor: 3600 },
     { value: 'd', label: 'วัน', factor: 86400 }, { value: 'wk', label: 'สัปดาห์', factor: 604800 }, { value: 'mo', label: 'เดือน (30.44 วัน)', factor: 2629746 }, { value: 'yr', label: 'ปี (365.25 วัน)', factor: 31557600 }] },
 };

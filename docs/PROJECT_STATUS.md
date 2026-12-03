@@ -292,7 +292,6 @@ Stack: React 19 + Vite 8 + CSS Modules + design tokens (CSS variables). ไม�
 - วันทำการไม่หักวันหยุดนักขัตฤกษ์
 - Leaked-password protection ปิดอยู่ (ต้อง Pro plan); ไม่มี backup อัตโนมัติ (Free plan)
 - Integration test ต้องรันในเครื่องที่มี env `SUPABASE_IT_*`
-- ชื่อหมวด `calc-unit-time` สะกดซ้ำ: "แปลงหน่วยหน่วยเวลา" (ยังไม่แก้ — รออนุมัติ)
 - Local Admin แก้ `data/*.json` เท่านั้น ไม่ sync กับ Supabase
 
 ### Future improvements
