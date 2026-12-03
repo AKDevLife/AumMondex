@@ -317,3 +317,4 @@ Stack: React 19 + Vite 8 + CSS Modules + design tokens (CSS variables). ไม�
 - รายการโปรด/ประวัติการสุ่มต่อหมวดมีอยู่แล้ว (localStorage); เพิ่ม `FavoritesStrip` ที่หน้าแรก — รวมรายการโปรดทุกหมวด ลิงก์ `/<หมวด>?item=` (ไม่แสดงถ้าไม่มี) + 2 UI tests
 - ข้อมูล: อาหาร 12 → 30, ไอเดีย 15 → 20 ต่อหมวด (เขียนเอง) ทั้ง `data/*.json` และ Supabase Dev (insert 38 รายการผ่าน validation trigger; รวม 146)
 - ผลรันจริง: `npm test` 152 passed (7 integration skipped), typecheck/build ผ่าน, licenses OK; ปรับเทสกรอง "ญี่ปุ่น" 2 → 4 รายการตามข้อมูลใหม่
+- 2026-12-03: merge → `main` (971cac2) แล้ว Vercel deploy สำเร็จ — ตรวจบน production: อาหาร 30 รายการ (จาก Supabase), รายการโปรดหน้าแรกทำงาน, bundle มีวันหยุด ธปท., 0 console error
