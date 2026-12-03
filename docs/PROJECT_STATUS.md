@@ -303,7 +303,7 @@ Stack: React 19 + Vite 8 + CSS Modules + design tokens (CSS variables). ไม�
 
 ## Free-plan hardening: MFA + Backup (2026-12-03)
 - **MFA (TOTP):** `admin/src/supabase/MfaGate.tsx` — หลังล็อกอิน ถ้า session ยังไม่ aal2 → ครั้งแรกให้สแกน QR (enroll) ครั้งต่อไปกรอกรหัส 6 หลัก; ล้าง factor ที่ค้าง unverified อัตโนมัติ (+ `MfaGate.test.tsx` 2 tests)
-- **บังคับที่ฐานข้อมูล:** `supabase/migrations/20261203000000_require_mfa.sql` — `role_level()` = 0 ถ้า JWT ไม่ใช่ aal2 (**ยังไม่ apply — รออนุมัติ**); `rls_test.sql` เพิ่ม 3 checks สำหรับ aal1
+- **บังคับที่ฐานข้อมูล:** `supabase/migrations/20261203000000_require_mfa.sql` — `role_level()` = 0 ถ้า JWT ไม่ใช่ aal2 (**apply บน Supabase Dev แล้ว 2026-12-03** หลังยืนยันว่า admin มี TOTP verified แล้ว; ตรวจ: admin aal1 → level 0, audit 0 แถว, เห็นเฉพาะ published; aal2 → level 3; security advisor ไม่มีเตือนใหม่); `rls_test.sql` เพิ่ม 3 checks สำหรับ aal1
 - ทดสอบ migration บน Supabase Dev ใน transaction ที่ rollback: 34/36 ผ่าน (รวม 3 checks aal1); 2 ที่ไม่ผ่าน ("cannot remove last admin", "admin grants role") เกิดจาก Dev มี admin จริงอยู่แล้ว ทำให้ test admin ไม่ใช่ admin คนสุดท้าย — ไม่เกี่ยวกับ MFA
 - **Backup:** `.github/workflows/db-backup.yml` รันทุกวัน 02:17 (ไทย) + กดรันเองได้ → `npm run db:backup` → เข้ารหัส AES-256 (openssl, pbkdf2 600k) → artifact เก็บ 30 วัน (repo เป็น public จึงห้ามอัปโหลด plaintext); `db-backup.mjs` รองรับ TOTP (`AUMMONDEX_ADMIN_TOTP_SECRET`, ทดสอบกับ RFC 6238 test vectors ผ่าน)
 - ต้องตั้ง GitHub Secrets: `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, `AUMMONDEX_ADMIN_EMAIL`, `AUMMONDEX_ADMIN_PASSWORD`, `AUMMONDEX_ADMIN_TOTP_SECRET`, `BACKUP_PASSPHRASE` (แนะนำบัญชี admin แยกสำหรับ backup)
