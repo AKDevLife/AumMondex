@@ -8,6 +8,7 @@ import { PullToRefresh, UpdateBanner } from './AppRefresh';
 import { QuickLinks } from '../features/home/QuickLinks';
 import { resolveTool } from '../features/tools/toolRegistry';
 import { ThemePicker } from '../theme/ThemePicker';
+import { FeedbackButton } from '../features/feedback/FeedbackButton';
 import { Button } from '../ui/Button';
 import { Input } from '../ui/Field';
 import { EmptyState } from '../ui/States';
@@ -35,7 +36,8 @@ function CategoryPage({ category, item, onItemChange, onOpen }: { category: Cate
 }
 
 function Shell() {
-  const { registry } = useAppData();
+  const data = useAppData();
+  const { registry } = data;
   const { route, navigate, setItem } = useRoute(registry);
   const [query, setQuery] = useState('');
   const current = route.categoryId ? registry.get(route.categoryId) : undefined;
@@ -66,7 +68,10 @@ function Shell() {
             <Input type="search" label="ค้นหาหมวดหมู่" hideLabel placeholder="ค้นหาเครื่องมือ เช่น VAT, สุ่ม, BMI…" value={query}
               onChange={(e) => setQuery(e.target.value)} />
           </form>
-          <ThemePicker />
+          <div className={s.actions}>
+            {data.feedback && <FeedbackButton sender={data.feedback} />}
+            <ThemePicker />
+          </div>
         </div>
       </header>
       <main id="main" className={`container ${s.main}`} tabIndex={-1}>

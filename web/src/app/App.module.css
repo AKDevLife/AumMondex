@@ -5,6 +5,9 @@
 }
 .headerInner { display: flex; align-items: center; gap: var(--space-3) var(--space-4); min-height: 64px; flex-wrap: wrap; padding-block: var(--space-2); }
 .search { flex: 1 1 320px; max-width: 520px; margin: 0 auto; }
+
+.actions { display: flex; align-items: center; gap: var(--space-2); flex-shrink: 0; }
+@media (max-width: 639px) { .actions { margin-left: auto; } }
 @media (max-width: 639px) { .search { order: 3; flex-basis: 100%; max-width: none; } }
 .back { margin-bottom: var(--space-4); }
 .back svg { transform: rotate(90deg); }

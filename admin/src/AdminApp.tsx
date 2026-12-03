@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import type { CategoryRegistry, Entry, EntryStatus } from '@core';
+import type { CategoryRegistry, Entry, EntryStatus, FeedbackItem } from '@core';
 import { Badge } from '../../web/src/ui/Badge';
 import { Button } from '../../web/src/ui/Button';
 import { Input, Select } from '../../web/src/ui/Field';
@@ -10,6 +10,7 @@ import type { AdminApi } from './ApiRepository';
 import { Dashboard, type ActivityRow } from './Dashboard';
 import { relativeTime } from './time';
 import { EntryForm } from './EntryForm';
+import { FeedbackInbox, type FeedbackAdmin } from './FeedbackInbox';
 import { ImportDialog } from './ImportDialog';
 import s from './admin.module.css';
 
@@ -30,7 +31,7 @@ export interface AdminPermissions {
 }
 export const FULL_PERMISSIONS: AdminPermissions = { canCreate: true, canEdit: () => true, canPublish: true, canDelete: true, canImport: true };
 
-export type AdminView = 'dashboard' | 'entries' | 'activity';
+export type AdminView = 'dashboard' | 'entries' | 'feedback' | 'activity';
 
 interface Props {
   registry: CategoryRegistry;
@@ -41,6 +42,8 @@ interface Props {
   onSignOut?: () => void;
   /** Audit trail (admins only): adds the "ประวัติการแก้ไข" tab and the dashboard activity feed. */
   activity?: () => Promise<ActivityRow[]>;
+  /** User feedback inbox: adds the "ความคิดเห็น" tab and a dashboard panel. */
+  feedback?: FeedbackAdmin;
   /** Public site, linked from the header and dashboard. */
   siteUrl?: string;
   /** Extra header content (local/dev tools). */
@@ -49,7 +52,7 @@ interface Props {
   initialView?: AdminView;
 }
 
-export function AdminApp({ registry, api, permissions: perm = FULL_PERMISSIONS, user, onSignOut, activity, siteUrl, headerExtra, banner, initialView = 'dashboard' }: Props) {
+export function AdminApp({ registry, api, permissions: perm = FULL_PERMISSIONS, user, onSignOut, activity, feedback, siteUrl, headerExtra, banner, initialView = 'dashboard' }: Props) {
   const toast = useToast();
   const categories = useMemo(() => registry.list().filter((c) => (c.kind ?? 'catalog') === 'catalog'), [registry]);
   const [view, setView] = useState<AdminView>(initialView);
@@ -74,6 +77,16 @@ export function AdminApp({ registry, api, permissions: perm = FULL_PERMISSIONS, 
     } catch (e) { if (req === latest.current) setLoadError((e as Error).message); }
   }, [api]);
   useEffect(() => { void reload(); }, [reload]);
+
+  const [inbox, setInbox] = useState<FeedbackItem[] | null>(null);
+  const [inboxError, setInboxError] = useState<string | null>(null);
+  const reloadInbox = useCallback(async () => {
+    if (!feedback) return;
+    setInboxError(null);
+    try { setInbox(await feedback.list()); } catch (e) { setInboxError((e as Error).message); }
+  }, [feedback]);
+  useEffect(() => { void reloadInbox(); }, [reloadInbox]);
+  const newFeedback = inbox?.filter((i) => i.status === 'new').length ?? 0;
 
   const entries = useMemo(() => (all ? all.filter((e) => e.categoryId === categoryId) : null), [all, categoryId]);
   const countOf = useCallback((id: string) => (all ?? []).filter((e) => e.categoryId === id).length, [all]);
@@ -120,8 +133,9 @@ export function AdminApp({ registry, api, permissions: perm = FULL_PERMISSIONS, 
 
   const published = entries?.filter((e) => e.status === 'published').length ?? 0;
   const drafts = (entries?.length ?? 0) - published;
-  const tabs: { id: AdminView; label: string; icon: string }[] = [
+  const tabs: { id: AdminView; label: string; icon: string; count?: number }[] = [
     { id: 'dashboard', label: 'ภาพรวม', icon: '📊' }, { id: 'entries', label: 'จัดการข้อมูล', icon: '🗂️' },
+    ...(feedback ? [{ id: 'feedback' as const, label: 'ความคิดเห็น', icon: '💬', count: newFeedback }] : []),
     ...(activity ? [{ id: 'activity' as const, label: 'ประวัติการแก้ไข', icon: '🕘' }] : []),
   ];
   const userName = user?.email.split('@')[0];
@@ -138,6 +152,7 @@ export function AdminApp({ registry, api, permissions: perm = FULL_PERMISSIONS, 
             {tabs.map((t) => (
               <button key={t.id} type="button" className={s.tab} aria-current={view === t.id ? 'page' : undefined} onClick={() => setView(t.id)}>
                 <span aria-hidden="true">{t.icon}</span>{t.label}
+                {!!t.count && <span className={s.tabCount} aria-label={`ใหม่ ${t.count}`}>{t.count}</span>}
               </button>
             ))}
           </nav>
@@ -156,8 +171,11 @@ export function AdminApp({ registry, api, permissions: perm = FULL_PERMISSIONS, 
             activity={activity} siteUrl={siteUrl} onManage={manage}
             onCreate={(id) => { pickCategory(id); setView('entries'); setEditing({ mode: 'create' }); }}
             onEdit={(e) => setEditing({ mode: 'edit', entry: e })} onPublish={toggleStatus}
-            onImport={() => setImporting(true)} onExportAll={() => exportJson()} onShowActivity={activity ? () => setView('activity') : undefined} />
+            onImport={() => setImporting(true)} onExportAll={() => exportJson()} onShowActivity={activity ? () => setView('activity') : undefined}
+            feedback={feedback ? inbox : undefined} onShowFeedback={() => setView('feedback')} />
         )}
+
+        {view === 'feedback' && feedback && <FeedbackInbox api={feedback} items={inbox} error={inboxError} onChanged={reloadInbox} />}
 
         {view === 'activity' && activity && <ActivityTable load={activity} />}
 

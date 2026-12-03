@@ -7,6 +7,7 @@ import { createAppRegistry } from '@core/categories/index';
 import { ToastProvider } from '../../web/src/ui/Toast';
 import { AdminApp } from './AdminApp';
 import type { AdminApi } from './ApiRepository';
+import { memoryFeedback } from './memoryFeedback';
 
 afterEach(cleanup);
 
@@ -172,5 +173,51 @@ describe('Admin dashboard', () => {
     await u.click(screen.getByRole('button', { name: 'ประวัติการแก้ไข' }));
     expect(screen.getByRole('heading', { name: /ประวัติการแก้ไข/ })).toBeTruthy();
     expect(screen.getByRole('cell', { name: 'a@x.test' })).toBeTruthy();
+  });
+});
+
+describe('Admin feedback inbox', () => {
+  const item = (id: number, kind: 'improve' | 'new_tool' | 'bug' | 'other', message: string) => ({
+    id, createdAt: new Date(Date.now() - id * 60_000).toISOString(), updatedAt: new Date().toISOString(),
+    kind, message, page: '/calc-vat', contact: null, status: 'new' as const, adminNote: null,
+  });
+
+  it('shows new feedback on the dashboard and tab; editor moves one to done with a note', async () => {
+    const ctx = fakeApi();
+    const fb = memoryFeedback([item(1, 'new_tool', 'อยากได้เครื่องคำนวณค่าไฟ'), item(2, 'bug', 'ปุ่มสุ่มกดไม่ติดบางครั้ง')], { canDelete: false });
+    const u = userEvent.setup();
+    render(<ToastProvider><AdminApp registry={ctx.registry} api={ctx.api} feedback={fb} /></ToastProvider>);
+    const panel = await screen.findByRole('region', { name: /ความคิดเห็นใหม่/ });
+    expect(await within(panel).findByText('อยากได้เครื่องคำนวณค่าไฟ')).toBeTruthy();
+    await u.click(screen.getByRole('button', { name: /^ความคิดเห็น/ }));
+    expect(screen.getByRole('heading', { name: /ความคิดเห็นจากผู้ใช้/ })).toBeTruthy();
+    await u.click(screen.getByRole('button', { name: /เปิดความคิดเห็น: อยากได้/ }));
+    const dialog = screen.getByRole('dialog');
+    expect(within(dialog).getByText('/calc-vat')).toBeTruthy();
+    expect(within(dialog).queryByRole('button', { name: 'ลบ' })).toBeNull(); // editors cannot delete
+    await u.type(within(dialog).getByLabelText(/โน้ตภายใน/), 'ทำในรอบหน้า');
+    await u.click(within(dialog).getByRole('button', { name: 'เสร็จแล้ว' }));
+    await waitFor(() => expect(fb.items.find((i) => i.id === 1)).toMatchObject({ status: 'done', adminNote: 'ทำในรอบหน้า' }));
+    // "ใหม่" filter (default) no longer lists it
+    await waitFor(() => expect(screen.queryByText('อยากได้เครื่องคำนวณค่าไฟ')).toBeNull());
+    expect(screen.getByText('ปุ่มสุ่มกดไม่ติดบางครั้ง')).toBeTruthy();
+  });
+
+  it('admin deletes after confirmation; viewer gets a read-only detail', async () => {
+    const ctx = fakeApi();
+    const fb = memoryFeedback([item(1, 'other', 'ชอบเว็บนี้มาก')]);
+    const u = userEvent.setup();
+    const { unmount } = render(<ToastProvider><AdminApp registry={ctx.registry} api={ctx.api} feedback={fb} initialView="feedback" /></ToastProvider>);
+    await u.click(await screen.findByRole('button', { name: /เปิดความคิดเห็น/ }));
+    await u.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'ลบ' }));
+    expect(fb.items).toHaveLength(1);
+    await u.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'ยืนยันลบ' }));
+    await waitFor(() => expect(fb.items).toHaveLength(0));
+    unmount();
+    const ro = memoryFeedback([item(1, 'other', 'ชอบเว็บนี้มาก')], { canUpdate: false, canDelete: false });
+    render(<ToastProvider><AdminApp registry={ctx.registry} api={ctx.api} feedback={ro} initialView="feedback" /></ToastProvider>);
+    await u.click(await screen.findByRole('button', { name: /เปิดความคิดเห็น/ }));
+    expect(within(screen.getByRole('dialog')).queryByRole('button', { name: 'เสร็จแล้ว' })).toBeNull();
+    expect(within(screen.getByRole('dialog')).queryByLabelText(/โน้ตภายใน/)).toBeNull();
   });
 });

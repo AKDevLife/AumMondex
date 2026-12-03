@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { CategoryRegistry, StaticRepository, type CategoryDefinition, type Entry } from '@core';
+import { CategoryRegistry, InMemoryFeedbackSender, StaticRepository, type CategoryDefinition, type Entry } from '@core';
 import { appCategories } from '@core/categories/index';
 import { App } from './app/App';
 import { createAppData } from './app/createAppData';
@@ -678,5 +678,36 @@ describe('Settings: sound', () => {
     await u.click(music);
     expect(localStorage.getItem('aummondex.sound.ambient')).toBe('0');
     localStorage.clear();
+  });
+});
+
+describe('Feedback (header icon)', () => {
+  it('sends a suggestion with the current page and shows how many are left today', async () => {
+    go('/calc-vat');
+    const u = userEvent.setup();
+    const data = createAppData();
+    render(<App data={data} />);
+    await u.click(screen.getByRole('button', { name: 'ส่งความคิดเห็น' }));
+    const dialog = screen.getByRole('dialog', { name: 'ส่งความคิดเห็น' });
+    await u.click(within(dialog).getByRole('radio', { name: /ขอเครื่องมือใหม่/ }));
+    await u.click(screen.getByRole('button', { name: 'ส่งให้ทีมงาน' }));
+    expect(within(dialog).getByRole('alert').textContent).toMatch(/อย่างน้อย/); // empty message is rejected locally
+    await u.type(within(dialog).getByLabelText('รายละเอียด'), 'อยากได้เครื่องมือแปลงสกุลเงิน');
+    await u.click(screen.getByRole('button', { name: 'ส่งให้ทีมงาน' }));
+    expect(await screen.findByText('ได้รับแล้ว ขอบคุณมาก!')).toBeTruthy();
+    expect(screen.getByText(/ส่งได้อีก 9 ครั้ง/)).toBeTruthy();
+    expect((data.feedback as unknown as { items: unknown[] }).items).toEqual([
+      { kind: 'new_tool', message: 'อยากได้เครื่องมือแปลงสกุลเงิน', contact: '', page: '/calc-vat' },
+    ]);
+  });
+
+  it('explains the daily limit when the server refuses', async () => {
+    const u = userEvent.setup();
+    const data = { ...createAppData(), feedback: new InMemoryFeedbackSender(0) };
+    render(<App data={data} />);
+    await u.click(screen.getByRole('button', { name: 'ส่งความคิดเห็น' }));
+    await u.type(screen.getByLabelText('รายละเอียด'), 'ข้อความทดสอบ');
+    await u.click(screen.getByRole('button', { name: 'ส่งให้ทีมงาน' }));
+    expect(await screen.findByText(/วันนี้ส่งครบ 10 ครั้งแล้ว/)).toBeTruthy();
   });
 });

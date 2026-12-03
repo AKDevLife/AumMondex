@@ -19,4 +19,5 @@ export { SupabaseRepository, mapSupabaseError } from './repository/SupabaseRepos
 export { LazyRepository } from './repository/LazyRepository.js';
 export * from './services/categorySearch.js';
 export * from './services/personal.js';
+export * from './services/feedback.js';
 export * from './calculators/index.js';

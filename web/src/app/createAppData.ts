@@ -1,5 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { LazyRepository, StaticRepository, SupabaseRepository, type Entry } from '@core';
+import { InMemoryFeedbackSender, LazyFeedbackSender, LazyRepository, RpcFeedbackSender, StaticRepository, SupabaseRepository, type Entry } from '@core';
 import { createAppRegistry } from '@core/categories/index';
 import type { AppData } from './DataContext';
 
@@ -10,25 +10,28 @@ export type DataSource = 'static' | 'supabase';
  * Both are loaded lazily (own chunks), so pages without catalog data never download them.
  * - `supabase`: read-only PostgREST client with the public (publishable) key; RLS returns published entries only.
  *   (The full Supabase client — auth, storage, realtime — is only needed by the Admin app.)
- * - `static`: seed data/*.json (tests / offline dev).
+ * - `static`: seed data/*.json (tests / offline dev); feedback is kept in memory only.
  */
 export function createAppData(source: DataSource = 'static', env: Record<string, string | undefined> = {}): AppData {
   const registry = createAppRegistry();
   if (source === 'supabase') {
     const url = env.VITE_SUPABASE_URL, key = env.VITE_SUPABASE_PUBLISHABLE_KEY;
     if (!url || !key) throw new Error('VITE_SUPABASE_URL / VITE_SUPABASE_PUBLISHABLE_KEY are required for the supabase data source');
+    const client = async () => {
+      const { PostgrestClient } = await import('@supabase/postgrest-js');
+      return new PostgrestClient(`${url.replace(/\/$/, '')}/rest/v1`, { headers: { apikey: key } });
+    };
     return {
       registry,
-      repository: new LazyRepository(async () => {
-        const { PostgrestClient } = await import('@supabase/postgrest-js');
-        const db = new PostgrestClient(`${url.replace(/\/$/, '')}/rest/v1`, { headers: { apikey: key } });
-        // PostgrestClient exposes the same `.from()` query builder SupabaseClient delegates to.
-        return new SupabaseRepository(db as unknown as Pick<SupabaseClient, 'from'>);
-      }),
+      // PostgrestClient exposes the same `.from()` query builder SupabaseClient delegates to.
+      repository: new LazyRepository(async () => new SupabaseRepository((await client()) as unknown as Pick<SupabaseClient, 'from'>)),
+      // Feedback goes through the rate-limited `submit_feedback` RPC only (anon cannot touch the table).
+      feedback: new LazyFeedbackSender(async () => new RpcFeedbackSender(await client())),
     };
   }
   return {
     registry,
+    feedback: new InMemoryFeedbackSender(),
     repository: new LazyRepository(async () => {
       const files = import.meta.glob<{ version: number; entries: Entry[] }>('../../../data/*.json', { import: 'default' });
       const loaded = await Promise.all(Object.values(files).map((load) => load()));

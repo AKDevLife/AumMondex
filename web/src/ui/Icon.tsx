@@ -15,6 +15,7 @@ const paths = {
   home: 'M3 11 12 3l9 8M5 9.5V21h14V9.5',
   sliders: 'M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6',
   clock: 'M12 7v5l3 2M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0Z',
+  message: 'M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12ZM8.5 10.5h7M8.5 14h4.5',
 } as const;
 export type IconName = keyof typeof paths;
 

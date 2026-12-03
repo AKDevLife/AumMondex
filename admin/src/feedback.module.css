@@ -1,0 +1,28 @@
+.meta { font-size: var(--text-xs); color: var(--color-text-muted); }
+.filters { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; justify-content: space-between; }
+.filters > :last-child { min-width: 200px; }
+.chips { display: flex; gap: var(--space-1); flex-wrap: wrap; }
+.chip {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 var(--space-3); border-radius: var(--radius-full);
+  border: var(--glass-border); background: var(--color-surface); color: var(--color-text-muted); font-size: var(--text-sm); font-weight: 600; cursor: pointer;
+}
+.chip[aria-selected="true"] { background: var(--color-primary); color: #fff; box-shadow: var(--shadow-primary); }
+.chipCount { font-size: var(--text-xs); opacity: 0.8; }
+.list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+.item {
+  display: flex; gap: var(--space-3); width: 100%; text-align: left; padding: var(--space-3) var(--space-4); cursor: pointer; color: inherit; font: inherit;
+  border-radius: var(--radius-lg); border: var(--glass-border); background: var(--color-surface); box-shadow: var(--shadow-sm), var(--glass-outline);
+  transition: box-shadow var(--duration), transform var(--duration);
+}
+.item:hover { box-shadow: var(--shadow-md), var(--glass-outline); transform: translateY(-1px); }
+.icon { font-size: 1.4rem; line-height: 1.4; }
+.body { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1; }
+.head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.text { color: var(--color-text); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; white-space: pre-wrap; overflow-wrap: anywhere; }
+.note { font-size: var(--text-sm); color: var(--color-accent-text); }
+.detail { display: flex; flex-direction: column; gap: var(--space-4); }
+.full { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: var(--text-base); padding: var(--space-3); border-radius: var(--radius-md); background: var(--color-row-diff); }
+.dl { display: grid; grid-template-columns: max-content 1fr; gap: var(--space-1) var(--space-3); margin: 0; font-size: var(--text-sm); }
+.dl dt { color: var(--color-text-muted); }
+.dl dd { margin: 0; overflow-wrap: anywhere; }
+.warn { margin: 0; color: var(--color-danger); font-size: var(--text-sm); }

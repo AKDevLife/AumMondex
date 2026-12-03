@@ -50,4 +50,5 @@ URL ของแต่ละหมวด = `/<category-id>` (ทุกหน้�
 - หน้า 404, Error boundary, ปุ่ม "ลองใหม่" เมื่อโหลดข้อมูลล้มเหลว
 - ไม่มี tracking / third-party request (CSP จำกัดเฉพาะ self + Supabase)
 - หน้าแรก: "รายการโปรดของคุณ" รวมทุกหมวด (เก็บในเบราว์เซอร์) ลิงก์ไปที่รายการ + เครื่องมือที่ติดดาว (ปุ่ม ☆ ข้างชื่อทุกเครื่องมือ); ทุก catalog มีรายการโปรด (ไม่มีประวัติการสุ่ม); "เครื่องมือยอดนิยม" จาก `FEATURED`
-- Admin: Supabase Auth + MFA (TOTP), role viewer/editor/admin, draft/publish, import/export, audit log
+- ส่งความคิดเห็น (ไอคอน 💬 มุมขวาบน): อยากให้ปรับปรุง / ขอเครื่องมือใหม่ / แจ้งปัญหา / อื่น ๆ · ช่องติดต่อกลับไม่บังคับ · จำกัด 10 ครั้ง/วัน/IP
+- Admin: แท็บ "ความคิดเห็น" (กรองสถานะ/หัวข้อ, โน้ตภายใน) · Supabase Auth + MFA (TOTP), role viewer/editor/admin, draft/publish, import/export, audit log

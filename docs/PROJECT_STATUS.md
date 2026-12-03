@@ -5,6 +5,7 @@
 ## สถานะ
 | งาน | สถานะ |
 |---|---|
+| ส่งความคิดเห็น: ปุ่มไอคอน 💬 ข้างตั้งค่า → ฟอร์ม (หัวข้อ/รายละเอียด/ติดต่อกลับ, แนบหน้าอัตโนมัติ) → Admin แท็บ "ความคิดเห็น" + การ์ดบน Dashboard (สถานะ ใหม่/กำลังทำ/เสร็จ/ไม่ดำเนินการ + โน้ตภายใน) · จำกัด 10 ครั้ง/IP/วัน (เวลาไทย) + เพดานรวม 500/วัน ที่ฐานข้อมูล · ไม่เก็บ IP (เก็บ SHA-256 ผสม pepper+วันที่) · migration `20261203000100_feedback` | ✅ |
 | ติดดาวทุกเครื่องมือ → แสดงในรายการโปรดหน้าแรก · หารค่าใช้จ่ายแบบแยกตามรายการ (ใส่ชื่อคนก่อน → รายการ → เลือกคนหาร · ค่าบริการ/VAT · ปัดเศษให้ตรงยอด) + โหมดหารเท่ากัน · เสียงกดปุ่ม (Web Audio ไม่มีไฟล์) · ปุ่ม "ตั้งค่า" (เสียงกดปุ่ม/เพลงพื้นหลัง/โหมดสี/สีหลัก — เก็บในเครื่อง) | ✅ |
 | Core (registry, repository, services), Public UI, Admin (Supabase) | ✅ |
 | Expansion Phase 0–7: Audit · Ideas · Calculators · Health · Data/License · UI/UX · QA · Docs | ✅ |
@@ -29,6 +30,7 @@
 - ข้อมูล: 256 รายการ published — อาหาร 60 · ไอเดีย 4 หมวด × 35 · กิจกรรมออกกำลังกาย 30 · ท่าออกกำลังกาย 26 (ตรงกับ `data/*.json` ตรวจแล้ว 2026-12-03)
 - Bundle: JS หลัก 370 kB (gzip 111 kB) จากเดิม 818 kB (gzip 212 kB) — เครื่องมือ/ข้อมูล/ตัวอ่าน Supabase โหลดเมื่อใช้
 - เครื่องมือ: เครื่องคำนวณ 40 ตัว (ทั่วไป/การเงิน/วันเวลา/แปลงหน่วย/สุขภาพ) + workout routine + เครื่องมือสุ่ม 5 ตัว (ตัวเลข/ลูกเต๋า/เหรียญ/รายชื่อ-แบ่งทีม/วงล้อ) + เวลาและโฟกัส 4 ตัว (นับถอยหลัง/จับเวลา/Pomodoro/แปลงเขตเวลา) + ข้อความและรหัส 6 ตัว (รหัสผ่าน/QR/นับคำ/คำอ่านบาท/ปี พ.ศ.–ค.ศ./เลขไทย) · PWA ใช้งานออฟไลน์ได้ (หมวดข้อมูล: เฉพาะที่เคยเปิดออนไลน์)
+- Feedback: anon เรียกได้เฉพาะ RPC `submit_feedback` (อ่าน/เขียนตารางตรงไม่ได้) · IP จาก `cf-connecting-ip` (ตรวจแล้วปลอม X-Forwarded-For ไม่ได้) · viewer อ่าน, editor เปลี่ยนสถานะ/โน้ต, admin ลบ · แก้ไข/ลบบันทึก audit log
 - ความปลอดภัย: RLS + validation trigger + audit log · MFA (TOTP) บังคับที่ RLS · ปิด sign-up · รหัสผ่าน ≥10 · CSP/HSTS · ไม่มี third-party request
 - Operations: health-check แจ้งเตือนเมื่อข้อมูล published < 240 (`MIN_ENTRIES` ใน workflow — ปรับเมื่อข้อมูลเปลี่ยนมาก) · Dependabot (`.github/dependabot.yml`) เปิด PR อัปเดตรายสัปดาห์ (ห้าม auto-merge)
 - Operations: health-check ตรวจ title ต่อหน้า · SPA fallback (ไม่ใช่ 404 ของ Vercel) · sw.js no-cache · og:image
@@ -37,13 +39,13 @@
 ## ผลทดสอบล่าสุด (2026-12-03)
 | ตรวจ | ผล |
 |---|---|
-| `npm test` | 221 passed (7 integration skipped — ต้องมี env `SUPABASE_IT_*`) |
+| `npm test` | 228 passed (7 integration skipped — ต้องมี env `SUPABASE_IT_*`) |
 | `npm run typecheck` / `build` | ผ่าน |
 | `npm run check:qa` | ALL PASSED (75 routes × desktop/mobile) |
 | `npm run check:licenses` / `npm audit` | OK / 0 vulnerabilities |
 | `npm run check:browser` | ALL PASSED (desktop/tablet/mobile) |
 | `npm run check:health` (production) | ALL OK 6/6 |
-| `supabase/tests/rls_test.sql` + require_mfa (rollback) | 34/36 — 2 ข้อ "last admin" ไม่ผ่านเพราะมี admin จริงอยู่แล้ว (ไม่ใช่บั๊ก) |
+| `supabase/tests/rls_test.sql` + feedback migration (rollback) | 53/55 — 2 ข้อ "last admin" ไม่ผ่านเพราะมี admin จริงอยู่แล้ว (ไม่ใช่บั๊ก) |
 | Supabase security advisor | 1 WARN: leaked-password protection (Pro) |
 
 ## ขั้นตอนบังคับ

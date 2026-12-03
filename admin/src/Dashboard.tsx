@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
-import type { CategoryDefinition, CategoryRegistry, Entry } from '@core';
+import type { CategoryDefinition, CategoryRegistry, Entry, FeedbackItem } from '@core';
 import { Badge } from '../../web/src/ui/Badge';
 import { Button } from '../../web/src/ui/Button';
 import { EmptyState, LoadingState } from '../../web/src/ui/States';
 import type { AdminPermissions } from './AdminApp';
+import { kindOf } from './FeedbackInbox';
 import { relativeTime } from './time';
 import s from './dashboard.module.css';
 
@@ -25,6 +26,9 @@ interface Props {
   onImport: () => void;
   onExportAll: () => void;
   onShowActivity?: () => void;
+  /** undefined = no feedback access; null = loading. */
+  feedback?: FeedbackItem[] | null;
+  onShowFeedback?: () => void;
 }
 
 const DAY = 86_400_000;
@@ -62,6 +66,7 @@ export function Dashboard(p: Props) {
   const pct = (a: number, b: number) => (b ? Math.round((a / b) * 100) : 0);
   const attention = stats.drafts.length + stats.invalid.length;
   const firstCat = categories[0]?.id ?? '';
+  const newFb = (p.feedback ?? []).filter((i) => i.status === 'new');
 
   return (
     <div className={s.dash}>
@@ -71,6 +76,7 @@ export function Dashboard(p: Props) {
           <p className={s.helloSub}>
             {new Date(now).toLocaleDateString('th-TH', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}
             {' · '}{attention ? <>มี <strong>{attention}</strong> เรื่องที่รอดูแล</> : 'ทุกอย่างเรียบร้อยดี ✨'}
+            {newFb.length > 0 && <> · ความคิดเห็นใหม่ <strong>{newFb.length}</strong></>}
           </p>
         </div>
         <div className={s.quick}>
@@ -86,6 +92,8 @@ export function Dashboard(p: Props) {
         <Kpi icon="📝" label="ฉบับร่าง" value={stats.drafts.length} sub={stats.drafts.length ? 'รอตรวจและเผยแพร่' : 'ไม่มีค้าง'} tone={stats.drafts.length ? 'warn' : undefined} />
         <Kpi icon="⚠️" label="ข้อมูลไม่ครบ/ผิดรูปแบบ" value={stats.invalid.length} sub={stats.invalid.length ? 'ควรแก้ไข' : 'ผ่านการตรวจทั้งหมด'} tone={stats.invalid.length ? 'bad' : 'ok'} />
         <Kpi icon="🕒" label="อัปเดตใน 7 วัน" value={stats.recent} sub="รายการที่ถูกแก้ไข" />
+        {p.feedback !== undefined && <Kpi icon="💬" label="ความคิดเห็นใหม่" value={newFb.length}
+          sub={p.feedback ? `ทั้งหมด ${p.feedback.length} ข้อความ` : 'กำลังโหลด…'} tone={newFb.length ? 'warn' : undefined} />}
       </section>
 
       <div className={s.cols}>
@@ -140,6 +148,25 @@ export function Dashboard(p: Props) {
               </ul>
             )}
           </section>
+
+          {p.feedback !== undefined && (
+            <section className={s.panel} aria-labelledby="fb-title">
+              <div className={s.panelHead}>
+                <h2 id="fb-title" className={s.panelTitle}>ความคิดเห็นใหม่ {newFb.length > 0 && <span className={s.count}>{newFb.length}</span>}</h2>
+                {p.onShowFeedback && <Button size="sm" variant="ghost" onClick={p.onShowFeedback}>ดูทั้งหมด</Button>}
+              </div>
+              {!p.feedback ? <p className={s.dim}>กำลังโหลด…</p> : !newFb.length ? <p className={s.allGood}>📭 ไม่มีความคิดเห็นใหม่</p> : (
+                <ul className={s.list}>
+                  {newFb.slice(0, 4).map((i) => (
+                    <li key={i.id} className={s.row}>
+                      <span className={s.rowIcon} aria-hidden="true">{kindOf(i.kind).icon}</span>
+                      <span className={s.rowText}><strong className={s.clamp}>{i.message}</strong><span className={s.dim}>{kindOf(i.kind).label} · {relativeTime(i.createdAt, now)}</span></span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          )}
 
           <section className={s.panel} aria-labelledby="latest-title">
             <h2 id="latest-title" className={s.panelTitle}>แก้ไขล่าสุด</h2>

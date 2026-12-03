@@ -1,7 +1,12 @@
 import { createContext, useContext, type ReactNode } from 'react';
-import type { CategoryRegistry, EntryRepository } from '@core';
+import type { CategoryRegistry, EntryRepository, FeedbackSender } from '@core';
 
-export interface AppData { registry: CategoryRegistry; repository: EntryRepository }
+export interface AppData {
+  registry: CategoryRegistry;
+  repository: EntryRepository;
+  /** "ส่งความคิดเห็น" in the header; hidden when absent. */
+  feedback?: FeedbackSender;
+}
 const Ctx = createContext<AppData | null>(null);
 
 /** Dependency injection point: swap the repository (static / API / DB) here without touching UI. */
