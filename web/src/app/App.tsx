@@ -2,7 +2,7 @@ import { Suspense, useState } from 'react';
 import { searchCategories, type CategoryDefinition } from '@core';
 import { CatalogView, CategoryIntro } from '../features/catalog/CatalogView';
 import { FavoritesStrip } from '../features/home/FavoritesStrip';
-import { HomeView } from '../features/home/HomeView';
+import { Hero, HomeView, RelatedTools } from '../features/home/HomeView';
 import { QuickLinks } from '../features/home/QuickLinks';
 import { resolveTool } from '../features/tools/toolRegistry';
 import { ThemePicker } from '../theme/ThemePicker';
@@ -17,13 +17,14 @@ import { useRoute } from './useRoute';
 import s from './App.module.css';
 
 /** Picks the view by category kind; no category-id branching. */
-function CategoryPage({ category, item, onItemChange }: { category: CategoryDefinition; item: string | null; onItemChange: (id: string | null) => void }) {
+function CategoryPage({ category, item, onItemChange, onOpen }: { category: CategoryDefinition; item: string | null; onItemChange: (id: string | null) => void; onOpen: (id: string) => void }) {
   if (category.kind === 'tool') {
     const Tool = resolveTool(category.toolId);
     return (
       <section aria-labelledby="cat-title">
         <CategoryIntro category={category} />
         {Tool ? <Suspense fallback={<p className="sr-only" role="status">กำลังโหลดเครื่องมือ…</p>}><Tool /></Suspense> : <EmptyState icon="🧩" title="ยังไม่มีเครื่องมือนี้" />}
+        <RelatedTools category={category} onOpen={onOpen} />
       </section>
     );
   }
@@ -58,7 +59,7 @@ function Shell() {
             const hits = searchCategories(registry.list(), query);
             if (hits.length === 1) open(hits[0]!.id); // Enter on a single match opens it
           }}>
-            <Input type="search" label="ค้นหาหมวดหมู่" hideLabel placeholder="ค้นหาหมวดหมู่…" value={query}
+            <Input type="search" label="ค้นหาหมวดหมู่" hideLabel placeholder="ค้นหาเครื่องมือ เช่น VAT, สุ่ม, BMI…" value={query}
               onChange={(e) => setQuery(e.target.value)} />
           </form>
           <ThemePicker />
@@ -75,9 +76,11 @@ function Shell() {
           </section>
         ) : !current ? (
           <>
-            <HomeView categories={registry.roots()} query="" onOpen={open} onClearQuery={() => setQuery('')} />
+            <Hero />
             <QuickLinks onOpen={open} />
             <FavoritesStrip onOpenItem={(c, i) => navigate(c, i)} />
+            <h2 className={s.sectionTitle}>ทุกหมวด</h2>
+            <HomeView categories={registry.roots()} query="" onOpen={open} onClearQuery={() => setQuery('')} />
           </>
         ) : (
           <>
@@ -87,7 +90,7 @@ function Shell() {
             {current.kind === 'section' ? (
               <HomeView title={current} categories={registry.children(current.id)} query="" onOpen={open} onClearQuery={() => setQuery('')} />
             ) : (
-              <CategoryPage category={current} item={route.item} onItemChange={setItem} />
+              <CategoryPage category={current} item={route.item} onItemChange={setItem} onOpen={open} />
             )}
           </>
         )}

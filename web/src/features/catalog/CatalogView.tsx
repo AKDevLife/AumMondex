@@ -21,6 +21,7 @@ export function CategoryIntro({ category }: { category: CategoryDefinition }) {
   return (
     <div className={s.intro}>
       <h1 id="cat-title" className={s.heading}>{category.icon && <span aria-hidden="true">{category.icon}</span>}{category.label}</h1>
+      {category.description && <p className={s.lead}>{category.description}</p>}
     </div>
   );
 }
@@ -100,7 +101,7 @@ function CatalogBody({ category, entries, item, onItemChange }: { category: Cate
               รายการโปรด{favCount ? ` (${favCount})` : ''}
             </Button>
             <Button icon="reset" onClick={resetAll} disabled={!anyFilter}>รีเซ็ต</Button>
-            <Button variant="primary" icon="shuffle" onClick={() => pick()} disabled={!results.length}>สุ่มเลือกให้ 1 อย่าง</Button>
+            {!isMobile && <Button variant="primary" icon="shuffle" onClick={() => pick()} disabled={!results.length}>สุ่มเลือกให้ 1 อย่าง</Button>}
           </div>
         </div>
         {results.length === 0 ? (
@@ -114,6 +115,11 @@ function CatalogBody({ category, entries, item, onItemChange }: { category: Cate
               </li>
             ))}
           </ul>
+        )}
+        {isMobile && results.length > 0 && (
+          <div className={s.stickyPick}>
+            <Button variant="primary" size="lg" icon="shuffle" block onClick={() => pick()}>สุ่มเลือกให้ 1 อย่าง</Button>
+          </div>
         )}
       </div>
 

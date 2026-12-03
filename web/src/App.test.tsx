@@ -18,6 +18,8 @@ afterEach(cleanup);
 
 const region = (name: string) => screen.getByRole('region', { name });
 const cardLinks = (name = 'เลือกหมวดหมู่') => within(region(name)).getAllByRole('link');
+/** Card title as shown: icon + name (cards also carry a description and a tool count). */
+const cardName = (a: HTMLElement) => [...a.querySelectorAll('[data-part="name"]')].map((x) => x.textContent).join('');
 const count = () => screen.getByText(/รายการ/, { selector: 'p' }).textContent;
 const filters = () => screen.getByRole('complementary', { name: 'ตัวกรอง' });
 const roots = appCategories.filter((c) => !c.parent);
@@ -27,11 +29,11 @@ describe('Navigation: home → section → category (path routes)', () => {
   it('home shows top-level cards; section landing shows its children; back goes up one level', async () => {
     const u = userEvent.setup();
     render(<App data={createAppData()} />);
-    expect(cardLinks().map((a) => a.textContent)).toEqual(roots.map(label));
+    expect(cardLinks().map(cardName)).toEqual(roots.map(label));
     await u.click(within(region('เลือกหมวดหมู่')).getByRole('link', { name: /ไอเดียและกิจกรรม/ }));
     expect(location.pathname).toBe('/ideas');
     const kids = appCategories.filter((c) => c.parent === 'ideas');
-    expect(cardLinks('ไอเดียและกิจกรรม').map((a) => a.textContent)).toEqual(kids.map(label));
+    expect(cardLinks('ไอเดียและกิจกรรม').map(cardName)).toEqual(kids.map(label));
     expect(document.title).toBe('ไอเดียและกิจกรรม | AumMondex');
     await u.click(cardLinks('ไอเดียและกิจกรรม')[0]!);
     expect(location.pathname).toBe(`/${kids[0]!.id}`);
@@ -61,7 +63,7 @@ describe('Navigation: home → section → category (path routes)', () => {
     render(<App data={createAppData()} />);
     const search = screen.getByRole('searchbox', { name: 'ค้นหาหมวดหมู่' });
     await u.type(search, 'ชาเลนจ์');
-    expect(cardLinks().map((a) => a.textContent)).toEqual(['🏁ชาเลนจ์']);
+    expect(cardLinks().map(cardName)).toEqual(['🏁ชาเลนจ์']);
     await u.clear(search); await u.type(search, 'xyz');
     expect(screen.getByText('ไม่พบหมวดหมู่ “xyz”')).toBeTruthy();
     await u.clear(search); await u.type(search, 'สุ่มตัว{Enter}');
@@ -213,7 +215,7 @@ describe('Number randomizer', () => {
   beforeEach(() => { go('/random-number'); });
   const fill = async (u: ReturnType<typeof userEvent.setup>, min: string, max: string, n: string) => {
     for (const [label, v] of [['ค่าต่ำสุด (Min)', min], ['ค่าสูงสุด (Max)', max], ['จำนวนตัวเลข', n]] as const) {
-      const el = screen.getByLabelText(label);
+      const el = await screen.findByLabelText(label);
       await u.clear(el); await u.type(el, v);
     }
   };
@@ -287,7 +289,7 @@ describe('Calculators', () => {
     const u = userEvent.setup();
     go('/calculators');
     render(<App data={createAppData()} />);
-    expect(cardLinks('เครื่องคำนวณ').map((a) => a.textContent)).toEqual(['🧮คำนวณทั่วไป', '💰การเงิน', '📅วันและเวลา', '📐แปลงหน่วย']);
+    expect(cardLinks('เครื่องคำนวณ').map(cardName)).toEqual(['🧮คำนวณทั่วไป', '💰การเงิน', '📅วันและเวลา', '📐แปลงหน่วย']);
     await u.click(within(region('เครื่องคำนวณ')).getByRole('link', { name: /การเงิน/ }));
     expect(cardLinks('การเงิน')).toHaveLength(8);
     await u.click(within(region('การเงิน')).getByRole('link', { name: /ค่างวดผ่อนชำระ/ }));
@@ -334,10 +336,10 @@ describe('Health & Fitness', () => {
     const u = userEvent.setup();
     go('/health');
     render(<App data={createAppData()} />);
-    expect(cardLinks('สุขภาพและกิจกรรม').map((a) => a.textContent)).toEqual(['📊คำนวณสุขภาพ', '🤸สุ่มกิจกรรมออกกำลังกาย', '💪สุ่มท่าออกกำลังกาย', '🏋️สร้าง Workout Routine']);
+    expect(cardLinks('สุขภาพและกิจกรรม').map(cardName)).toEqual(['📊คำนวณสุขภาพ', '🤸สุ่มกิจกรรมออกกำลังกาย', '💪สุ่มท่าออกกำลังกาย', '🏋️สร้าง Workout Routine']);
     await u.click(within(region('สุขภาพและกิจกรรม')).getByRole('link', { name: /คำนวณสุขภาพ/ }));
     expect(cardLinks('คำนวณสุขภาพ')).toHaveLength(8);
-    await u.click(within(region('คำนวณสุขภาพ')).getByRole('link', { name: /BMI/ }));
+    await u.click(within(region('คำนวณสุขภาพ')).getByRole('link', { name: /^BMI/ }));
     await u.type(screen.getByLabelText('ส่วนสูง (ซม.)'), '170');
     await u.type(screen.getByLabelText('น้ำหนัก (กก.)'), '65');
     expect(within(screen.getByRole('region', { name: 'ผลลัพธ์' })).getByText('22.5')).toBeTruthy();

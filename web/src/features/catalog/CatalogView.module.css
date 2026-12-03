@@ -16,3 +16,8 @@
 .pickedTitle { font-size: var(--text-xl); font-weight: 700; color: var(--color-primary-strong); }
 .desc { color: var(--color-text-muted); }
 .toolbarActions { flex-wrap: wrap; }
+.lead { color: var(--color-text-muted); max-width: 65ch; }
+/* Mobile: the main action stays under the thumb while scrolling a long list. */
+.stickyPick { position: sticky; bottom: calc(var(--space-3) + env(safe-area-inset-bottom)); z-index: 5; margin-top: var(--space-2); }
+.stickyPick > * { box-shadow: var(--shadow-lg), 0 8px 24px rgba(37, 99, 235, 0.35); }
+.withBar .stickyPick { bottom: calc(110px + env(safe-area-inset-bottom)); }

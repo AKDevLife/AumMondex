@@ -9,7 +9,7 @@ export function QuickLinks({ onOpen }: { onOpen: (id: string) => void }) {
   return (
     <section aria-labelledby="quick-title" className={s.favs}>
       <h2 id="quick-title" className={s.favTitle}>เครื่องมือยอดนิยม</h2>
-      <ul className={s.favList}>
+      <ul className={`${s.favList} ${s.scrollRow}`}>
         {items.map((c) => (
           <li key={c.id}>
             <a className={s.favChip} href={`/${c.id}`} onClick={(e) => { e.preventDefault(); onOpen(c.id); }}>

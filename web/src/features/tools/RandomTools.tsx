@@ -136,6 +136,13 @@ export function ListPicker() {
   );
 }
 
+/** One-tap starters so a first-time visitor sees the wheel working immediately. */
+const WHEEL_PRESETS: { label: string; items: string }[] = [
+  { label: 'ใช่ / ไม่ใช่', items: 'ใช่\nไม่ใช่' },
+  { label: 'เลข 1–6', items: '1\n2\n3\n4\n5\n6' },
+  { label: 'A–D', items: 'A\nB\nC\nD' },
+  { label: 'จริง / กล้า', items: 'จริง\nกล้า' },
+];
 const WHEEL_COLORS = ['#ef4444', '#f59e0b', '#10b981', '#3b82f6', '#8b5cf6', '#ec4899', '#14b8a6', '#f97316'];
 
 export function Wheel() {
@@ -186,6 +193,9 @@ export function Wheel() {
         <div className={s.form}>
           <Textarea label={`ตัวเลือก (${n}/${MAX_WHEEL_ITEMS})`} rows={8} value={text} disabled={spinning}
             placeholder={'ตัวเลือก 1\nตัวเลือก 2\nตัวเลือก 3'} onChange={(e) => { setText(e.target.value); setWinner(null); }} error={n > 0 ? err : undefined} hint="บรรทัดละ 1 ตัวเลือก หรือคั่นด้วยจุลภาค" />
+          <div className={s.modes} role="group" aria-label="ตัวอย่างตัวเลือก">
+            {WHEEL_PRESETS.map((p) => <Button key={p.label} size="sm" disabled={spinning} onClick={() => { setText(p.items); setWinner(null); }}>{p.label}</Button>)}
+          </div>
           <label className={s.meta}><input type="checkbox" checked={removeWinner} onChange={(e) => setRemoveWinner(e.target.checked)} /> ตัดตัวที่ถูกเลือกออกหลังหมุน</label>
           <Button variant="primary" size="lg" icon="shuffle" block onClick={spin} disabled={!!err || spinning}>{spinning ? 'กำลังหมุน…' : 'หมุนวงล้อ'}</Button>
           <Button variant="ghost" icon="reset" onClick={reset} disabled={spinning}>รีเซ็ต</Button>
