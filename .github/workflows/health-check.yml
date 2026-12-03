@@ -19,4 +19,6 @@ jobs:
         env:
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
           VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
+          # ~94% of the 256 published entries: alerts on any real data loss, tolerates unpublishing a few.
+          MIN_ENTRIES: '240'
         run: node scripts/health-check.mjs || { echo "retrying in 60s"; sleep 60; node scripts/health-check.mjs; }

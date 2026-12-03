@@ -1,9 +1,10 @@
 import { useMemo, useState, type FormEvent } from 'react';
-import type { CalcInput, CalculatorSpec } from '@core';
+import { shareUrl, valuesFromUrl, type CalcInput, type CalculatorSpec } from '@core';
 import { Button } from '../../ui/Button';
 import { Card } from '../../ui/Card';
 import { Input, Select, Textarea } from '../../ui/Field';
 import { useToast } from '../../ui/Toast';
+import { shareLink } from '../../app/personal';
 import s from './Calculator.module.css';
 
 const todayISO = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
@@ -22,15 +23,18 @@ function Field({ input, value, error, onChange }: { input: CalcInput; value: str
 
 /** Generic calculator UI driven by a CalculatorSpec. Results update live once inputs are valid. */
 export function CalculatorView({ spec }: { spec: CalculatorSpec }) {
-  const [values, setValues] = useState<Record<string, string>>(() => defaults(spec));
-  const [touched, setTouched] = useState(false);
+  const [values, setValues] = useState<Record<string, string>>(() => ({ ...defaults(spec), ...valuesFromUrl(spec, window.location.search) }));
+  const [touched, setTouched] = useState(() => Object.keys(valuesFromUrl(spec, window.location.search)).length > 0);
   const result = useMemo(() => spec.compute(values), [spec, values]);
   // Show errors only after the user tried to calculate or once every required field has something.
   const filled = spec.inputs.every((i) => i.optional || i.type === 'select' || (values[i.key] ?? '').trim() !== '');
   const showErrors = touched || filled;
   const errors = !result.ok && showErrors ? result.errors : {};
   const submit = (e: FormEvent) => { e.preventDefault(); setTouched(true); };
-  const clear = () => { setValues(defaults(spec)); setTouched(false); };
+  const clear = () => {
+    setValues(defaults(spec)); setTouched(false);
+    if (window.location.search) history.replaceState(null, '', window.location.pathname); // a shared link's values are gone too
+  };
 
   return (
     <div className={s.wrap}>
@@ -48,7 +52,12 @@ export function CalculatorView({ spec }: { spec: CalculatorSpec }) {
       <Card as="section" aria-labelledby={`${spec.id}-result`} className={s.resultCard}>
         <div className={s.resultHead}>
           <h2 id={`${spec.id}-result`} className={s.resultTitle}>ผลลัพธ์</h2>
-          {result.ok && (filled || touched) && <CopyResult text={result.outputs.find((o) => o.primary)?.value ?? result.outputs[0]?.value ?? ''} />}
+          {result.ok && (filled || touched) && (
+            <div className={s.resultActions}>
+              <CopyResult text={result.outputs.find((o) => o.primary)?.value ?? result.outputs[0]?.value ?? ''} />
+              <ShareResult title={spec.label} url={shareUrl(spec, values, window.location.origin + window.location.pathname)} />
+            </div>
+          )}
         </div>
         {result.ok && (filled || touched) ? (
           <dl className={s.outputs} aria-live="polite">
@@ -74,4 +83,14 @@ function CopyResult({ text }: { text: string }) {
   const toast = useToast();
   const copy = async () => { try { await navigator.clipboard.writeText(text); toast('คัดลอกผลลัพธ์แล้ว'); } catch { toast('คัดลอกไม่สำเร็จ', 'error'); } };
   return <Button size="sm" icon="copy" onClick={copy} disabled={!text}>คัดลอก</Button>;
+}
+
+/** Share this exact calculation as a link (native share sheet, or copy). */
+function ShareResult({ title, url }: { title: string; url: string }) {
+  const toast = useToast();
+  const share = async () => {
+    const r = await shareLink(`${title} — AumMondex`, url);
+    if (r === 'copied') toast('คัดลอกลิงก์ผลลัพธ์แล้ว'); else if (r === 'failed') toast('แชร์ไม่สำเร็จ', 'error');
+  };
+  return <Button size="sm" icon="share" onClick={share}>แชร์</Button>;
 }

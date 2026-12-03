@@ -102,7 +102,7 @@ export const countdown: CalculatorSpec = {
   formula: 'จำนวนวัน = วันสำคัญ − วันนี้ (ตามวันที่ของอุปกรณ์)',
 };
 
-const parseTime = (s?: string) => { const m = /^(\d{1,2}):(\d{2})$/.exec(s ?? ''); if (!m) return null; const h = Number(m[1]), mi = Number(m[2]); return h < 24 && mi < 60 ? h * 60 + mi : null; };
+export const parseTime = (s?: string) => { const m = /^(\d{1,2}):(\d{2})$/.exec(s ?? ''); if (!m) return null; const h = Number(m[1]), mi = Number(m[2]); return h < 24 && mi < 60 ? h * 60 + mi : null; };
 export const timeBetween: CalculatorSpec = {
   id: 'calc-time-between', group: 'datetime', label: 'ระยะเวลาระหว่างเวลา', icon: '🕒',
   description: 'คำนวณชั่วโมงและนาทีระหว่างสองเวลา รองรับข้ามเที่ยงคืน',

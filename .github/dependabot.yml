@@ -1,0 +1,14 @@
+# Weekly dependency update PRs (npm + GitHub Actions).
+# PRs are never auto-merged: review, run the test suite, then merge.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: weekly, day: monday, time: "03:17", timezone: Asia/Bangkok }
+    open-pull-requests-limit: 5
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: monthly }

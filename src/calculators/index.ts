@@ -6,8 +6,10 @@ import type { CalcGroup, CalculatorSpec } from './types.js';
 import { unitCalculators } from './units.js';
 
 export * from './types.js';
+export { shareUrl, valuesFromUrl } from './share.js';
 import { incomeTax, unitPrice, withholding } from './thaiTax.js';
 import { thaiTextCalculators } from './thaiText.js';
+import { fuelCost, installmentVsCash, workPay } from './daily.js';
 export { bahtText, readThaiInteger, toArabicDigits, toThaiDigits, thaiTextCalculators } from './thaiText.js';
 export { PIT_BRACKETS, progressiveTax } from './thaiTax.js';
 export { evaluateExpression } from './expression.js';
@@ -19,12 +21,12 @@ export { num, fmt, round } from './util.js';
 export { bmiClass, bmrMifflin, buildRoutine, healthCalculators, fitnessTools, HEALTH_DISCLAIMER } from './health.js';
 
 /** Every spec-driven calculator (the basic keypad calculator is a separate tool). */
-export const calculators: readonly CalculatorSpec[] = [...everydayCalculators, unitPrice, ...financeCalculators, incomeTax, withholding, ...datetimeCalculators, ...unitCalculators, ...healthCalculators, ...fitnessTools, ...thaiTextCalculators];
+export const calculators: readonly CalculatorSpec[] = [...everydayCalculators, unitPrice, fuelCost, ...financeCalculators, incomeTax, withholding, installmentVsCash, workPay, ...datetimeCalculators, ...unitCalculators, ...healthCalculators, ...fitnessTools, ...thaiTextCalculators];
 export const findCalculator = (id: string) => calculators.find((c) => c.id === id);
 
 export const CALC_GROUPS: Record<Exclude<CalcGroup, 'health' | 'text'>, { label: string; icon: string; description: string }> = {
-  everyday: { label: 'คำนวณทั่วไป', icon: '🧮', description: 'เครื่องคิดเลข เปอร์เซ็นต์ ส่วนลด VAT หารบิล เงินทอน ค่าเฉลี่ย อัตราส่วน' },
-  finance: { label: 'การเงิน', icon: '💰', description: 'ดอกเบี้ย เงินออม เป้าหมายออมเงิน ค่างวดผ่อน ผลตอบแทนการลงทุน' },
+  everyday: { label: 'คำนวณทั่วไป', icon: '🧮', description: 'เครื่องคิดเลข เปอร์เซ็นต์ ส่วนลด VAT หารบิล เงินทอน ราคาต่อหน่วย ค่าน้ำมัน' },
+  finance: { label: 'การเงิน', icon: '💰', description: 'ดอกเบี้ย เงินออม ค่างวดผ่อน ผ่อน 0% หรือจ่ายสด ภาษี ค่า OT ผลตอบแทนการลงทุน' },
   datetime: { label: 'วันและเวลา', icon: '📅', description: 'อายุ จำนวนวัน นับถอยหลัง ระยะเวลา วันครบกำหนด' },
   units: { label: 'แปลงหน่วย', icon: '📐', description: 'ความยาว น้ำหนัก อุณหภูมิ ปริมาตร ความเร็ว พื้นที่ เวลา' },
 };

@@ -34,3 +34,4 @@
 .clear { color: var(--color-danger); }
 .resultHead { margin-bottom: var(--space-3); display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); flex-wrap: wrap; }
 .resultHead .resultTitle { margin-bottom: 0; }
+.resultActions { display: flex; gap: var(--space-2); }

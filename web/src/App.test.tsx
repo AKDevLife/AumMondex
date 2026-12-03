@@ -309,7 +309,7 @@ describe('Calculators', () => {
     render(<App data={createAppData()} />);
     expect(cardLinks('เครื่องคำนวณ').map(cardName)).toEqual(['🧮คำนวณทั่วไป', '💰การเงิน', '📅วันและเวลา', '📐แปลงหน่วย']);
     await u.click(within(region('เครื่องคำนวณ')).getByRole('link', { name: /การเงิน/ }));
-    expect(cardLinks('การเงิน')).toHaveLength(8);
+    expect(cardLinks('การเงิน')).toHaveLength(10);
     await u.click(within(region('การเงิน')).getByRole('link', { name: /ค่างวดผ่อนชำระ/ }));
     expect(location.pathname).toBe('/calc-loan');
     expect(await screen.findByText(/ไม่ใช่คำแนะนำการลงทุนหรือสินเชื่อ/)).toBeTruthy(); // disclaimer
