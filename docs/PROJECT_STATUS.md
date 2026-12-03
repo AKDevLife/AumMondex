@@ -47,3 +47,4 @@
 ## Future improvements
 - Import Jobs จาก Open Data (ดู `docs/ARCHITECTURE.md`; ต้องอนุมัติ + ตรวจ license)
 - รูปภาพประกอบ (ต้องตรวจลิขสิทธิ์) · เพิ่มข้อมูลต่อเนื่องผ่าน Admin
+- 2026-12-03: merge → `main` (88a5f6f) แล้วรัน `db-backup` ด้วย TOTP helper ใหม่สำเร็จ (run 47030666341: entries 146, roles 1, audit 181 → .enc 385 KB)
