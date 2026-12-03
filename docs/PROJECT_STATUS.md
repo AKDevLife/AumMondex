@@ -274,4 +274,5 @@ Stack: React 19 + Vite 8 + CSS Modules + design tokens (CSS variables). ไม�
   | `npm run check:licenses` / `npm audit` | OK / 0 vulnerabilities |
   | Supabase security advisor | 1 WARN: Leaked Password Protection ปิดอยู่ (ตั้งค่าใน Dashboard → Auth; ต้องใช้ Pro plan) |
 - Regression: สุ่มตัวเลข, สุ่มเมนูอาหาร, routing เดิม (รวม `#/` legacy), navigation, responsive — ผ่าน (UI tests + browser-check)
-- Known issues: badminton/movie ค้างใน Supabase Dev; วันทำการไม่หักวันหยุดนักขัตฤกษ์; integration test ต้องรันในเครื่องที่มี env
+- 2026-12-03: ลบข้อมูลเก่าใน Supabase Dev ตามที่ผู้ใช้อนุมัติ — entries badminton 8 + movie 9 และ `category_schemas` 2 แถว (คงเหลือ 108 รายการ ตรงกับ `data/*.json`)
+- Known issues: วันทำการไม่หักวันหยุดนักขัตฤกษ์; integration test ต้องรันในเครื่องที่มี env
