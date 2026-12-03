@@ -71,6 +71,8 @@ export interface CategoryDefinition {
   toolId?: string;
   /** Display order in navigation (ascending). */
   order?: number;
+  /** Shown in the home page's quick links, ascending (omit = not featured). */
+  featured?: number;
   /** Id of the parent `section` category (omit for top level). */
   parent?: string;
   fields: readonly FieldDefinition[];

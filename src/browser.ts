@@ -12,6 +12,7 @@ export * from './services/comparison.js';
 export * from './services/random.js';
 export * from './services/numberRandomizer.js';
 export * from './services/timer.js';
+export * from './services/randomTools.js';
 export * from './services/importExport.js';
 export { SupabaseRepository, mapSupabaseError } from './repository/SupabaseRepository.js';
 export * from './services/categorySearch.js';

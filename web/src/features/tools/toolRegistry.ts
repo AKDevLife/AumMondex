@@ -3,7 +3,8 @@ import { findCalculator } from '@core';
 import { BasicCalculator } from '../calculators/BasicCalculator';
 import { CalculatorView } from '../calculators/CalculatorView';
 import { NumberRandomizer } from './NumberRandomizer';
-import { Countdown, FocusTimer, Stopwatch } from './TimeTools';
+import { CoinFlip, Dice, ListPicker } from './RandomTools';
+import { Countdown, FocusTimer, Stopwatch, TimeZoneConverter } from './TimeTools';
 
 /** Extension point: tool categories (kind: 'tool') resolve their UI by `toolId`. */
 const tools: Readonly<Record<string, ComponentType>> = {
@@ -12,6 +13,10 @@ const tools: Readonly<Record<string, ComponentType>> = {
   countdown: Countdown,
   stopwatch: Stopwatch,
   'focus-timer': FocusTimer,
+  'timezone-converter': TimeZoneConverter,
+  dice: Dice,
+  coin: CoinFlip,
+  'list-picker': ListPicker,
 };
 
 // Stable component per calculator id (a new component each render would reset the user's inputs).

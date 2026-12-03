@@ -58,3 +58,44 @@ export function nextPhase(phase: FocusPhase, done: number, f: FocusSettings): Fo
   return done > 0 && done % f.rounds === 0 ? 'long' : 'short';
 }
 export const phaseMs = (p: FocusPhase, f: FocusSettings) => f[p] * 60_000;
+
+/** Common time zones (IANA) for the converter; labels in Thai. */
+export const TIME_ZONES: readonly { id: string; label: string }[] = [
+  { id: 'Asia/Bangkok', label: 'กรุงเทพฯ' }, { id: 'Asia/Tokyo', label: 'โตเกียว' }, { id: 'Asia/Seoul', label: 'โซล' },
+  { id: 'Asia/Shanghai', label: 'ปักกิ่ง/เซี่ยงไฮ้' }, { id: 'Asia/Hong_Kong', label: 'ฮ่องกง' }, { id: 'Asia/Singapore', label: 'สิงคโปร์' },
+  { id: 'Asia/Kolkata', label: 'อินเดีย' }, { id: 'Asia/Dubai', label: 'ดูไบ' }, { id: 'Europe/London', label: 'ลอนดอน' },
+  { id: 'Europe/Paris', label: 'ปารีส' }, { id: 'Europe/Berlin', label: 'เบอร์ลิน' }, { id: 'America/New_York', label: 'นิวยอร์ก' },
+  { id: 'America/Chicago', label: 'ชิคาโก' }, { id: 'America/Los_Angeles', label: 'ลอสแอนเจลิส' }, { id: 'Australia/Sydney', label: 'ซิดนีย์' },
+  { id: 'UTC', label: 'UTC' },
+];
+
+/** Wall-clock parts of `instant` in `zone`. */
+function partsIn(instant: Date, zone: string) {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', {
+    timeZone: zone, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit',
+  }).formatToParts(instant).map((x) => [x.type, x.value]));
+  return { y: +p.year!, mo: +p.month!, d: +p.day!, h: +p.hour! % 24, mi: +p.minute!, s: +p.second! };
+}
+/** Offset of `zone` from UTC at `instant`, in minutes. */
+export function zoneOffsetMinutes(instant: Date, zone: string): number {
+  const p = partsIn(instant, zone);
+  return Math.round((Date.UTC(p.y, p.mo - 1, p.d, p.h, p.mi, p.s) - Math.floor(instant.getTime() / 1000) * 1000) / 60_000);
+}
+/** Instant for a local wall-clock date/time ("YYYY-MM-DD", "HH:MM") in `zone` (DST-aware, two-pass). */
+export function zonedToInstant(date: string, time: string, zone: string): Date | null {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date), t = /^(\d{2}):(\d{2})$/.exec(time);
+  if (!m || !t) return null;
+  const guess = Date.UTC(+m[1]!, +m[2]! - 1, +m[3]!, +t[1]!, +t[2]!);
+  if (Number.isNaN(guess)) return null;
+  let at = guess - zoneOffsetMinutes(new Date(guess), zone) * 60_000;
+  at = guess - zoneOffsetMinutes(new Date(at), zone) * 60_000;
+  return new Date(at);
+}
+export function formatInZone(instant: Date, zone: string): { time: string; date: string; offset: string } {
+  const off = zoneOffsetMinutes(instant, zone), a = Math.abs(off);
+  return {
+    time: new Intl.DateTimeFormat('th-TH', { timeZone: zone, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(instant),
+    date: new Intl.DateTimeFormat('th-TH', { timeZone: zone, weekday: 'short', day: 'numeric', month: 'short' }).format(instant),
+    offset: `UTC${off < 0 ? '−' : '+'}${Math.floor(a / 60)}${a % 60 ? `:${String(a % 60).padStart(2, '0')}` : ''}`,
+  };
+}

@@ -3,6 +3,7 @@ import { searchCategories, type CategoryDefinition } from '@core';
 import { CatalogView, CategoryIntro } from '../features/catalog/CatalogView';
 import { FavoritesStrip } from '../features/home/FavoritesStrip';
 import { HomeView } from '../features/home/HomeView';
+import { QuickLinks } from '../features/home/QuickLinks';
 import { resolveTool } from '../features/tools/toolRegistry';
 import { ThemePicker } from '../theme/ThemePicker';
 import { Button } from '../ui/Button';
@@ -75,6 +76,7 @@ function Shell() {
         ) : !current ? (
           <>
             <HomeView categories={registry.roots()} query="" onOpen={open} onClearQuery={() => setQuery('')} />
+            <QuickLinks onOpen={open} />
             <FavoritesStrip onOpenItem={(c, i) => navigate(c, i)} />
           </>
         ) : (

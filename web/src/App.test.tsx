@@ -394,3 +394,60 @@ describe('Time & Focus tools', () => {
     expect(screen.getByText(/^พักสั้น ·/)).toBeTruthy();
   });
 });
+
+describe('Random tools, time zone, quick links', () => {
+  it('dice: roll shows N values with sum; clear resets', async () => {
+    go('/random-dice');
+    const u = userEvent.setup();
+    render(<App data={createAppData()} />);
+    await u.click(await screen.findByRole('button', { name: 'ทอยลูกเต๋า' }));
+    const vals = within(screen.getByRole('list', { name: 'ผลการทอย' })).getAllByRole('listitem').map((li) => Number(li.textContent));
+    expect(vals).toHaveLength(2);
+    expect(vals.every((v) => v >= 1 && v <= 6)).toBe(true);
+    expect(screen.getByText(new RegExp(`รวม ${vals[0]! + vals[1]!}$`))).toBeTruthy();
+    await u.click(screen.getByRole('button', { name: 'ล้าง' }));
+    expect(screen.getByText('ยังไม่ได้ทอย')).toBeTruthy();
+  });
+
+  it('coin: flip shows หัว/ก้อย', async () => {
+    go('/random-coin');
+    const u = userEvent.setup();
+    render(<App data={createAppData()} />);
+    await u.click(await screen.findByRole('button', { name: 'โยนเหรียญ' }));
+    expect(['หัว', 'ก้อย']).toContain(within(screen.getByRole('list', { name: 'ผลการโยน' })).getByRole('listitem').textContent);
+  });
+
+  it('list picker: validates, picks, splits teams', async () => {
+    go('/random-list');
+    const u = userEvent.setup();
+    render(<App data={createAppData()} />);
+    await u.click(await screen.findByRole('button', { name: 'สุ่ม' }));
+    expect(screen.getByText(/อย่างน้อย 2 รายการ/)).toBeTruthy();
+    await u.type(screen.getByRole('textbox'), 'a{Enter}b{Enter}c{Enter}d{Enter}e');
+    await u.click(screen.getByRole('button', { name: 'สุ่ม' }));
+    expect(['a', 'b', 'c', 'd', 'e']).toContain(within(screen.getByRole('list', { name: 'ผลการสุ่ม' })).getByRole('listitem').textContent);
+    await u.click(screen.getByRole('button', { name: 'แบ่งทีม' }));
+    await u.click(screen.getByRole('button', { name: 'สุ่ม' }));
+    const sizes = [1, 2].map((i) => within(screen.getByRole('region', { name: `ทีม ${i}` })).getAllByRole('listitem').length);
+    expect(sizes.sort()).toEqual([2, 3]);
+    expect(localStorage.length).toBe(0);
+  });
+
+  it('time zone converter lists cities with offsets', async () => {
+    go('/time-zone');
+    render(<App data={createAppData()} />);
+    const rows = within(await screen.findByRole('list', { name: 'ผลการแปลงเขตเวลา' })).getAllByRole('listitem');
+    expect(rows.length).toBeGreaterThanOrEqual(16);
+    expect(rows.some((r) => r.textContent!.includes('UTC+9'))).toBe(true);
+  });
+
+  it('home shows featured quick links from the registry', async () => {
+    const u = userEvent.setup();
+    render(<App data={createAppData()} />);
+    const featured = appCategories.filter((c) => c.featured).sort((a, b) => a.featured! - b.featured!);
+    const links = within(await screen.findByRole('region', { name: 'เครื่องมือยอดนิยม' })).getAllByRole('link');
+    expect(links.map((a) => a.textContent)).toEqual(featured.map(label));
+    await u.click(links[0]!);
+    expect(location.pathname).toBe(`/${featured[0]!.id}`);
+  });
+});
