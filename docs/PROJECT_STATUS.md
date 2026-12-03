@@ -27,7 +27,7 @@
 | `npm test` | 168 passed (7 integration skipped — ต้องมี env `SUPABASE_IT_*`) |
 | `npm run typecheck` / `build` | ผ่าน |
 | `npm run check:qa` | ALL PASSED (56 routes × desktop/mobile) |
-| `npm run check:browser` | ล้ม — ดู Known issues |
+| `npm run check:browser` | ALL PASSED (desktop/tablet/mobile) |
 | `npm run check:licenses` / `npm audit` | OK / 0 vulnerabilities |
 | `npm run check:health` (production) | ALL OK 6/6 |
 | `supabase/tests/rls_test.sql` + require_mfa (rollback) | 34/36 — 2 ข้อ "last admin" ไม่ผ่านเพราะมี admin จริงอยู่แล้ว (ไม่ใช่บั๊ก) |
@@ -39,7 +39,6 @@
 - ทุกปี: อัปเดต `src/calculators/thaiHolidays.ts` เมื่อ ธปท. ประกาศวันหยุดปีถัดไป (มีข้อมูลถึง 2570)
 
 ## Known issues
-- `check:browser` ล้ม (`filter result expected 2, got 4`) — สคริปต์คาดจำนวนข้อมูลเก่า เป็นมาก่อนงานนี้ (`check:qa` ผ่าน)
 - วันหยุดนักขัตฤกษ์มีข้อมูลปี 2567–2570 เท่านั้น (ปีอื่นแสดงหมายเหตุ)
 - ไม่มี project staging แยก — แก้ฐานข้อมูลคือแก้ production
 - `rls_test.sql` ข้อ "cannot remove last admin" / "admin grants role" ไม่ผ่านบนฐานข้อมูลที่มี admin จริง

@@ -1,8 +1,13 @@
 // Browser smoke check (uses the environment's preinstalled Playwright).
 // Usage: npm run build && npx vite preview --port 4173 & node scripts/browser-check.mjs [url] [screenshotDir]
+import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const { chromium, devices } = require('playwright');
+
+// Expected filter result comes from the seed data (no hardcoded count).
+const JAPANESE = JSON.parse(readFileSync(new URL('../data/food.json', import.meta.url), 'utf8')).entries
+  .filter((e) => e.status === 'published' && e.fields.cuisine === 'japanese').length;
 
 const url = process.argv[2] ?? 'http://localhost:4173/';
 const shotDir = process.argv[3];
@@ -50,7 +55,7 @@ for (const [name, opts] of viewports) {
     await page.getByRole('complementary', { name: 'ตัวกรอง' }).getByRole('button', { name: 'ญี่ปุ่น' }).click();
   }
   const n = await page.locator('article').count();
-  if (n !== 2) fail(`filter result expected 2, got ${n}`);
+  if (n !== JAPANESE) fail(`filter result expected ${JAPANESE}, got ${n}`);
   await page.getByRole('button', { name: 'สุ่มเลือกให้ 1 อย่าง' }).click();
   await page.getByRole('dialog').waitFor();
   await page.waitForTimeout(300);
@@ -58,7 +63,7 @@ for (const [name, opts] of viewports) {
   if (!box || box.width > page.viewportSize().width) fail('pick modal wider than viewport');
   if (shotDir) await page.screenshot({ path: `${shotDir}/${name}-pick.png` });
   await page.keyboard.press('Escape');
-  for (const a of await page.locator('article').all()) await a.getByRole('button', { name: /เทียบสเปก/ }).click();
+  for (const a of (await page.locator('article').all()).slice(0, 3)) await a.getByRole('button', { name: /เทียบสเปก/ }).click();
   await page.getByRole('button', { name: 'เปิดตารางเปรียบเทียบ' }).click();
   await page.getByRole('table').waitFor();
   await page.waitForTimeout(300);
