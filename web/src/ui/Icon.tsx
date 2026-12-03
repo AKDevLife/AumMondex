@@ -13,6 +13,7 @@ const paths = {
   heart: 'M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 12 5a5.5 5.5 0 0 0-10 3.5c0 2.3 1.5 4 3 5.5l7 7Z',
   share: 'M4 12v8h16v-8M16 6l-4-4-4 4M12 2v13',
   home: 'M3 11 12 3l9 8M5 9.5V21h14V9.5',
+  sliders: 'M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6',
   clock: 'M12 7v5l3 2M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0Z',
 } as const;
 export type IconName = keyof typeof paths;

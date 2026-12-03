@@ -21,3 +21,18 @@
 .stickyPick { position: sticky; bottom: calc(var(--space-3) + env(safe-area-inset-bottom)); z-index: 5; margin-top: var(--space-2); }
 .stickyPick > * { box-shadow: var(--shadow-lg), 0 8px 24px rgba(37, 99, 235, 0.35); }
 .withBar .stickyPick { bottom: calc(110px + env(safe-area-inset-bottom)); }
+.headRow { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.star {
+  display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; min-height: 40px; padding: 0 var(--space-4); cursor: pointer;
+  border-radius: var(--radius-full); border: var(--glass-border); background: var(--color-surface-strong); color: var(--color-text-muted);
+  box-shadow: var(--shadow-sm), var(--glass-outline); font-size: var(--text-sm); font-weight: 600; transition: transform var(--duration), color var(--duration);
+}
+.star > span:first-child { font-size: 1.25rem; line-height: 1; }
+.star:hover { color: var(--color-text); }
+.star:active { transform: scale(0.94); }
+.starOn { color: #b45309; background: #fef3c7; border-color: #fcd34d; }
+.starOn > span:first-child { color: #f59e0b; animation: pop 260ms ease-out; }
+:root[data-mode="dark"] .starOn { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
+@media (prefers-color-scheme: dark) { :root:not([data-mode="light"]) .starOn { background: rgba(245, 158, 11, 0.18); color: #fcd34d; } }
+@media (max-width: 480px) { .starText { display: none; } .star { padding: 0 var(--space-3); } }
+@keyframes pop { 50% { transform: scale(1.35); } }

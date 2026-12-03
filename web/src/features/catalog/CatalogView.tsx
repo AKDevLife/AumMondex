@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState } from 'react';
 import { cryptoRng, pickRandom, type CategoryDefinition, type Entry } from '@core';
-import { shareLink, useFavorites } from '../../app/personal';
+import { shareLink, useFavoriteTools, useFavorites } from '../../app/personal';
 import { Button } from '../../ui/Button';
 import { Card } from '../../ui/Card';
 import { Modal } from '../../ui/Modal';
@@ -20,9 +20,26 @@ const secureRng = () => (rng ??= cryptoRng())();
 export function CategoryIntro({ category }: { category: CategoryDefinition }) {
   return (
     <div className={s.intro}>
-      <h1 id="cat-title" className={s.heading}>{category.icon && <span aria-hidden="true">{category.icon}</span>}{category.label}</h1>
+      <div className={s.headRow}>
+        <h1 id="cat-title" className={s.heading}>{category.icon && <span aria-hidden="true">{category.icon}</span>}{category.label}</h1>
+        <StarButton category={category} />
+      </div>
       {category.description && <p className={s.lead}>{category.description}</p>}
     </div>
+  );
+}
+
+/** ☆/★ — pin this tool to "รายการโปรดของคุณ" on the home page (stored on this device only). */
+function StarButton({ category }: { category: CategoryDefinition }) {
+  const { ids, toggle } = useFavoriteTools();
+  const toast = useToast();
+  const on = ids.includes(category.id);
+  return (
+    <button type="button" className={[s.star, on && s.starOn].filter(Boolean).join(' ')} aria-pressed={on}
+      aria-label={on ? `เอา ${category.label} ออกจากรายการโปรด` : `ติดดาว ${category.label} ไว้ที่หน้าแรก`}
+      onClick={() => toast(toggle(category.id) ? 'ติดดาวแล้ว — ดูได้ที่หน้าแรก' : 'เอาออกจากรายการโปรดแล้ว')}>
+      <span aria-hidden="true">{on ? '★' : '☆'}</span><span className={s.starText}>{on ? 'ติดดาวแล้ว' : 'ติดดาว'}</span>
+    </button>
   );
 }
 

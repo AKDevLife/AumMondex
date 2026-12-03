@@ -83,7 +83,7 @@ function Shell() {
             <Hero />
             <InstallCard />
             <QuickLinks onOpen={open} />
-            <FavoritesStrip onOpenItem={(c, i) => navigate(c, i)} />
+            <FavoritesStrip onOpenItem={(c, i) => navigate(c, i)} onOpen={open} />
             <h2 className={s.sectionTitle}>ทุกหมวด</h2>
             <HomeView categories={registry.roots()} query="" onOpen={open} onClearQuery={() => setQuery('')} />
           </>

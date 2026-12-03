@@ -7,9 +7,11 @@ import './styles/base.css';
 import { applyMode, loadMode } from './theme/useColorMode';
 import { applyTheme, loadTheme } from './theme/useTheme';
 import { startInstallCapture } from './app/install';
+import { startSound } from './app/sound';
 import { registerServiceWorker } from './app/AppRefresh';
 
 startInstallCapture();
+startSound();
 
 // Apply saved theme + light/dark mode before the first render (no flash of the default look).
 applyTheme(loadTheme() ?? '');

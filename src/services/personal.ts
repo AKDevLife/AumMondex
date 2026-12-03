@@ -28,3 +28,16 @@ export class Favorites {
     return i < 0;
   }
 }
+
+/** Starred tools/categories (by category id), newest first. Shown on the home page. */
+export class FavoriteTools {
+  constructor(private readonly store: KeyValueStore, private readonly key = 'aummondex.favtools') {}
+  all(): string[] { return read<unknown[]>(this.store, this.key, []).filter((x): x is string => typeof x === 'string' && x.length > 0); }
+  has(id: string): boolean { return this.all().includes(id); }
+  toggle(id: string): boolean {
+    const list = this.all();
+    const on = !list.includes(id);
+    this.store.set(this.key, JSON.stringify(on ? [id, ...list] : list.filter((x) => x !== id)));
+    return on;
+  }
+}

@@ -5,6 +5,7 @@
 ## สถานะ
 | งาน | สถานะ |
 |---|---|
+| ติดดาวทุกเครื่องมือ → แสดงในรายการโปรดหน้าแรก · หารค่าใช้จ่ายแบบแยกตามรายการ (ใส่ชื่อคนก่อน → รายการ → เลือกคนหาร · ค่าบริการ/VAT · ปัดเศษให้ตรงยอด) + โหมดหารเท่ากัน · เสียงกดปุ่ม (Web Audio ไม่มีไฟล์) · ปุ่ม "ตั้งค่า" (เสียงกดปุ่ม/เพลงพื้นหลัง/โหมดสี/สีหลัก — เก็บในเครื่อง) | ✅ |
 | Core (registry, repository, services), Public UI, Admin (Supabase) | ✅ |
 | Expansion Phase 0–7: Audit · Ideas · Calculators · Health · Data/License · UI/UX · QA · Docs | ✅ |
 | งานบนแผนฟรี: MFA · backup รายวัน · วันหยุด ธปท. · รายการโปรดหน้าแรก · เพิ่มข้อมูล · monitoring · ตัดสินใจ production DB | ✅ |
@@ -36,9 +37,9 @@
 ## ผลทดสอบล่าสุด (2026-12-03)
 | ตรวจ | ผล |
 |---|---|
-| `npm test` | 200 passed (7 integration skipped — ต้องมี env `SUPABASE_IT_*`) |
+| `npm test` | 221 passed (7 integration skipped — ต้องมี env `SUPABASE_IT_*`) |
 | `npm run typecheck` / `build` | ผ่าน |
-| `npm run check:qa` | ALL PASSED (72 routes × desktop/mobile) |
+| `npm run check:qa` | ALL PASSED (75 routes × desktop/mobile) |
 | `npm run check:licenses` / `npm audit` | OK / 0 vulnerabilities |
 | `npm run check:browser` | ALL PASSED (desktop/tablet/mobile) |
 | `npm run check:health` (production) | ALL OK 6/6 |

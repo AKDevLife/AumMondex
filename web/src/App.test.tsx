@@ -251,8 +251,8 @@ describe('Theme picker', () => {
     localStorage.clear();
     const u = userEvent.setup();
     render(<App data={createAppData()} />);
-    await u.click(screen.getByRole('button', { name: 'สีธีม' }));
-    const dlg = screen.getByRole('dialog', { name: 'เลือกสีธีม' });
+    await u.click(screen.getByRole('button', { name: 'ตั้งค่า' }));
+    const dlg = screen.getByRole('dialog', { name: 'ตั้งค่า' });
     expect(within(within(dlg).getByRole('radiogroup', { name: 'สีธีม' })).getAllByRole('radio')).toHaveLength(10);
     await u.click(within(dlg).getByRole('radio', { name: 'ม่วง' }));
     expect(document.documentElement.dataset.theme).toBe('violet');
@@ -269,8 +269,8 @@ describe('Theme picker', () => {
     localStorage.clear();
     const u = userEvent.setup();
     render(<App data={createAppData()} />);
-    await u.click(screen.getByRole('button', { name: 'สีธีม' }));
-    const modes = within(screen.getByRole('dialog', { name: 'เลือกสีธีม' })).getByRole('radiogroup', { name: 'โหมดสี' });
+    await u.click(screen.getByRole('button', { name: 'ตั้งค่า' }));
+    const modes = within(screen.getByRole('dialog', { name: 'ตั้งค่า' })).getByRole('radiogroup', { name: 'โหมดสี' });
     expect(within(modes).getByRole('radio', { name: /ตามเครื่อง/ }).getAttribute('aria-checked')).toBe('true');
     expect(document.documentElement.dataset.mode).toBeUndefined();
     await u.click(within(modes).getByRole('radio', { name: /มืด/ }));
@@ -598,5 +598,85 @@ describe('Installed app: pull to refresh + update notice', () => {
     window.dispatchEvent(new Event(UPDATE_EVENT));
     expect(await screen.findByText(/มีเวอร์ชันใหม่/)).toBeTruthy();
     expect(screen.getByRole('button', { name: 'อัปเดต' })).toBeTruthy();
+  });
+});
+
+describe('Star any tool', () => {
+  it('stars a tool and shows it under "รายการโปรดของคุณ" on the home page; unstar removes it', async () => {
+    go('/calc-vat');
+    const u = userEvent.setup();
+    render(<App data={createAppData()} />);
+    const star = await screen.findByRole('button', { name: /ติดดาว คำนวณ VAT/ });
+    expect(star.getAttribute('aria-pressed')).toBe('false');
+    await u.click(star);
+    expect(screen.getByRole('button', { name: /เอา คำนวณ VAT 7% ออกจากรายการโปรด/ }).getAttribute('aria-pressed')).toBe('true');
+    expect(JSON.parse(localStorage.getItem('aummondex.favtools')!)).toEqual(['calc-vat']);
+    cleanup(); go('/');
+    render(<App data={createAppData()} />);
+    const strip = await screen.findByRole('region', { name: 'รายการโปรดของคุณ' });
+    await u.click(within(strip).getByRole('link', { name: /คำนวณ VAT 7%/ }));
+    expect(location.pathname).toBe('/calc-vat');
+    await u.click(await screen.findByRole('button', { name: /ออกจากรายการโปรด/ }));
+    cleanup(); go('/');
+    render(<App data={createAppData()} />);
+    await screen.findAllByRole('link');
+    expect(screen.queryByRole('region', { name: 'รายการโปรดของคุณ' })).toBeNull();
+  });
+});
+
+describe('Bill split (itemized)', () => {
+  it('adds people first, then items shared by chosen people; totals add up', async () => {
+    go('/calc-split');
+    const u = userEvent.setup();
+    render(<App data={createAppData()} />);
+    const name = await screen.findByRole('textbox', { name: 'ชื่อ' });
+    expect(screen.getByText('เพิ่มชื่อคนก่อน')).toBeTruthy();
+    for (const n of ['เอ', 'บี', 'ซี']) { await u.type(name, n); await u.keyboard('{Enter}'); }
+    expect(within(screen.getByRole('list', { name: 'รายชื่อ' })).getAllByRole('listitem')).toHaveLength(3);
+    await u.click(screen.getByRole('button', { name: 'เพิ่มรายการ' }));
+    await u.type(screen.getByRole('textbox', { name: 'ชื่อรายการที่ 1' }), 'ส้มตำ');
+    await u.type(screen.getByRole('textbox', { name: 'ราคารายการที่ 1' }), '90');
+    await u.click(screen.getByRole('button', { name: 'เพิ่มรายการ' }));
+    await u.type(screen.getByRole('textbox', { name: 'ราคารายการที่ 2' }), '80');
+    const who2 = screen.getByRole('group', { name: 'ใครหารรายการที่ 2' });
+    await u.click(within(who2).getByRole('button', { name: 'เอ' }));
+    await u.click(within(who2).getByRole('button', { name: 'บี' }));
+    const result = screen.getByRole('region', { name: /แต่ละคนจ่าย/ });
+    const amount = (n: string) => within(result).getByText(n).parentElement!.textContent;
+    expect(amount('เอ')).toMatch('30.00 บาท');
+    expect(amount('ซี')).toMatch('110.00 บาท');
+    expect(within(result).getByText('รวมทั้งบิล').nextElementSibling!.textContent).toBe('170.00 บาท');
+    await u.click(screen.getByRole('button', { name: 'ลบ บี' }));
+    expect(within(result).queryByText('บี')).toBeNull();
+    expect(localStorage.length).toBe(0);
+  });
+
+  it('equal-split mode keeps the generic calculator', async () => {
+    go('/calc-split');
+    const u = userEvent.setup();
+    render(<App data={createAppData()} />);
+    await u.click(await screen.findByRole('tab', { name: /หารเท่ากัน/ }));
+    expect(await screen.findByLabelText(/ยอดรวม/)).toBeTruthy();
+  });
+});
+
+describe('Settings: sound', () => {
+  it('toggles button sounds and background music; remembered per device', async () => {
+    localStorage.clear();
+    const u = userEvent.setup();
+    render(<App data={createAppData()} />);
+    await u.click(screen.getByRole('button', { name: 'ตั้งค่า' }));
+    const dlg = screen.getByRole('dialog', { name: 'ตั้งค่า' });
+    const click = within(dlg).getByRole('switch', { name: /เสียงกดปุ่ม/ }), music = within(dlg).getByRole('switch', { name: /เพลงพื้นหลัง/ });
+    expect(click.getAttribute('aria-checked')).toBe('true');   // on by default
+    expect(music.getAttribute('aria-checked')).toBe('false');  // off by default
+    await u.click(click); await u.click(music);
+    expect(click.getAttribute('aria-checked')).toBe('false');
+    expect(music.getAttribute('aria-checked')).toBe('true');
+    expect(localStorage.getItem('aummondex.sound.click')).toBe('0');
+    expect(localStorage.getItem('aummondex.sound.ambient')).toBe('1');
+    await u.click(music);
+    expect(localStorage.getItem('aummondex.sound.ambient')).toBe('0');
+    localStorage.clear();
   });
 });

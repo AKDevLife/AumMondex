@@ -75,7 +75,8 @@ export const vat: CalculatorSpec = {
 
 export const splitBill: CalculatorSpec = {
   id: 'calc-split', group: 'everyday', label: 'หารค่าใช้จ่าย', icon: '🧮',
-  description: 'หารบิลร้านอาหารหรือค่าใช้จ่ายกลุ่ม รวมค่าบริการและ VAT',
+  description: 'หารบิลเท่ากันทุกคน หรือแยกตามรายการว่าแต่ละคนสั่งอะไร — รวมค่าบริการและ VAT',
+  customTool: 'bill-split',
   inputs: [
     { key: 'total', label: 'ยอดรวม', type: 'number', unit: 'บาท' },
     { key: 'people', label: 'จำนวนคน', type: 'number', default: '2' },

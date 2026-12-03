@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useState } from 'react';
-import { Favorites, memoryStore, type KeyValueStore } from '@core';
+import { FavoriteTools, Favorites, memoryStore, type KeyValueStore } from '@core';
 
 /** localStorage-backed store; falls back to memory (private mode / blocked storage). */
 function browserStore(): KeyValueStore {
@@ -17,6 +17,14 @@ export function useFavorites(categoryId: string) {
 }
 
 /** All favorites across categories (read once per mount). */
+/** Starred tools (any non-section page). */
+export function useFavoriteTools() {
+  const fav = useMemo(() => new FavoriteTools(browserStore()), []);
+  const [ids, setIds] = useState(() => fav.all());
+  const toggle = useCallback((id: string) => { const on = fav.toggle(id); setIds(fav.all()); return on; }, [fav]);
+  return { ids, toggle };
+}
+
 export function useAllFavorites() {
   return useMemo(() => new Favorites(browserStore()).all(), []);
 }

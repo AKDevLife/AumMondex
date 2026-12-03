@@ -21,6 +21,7 @@ const tools: Readonly<Record<string, ComponentType>> = {
   'password-generator': from(text, 'PasswordGenerator'),
   'qr-generator': from(text, 'QrGenerator'),
   'text-counter': from(text, 'TextCounter'),
+  'bill-split': from(() => import('../calculators/BillSplit'), 'BillSplit'),
 };
 
 // Stable component per calculator id (a new component each render would reset the user's inputs).

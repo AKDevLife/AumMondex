@@ -1,9 +1,9 @@
-import { useId, type InputHTMLAttributes, type SelectHTMLAttributes, type TextareaHTMLAttributes } from 'react';
+import { type Ref, useId, type InputHTMLAttributes, type SelectHTMLAttributes, type TextareaHTMLAttributes } from 'react';
 import s from './Field.module.css';
 
 interface Common { label: string; error?: string; hint?: string; hideLabel?: boolean }
 
-export function Input({ label, error, hint, hideLabel, className, ...rest }: Common & InputHTMLAttributes<HTMLInputElement>) {
+export function Input({ label, error, hint, hideLabel, className, ...rest }: Common & InputHTMLAttributes<HTMLInputElement> & { ref?: Ref<HTMLInputElement> }) {
   const id = useId();
   const msgId = `${id}-msg`;
   return (
