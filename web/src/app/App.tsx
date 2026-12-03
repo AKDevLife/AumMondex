@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { Suspense, useState } from 'react';
 import { searchCategories, type CategoryDefinition } from '@core';
 import { CatalogView, CategoryIntro } from '../features/catalog/CatalogView';
 import { FavoritesStrip } from '../features/home/FavoritesStrip';
@@ -23,7 +23,7 @@ function CategoryPage({ category, item, onItemChange }: { category: CategoryDefi
     return (
       <section aria-labelledby="cat-title">
         <CategoryIntro category={category} />
-        {Tool ? <Tool /> : <EmptyState icon="🧩" title="ยังไม่มีเครื่องมือนี้" />}
+        {Tool ? <Suspense fallback={<p className="sr-only" role="status">กำลังโหลดเครื่องมือ…</p>}><Tool /></Suspense> : <EmptyState icon="🧩" title="ยังไม่มีเครื่องมือนี้" />}
       </section>
     );
   }

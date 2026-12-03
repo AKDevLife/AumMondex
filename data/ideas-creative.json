@@ -492,6 +492,370 @@
       },
       "createdAt": "2026-12-03T00:00:00.000Z",
       "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-c-comic-strip",
+      "categoryId": "ideas-creative",
+      "status": "published",
+      "fields": {
+        "name": "วาดการ์ตูน 4 ช่อง",
+        "summary": "เล่าเรื่องสั้น ๆ จากชีวิตประจำวันเป็นการ์ตูน",
+        "steps": "ตีกรอบ 4 ช่อง ช่องแรกปูเรื่อง ช่องสองสามเพิ่มปัญหา ช่องสุดท้ายหักมุม",
+        "topic": [
+          "creative",
+          "hobby"
+        ],
+        "budget": "free",
+        "duration": "30-60",
+        "people": [
+          "1"
+        ],
+        "equipment": [
+          "กระดาษ",
+          "ปากกา"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-c-macro-photo",
+      "categoryId": "ideas-creative",
+      "status": "published",
+      "fields": {
+        "name": "ถ่ายภาพมาโครด้วยมือถือ",
+        "summary": "ถ่ายของชิ้นเล็กให้เห็นรายละเอียดที่มองข้าม",
+        "steps": "เลือกวัตถุ 5 อย่าง เข้าใกล้สุดที่โฟกัสได้ ใช้แสงธรรมชาติข้างหน้าต่าง",
+        "topic": [
+          "creative",
+          "content"
+        ],
+        "budget": "free",
+        "duration": "30-60",
+        "people": [
+          "1"
+        ],
+        "equipment": [
+          "มือถือ"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-c-typing-skill",
+      "categoryId": "ideas-creative",
+      "status": "published",
+      "fields": {
+        "name": "ฝึกพิมพ์สัมผัส",
+        "summary": "เพิ่มความเร็วพิมพ์ทีละนิดทุกวัน",
+        "steps": "ฝึกวันละ 15 นาที โฟกัสความแม่นยำก่อนความเร็ว จดสถิติทุกครั้ง",
+        "topic": [
+          "growth"
+        ],
+        "budget": "free",
+        "duration": "15-30",
+        "people": [
+          "1"
+        ],
+        "equipment": [
+          "คอมพิวเตอร์"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-c-origami",
+      "categoryId": "ideas-creative",
+      "status": "published",
+      "fields": {
+        "name": "พับกระดาษโอริงามิ",
+        "summary": "พับนก ดอกไม้ หรือกล่องจากกระดาษแผ่นเดียว",
+        "steps": "เริ่มจากแบบง่าย เช่น นกกระเรียน ทำตามขั้นตอนช้า ๆ แล้วลองพับซ้ำโดยไม่ดูแบบ",
+        "topic": [
+          "hobby",
+          "creative"
+        ],
+        "budget": "lt100",
+        "duration": "30-60",
+        "people": [
+          "1",
+          "2"
+        ],
+        "equipment": [
+          "กระดาษสี่เหลี่ยม"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-c-family-tree",
+      "categoryId": "ideas-creative",
+      "status": "published",
+      "fields": {
+        "name": "ทำผังครอบครัว",
+        "summary": "รวบรวมชื่อและเรื่องเล่าของญาติเป็นแผนผัง",
+        "steps": "ถามผู้ใหญ่ในบ้าน จดชื่อ ปีเกิด และเรื่องเล่าสั้น ๆ แล้ววาดผังเชื่อมกัน",
+        "topic": [
+          "project"
+        ],
+        "budget": "free",
+        "duration": "1-3h",
+        "people": [
+          "1",
+          "2",
+          "3-5"
+        ],
+        "equipment": [
+          "กระดาษแผ่นใหญ่"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-c-playlist",
+      "categoryId": "ideas-creative",
+      "status": "published",
+      "fields": {
+        "name": "ทำเพลย์ลิสต์ตามธีม",
+        "summary": "จัดเพลงตามอารมณ์หรือเหตุการณ์ เช่น ขับรถตอนเช้า",
+        "steps": "เลือกธีม คัดเพลง 15 เพลงเรียงจังหวะจากเบาไปหนัก ตั้งชื่อและปกเพลย์ลิสต์",
+        "topic": [
+          "creative",
+          "hobby"
+        ],
+        "budget": "free",
+        "duration": "30-60",
+        "people": [
+          "1"
+        ],
+        "equipment": [
+          "แอปฟังเพลง"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-c-bullet-journal",
+      "categoryId": "ideas-creative",
+      "status": "published",
+      "fields": {
+        "name": "เริ่มบันทึกแบบบูลเล็ต",
+        "summary": "จดบันทึกเรียบง่ายด้วยสัญลักษณ์",
+        "steps": "แบ่งหน้าเป็นรายวัน ใช้จุดแทนเรื่องที่ทำ วงกลมแทนนัดหมาย และขีดแทนโน้ต",
+        "topic": [
+          "growth",
+          "hobby"
+        ],
+        "budget": "lt100",
+        "duration": "15-30",
+        "people": [
+          "1"
+        ],
+        "equipment": [
+          "สมุด",
+          "ปากกา"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-c-stop-motion",
+      "categoryId": "ideas-creative",
+      "status": "published",
+      "fields": {
+        "name": "ทำแอนิเมชัน stop-motion",
+        "summary": "ถ่ายภาพทีละเฟรมแล้วต่อเป็นวิดีโอสั้น",
+        "steps": "ใช้ของเล่นหรือดินน้ำมัน ขยับทีละนิด ถ่าย 60 ภาพ แล้วต่อเป็นวิดีโอ 12 ภาพ/วินาที",
+        "topic": [
+          "content",
+          "creative"
+        ],
+        "budget": "free",
+        "duration": "1-3h",
+        "people": [
+          "1",
+          "2"
+        ],
+        "equipment": [
+          "มือถือ",
+          "ขาตั้งหรือที่วาง"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-c-hand-lettering",
+      "categoryId": "ideas-creative",
+      "status": "published",
+      "fields": {
+        "name": "ฝึกเขียนตัวอักษรสวย",
+        "summary": "เขียนคำคมหรือชื่อเพื่อนด้วยลายมือตกแต่ง",
+        "steps": "ฝึกเส้นหนัก-เบา เขียนตัวอักษรทีละตัว แล้วรวมเป็นคำสั้น ๆ",
+        "topic": [
+          "hobby",
+          "creative"
+        ],
+        "budget": "lt100",
+        "duration": "30-60",
+        "people": [
+          "1"
+        ],
+        "equipment": [
+          "ปากกาหัวพู่กัน",
+          "กระดาษ"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-c-mind-map",
+      "categoryId": "ideas-creative",
+      "status": "published",
+      "fields": {
+        "name": "ทำแผนที่ความคิดเรื่องที่สนใจ",
+        "summary": "แตกหัวข้อที่อยากรู้ให้เห็นภาพรวม",
+        "steps": "เขียนหัวข้อกลางหน้า แตกกิ่งย่อย 5 เรื่อง แล้วเลือกเรื่องที่อยากเรียนต่อหนึ่งเรื่อง",
+        "topic": [
+          "growth",
+          "project"
+        ],
+        "budget": "free",
+        "duration": "15-30",
+        "people": [
+          "1"
+        ],
+        "equipment": [
+          "กระดาษ",
+          "ปากกาสี"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-c-short-poem",
+      "categoryId": "ideas-creative",
+      "status": "published",
+      "fields": {
+        "name": "แต่งกลอนสั้น",
+        "summary": "เขียนกลอนสี่หรือแปดบรรทัดจากสิ่งรอบตัว",
+        "steps": "เลือกสิ่งของหนึ่งอย่าง เขียนความรู้สึก 4 บรรทัด แล้วปรับคำให้คล้องจอง",
+        "topic": [
+          "creative"
+        ],
+        "budget": "free",
+        "duration": "15-30",
+        "people": [
+          "1"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-c-cooking-video",
+      "categoryId": "ideas-creative",
+      "status": "published",
+      "fields": {
+        "name": "ถ่ายคลิปทำอาหาร 1 นาที",
+        "summary": "สอนเมนูง่าย ๆ แบบคลิปสั้น",
+        "steps": "วางแผน 5 ช็อต ถ่ายแนวตั้งด้วยแสงธรรมชาติ ตัดต่อให้ไม่เกิน 60 วินาที",
+        "topic": [
+          "content"
+        ],
+        "budget": "lt100",
+        "duration": "1-3h",
+        "people": [
+          "1",
+          "2"
+        ],
+        "equipment": [
+          "มือถือ"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-c-repair",
+      "categoryId": "ideas-creative",
+      "status": "published",
+      "fields": {
+        "name": "ซ่อมของเล็ก ๆ ที่บ้าน",
+        "summary": "ลองซ่อมของที่พังนิดหน่อยแทนการทิ้ง",
+        "steps": "เลือกของหนึ่งชิ้น ค้นวิธีซ่อม เตรียมเครื่องมือ แล้วซ่อมอย่างระมัดระวัง",
+        "topic": [
+          "project",
+          "growth"
+        ],
+        "budget": "lt100",
+        "duration": "30-60",
+        "people": [
+          "1"
+        ],
+        "equipment": [
+          "เครื่องมือพื้นฐาน"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-c-mood-board",
+      "categoryId": "ideas-creative",
+      "status": "published",
+      "fields": {
+        "name": "ทำมูดบอร์ด",
+        "summary": "รวมภาพ สี และคำ ที่สะท้อนสไตล์ที่ชอบ",
+        "steps": "ตัดภาพจากนิตยสารหรือรวมภาพในแอป จัดวางบนแผ่นเดียว แล้วหาจุดร่วมของภาพ",
+        "topic": [
+          "creative",
+          "project"
+        ],
+        "budget": "free",
+        "duration": "30-60",
+        "people": [
+          "1"
+        ],
+        "equipment": [
+          "นิตยสารเก่า",
+          "กาว"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-c-learn-tool",
+      "categoryId": "ideas-creative",
+      "status": "published",
+      "fields": {
+        "name": "เรียนเครื่องมือใหม่ 1 อย่าง",
+        "summary": "เช่น สเปรดชีต แอปตัดต่อ หรือโปรแกรมวาดรูป",
+        "steps": "เลือกคลิปสอนพื้นฐาน 20 นาที ทำตามทีละขั้น แล้วสร้างชิ้นงานเล็ก ๆ ด้วยตัวเอง",
+        "topic": [
+          "growth",
+          "project"
+        ],
+        "budget": "free",
+        "duration": "1-3h",
+        "people": [
+          "1"
+        ],
+        "equipment": [
+          "คอมพิวเตอร์"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
     }
   ]
 }

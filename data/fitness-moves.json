@@ -389,6 +389,250 @@
       },
       "createdAt": "2026-12-02T00:00:00.000Z",
       "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "fit-m-side-plank",
+      "categoryId": "fitness-moves",
+      "status": "published",
+      "fields": {
+        "name": "แพลงก์ด้านข้าง",
+        "summary": "เสริมกล้ามเนื้อข้างลำตัวและสะโพก",
+        "steps": "นอนตะแคง วางศอกใต้ไหล่ ยกสะโพกให้ลำตัวตรง ค้าง 15–30 วินาที สลับข้าง",
+        "caution": "สะโพกไม่หย่อน ไหล่ไม่ห่อ · หยุดทันทีหากเจ็บหน้าอก หน้ามืด หายใจไม่ทัน หรือเจ็บข้อต่อ",
+        "equipment": [],
+        "topic": [
+          "core"
+        ],
+        "level": "intermediate",
+        "gear": "none",
+        "place": [
+          "home"
+        ],
+        "duration": "5"
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "fit-m-superman",
+      "categoryId": "fitness-moves",
+      "status": "published",
+      "fields": {
+        "name": "ซูเปอร์แมน",
+        "summary": "เสริมกล้ามเนื้อหลังล่างและก้น",
+        "steps": "นอนคว่ำ เหยียดแขนไปข้างหน้า ยกแขนและขาพร้อมกันเล็กน้อย ค้าง 3 วินาที 10 ครั้ง",
+        "caution": "ยกไม่สูงมาก คอตรงตามแนวกระดูกสันหลัง · หยุดทันทีหากเจ็บหน้าอก หน้ามืด หายใจไม่ทัน หรือเจ็บข้อต่อ",
+        "equipment": [],
+        "topic": [
+          "core",
+          "upper"
+        ],
+        "level": "beginner",
+        "gear": "none",
+        "place": [
+          "home"
+        ],
+        "duration": "5"
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "fit-m-tricep-dip",
+      "categoryId": "fitness-moves",
+      "status": "published",
+      "fields": {
+        "name": "ดิปเก้าอี้",
+        "summary": "เสริมต้นแขนด้านหลัง",
+        "steps": "นั่งขอบเก้าอี้มั่นคง มือจับขอบ เลื่อนก้นออก ย่อศอกลงแล้วดันขึ้น 8–12 ครั้ง",
+        "caution": "ใช้เก้าอี้ที่ไม่มีล้อ ไหล่ไม่ยกขึ้นหู · หยุดทันทีหากเจ็บหน้าอก หน้ามืด หายใจไม่ทัน หรือเจ็บข้อต่อ",
+        "equipment": [
+          "เก้าอี้มั่นคง"
+        ],
+        "topic": [
+          "upper"
+        ],
+        "level": "intermediate",
+        "gear": "none",
+        "place": [
+          "home"
+        ],
+        "duration": "5"
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "fit-m-calf-raise",
+      "categoryId": "fitness-moves",
+      "status": "published",
+      "fields": {
+        "name": "เขย่งปลายเท้า",
+        "summary": "เสริมน่องและข้อเท้า",
+        "steps": "ยืนจับผนัง เขย่งขึ้นช้า ๆ ค้าง 1 วินาที แล้วลดลง 15–20 ครั้ง",
+        "caution": "ทำช้า ไม่เด้ง · หยุดทันทีหากเจ็บหน้าอก หน้ามืด หายใจไม่ทัน หรือเจ็บข้อต่อ",
+        "equipment": [],
+        "topic": [
+          "lower"
+        ],
+        "level": "beginner",
+        "gear": "none",
+        "place": [
+          "home",
+          "outside"
+        ],
+        "duration": "5"
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "fit-m-high-knees",
+      "categoryId": "fitness-moves",
+      "status": "published",
+      "fields": {
+        "name": "ยกเข่าสูง",
+        "summary": "คาร์ดิโอเร่งชีพจรในพื้นที่แคบ",
+        "steps": "วิ่งอยู่กับที่ ยกเข่าสูงระดับสะโพก แกว่งแขน 30 วินาที พัก 15 วินาที × 6",
+        "caution": "ลงน้ำหนักที่ปลายเท้าเบา ๆ · หยุดทันทีหากเจ็บหน้าอก หน้ามืด หายใจไม่ทัน หรือเจ็บข้อต่อ",
+        "equipment": [],
+        "topic": [
+          "cardio"
+        ],
+        "level": "intermediate",
+        "gear": "none",
+        "place": [
+          "home",
+          "outside"
+        ],
+        "duration": "5"
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "fit-m-bird-dog",
+      "categoryId": "fitness-moves",
+      "status": "published",
+      "fields": {
+        "name": "เบิร์ดด็อก",
+        "summary": "ฝึกการทรงตัวและแกนกลาง",
+        "steps": "คลานเข่า เหยียดแขนขวาและขาซ้ายพร้อมกัน ค้าง 3 วินาที สลับข้าง 10 ครั้ง",
+        "caution": "หลังตรง ไม่บิดสะโพก · หยุดทันทีหากเจ็บหน้าอก หน้ามืด หายใจไม่ทัน หรือเจ็บข้อต่อ",
+        "equipment": [
+          "เสื่อ"
+        ],
+        "topic": [
+          "core",
+          "mobility"
+        ],
+        "level": "beginner",
+        "gear": "none",
+        "place": [
+          "home"
+        ],
+        "duration": "5"
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "fit-m-wall-sit",
+      "categoryId": "fitness-moves",
+      "status": "published",
+      "fields": {
+        "name": "วอลล์ซิท",
+        "summary": "ค้างท่านั่งพิงผนัง เสริมต้นขาแบบไม่ต้องขยับข้อ",
+        "steps": "พิงหลังกับผนัง เลื่อนตัวลงจนเข่างอประมาณ 90 องศา ค้าง 20–40 วินาที × 3",
+        "caution": "เข่าไม่เลยปลายเท้า ถ้าเจ็บเข่าให้ย่อน้อยลง · หยุดทันทีหากเจ็บหน้าอก หน้ามืด หายใจไม่ทัน หรือเจ็บข้อต่อ",
+        "equipment": [],
+        "topic": [
+          "lower"
+        ],
+        "level": "beginner",
+        "gear": "none",
+        "place": [
+          "home"
+        ],
+        "duration": "5"
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "fit-m-thoracic-rotation",
+      "categoryId": "fitness-moves",
+      "status": "published",
+      "fields": {
+        "name": "บิดหลังส่วนบน",
+        "summary": "เพิ่มการเคลื่อนไหวของหลังส่วนบนสำหรับคนนั่งนาน",
+        "steps": "นอนตะแคงงอเข่า แขนเหยียดชิดกัน หมุนแขนบนเปิดไปอีกด้าน ตามองมือ 8 ครั้งต่อข้าง",
+        "caution": "หมุนเท่าที่สบาย ไม่ฝืน · หยุดทันทีหากเจ็บหน้าอก หน้ามืด หายใจไม่ทัน หรือเจ็บข้อต่อ",
+        "equipment": [
+          "เสื่อ"
+        ],
+        "topic": [
+          "mobility"
+        ],
+        "level": "beginner",
+        "gear": "none",
+        "place": [
+          "home"
+        ],
+        "duration": "5"
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "fit-m-skater",
+      "categoryId": "fitness-moves",
+      "status": "published",
+      "fields": {
+        "name": "สเก็ตเตอร์",
+        "summary": "คาร์ดิโอด้านข้าง ฝึกทรงตัว",
+        "steps": "กระโดดไปด้านข้างลงขาเดียว ขาอีกข้างไขว้หลัง สลับซ้ายขวา 30 วินาที × 4",
+        "caution": "เริ่มจากก้าวแทนกระโดดถ้ายังไม่มั่นใจ · หยุดทันทีหากเจ็บหน้าอก หน้ามืด หายใจไม่ทัน หรือเจ็บข้อต่อ",
+        "equipment": [],
+        "topic": [
+          "cardio",
+          "lower"
+        ],
+        "level": "intermediate",
+        "gear": "none",
+        "place": [
+          "home",
+          "outside"
+        ],
+        "duration": "5"
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "fit-m-db-deadlift",
+      "categoryId": "fitness-moves",
+      "status": "published",
+      "fields": {
+        "name": "ดัมเบลเดดลิฟต์ขาตึง",
+        "summary": "เสริมหลังขาและก้น",
+        "steps": "ยืนถือดัมเบล งอเข่าเล็กน้อย พับสะโพกให้ดัมเบลเลื่อนลงตามขา แล้วยืดกลับ 10 ครั้ง",
+        "caution": "หลังตรงตลอด เริ่มน้ำหนักเบา · หยุดทันทีหากเจ็บหน้าอก หน้ามืด หายใจไม่ทัน หรือเจ็บข้อต่อ",
+        "equipment": [
+          "ดัมเบล"
+        ],
+        "topic": [
+          "lower"
+        ],
+        "level": "intermediate",
+        "gear": "equipment",
+        "place": [
+          "home"
+        ],
+        "duration": "10"
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
     }
   ]
 }

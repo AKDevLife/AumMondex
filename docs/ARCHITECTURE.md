@@ -23,6 +23,8 @@ Supabase (production) / data/*.json (seed, tests) ──► Repository (EntryRep
 - `InMemoryRepository` — tests
 - `src/browser.ts` — entry ฝั่ง browser (ไม่รวม implementation ที่ใช้ Node `fs`)
 - เลือก implementation ที่ `web/src/app/createAppData.ts` จุดเดียว (`VITE_DATA_SOURCE=supabase` บน production)
+- Public site ใช้ `@supabase/postgrest-js` (อ่านอย่างเดียว) ห่อด้วย `LazyRepository` → โหลดเมื่อเปิดหมวดที่มีข้อมูลครั้งแรก; Admin ใช้ `supabase-js` เต็มชุด (Auth/MFA)
+- เครื่องมือ (`toolRegistry`) โหลดแบบ `React.lazy` ทีละโมดูล; QR (`src/services/qr.ts`) ไม่อยู่ใน barrel ของ core
 
 ## Extension points
 - **หมวดใหม่ (catalog):** เพิ่ม `CategoryDefinition` ใน `src/categories/` + `data/<id>.json` → UI แสดง nav/filter/card/compare อัตโนมัติ

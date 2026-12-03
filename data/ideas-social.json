@@ -517,6 +517,373 @@
       },
       "createdAt": "2026-12-03T00:00:00.000Z",
       "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-s-cafe-board",
+      "categoryId": "ideas-social",
+      "status": "published",
+      "fields": {
+        "name": "คาเฟ่บอร์ดเกม",
+        "summary": "ไปร้านบอร์ดเกมที่มีเกมให้เลือกเยอะ",
+        "steps": "เลือกเกมที่ทุกคนเล่นเป็นหนึ่งเกม และเกมใหม่อีกหนึ่งเกม ผลัดกันอธิบายกติกา",
+        "topic": [
+          "friends",
+          "group"
+        ],
+        "budget": "100-300",
+        "duration": "1-3h",
+        "people": [
+          "3-5",
+          "6+"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-s-cook-class",
+      "categoryId": "ideas-social",
+      "status": "published",
+      "fields": {
+        "name": "เรียนทำอาหารด้วยกัน",
+        "summary": "ลงคลาสทำอาหารวันเดียวกับคนใกล้ตัว",
+        "steps": "หาคลาสสั้น 2–3 ชม. เลือกเมนูที่ทุกคนอยากทำ แล้วกินด้วยกันหลังเรียน",
+        "topic": [
+          "couple",
+          "friends"
+        ],
+        "budget": "gt500",
+        "duration": "1-3h",
+        "people": [
+          "2",
+          "3-5"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-s-park-games",
+      "categoryId": "ideas-social",
+      "status": "published",
+      "fields": {
+        "name": "เล่นเกมในสวน",
+        "summary": "ฟริสบี แบดมินตัน หรือเตะบอลเบา ๆ",
+        "steps": "นัดเวลาเย็น เตรียมลูกบอลหรือฟริสบี แบ่งทีมเล่นรอบละ 10 นาที",
+        "topic": [
+          "friends",
+          "family",
+          "group"
+        ],
+        "budget": "free",
+        "duration": "1-3h",
+        "people": [
+          "3-5",
+          "6+"
+        ],
+        "equipment": [
+          "ฟริสบี",
+          "ลูกบอล"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-s-recipe-swap",
+      "categoryId": "ideas-social",
+      "status": "published",
+      "fields": {
+        "name": "แลกสูตรอาหารครอบครัว",
+        "summary": "ให้ทุกคนเล่าเมนูประจำบ้านและเคล็ดลับ",
+        "steps": "แต่ละคนเขียนสูตร 1 เมนู เล่าที่มา แล้วเลือกเมนูไปทำด้วยกันครั้งหน้า",
+        "topic": [
+          "family",
+          "friends"
+        ],
+        "budget": "free",
+        "duration": "30-60",
+        "people": [
+          "3-5",
+          "6+"
+        ],
+        "equipment": [
+          "กระดาษ",
+          "ปากกา"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-s-would-you-rather",
+      "categoryId": "ideas-social",
+      "status": "published",
+      "fields": {
+        "name": "เกม \"เลือกอะไรดี\"",
+        "summary": "ถามคำถามสองทางให้เลือก แล้วให้เหตุผล",
+        "steps": "ผลัดกันตั้งคำถาม \"ถ้าต้องเลือกระหว่าง A กับ B\" ทุกคนตอบพร้อมกันแล้วเล่าเหตุผล",
+        "topic": [
+          "icebreaker",
+          "friends",
+          "group"
+        ],
+        "budget": "free",
+        "duration": "15-30",
+        "people": [
+          "2",
+          "3-5",
+          "6+"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-s-sunrise-trip",
+      "categoryId": "ideas-social",
+      "status": "published",
+      "fields": {
+        "name": "ดูพระอาทิตย์ขึ้นด้วยกัน",
+        "summary": "ตื่นเช้าไปจุดชมวิว แล้วกินข้าวเช้าด้วยกัน",
+        "steps": "เลือกจุดชมวิวใกล้เมือง ออกเดินทางก่อนฟ้าสาง พกเครื่องดื่มอุ่น ๆ",
+        "topic": [
+          "couple",
+          "friends"
+        ],
+        "budget": "lt100",
+        "duration": "1-3h",
+        "people": [
+          "2",
+          "3-5"
+        ],
+        "equipment": [
+          "เครื่องดื่มอุ่น",
+          "ผ้าคลุม"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-s-diy-pizza",
+      "categoryId": "ideas-social",
+      "status": "published",
+      "fields": {
+        "name": "ทำพิซซ่าหน้าตามใจ",
+        "summary": "ทุกคนแต่งหน้าพิซซ่าของตัวเอง",
+        "steps": "ซื้อแป้งพิซซ่าสำเร็จรูป วางวัตถุดิบให้เลือก แต่ละคนทำชิ้นของตัวเองแล้วอบ",
+        "topic": [
+          "family",
+          "friends"
+        ],
+        "budget": "300-500",
+        "duration": "1-3h",
+        "people": [
+          "3-5",
+          "6+"
+        ],
+        "equipment": [
+          "เตาอบ",
+          "แป้งพิซซ่า"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-s-two-word-story",
+      "categoryId": "ideas-social",
+      "status": "published",
+      "fields": {
+        "name": "แต่งนิทานคนละสองคำ",
+        "summary": "ช่วยกันแต่งเรื่องทีละคน ได้เรื่องฮา ๆ",
+        "steps": "นั่งเป็นวง ผลัดกันพูดต่อเรื่องคนละ 2 คำ จนครบ 5 รอบ แล้วอ่านทวนทั้งเรื่อง",
+        "topic": [
+          "icebreaker",
+          "group",
+          "family"
+        ],
+        "budget": "free",
+        "duration": "lt15",
+        "people": [
+          "3-5",
+          "6+"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-s-thrift-challenge",
+      "categoryId": "ideas-social",
+      "status": "published",
+      "fields": {
+        "name": "ช้อปมือสองงบ 100",
+        "summary": "แข่งกันหาของมือสองที่เจ๋งที่สุดในงบจำกัด",
+        "steps": "ไปตลาดนัดมือสอง ให้เวลา 30 นาที งบคนละ 100 บาท แล้วโหวตของที่ดีที่สุด",
+        "topic": [
+          "friends",
+          "group"
+        ],
+        "budget": "lt100",
+        "duration": "1-3h",
+        "people": [
+          "2",
+          "3-5"
+        ],
+        "equipment": [
+          "ถุงผ้า"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-s-video-call-game",
+      "categoryId": "ideas-social",
+      "status": "published",
+      "fields": {
+        "name": "เล่นเกมผ่านวิดีโอคอล",
+        "summary": "สำหรับเพื่อนที่อยู่ไกลกัน",
+        "steps": "นัดวิดีโอคอล เล่นเกมทายคำหรือควิซง่าย ๆ ให้คนหนึ่งเป็นพิธีกร",
+        "topic": [
+          "friends",
+          "family"
+        ],
+        "budget": "free",
+        "duration": "30-60",
+        "people": [
+          "3-5",
+          "6+"
+        ],
+        "equipment": [
+          "มือถือหรือคอมพิวเตอร์"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-s-garden-day",
+      "categoryId": "ideas-social",
+      "status": "published",
+      "fields": {
+        "name": "ปลูกต้นไม้ด้วยกัน",
+        "summary": "ทำสวนเล็ก ๆ ที่บ้านหรือระเบียง",
+        "steps": "ซื้อต้นกล้าและดิน แบ่งหน้าที่ขุด ปลูก รดน้ำ แล้วติดป้ายชื่อต้นไม้",
+        "topic": [
+          "family",
+          "couple"
+        ],
+        "budget": "100-300",
+        "duration": "1-3h",
+        "people": [
+          "2",
+          "3-5"
+        ],
+        "equipment": [
+          "ต้นกล้า",
+          "ดิน",
+          "กระถาง"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-s-compliment-circle",
+      "categoryId": "ideas-social",
+      "status": "published",
+      "fields": {
+        "name": "วงชมกัน",
+        "summary": "ทุกคนชมคนข้างขวาแบบเจาะจง",
+        "steps": "นั่งเป็นวง แต่ละคนบอกสิ่งที่ชื่นชมของคนข้างขวาหนึ่งอย่างพร้อมตัวอย่าง",
+        "topic": [
+          "icebreaker",
+          "group",
+          "family"
+        ],
+        "budget": "free",
+        "duration": "lt15",
+        "people": [
+          "3-5",
+          "6+"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-s-night-market",
+      "categoryId": "ideas-social",
+      "status": "published",
+      "fields": {
+        "name": "เดินตลาดกลางคืน",
+        "summary": "เดินชิม ช้อป และนั่งฟังดนตรีสด",
+        "steps": "กำหนดจุดนัดพบ แบ่งกันซื้อของกินคนละอย่างมาแชร์ แล้วเดินชมร้านทำมือ",
+        "topic": [
+          "friends",
+          "couple",
+          "group"
+        ],
+        "budget": "100-300",
+        "duration": "1-3h",
+        "people": [
+          "2",
+          "3-5",
+          "6+"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-s-team-puzzle",
+      "categoryId": "ideas-social",
+      "status": "published",
+      "fields": {
+        "name": "แข่งต่อจิ๊กซอว์เป็นทีม",
+        "summary": "แบ่งทีมต่อจิ๊กซอว์ชิ้นเท่ากัน ใครเสร็จก่อนชนะ",
+        "steps": "ซื้อจิ๊กซอว์ 2 กล่องเหมือนกัน แบ่งทีม จับเวลา และมีรางวัลเล็ก ๆ",
+        "topic": [
+          "group",
+          "family"
+        ],
+        "budget": "100-300",
+        "duration": "30-60",
+        "people": [
+          "3-5",
+          "6+"
+        ],
+        "equipment": [
+          "จิ๊กซอว์ 2 กล่อง"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-s-gratitude-dinner",
+      "categoryId": "ideas-social",
+      "status": "published",
+      "fields": {
+        "name": "มื้อเย็นขอบคุณกัน",
+        "summary": "ระหว่างกินข้าว ให้ทุกคนเล่าเรื่องดี ๆ ของสัปดาห์",
+        "steps": "ก่อนเริ่มกิน แต่ละคนเล่าสิ่งที่ขอบคุณหนึ่งอย่าง และเรื่องที่ภูมิใจหนึ่งอย่าง",
+        "topic": [
+          "family",
+          "couple"
+        ],
+        "budget": "free",
+        "duration": "30-60",
+        "people": [
+          "2",
+          "3-5"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
     }
   ]
 }

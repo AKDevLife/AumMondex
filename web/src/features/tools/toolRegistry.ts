@@ -1,27 +1,26 @@
-import { createElement, type ComponentType } from 'react';
+import { createElement, lazy, type ComponentType } from 'react';
 import { findCalculator } from '@core';
-import { BasicCalculator } from '../calculators/BasicCalculator';
-import { CalculatorView } from '../calculators/CalculatorView';
-import { NumberRandomizer } from './NumberRandomizer';
-import { CoinFlip, Dice, ListPicker, Wheel } from './RandomTools';
-import { PasswordGenerator, QrGenerator, TextCounter } from './TextTools';
-import { Countdown, FocusTimer, Stopwatch, TimeZoneConverter } from './TimeTools';
+
+/** Each tool module is its own chunk, downloaded only when that tool is opened (rendered inside <Suspense>). */
+const from = <M,>(load: () => Promise<M>, name: keyof M) => lazy(async () => ({ default: (await load())[name] as ComponentType }));
+const time = () => import('./TimeTools'), rand = () => import('./RandomTools'), text = () => import('./TextTools');
+const CalculatorView = lazy(async () => ({ default: (await import('../calculators/CalculatorView')).CalculatorView }));
 
 /** Extension point: tool categories (kind: 'tool') resolve their UI by `toolId`. */
 const tools: Readonly<Record<string, ComponentType>> = {
-  'number-randomizer': NumberRandomizer,
-  'basic-calculator': BasicCalculator,
-  countdown: Countdown,
-  stopwatch: Stopwatch,
-  'focus-timer': FocusTimer,
-  'timezone-converter': TimeZoneConverter,
-  dice: Dice,
-  coin: CoinFlip,
-  'list-picker': ListPicker,
-  wheel: Wheel,
-  'password-generator': PasswordGenerator,
-  'qr-generator': QrGenerator,
-  'text-counter': TextCounter,
+  'number-randomizer': from(() => import('./NumberRandomizer'), 'NumberRandomizer'),
+  'basic-calculator': from(() => import('../calculators/BasicCalculator'), 'BasicCalculator'),
+  countdown: from(time, 'Countdown'),
+  stopwatch: from(time, 'Stopwatch'),
+  'focus-timer': from(time, 'FocusTimer'),
+  'timezone-converter': from(time, 'TimeZoneConverter'),
+  dice: from(rand, 'Dice'),
+  coin: from(rand, 'CoinFlip'),
+  'list-picker': from(rand, 'ListPicker'),
+  wheel: from(rand, 'Wheel'),
+  'password-generator': from(text, 'PasswordGenerator'),
+  'qr-generator': from(text, 'QrGenerator'),
+  'text-counter': from(text, 'TextCounter'),
 };
 
 // Stable component per calculator id (a new component each render would reset the user's inputs).

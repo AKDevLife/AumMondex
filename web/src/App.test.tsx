@@ -9,6 +9,9 @@ import { appCategories } from '@core/categories/index';
 import { App } from './app/App';
 import { createAppData } from './app/createAppData';
 
+/** Seed entries (data/*.json) — expected counts derive from data, not hardcoded numbers. */
+const seed = (cat: string) => (JSON.parse(readFileSync(`data/${cat}.json`, 'utf8')) as { entries: Entry[] }).entries.filter((e) => e.status === 'published');
+const japanese = () => seed('food').filter((e) => e.fields.cuisine === 'japanese').length;
 const go = (url: string) => history.replaceState(null, '', url);
 beforeEach(() => { go('/'); localStorage.clear(); });
 afterEach(cleanup);
@@ -104,7 +107,9 @@ describe('Ideas & Activities', () => {
     await u.click(within(f).getByRole('button', { name: 'ฟรี' }));
     await u.click(within(f).getByRole('button', { name: 'ต่ำกว่า 15 นาที' }));
     const names = screen.getAllByRole('article').map((a) => a.getAttribute('aria-label'));
-    expect(names).toEqual(['เกมจำชื่อต่อกัน']);
+    const want = seed('ideas-social').filter((e) => e.fields.budget === 'free' && e.fields.duration === 'lt15').map((e) => String(e.fields.name));
+    expect(want.length).toBeGreaterThan(0);
+    expect([...names].sort()).toEqual([...want].sort());
     await u.click(within(f).getByRole('button', { name: '15–30 นาที' })); // OR within duration
     expect(screen.getAllByRole('article').length).toBeGreaterThan(1);
     for (let i = 0; i < 5; i++) {
@@ -172,7 +177,7 @@ describe('Food (existing random menu still works)', () => {
     render(<App data={createAppData()} />);
     await screen.findAllByRole('article');
     await u.click(within(filters()).getByRole('button', { name: 'ญี่ปุ่น' }));
-    expect(count()).toBe('พบ 4 รายการที่ตรงเงื่อนไข');
+    expect(count()).toBe(`พบ ${japanese()} รายการที่ตรงเงื่อนไข`);
     await u.click(screen.getByRole('button', { name: 'รีเซ็ต' }));
     const add = (n: string) => u.click(within(screen.getByRole('article', { name: n })).getByRole('button', { name: /เทียบสเปก/ }));
     await add('ผัดกะเพราหมูสับไข่ดาว'); await add('ข้าวมันไก่');
@@ -197,8 +202,8 @@ describe('Mobile filter bottom sheet', () => {
     const sheet = screen.getByRole('dialog', { name: 'ตัวกรอง' });
     await u.click(within(sheet).getByRole('button', { name: 'ญี่ปุ่น' }));
     expect(screen.getAllByRole('article')).toHaveLength(total);
-    await u.click(within(sheet).getByRole('button', { name: /ใช้ตัวกรอง · 4 รายการ/ }));
-    expect(screen.getAllByRole('article')).toHaveLength(4);
+    await u.click(within(sheet).getByRole('button', { name: new RegExp(`ใช้ตัวกรอง · ${japanese()} รายการ`) }));
+    expect(screen.getAllByRole('article')).toHaveLength(japanese());
     expect(screen.getByRole('button', { name: 'ตัวกรอง (1)' })).toBeTruthy();
     void fireEvent;
   });
@@ -287,14 +292,14 @@ describe('Calculators', () => {
     expect(cardLinks('การเงิน')).toHaveLength(8);
     await u.click(within(region('การเงิน')).getByRole('link', { name: /ค่างวดผ่อนชำระ/ }));
     expect(location.pathname).toBe('/calc-loan');
-    expect(screen.getByText(/ไม่ใช่คำแนะนำการลงทุนหรือสินเชื่อ/)).toBeTruthy(); // disclaimer
+    expect(await screen.findByText(/ไม่ใช่คำแนะนำการลงทุนหรือสินเชื่อ/)).toBeTruthy(); // disclaimer
   });
 
   it('generic calculator: live result, validation, clear, formula', async () => {
     const u = userEvent.setup();
     go('/calc-vat');
     render(<App data={createAppData()} />);
-    const amount = screen.getByLabelText('ราคา (บาท)');
+    const amount = await screen.findByLabelText('ราคา (บาท)');
     await u.type(amount, '100');
     expect(within(screen.getByRole('region', { name: 'ผลลัพธ์' })).getByText('107.00 บาท')).toBeTruthy();
     await u.selectOptions(screen.getByLabelText('ราคาที่กรอก'), 'inclusive');
@@ -312,6 +317,7 @@ describe('Calculators', () => {
     const u = userEvent.setup();
     go('/calc-basic');
     render(<App data={createAppData()} />);
+    await screen.findByRole('button', { name: 'เท่ากับ' }); // tool chunk loaded
     for (const k of ['1', '2', '+', '3', '×', '2']) await u.click(screen.getByRole('button', { name: k }));
     expect(screen.getByLabelText('นิพจน์').textContent).toBe('12+3×2');
     await u.click(screen.getByRole('button', { name: 'เท่ากับ' }));

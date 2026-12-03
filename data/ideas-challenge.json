@@ -473,6 +473,354 @@
       },
       "createdAt": "2026-12-03T00:00:00.000Z",
       "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-x-no-phone-meal",
+      "categoryId": "ideas-challenge",
+      "status": "published",
+      "fields": {
+        "name": "กินข้าวไม่จับมือถือ",
+        "summary": "ทุกมื้อของวันนี้ วางมือถือไว้ห่างตัว",
+        "steps": "ก่อนกินข้าวทุกมื้อ วางมือถือไว้อีกห้อง หรือคว่ำไว้ จดว่าทำได้กี่มื้อ",
+        "topic": [
+          "daily",
+          "self"
+        ],
+        "budget": "free",
+        "duration": "lt15",
+        "people": [
+          "1",
+          "2"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-x-10k-steps-week",
+      "categoryId": "ideas-challenge",
+      "status": "published",
+      "fields": {
+        "name": "เดินวันละ 7,000 ก้าว 7 วัน",
+        "summary": "เพิ่มการเคลื่อนไหวทีละนิดทุกวัน",
+        "steps": "ดูจำนวนก้าวในมือถือ ถ้ายังไม่ถึงตอนเย็นให้ออกไปเดินเพิ่ม จดผลทุกวัน",
+        "topic": [
+          "week",
+          "self"
+        ],
+        "budget": "free",
+        "duration": "30-60",
+        "people": [
+          "1"
+        ],
+        "equipment": [
+          "มือถือ"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-x-one-word-art",
+      "categoryId": "ideas-challenge",
+      "status": "published",
+      "fields": {
+        "name": "วาดรูปจากคำสุ่ม",
+        "summary": "สุ่มคำหนึ่งคำแล้ววาดภาพใน 10 นาที",
+        "steps": "เปิดหนังสือหน้าใดก็ได้ ชี้คำแรกที่เจอ ตั้งเวลา 10 นาทีวาดภาพตามคำนั้น",
+        "topic": [
+          "daily",
+          "think"
+        ],
+        "budget": "free",
+        "duration": "lt15",
+        "people": [
+          "1"
+        ],
+        "equipment": [
+          "กระดาษ",
+          "ดินสอ"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-x-say-thanks",
+      "categoryId": "ideas-challenge",
+      "status": "published",
+      "fields": {
+        "name": "ขอบคุณ 3 คนวันนี้",
+        "summary": "ส่งข้อความขอบคุณที่เจาะจงให้ 3 คน",
+        "steps": "นึกถึงคนที่ช่วยเราเรื่องเล็ก ๆ ส่งข้อความบอกว่าขอบคุณเรื่องอะไรและรู้สึกอย่างไร",
+        "topic": [
+          "daily",
+          "self"
+        ],
+        "budget": "free",
+        "duration": "lt15",
+        "people": [
+          "1"
+        ],
+        "equipment": [
+          "มือถือ"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-x-cook-7",
+      "categoryId": "ideas-challenge",
+      "status": "published",
+      "fields": {
+        "name": "ทำอาหารเอง 7 วัน",
+        "summary": "ทำอย่างน้อยวันละหนึ่งมื้อ ลดการสั่งอาหาร",
+        "steps": "วางแผนเมนูง่าย ๆ 7 อย่าง ซื้อวัตถุดิบครั้งเดียว และถ่ายรูปผลงานทุกวัน",
+        "topic": [
+          "week",
+          "self"
+        ],
+        "budget": "300-500",
+        "duration": "30-60",
+        "people": [
+          "1",
+          "2"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-x-learn-word",
+      "categoryId": "ideas-challenge",
+      "status": "published",
+      "fields": {
+        "name": "เรียนคำศัพท์ใหม่วันละ 5 คำ 7 วัน",
+        "summary": "สะสมคำศัพท์ภาษาต่างประเทศ 35 คำ",
+        "steps": "จดคำใหม่ 5 คำพร้อมประโยคตัวอย่าง ทบทวนคำของเมื่อวานก่อนเริ่มคำใหม่",
+        "topic": [
+          "week",
+          "self"
+        ],
+        "budget": "free",
+        "duration": "15-30",
+        "people": [
+          "1"
+        ],
+        "equipment": [
+          "สมุด"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-x-what-if",
+      "categoryId": "ideas-challenge",
+      "status": "published",
+      "fields": {
+        "name": "ฝึกคิดแบบ \"ถ้าหาก...\"",
+        "summary": "ตั้งคำถามสมมติแล้วคิดคำตอบให้ได้ 10 ข้อ",
+        "steps": "เช่น \"ถ้าเมืองไม่มีรถยนต์\" เขียนผลกระทบ 10 ข้อภายใน 10 นาที ห้ามหยุดคิดนาน",
+        "topic": [
+          "daily",
+          "think"
+        ],
+        "budget": "free",
+        "duration": "lt15",
+        "people": [
+          "1",
+          "2"
+        ],
+        "equipment": [
+          "กระดาษ"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-x-posture-day",
+      "categoryId": "ideas-challenge",
+      "status": "published",
+      "fields": {
+        "name": "นั่งหลังตรงทั้งวัน",
+        "summary": "ตั้งเตือนทุกชั่วโมงให้เช็กท่านั่ง",
+        "steps": "ตั้งนาฬิกาปลุกทุก 60 นาที เมื่อดังให้ยืดหลัง ปรับจอระดับสายตา และลุกเดิน 1 นาที",
+        "topic": [
+          "daily",
+          "self"
+        ],
+        "budget": "free",
+        "duration": "lt15",
+        "people": [
+          "1"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-x-no-snack-7",
+      "categoryId": "ideas-challenge",
+      "status": "published",
+      "fields": {
+        "name": "งดขนมหลังสองทุ่ม 7 วัน",
+        "summary": "ปรับนิสัยกินดึกให้ดีขึ้น",
+        "steps": "ถ้าหิวให้ดื่มน้ำหรือนมจืดแทน จดทุกวันว่าทำได้ไหมและรู้สึกอย่างไร",
+        "topic": [
+          "week",
+          "self"
+        ],
+        "budget": "free",
+        "duration": "lt15",
+        "people": [
+          "1"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-x-object-uses",
+      "categoryId": "ideas-challenge",
+      "status": "published",
+      "fields": {
+        "name": "หาประโยชน์ของสิ่งของ 20 แบบ",
+        "summary": "ฝึกความคิดยืดหยุ่นด้วยของรอบตัว",
+        "steps": "หยิบของหนึ่งชิ้น เช่น ช้อน เขียนวิธีใช้ที่แปลกใหม่ให้ได้ 20 แบบใน 15 นาที",
+        "topic": [
+          "daily",
+          "think"
+        ],
+        "budget": "free",
+        "duration": "15-30",
+        "people": [
+          "1",
+          "2",
+          "3-5"
+        ],
+        "equipment": [
+          "กระดาษ"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-x-declutter-27",
+      "categoryId": "ideas-challenge",
+      "status": "published",
+      "fields": {
+        "name": "ทิ้งของ 27 ชิ้นวันนี้",
+        "summary": "เคลียร์ของไม่ใช้ให้ได้ 27 ชิ้น",
+        "steps": "เดินทีละห้อง หยิบของที่ไม่ได้ใช้เกิน 1 ปี แยกเป็นทิ้ง บริจาค และขาย",
+        "topic": [
+          "daily",
+          "self"
+        ],
+        "budget": "free",
+        "duration": "30-60",
+        "people": [
+          "1"
+        ],
+        "equipment": [
+          "ถุงใหญ่"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-x-sleep-7",
+      "categoryId": "ideas-challenge",
+      "status": "published",
+      "fields": {
+        "name": "เข้านอนเวลาเดิม 7 วัน",
+        "summary": "สร้างนาฬิกาชีวิตที่สม่ำเสมอ",
+        "steps": "เลือกเวลาเข้านอนที่ทำได้จริง ตั้งเตือนก่อน 30 นาที และจดเวลาตื่นทุกวัน",
+        "topic": [
+          "week",
+          "self"
+        ],
+        "budget": "free",
+        "duration": "lt15",
+        "people": [
+          "1"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-x-reverse-day",
+      "categoryId": "ideas-challenge",
+      "status": "published",
+      "fields": {
+        "name": "ทำกิจวัตรกลับลำดับ",
+        "summary": "ลองทำสิ่งที่ทำประจำในลำดับใหม่",
+        "steps": "เช่น อาบน้ำก่อนกินข้าว เปลี่ยนเส้นทางไปทำงาน สังเกตความรู้สึกที่ต่างไป",
+        "topic": [
+          "daily",
+          "think"
+        ],
+        "budget": "free",
+        "duration": "lt15",
+        "people": [
+          "1"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-x-water-bottle-7",
+      "categoryId": "ideas-challenge",
+      "status": "published",
+      "fields": {
+        "name": "พกขวดน้ำ 7 วัน ไม่ซื้อขวดพลาสติก",
+        "summary": "ลดขยะพลาสติกและดื่มน้ำมากขึ้น",
+        "steps": "เตรียมขวดน้ำใบโปรด เติมทุกเช้า และนับว่าลดขวดพลาสติกได้กี่ขวด",
+        "topic": [
+          "week",
+          "self"
+        ],
+        "budget": "lt100",
+        "duration": "lt15",
+        "people": [
+          "1"
+        ],
+        "equipment": [
+          "ขวดน้ำ"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-x-six-word-story",
+      "categoryId": "ideas-challenge",
+      "status": "published",
+      "fields": {
+        "name": "เรื่องสั้นหกคำ",
+        "summary": "เล่าเรื่องให้จบในหกคำ",
+        "steps": "เขียนเรื่องสั้น 5 แบบที่แต่ละเรื่องใช้แค่หกคำ แล้วเลือกเรื่องที่ชอบที่สุด",
+        "topic": [
+          "daily",
+          "think"
+        ],
+        "budget": "free",
+        "duration": "lt15",
+        "people": [
+          "1"
+        ],
+        "equipment": [
+          "กระดาษ"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
     }
   ]
 }

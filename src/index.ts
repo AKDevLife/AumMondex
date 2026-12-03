@@ -17,6 +17,7 @@ export * from './services/textTools.js';
 export { CategoryFileRepository } from './repository/CategoryFileRepository.js';
 export * from './services/importExport.js';
 export { SupabaseRepository, mapSupabaseError } from './repository/SupabaseRepository.js';
+export { LazyRepository } from './repository/LazyRepository.js';
 export * from './services/categorySearch.js';
 export * from './services/personal.js';
 export * from './calculators/index.js';

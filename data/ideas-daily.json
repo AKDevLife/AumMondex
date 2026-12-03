@@ -506,6 +506,367 @@
       },
       "createdAt": "2026-12-03T00:00:00.000Z",
       "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-d-temple-walk",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "เดินเที่ยววัดใกล้บ้าน",
+        "summary": "ไปวัดที่ยังไม่เคยไป ชมสถาปัตยกรรมและบรรยากาศเงียบสงบ",
+        "steps": "ค้นหาวัดในระยะ 5 กม. แต่งกายสุภาพ เดินชมโบสถ์ วิหาร และนั่งพักใต้ต้นไม้",
+        "topic": [
+          "holiday",
+          "outside"
+        ],
+        "budget": "free",
+        "duration": "1-3h",
+        "people": [
+          "1",
+          "2"
+        ],
+        "equipment": [
+          "เสื้อผ้าสุภาพ"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-d-new-dessert",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "ลองร้านขนมที่ไม่เคยกิน",
+        "summary": "เลือกขนมหรือเครื่องดื่มที่ไม่เคยลองสักอย่าง",
+        "steps": "เปิดแผนที่หาร้านขนมใกล้บ้านที่รีวิวดี เลือกเมนูที่ไม่คุ้น แล้วให้คะแนนเอง",
+        "topic": [
+          "today",
+          "outside"
+        ],
+        "budget": "lt100",
+        "duration": "30-60",
+        "people": [
+          "1",
+          "2"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-d-podcast-walk",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "เดินฟังพอดแคสต์",
+        "summary": "ออกไปเดินพร้อมฟังเรื่องที่สนใจ ได้ทั้งออกกำลังและความรู้",
+        "steps": "เลือกพอดแคสต์ตอนยาว 30–45 นาที ใส่หูฟัง แล้วเดินวนในสวนหรือหมู่บ้าน",
+        "topic": [
+          "today",
+          "free"
+        ],
+        "budget": "free",
+        "duration": "30-60",
+        "people": [
+          "1"
+        ],
+        "equipment": [
+          "หูฟัง",
+          "รองเท้าใส่สบาย"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-d-puzzle",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "ต่อจิ๊กซอว์",
+        "summary": "ฝึกสมาธิ ใช้เวลาเพลิน ๆ แบบไม่ต้องจ้องจอ",
+        "steps": "เลือกจิ๊กซอว์ 300–500 ชิ้น เริ่มจากขอบ แล้วแยกสีทีละกลุ่ม",
+        "topic": [
+          "home",
+          "free"
+        ],
+        "budget": "100-300",
+        "duration": "1-3h",
+        "people": [
+          "1",
+          "2",
+          "3-5"
+        ],
+        "equipment": [
+          "จิ๊กซอว์"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-d-fridge-meal",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "ทำอาหารจากของในตู้เย็น",
+        "summary": "ใช้วัตถุดิบที่เหลือให้หมด ลดขยะอาหาร",
+        "steps": "เปิดตู้เย็นจดของที่มี ค้นสูตรด้วยชื่อวัตถุดิบ 2–3 อย่าง แล้วลงมือทำ",
+        "topic": [
+          "home",
+          "today"
+        ],
+        "budget": "free",
+        "duration": "30-60",
+        "people": [
+          "1",
+          "2"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-d-park-read",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "อ่านหนังสือในสวน",
+        "summary": "พาหนังสือเล่มโปรดไปอ่านกลางแจ้ง",
+        "steps": "เลือกม้านั่งที่มีร่มเงา เตรียมน้ำ แล้วอ่านอย่างน้อย 1 บท",
+        "topic": [
+          "outside",
+          "free"
+        ],
+        "budget": "free",
+        "duration": "1-3h",
+        "people": [
+          "1"
+        ],
+        "equipment": [
+          "หนังสือ",
+          "น้ำดื่ม"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-d-flower-market",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "เดินตลาดดอกไม้",
+        "summary": "ชมสีสันดอกไม้และซื้อมาจัดแจกันสักกำ",
+        "steps": "ไปตลาดดอกไม้ช่วงเช้า เลือกดอกไม้ราคาย่อมเยา แล้วกลับมาจัดใส่แจกัน",
+        "topic": [
+          "holiday",
+          "outside"
+        ],
+        "budget": "lt100",
+        "duration": "1-3h",
+        "people": [
+          "1",
+          "2"
+        ],
+        "equipment": [
+          "ถุงผ้า"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-d-home-spa",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "สปาที่บ้าน",
+        "summary": "ดูแลตัวเองด้วยการแช่เท้า มาส์กหน้า ฟังเพลงเบา ๆ",
+        "steps": "ต้มน้ำอุ่นผสมเกลือแช่เท้า 15 นาที มาส์กหน้า แล้วนอนพักฟังเพลง",
+        "topic": [
+          "home",
+          "free"
+        ],
+        "budget": "lt100",
+        "duration": "30-60",
+        "people": [
+          "1"
+        ],
+        "equipment": [
+          "อ่างน้ำ",
+          "เกลือ"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-d-organize-photos",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "จัดรูปในมือถือ",
+        "summary": "ลบรูปซ้ำ จัดอัลบั้ม และเลือกรูปที่ชอบที่สุด",
+        "steps": "ตั้งเวลา 30 นาที ไล่ลบรูปซ้ำ/ภาพหน้าจอเก่า สร้างอัลบั้มตามปีหรือทริป",
+        "topic": [
+          "home",
+          "today"
+        ],
+        "budget": "free",
+        "duration": "30-60",
+        "people": [
+          "1"
+        ],
+        "equipment": [
+          "มือถือ"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-d-local-museum",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "ไปพิพิธภัณฑ์เล็ก ๆ",
+        "summary": "พิพิธภัณฑ์ท้องถิ่นมักเข้าฟรีหรือราคาไม่แพง",
+        "steps": "ค้นหาพิพิธภัณฑ์ใกล้บ้าน ตรวจวันเวลาเปิด แล้วเลือกชมห้องที่สนใจที่สุดก่อน",
+        "topic": [
+          "holiday",
+          "outside"
+        ],
+        "budget": "lt100",
+        "duration": "1-3h",
+        "people": [
+          "1",
+          "2",
+          "3-5"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-d-sunset-spot",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "ตามหาจุดชมพระอาทิตย์ตก",
+        "summary": "หาสถานที่ใกล้บ้านที่เห็นท้องฟ้ากว้าง",
+        "steps": "ดูเวลาพระอาทิตย์ตก ไปถึงก่อน 20 นาที ถ่ายรูปท้องฟ้าทุก 5 นาที",
+        "topic": [
+          "today",
+          "outside"
+        ],
+        "budget": "free",
+        "duration": "30-60",
+        "people": [
+          "1",
+          "2"
+        ],
+        "equipment": [
+          "มือถือ"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-d-tea-tasting",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "ชิมชาหลายแบบ",
+        "summary": "ลองชาเขียว ชาดำ ชาสมุนไพร แล้วจดความต่าง",
+        "steps": "ซื้อชาซองหลายชนิด ชงทีละถ้วยด้วยน้ำร้อนเท่ากัน จดกลิ่นและรสที่ชอบ",
+        "topic": [
+          "home",
+          "free"
+        ],
+        "budget": "lt100",
+        "duration": "30-60",
+        "people": [
+          "1",
+          "2"
+        ],
+        "equipment": [
+          "ชาหลายชนิด",
+          "แก้ว"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-d-nap-recharge",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "งีบชาร์จพลัง 20 นาที",
+        "summary": "งีบสั้น ๆ ช่วยให้สดชื่นโดยไม่มึนหัว",
+        "steps": "ตั้งนาฬิกา 20 นาที ปิดไฟ วางมือถือห่างตัว แล้วหลับตาพัก",
+        "topic": [
+          "today",
+          "home"
+        ],
+        "budget": "free",
+        "duration": "15-30",
+        "people": [
+          "1"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-d-street-food-walk",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "เดินกินสตรีทฟู้ด",
+        "summary": "ลองของกินริมทางหลาย ๆ อย่างแบบคำเล็ก",
+        "steps": "กำหนดงบ 150 บาท เดินถนนอาหาร ลองร้านละอย่าง และจดร้านที่อยากกลับมา",
+        "topic": [
+          "holiday",
+          "outside"
+        ],
+        "budget": "100-300",
+        "duration": "1-3h",
+        "people": [
+          "1",
+          "2",
+          "3-5"
+        ],
+        "equipment": [
+          "ถุงผ้า"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-d-bedtime-routine",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "ตั้งกิจวัตรก่อนนอน",
+        "summary": "ปรับคืนนี้ให้นอนหลับง่ายขึ้น",
+        "steps": "ปิดจอก่อนนอน 30 นาที ล้างหน้า ยืดเหยียดเบา ๆ อ่านหนังสือ แล้วปิดไฟเวลาเดิม",
+        "topic": [
+          "today",
+          "home"
+        ],
+        "budget": "free",
+        "duration": "30-60",
+        "people": [
+          "1"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
     }
   ]
 }

@@ -35,7 +35,8 @@ export function mapSupabaseError(e: PgError, id?: string): Error {
  * all happen in the database; this class only translates calls and errors.
  */
 export class SupabaseRepository implements EntryRepository {
-  constructor(private readonly db: SupabaseClient) {}
+  /** Any client with `.from()` — the full SupabaseClient (admin) or a bare PostgrestClient (public, read-only). */
+  constructor(private readonly db: Pick<SupabaseClient, 'from'>) {}
 
   async list(q: EntryQuery = {}): Promise<Entry[]> {
     let query = this.db.from('entries').select(COLUMNS).order('id');

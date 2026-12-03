@@ -8,6 +8,7 @@
 | Core (registry, repository, services), Public UI, Admin (Supabase) | ✅ |
 | Expansion Phase 0–7: Audit · Ideas · Calculators · Health · Data/License · UI/UX · QA · Docs | ✅ |
 | งานบนแผนฟรี: MFA · backup รายวัน · วันหยุด ธปท. · รายการโปรดหน้าแรก · เพิ่มข้อมูล · monitoring · ตัดสินใจ production DB | ✅ |
+| ข้อมูล 146 → 256 รายการ · แยก bundle (หน้าแรกเล็กลง ~48%) | ✅ |
 | health-check กัน regression (title/SPA fallback/PWA/og:image) · ข้อมูลหมวดใช้ออฟไลน์ · เครื่องมือภาษาไทย 3 ตัว · รูปแชร์ลิงก์ | ✅ |
 | เครื่องคำนวณภาษี/ราคาต่อหน่วย · SEO ต่อหน้า · PWA ออฟไลน์ · หมวดข้อความและรหัส | ✅ |
 | Utility-First: ลบประวัติการสุ่ม · หมวด Time & Focus · หมวดสุ่ม · เครื่องมือยอดนิยม · UX audit | ✅ |
@@ -18,7 +19,8 @@
 ## ระบบที่ใช้งานจริง
 - Public: https://aum-mon-dex.vercel.app · Admin: https://aum-mon-dex-admin.vercel.app — deploy อัตโนมัติจาก `main`
 - Database: Supabase `prilbkomcgeyiimwhtdm` (ชื่อ AumMondex-Dev) = **production** — แผนฟรีมีได้ 2 project
-- ข้อมูล: 146 รายการ published — อาหาร 30 · ไอเดีย 4 หมวด × 20 · กิจกรรมออกกำลังกาย 20 · ท่าออกกำลังกาย 16 (ตรงกับ `data/*.json`)
+- ข้อมูล: 256 รายการ published — อาหาร 60 · ไอเดีย 4 หมวด × 35 · กิจกรรมออกกำลังกาย 30 · ท่าออกกำลังกาย 26 (ตรงกับ `data/*.json` ตรวจแล้ว 2026-12-03)
+- Bundle: JS หลัก 370 kB (gzip 111 kB) จากเดิม 818 kB (gzip 212 kB) — เครื่องมือ/ข้อมูล/ตัวอ่าน Supabase โหลดเมื่อใช้
 - เครื่องมือ: เครื่องคำนวณ 37 ตัว (ทั่วไป/การเงิน/วันเวลา/แปลงหน่วย/สุขภาพ) + workout routine + เครื่องมือสุ่ม 5 ตัว (ตัวเลข/ลูกเต๋า/เหรียญ/รายชื่อ-แบ่งทีม/วงล้อ) + เวลาและโฟกัส 4 ตัว (นับถอยหลัง/จับเวลา/Pomodoro/แปลงเขตเวลา) + ข้อความและรหัส 6 ตัว (รหัสผ่าน/QR/นับคำ/คำอ่านบาท/ปี พ.ศ.–ค.ศ./เลขไทย) · PWA ใช้งานออฟไลน์ได้ (หมวดข้อมูล: เฉพาะที่เคยเปิดออนไลน์)
 - ความปลอดภัย: RLS + validation trigger + audit log · MFA (TOTP) บังคับที่ RLS · ปิด sign-up · รหัสผ่าน ≥10 · CSP/HSTS · ไม่มี third-party request
 - Operations: health-check ตรวจ title ต่อหน้า · SPA fallback (ไม่ใช่ 404 ของ Vercel) · sw.js no-cache · og:image
@@ -27,7 +29,7 @@
 ## ผลทดสอบล่าสุด (2026-12-03)
 | ตรวจ | ผล |
 |---|---|
-| `npm test` | 199 passed (7 integration skipped — ต้องมี env `SUPABASE_IT_*`) |
+| `npm test` | 200 passed (7 integration skipped — ต้องมี env `SUPABASE_IT_*`) |
 | `npm run typecheck` / `build` | ผ่าน |
 | `npm run check:qa` | ALL PASSED (72 routes × desktop/mobile) |
 | `npm run check:licenses` / `npm audit` | OK / 0 vulnerabilities |

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { countText, generatePassword, passwordEntropy, qrMatrix, qrSvgPath, seededRng, strengthLabel, validatePassword, PASSWORD_SETS } from '../src/index.js';
+import { countText, generatePassword, passwordEntropy, seededRng, strengthLabel, validatePassword, PASSWORD_SETS } from '../src/index.js';
+import { qrMatrix, qrSvgPath } from '../src/services/qr.js';
 import { readdirSync } from 'node:fs';
 import { appCategories } from '../src/categories/index.js';
 import { pageHead, serviceWorker } from '../scripts/sitemap-plugin.js';

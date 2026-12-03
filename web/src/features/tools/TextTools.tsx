@@ -1,8 +1,8 @@
 import { useMemo, useRef, useState } from 'react';
 import {
-  PASSWORD_LIMITS, QR_MAX_BYTES, countText, cryptoRng, generatePassword, passwordEntropy, qrMatrix, qrSvgPath, strengthLabel,
-  validatePassword, type PasswordSet, type QrLevel,
+  PASSWORD_LIMITS, countText, cryptoRng, generatePassword, passwordEntropy, strengthLabel, validatePassword, type PasswordSet,
 } from '@core';
+import { QR_MAX_BYTES, qrMatrix, qrSvgPath, type QrLevel } from '@core/services/qr';
 import { Button } from '../../ui/Button';
 import { Card } from '../../ui/Card';
 import { Checkbox, Input, Select, Textarea } from '../../ui/Field';

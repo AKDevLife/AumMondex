@@ -491,6 +491,254 @@
       },
       "createdAt": "2026-12-02T00:00:00.000Z",
       "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "fit-a-shadow-boxing",
+      "categoryId": "fitness-activities",
+      "status": "published",
+      "fields": {
+        "name": "ชกลม (Shadow Boxing)",
+        "summary": "คาร์ดิโอสนุก ๆ ใช้ทั้งแขน ไหล่ และแกนกลาง",
+        "steps": "อบอุ่น 3 นาที → ชกหมัดตรง หมัดฮุก สลับ 1 นาที พัก 30 วินาที × 8 รอบ → ยืดเหยียด",
+        "caution": "อย่าเหยียดแขนสุดจนล็อกศอก · หยุดทันทีหากเจ็บหน้าอก หน้ามืด หายใจไม่ทัน หรือเจ็บข้อต่อ",
+        "equipment": [],
+        "topic": [
+          "exercise"
+        ],
+        "level": "beginner",
+        "gear": "none",
+        "place": [
+          "home"
+        ],
+        "duration": "15"
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "fit-a-hike",
+      "categoryId": "fitness-activities",
+      "status": "published",
+      "fields": {
+        "name": "เดินป่าหรือเดินขึ้นเขาเบา ๆ",
+        "summary": "เดินในเส้นทางธรรมชาติ ได้ทั้งคาร์ดิโอและพักสายตา",
+        "steps": "เลือกเส้นทางระดับง่าย ไม่เกิน 5 กม. เดินช้า ๆ ช่วงแรก พักดื่มน้ำทุก 20 นาที",
+        "caution": "บอกคนอื่นว่าจะไปไหน พกน้ำ ใส่รองเท้าหุ้มส้น · หยุดทันทีหากเจ็บหน้าอก หน้ามืด หายใจไม่ทัน หรือเจ็บข้อต่อ",
+        "equipment": [
+          "รองเท้าหุ้มส้น",
+          "น้ำดื่ม"
+        ],
+        "topic": [
+          "exercise",
+          "walking"
+        ],
+        "level": "intermediate",
+        "gear": "none",
+        "place": [
+          "outside"
+        ],
+        "duration": "45"
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "fit-a-stair-walk-week",
+      "categoryId": "fitness-activities",
+      "status": "published",
+      "fields": {
+        "name": "เดินขึ้นบันไดแทนลิฟต์ 7 วัน",
+        "summary": "เพิ่มการเคลื่อนไหวในชีวิตประจำวัน",
+        "steps": "ทุกครั้งที่ต้องขึ้นไม่เกิน 3 ชั้น ให้ใช้บันได จดจำนวนชั้นที่เดินได้แต่ละวัน",
+        "caution": "จับราวบันได ไม่วิ่ง หากเข่าเจ็บให้หยุด · หยุดทันทีหากเจ็บหน้าอก หน้ามืด หายใจไม่ทัน หรือเจ็บข้อต่อ",
+        "equipment": [],
+        "topic": [
+          "walking",
+          "challenge"
+        ],
+        "level": "beginner",
+        "gear": "none",
+        "place": [
+          "home",
+          "outside"
+        ],
+        "duration": "5"
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "fit-a-walk-call",
+      "categoryId": "fitness-activities",
+      "status": "published",
+      "fields": {
+        "name": "เดินระหว่างคุยโทรศัพท์",
+        "summary": "เปลี่ยนเวลาคุยโทรศัพท์เป็นเวลาเดิน",
+        "steps": "ทุกครั้งที่รับสายหรือประชุมเสียง ลุกขึ้นเดินในห้องหรือทางเดิน",
+        "caution": "ระวังสิ่งกีดขวาง ไม่เดินขณะข้ามถนน · หยุดทันทีหากเจ็บหน้าอก หน้ามืด หายใจไม่ทัน หรือเจ็บข้อต่อ",
+        "equipment": [],
+        "topic": [
+          "walking"
+        ],
+        "level": "beginner",
+        "gear": "none",
+        "place": [
+          "home",
+          "outside"
+        ],
+        "duration": "15"
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "fit-a-tabata",
+      "categoryId": "fitness-activities",
+      "status": "published",
+      "fields": {
+        "name": "ทาบาตะ 4 นาที × 2",
+        "summary": "ออกแรงเต็มที่ 20 วินาที พัก 10 วินาที",
+        "steps": "อบอุ่น 5 นาที → เลือกท่า 2 ท่า (สควอท, ไต่เขา) ทำ 20/10 × 8 รอบ พัก 1 นาที แล้วทำอีกชุด",
+        "caution": "เหมาะกับคนที่ออกกำลังกายสม่ำเสมอแล้ว · หยุดทันทีหากเจ็บหน้าอก หน้ามืด หายใจไม่ทัน หรือเจ็บข้อต่อ",
+        "equipment": [],
+        "topic": [
+          "exercise",
+          "challenge"
+        ],
+        "level": "advanced",
+        "gear": "none",
+        "place": [
+          "home"
+        ],
+        "duration": "15"
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "fit-a-yoga-flow",
+      "categoryId": "fitness-activities",
+      "status": "published",
+      "fields": {
+        "name": "โยคะไหลต่อเนื่อง 15 นาที",
+        "summary": "ยืดเหยียดผสมความแข็งแรง หายใจเป็นจังหวะ",
+        "steps": "ท่าภูเขา → ก้มแตะเท้า → แพลงก์ → สุนัขก้มหน้า → นักรบ 1 สลับข้าง วนช้า ๆ 3 รอบ",
+        "caution": "ไม่ฝืนเกินช่วงที่ร่างกายทำได้ · หยุดทันทีหากเจ็บหน้าอก หน้ามืด หายใจไม่ทัน หรือเจ็บข้อต่อ",
+        "equipment": [
+          "เสื่อ"
+        ],
+        "topic": [
+          "stretch",
+          "exercise"
+        ],
+        "level": "beginner",
+        "gear": "none",
+        "place": [
+          "home"
+        ],
+        "duration": "15"
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "fit-a-hip-mobility",
+      "categoryId": "fitness-activities",
+      "status": "published",
+      "fields": {
+        "name": "คลายสะโพกสำหรับคนนั่งนาน",
+        "summary": "ลดความตึงสะโพกและหลังล่าง",
+        "steps": "ท่าผีเสื้อ 1 นาที → ท่าลันจ์ยืดสะโพก ข้างละ 45 วินาที → ท่านกพิราบ ข้างละ 45 วินาที",
+        "caution": "ค่อย ๆ เข้าท่า ไม่กระแทก · หยุดทันทีหากเจ็บหน้าอก หน้ามืด หายใจไม่ทัน หรือเจ็บข้อต่อ",
+        "equipment": [
+          "เสื่อ"
+        ],
+        "topic": [
+          "stretch"
+        ],
+        "level": "beginner",
+        "gear": "none",
+        "place": [
+          "home"
+        ],
+        "duration": "10"
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "fit-a-cycle-commute",
+      "categoryId": "fitness-activities",
+      "status": "published",
+      "fields": {
+        "name": "ปั่นจักรยานไปทำธุระ",
+        "summary": "ใช้จักรยานแทนรถสำหรับระยะใกล้",
+        "steps": "เลือกธุระที่ห่างไม่เกิน 3 กม. ตรวจลมยาง เบรก แล้วปั่นช้า ๆ ตามเส้นทางปลอดภัย",
+        "caution": "สวมหมวกกันน็อก ใช้ไฟหน้า-หลังเมื่อมืด · หยุดทันทีหากเจ็บหน้าอก หน้ามืด หายใจไม่ทัน หรือเจ็บข้อต่อ",
+        "equipment": [
+          "จักรยาน",
+          "หมวกกันน็อก"
+        ],
+        "topic": [
+          "exercise"
+        ],
+        "level": "beginner",
+        "gear": "equipment",
+        "place": [
+          "outside"
+        ],
+        "duration": "30"
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "fit-a-squat-30day",
+      "categoryId": "fitness-activities",
+      "status": "published",
+      "fields": {
+        "name": "สควอทวันละ 20 ครั้ง 30 วัน",
+        "summary": "สร้างความแข็งแรงขาแบบค่อยเป็นค่อยไป",
+        "steps": "ทำสควอท 20 ครั้งทุกวัน แบ่งเป็น 2 เซต เพิ่มเป็น 30 ครั้งในสัปดาห์ที่ 3",
+        "caution": "เข่าไปทางเดียวกับปลายเท้า · หยุดทันทีหากเจ็บหน้าอก หน้ามืด หายใจไม่ทัน หรือเจ็บข้อต่อ",
+        "equipment": [],
+        "topic": [
+          "challenge"
+        ],
+        "level": "beginner",
+        "gear": "none",
+        "place": [
+          "home"
+        ],
+        "duration": "5"
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "fit-a-band-fullbody",
+      "categoryId": "fitness-activities",
+      "status": "published",
+      "fields": {
+        "name": "ยางยืดทั้งตัว 20 นาที",
+        "summary": "เวทเทรนนิ่งเบา ๆ ด้วยยางยืด",
+        "steps": "ดึงยางพาย 12 ครั้ง → สควอทยาง 12 → ดันหน้าอก 12 → ยกไหล่ด้านข้าง 12 ทำ 3 รอบ",
+        "caution": "ตรวจยางว่าไม่ขาดก่อนใช้ ยึดจุดดึงให้แน่น · หยุดทันทีหากเจ็บหน้าอก หน้ามืด หายใจไม่ทัน หรือเจ็บข้อต่อ",
+        "equipment": [
+          "ยางยืดออกกำลังกาย"
+        ],
+        "topic": [
+          "exercise"
+        ],
+        "level": "intermediate",
+        "gear": "equipment",
+        "place": [
+          "home"
+        ],
+        "duration": "30"
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
     }
   ]
 }
