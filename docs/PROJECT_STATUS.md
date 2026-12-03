@@ -299,3 +299,4 @@ Stack: React 19 + Vite 8 + CSS Modules + design tokens (CSS variables). ไม�
 - เพิ่มข้อมูล (อาหาร/ไอเดีย) ผ่าน Production Admin; รูปภาพประกอบ (ต้องตรวจลิขสิทธิ์)
 - บันทึกรายการโปรด/ประวัติการสุ่ม (localStorage)
 - MFA สำหรับ admin, backup schedule, monitoring
+- 2026-12-03: merge → `main` (5493f35) แล้ว Vercel auto-deploy สำเร็จทั้ง public/admin (HTTP 200, security headers ครบ, หน้า calc-unit-time แสดง "แปลงหน่วยเวลา", ข้อมูลจาก Supabase, 0 console error)
