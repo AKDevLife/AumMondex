@@ -1,8 +1,8 @@
 # AumMondex — Architecture
 
 ```
-data/*.json ──► Repository (EntryRepository) ──► services (filter/compare/random) ──► web UI
-                      ▲                                   ▲
+Supabase (production) / data/*.json (seed, tests) ──► Repository (EntryRepository) ──► services ──► web UI
+                                     ▲
               CategoryRegistry (schema, filters, display, validation) — single source of truth
 ```
 
@@ -17,14 +17,12 @@ data/*.json ──► Repository (EntryRepository) ──► services (filter/co
 | Web UI | `web/src` | React; อ่านทุกอย่างผ่าน `DataProvider` (registry + repository) | ไม่ |
 
 ## Repository implementations
-- `LocalFileRepository` — Node, JSON ไฟล์เดียว (atomic write)
-- `CategoryFileRepository` — Node, `data/<categoryId>.json` ต่อหมวด (ใช้ใน Local Admin)
-- `src/browser.ts` — entry ฝั่ง browser (ไม่รวม `LocalFileRepository`)
-- `StaticRepository` — browser, read-only, seed จาก `data/*.json` (validate ทุก entry ตอนโหลด)
+- `SupabaseRepository` — browser/Node, PostgREST + RLS (production: public site อ่าน published, Admin อ่าน/เขียนตาม role)
+- `StaticRepository` — browser, read-only, seed จาก `data/*.json` (ค่าเริ่มต้นตอน dev/tests; validate ทุก entry ตอนโหลด)
+- `LocalFileRepository` / `CategoryFileRepository` — Node, ไฟล์ JSON (ใช้ใน tests/สคริปต์; `data/*.json` รูปแบบ `{ version: 1, entries }`)
 - `InMemoryRepository` — tests
-- อนาคต: `ApiRepository` / `DatabaseRepository` implement `EntryRepository` แล้วสลับที่ `web/src/app/createAppData.ts` จุดเดียว
-
-ไฟล์ `data/*.json` ใช้รูปแบบ `{ version: 1, entries: Entry[] }` เดียวกับ `LocalFileRepository`
+- `src/browser.ts` — entry ฝั่ง browser (ไม่รวม implementation ที่ใช้ Node `fs`)
+- เลือก implementation ที่ `web/src/app/createAppData.ts` จุดเดียว (`VITE_DATA_SOURCE=supabase` บน production)
 
 ## Extension points
 - **หมวดใหม่ (catalog):** เพิ่ม `CategoryDefinition` ใน `src/categories/` + `data/<id>.json` → UI แสดง nav/filter/card/compare อัตโนมัติ
@@ -36,26 +34,10 @@ data/*.json ──► Repository (EntryRepository) ──► services (filter/co
 - AND ระหว่างฟิลเตอร์, OR ภายใน multiselect (`mode: 'any'`), ค่าว่างถูกตัดทิ้งก่อนเรียก service
 - ชนิด: `search`, `select`, `multiselect` (checkbox group), `range`, `boolean` (checkbox)
 
-## แผนอนาคต: Import Jobs (ดึงข้อมูลจาก API / Open Data)
-ยังไม่พัฒนา — ต้องอนุมัติแยก ออกแบบให้ต่อเข้าได้โดยไม่แก้ UI:
-```
-ImportSource (fetch + map → NewEntry[])  ──►  Importer  ──►  EntryRepository.create/update (validation เดียวกัน)
-```
-- `ImportSource` ต่อแหล่ง: `{ id, categoryId, fetch(): Promise<RawRecord[]>, map(raw): NewEntry }`
-- Importer: upsert ตาม id ที่ derive แบบ deterministic (เช่น `<source>-<externalId>`), entry ใหม่เป็น `draft` ให้ตรวจก่อน publish, รายงาน created/updated/rejected (ValidationError)
-- เก็บ provenance (source, url, license, fetchedAt) — ต้องเพิ่มฟิลด์ใน domain (schema change → ขออนุมัติก่อน)
-- รันเป็น job ฝั่ง Node/CI เท่านั้น ไม่รันใน browser; เคารพ license/ToS ของแหล่งข้อมูล
+## แผนอนาคต: Import Jobs (ยังไม่พัฒนา — ต้องอนุมัติแยก)
+`ImportSource (fetch + map → NewEntry[]) ──► importEntries (dry-run → confirm) ──► EntryRepository` — entry ใหม่เป็น `draft`, เก็บ provenance (ต้องเพิ่มฟิลด์ = schema change), รันฝั่ง Node/CI เท่านั้น, เคารพ license ของแหล่งข้อมูล
 
-## Local Admin (Phase 3)
-```
-admin/src (React, ApiRepository implements EntryRepository) ──fetch──► /api/* (Vite dev middleware, 127.0.0.1 only)
-   └─ pre-validate: CategoryRegistry.validate              └─ admin/server/api.ts → CategoryFileRepository → data/*.json
-```
-- `admin/server/plugin.ts`: `apply: 'serve'` + guard (loopback socket/Host/Origin + header `x-aummondex-admin`)
-- ไม่มี build target สำหรับ admin; `scripts/check-public-build.mjs` ตรวจว่า `dist/web` ไม่มีโค้ด admin
-- Import ใช้ `importEntries` (dry-run → confirm) ตัวเดียวกับที่ Import Jobs ในอนาคตจะใช้
-
-## Production Admin (Phase 4, Supabase)
+## Admin (Supabase)
 ```
 admin/src/supabase/AuthGate → SupabaseAdminApi → SupabaseRepository (EntryRepository) → PostgREST
                                                          Postgres: RLS (role) · trigger validate_entry · trigger audit_write
@@ -63,3 +45,10 @@ admin/src/supabase/AuthGate → SupabaseAdminApi → SupabaseRepository (EntryRe
 - Single source of truth ยังเป็น TS registry → `scripts/db-sync-categories.mjs` → `category_schemas`; `validate_entry` (plpgsql) mirror กติกา + parity test
 - Role helper อยู่ใน schema `app_private` (ไม่ถูกเปิดผ่าน API)
 - Client ใช้ publishable key เท่านั้น; session ใน sessionStorage
+- MFA (TOTP) บังคับ: `MfaGate` ฝั่ง UI + `app_private.role_level()` คืน 0 ถ้า JWT ไม่ใช่ `aal2`
+- Import/Export ใน Admin ใช้ `importEntries`/`exportEntries` (dry-run → confirm)
+
+## Operations
+- Backup: `.github/workflows/db-backup.yml` รายวัน → artifact เข้ารหัส AES-256 (30 วัน)
+- Monitoring: `.github/workflows/health-check.yml` ทุก 30 นาที (`scripts/health-check.mjs`)
+- Hosting: Vercel 2 project (`deploy/web`, `deploy/admin`) deploy อัตโนมัติจาก `main`

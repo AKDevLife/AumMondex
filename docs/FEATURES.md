@@ -29,4 +29,4 @@ URL ของแต่ละหมวด = `/<category-id>` (ทุกหน้�
 - หน้า 404, Error boundary, ปุ่ม "ลองใหม่" เมื่อโหลดข้อมูลล้มเหลว
 - ไม่มี tracking / third-party request (CSP จำกัดเฉพาะ self + Supabase)
 - หน้าแรก: "รายการโปรดของคุณ" รวมทุกหมวด (เก็บในเบราว์เซอร์) ลิงก์ไปที่รายการ; ทุก catalog มีรายการโปรด + ประวัติการสุ่ม
-- Admin: Local Admin (แก้ JSON) และ Production Admin (Supabase Auth, role viewer/editor/admin, draft/publish, audit log)
+- Admin: Supabase Auth + MFA (TOTP), role viewer/editor/admin, draft/publish, import/export, audit log

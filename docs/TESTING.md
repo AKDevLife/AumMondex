@@ -8,7 +8,7 @@
 - [ ] `npx vite preview --port 4173` แล้ว:
   - [ ] `npm run check:browser` — regression 3 viewports
   - [ ] `npm run check:qa` — ทุก URL ใน sitemap × desktop/mobile: h1, ไม่มี console error, ไม่ล้นแนวนอน, ไม่มี third-party request, ลิงก์ไม่เสีย
-- [ ] `npm run check:admin` — Local Admin e2e บนสำเนาข้อมูล
+- [ ] `npm run check:admin-prod` — Admin e2e (build + preview; ต้องมี env `SUPABASE_IT_*` — ย้ายไปส่วน "ต้องมี env")
 
 ## ต้องมี env / Supabase
 - [ ] `npm run test:integration` (env `SUPABASE_IT_*`; หลัง proxy ใช้ `NODE_USE_ENV_PROXY=1`)

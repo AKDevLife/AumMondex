@@ -11,7 +11,8 @@ npm run dev          # เว็บสำหรับพัฒนา
 npm test             # unit + UI tests
 npm run typecheck
 npm run build        # core + web → dist/web
-npm run admin        # Local Admin http://127.0.0.1:5174 (แก้ data/*.json)
+npm run admin:prod   # Admin (Supabase) http://127.0.0.1:5175/prod.html
+npm run check:health # ตรวจเว็บจริง + Supabase
 ```
 
 ## เอกสาร

@@ -21,8 +21,10 @@ Before any migration: test it inside `begin … rollback` together with `tests/r
 
 Audit log is append-only (written by trigger; nobody can insert/update/delete via API). The last admin cannot be removed.
 
-## Required dashboard settings before going online (cannot be set from this repo)
-- Auth → **disable public sign-ups** (invite users instead); enable leaked-password protection; consider MFA for admins
-- Auth → set Site URL / redirect URLs to the admin domain
-- Database → backups: Free plan has no automatic downloadable backups → use `npm run db:backup` on a schedule or upgrade for daily/PITR
-- Hosting must send headers: `Content-Security-Policy` (incl. `frame-ancestors 'none'`), `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`
+MFA (aal2) is required for every role privilege (`20261203000000_require_mfa.sql`).
+
+## Dashboard settings (current)
+- Auth: public sign-ups **disabled** (invite only) ✅ · password ≥10 + a-z/A-Z/0-9 ✅ · Site URL/redirects = admin domain ✅ · TOTP MFA ✅
+- Leaked-password protection ❌ (Pro plan only)
+- Backups: Free plan has none → daily encrypted backup via `.github/workflows/db-backup.yml`
+- Security headers are set by Vercel (`deploy/*/vercel.json`)

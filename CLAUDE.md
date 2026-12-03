@@ -2,7 +2,7 @@
 
 ## กฎการทำงาน
 - อ่านเฉพาะเอกสารและไฟล์ที่เกี่ยวข้องกับงานปัจจุบัน
-- ทำงานตาม Phase และ checklist ใน `docs/PROJECT_STATUS.md` อย่างเคร่งครัด; จบ Phase แล้วหยุดรออนุมัติ
+- ทำงานทีละงานตามที่ผู้ใช้อนุมัติ และทำตาม "ขั้นตอนบังคับ" ใน `docs/PROJECT_STATUS.md`; จบงานแล้วหยุดรออนุมัติ
 - แก้เฉพาะไฟล์ที่จำเป็น ไม่ refactor หรือเพิ่ม dependency โดยไม่มีเหตุผล
 - ห้ามเปลี่ยน schema, deploy หรือเปิด Admin ออนไลน์โดยไม่ได้รับอนุญาต
 - อัปเดต `docs/PROJECT_STATUS.md` เมื่อจบแต่ละ Phase (พร้อมผลทดสอบจริง)
@@ -15,12 +15,12 @@
 ## สถาปัตยกรรม (Architecture-First)
 - `src/domain` — types/errors ไม่มี I/O
 - `src/registry` — CategoryRegistry: schema, fields, filters, display, validation จากจุดเดียว
-- `src/repository` — `EntryRepository` interface; `BaseRepository` (validation+CRUD), `LocalFileRepository` (JSON), `InMemoryRepository`
+- `src/repository` — `EntryRepository` interface; `BaseRepository` (validation+CRUD), `SupabaseRepository` (production), `StaticRepository` (seed/tests), `LocalFileRepository`/`CategoryFileRepository` (Node), `InMemoryRepository`
 - `src/services` — filtering/sort, comparison, random (ไม่ขึ้นกับ UI)
-- `src/categories` — นิยามหมวดของแอป; production data อยู่ Supabase (`data/*.json` = seed/fallback)
+- `src/categories` — นิยามหมวดของแอป; production data อยู่ Supabase (`data/*.json` = seed/tests — แก้ข้อมูลจริงผ่าน Admin หรือ SQL แล้วอัปเดต JSON ให้ตรง)
 - `web/src` — React UI; รับ registry+repository ผ่าน `DataProvider` (สลับ repo ที่ `app/createAppData.ts`)
 - UI ห้าม import implementation ของ repository โดยตรง (ยกเว้น `createAppData.ts`) และห้าม hardcode หมวด/ฟิลเตอร์/ฟิลด์/ข้อมูล
-- `admin/` — Local Admin (dev-only, 127.0.0.1); ห้ามรวมใน public build และห้ามเปิดออนไลน์ (Phase 4 ต้องอนุมัติแยก)
+- `admin/` — Admin (Supabase Auth + MFA, role viewer/editor/admin) deploy ที่ `deploy/admin`; ห้ามรวมโค้ด admin ใน public build (`check-public-build`)
 - `supabase/` — backend = project `prilbkomcgeyiimwhtdm` (ชื่อ AumMondex-Dev) **ซึ่งเป็น production** (ไม่มี project แยก — แผนฟรีจำกัด 2 project); สิทธิ์ทั้งหมดอยู่ใน RLS
 - แก้ฐานข้อมูล = แก้ของจริง: migration ต้อง (1) อนุมัติ (2) ทดสอบใน transaction ที่ rollback + `supabase/tests/rls_test.sql` ก่อน (3) รัน workflow `db-backup` ก่อน apply; ข้อมูลทดสอบต้อง rollback เสมอ; ห้ามใช้ service-role key ใน frontend
 - รายละเอียด: `docs/ARCHITECTURE.md`
@@ -29,5 +29,4 @@
 - `npm run dev` · `npm test` · `npm run typecheck` · `npm run build`
 - Health (production): `npm run check:health` (หลัง proxy ใช้ `NODE_USE_ENV_PROXY=1`)
 - Browser check: `npx vite preview --port 4173` แล้ว `npm run check:browser`
-- Admin: `npm run admin` (เขียน `data/` จริง) · `npm run check:admin` (e2e บนสำเนาข้อมูล)
-- Production Admin: `npm run admin:prod` · `npm run build:admin` · `npm run test:integration` (ต้องมี env `SUPABASE_IT_*`, ใช้ `NODE_USE_ENV_PROXY=1` หลัง proxy)
+- Admin: `npm run admin:prod` (dev 127.0.0.1:5175) · `npm run build:admin` · `npm run check:admin-prod` · `npm run test:integration` (ต้องมี env `SUPABASE_IT_*`, ใช้ `NODE_USE_ENV_PROXY=1` หลัง proxy)
