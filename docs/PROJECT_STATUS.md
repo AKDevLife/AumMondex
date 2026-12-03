@@ -324,3 +324,4 @@ Stack: React 19 + Vite 8 + CSS Modules + design tokens (CSS variables). ไม�
 - `.github/workflows/health-check.yml`: ทุก 30 นาที (retry 1 ครั้งกันแจ้งเตือนหลอก) — ล้มเหลว → GitHub ส่งอีเมลแจ้งเจ้าของ; ใช้ secrets เดิม (publishable key)
 - ไม่เพิ่ม tracking/analytics ในเว็บ (คง CSP 0 third-party)
 - ผลรันจริงกับ production: ALL OK (6/6, Supabase 146 published); ทดสอบกรณีล้มเหลว (MIN_ENTRIES=1000, URL ผิด) → แจ้ง FAILED ถูกต้อง
+- merge → `main` (3883528); GitHub Actions รัน health-check ครั้งแรกสำเร็จ (run 47028734583: ALL OK 6/6) — รันอัตโนมัติทุก 30 นาที
