@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState } from 'react';
 import { cryptoRng, pickRandom, type CategoryDefinition, type Entry } from '@core';
-import { shareLink, useFavorites, usePickHistory } from '../../app/personal';
+import { shareLink, useFavorites } from '../../app/personal';
 import { Button } from '../../ui/Button';
 import { Card } from '../../ui/Card';
 import { Modal } from '../../ui/Modal';
@@ -40,12 +40,9 @@ export function CatalogView({ category, item = null, onItemChange }: Props) {
   );
 }
 
-const timeFmt = new Intl.DateTimeFormat('th-TH', { dateStyle: 'short', timeStyle: 'short' });
-
 function CatalogBody({ category, entries, item, onItemChange }: { category: CategoryDefinition; entries: Entry[] } & Props) {
   const toast = useToast();
   const fav = useFavorites(category.id);
-  const history = usePickHistory(category.id);
   const [favOnly, setFavOnly] = useState(false);
   const pool = useMemo(() => (favOnly ? entries.filter((e) => fav.ids.has(e.id)) : entries), [favOnly, entries, fav.ids]);
   const { state, setFilter, reset, replace, results, activeCount } = useFilteredEntries(category, pool);
@@ -55,7 +52,6 @@ function CatalogBody({ category, entries, item, onItemChange }: { category: Cate
   const [localDetail, setLocalDetail] = useState<string | null>(null);
   const [picked, setPicked] = useState<Entry | null>(null);
   const [compareOpen, setCompareOpen] = useState(false);
-  const [historyOpen, setHistoryOpen] = useState(false);
   const Card_ = resolveCardRenderer(category.id);
 
   const byId = useMemo(() => new Map(entries.map((e) => [e.id, e])), [entries]);
@@ -69,8 +65,7 @@ function CatalogBody({ category, entries, item, onItemChange }: { category: Cate
   const pick = useCallback((avoid?: string) => {
     const p = pickRandom(results.length > 1 && avoid ? results.filter((e) => e.id !== avoid) : results, secureRng);
     setPicked(p);
-    if (p) history.add(p.id);
-  }, [results, history]);
+  }, [results]);
   const share = useCallback(async (e: Entry) => {
     const url = `${window.location.origin}/${encodeURIComponent(category.id)}?item=${encodeURIComponent(e.id)}`;
     const r = await shareLink(entryTitle(category, e), url);
@@ -104,7 +99,6 @@ function CatalogBody({ category, entries, item, onItemChange }: { category: Cate
             <Button icon="heart" iconFilled={favOnly} aria-pressed={favOnly} onClick={() => setFavOnly((v) => !v)} disabled={!favCount && !favOnly}>
               รายการโปรด{favCount ? ` (${favCount})` : ''}
             </Button>
-            <Button icon="clock" onClick={() => setHistoryOpen(true)} disabled={!history.items.length}>ประวัติ</Button>
             <Button icon="reset" onClick={resetAll} disabled={!anyFilter}>รีเซ็ต</Button>
             <Button variant="primary" icon="shuffle" onClick={() => pick()} disabled={!results.length}>สุ่มเลือกให้ 1 อย่าง</Button>
           </div>
@@ -143,21 +137,6 @@ function CatalogBody({ category, entries, item, onItemChange }: { category: Cate
         )}
       </Modal>
 
-      <Modal open={historyOpen} title="ประวัติการสุ่ม" onClose={() => setHistoryOpen(false)}
-        footer={<Button variant="ghost" icon="trash" onClick={() => { history.clear(); setHistoryOpen(false); }}>ล้างประวัติ</Button>}>
-        <ol className={s.history}>
-          {history.items.map((h) => {
-            const e = byId.get(h.entryId);
-            return e ? (
-              <li key={h.at + h.entryId}>
-                <button type="button" className={s.historyItem} onClick={() => { setHistoryOpen(false); showDetails(e.id); }}>
-                  <span>{entryTitle(category, e)}</span><time dateTime={h.at}>{timeFmt.format(new Date(h.at))}</time>
-                </button>
-              </li>
-            ) : null;
-          })}
-        </ol>
-      </Modal>
 
       {canCompare && (
         <Modal open={compareOpen && selected.length >= 2} size="lg" title={`เปรียบเทียบสเปก (${selected.length} รายการ)`} onClose={() => setCompareOpen(false)}

@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useState } from 'react';
-import { Favorites, PickHistory, memoryStore, type KeyValueStore } from '@core';
+import { Favorites, memoryStore, type KeyValueStore } from '@core';
 
 /** localStorage-backed store; falls back to memory (private mode / blocked storage). */
 function browserStore(): KeyValueStore {
@@ -21,13 +21,6 @@ export function useAllFavorites() {
   return useMemo(() => new Favorites(browserStore()).all(), []);
 }
 
-export function usePickHistory(categoryId: string) {
-  const hist = useMemo(() => new PickHistory(browserStore()), []);
-  const [items, setItems] = useState(() => hist.all(categoryId));
-  const add = useCallback((entryId: string) => { hist.add(categoryId, entryId); setItems(hist.all(categoryId)); }, [hist, categoryId]);
-  const clear = useCallback(() => { hist.clear(categoryId); setItems([]); }, [hist, categoryId]);
-  return { items, add, clear };
-}
 
 /** Web Share API when available, otherwise copy the link. Returns what happened. */
 export async function shareLink(title: string, url: string): Promise<'shared' | 'copied' | 'failed'> {

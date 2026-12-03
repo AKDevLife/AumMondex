@@ -16,7 +16,3 @@
 .pickedTitle { font-size: var(--text-xl); font-weight: 700; color: var(--color-primary-strong); }
 .desc { color: var(--color-text-muted); }
 .toolbarActions { flex-wrap: wrap; }
-.history { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-2); }
-.historyItem { width: 100%; display: flex; justify-content: space-between; gap: var(--space-3); padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); border: var(--glass-border); background: var(--color-surface-strong); box-shadow: var(--glass-outline); cursor: pointer; font-size: var(--text-sm); color: var(--color-text); text-align: left; }
-.historyItem:hover { box-shadow: 0 0 0 1px var(--color-primary); }
-.historyItem time { color: var(--color-text-muted); white-space: nowrap; }

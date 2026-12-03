@@ -1,5 +1,5 @@
 /**
- * Per-device personal lists (favorites, pick history). Storage is injected so the logic is testable
+ * Per-device personal lists (favorites). Storage is injected so the logic is testable
  * and nothing personal ever leaves the device (no server, no third party).
  */
 export interface KeyValueStore { get(key: string): string | null; set(key: string, value: string): void }
@@ -26,23 +26,5 @@ export class Favorites {
     if (i >= 0) list.splice(i, 1); else list.push({ categoryId, entryId });
     this.store.set(this.key, JSON.stringify(list));
     return i < 0;
-  }
-}
-
-export interface HistoryItem { categoryId: string; entryId: string; at: string }
-
-export class PickHistory {
-  constructor(private readonly store: KeyValueStore, private readonly max = 30, private readonly key = 'aummondex.history', private readonly now = () => new Date()) {}
-  all(categoryId?: string): HistoryItem[] {
-    const list = read<HistoryItem[]>(this.store, this.key, []).filter((h) => h && h.categoryId && h.entryId && h.at);
-    return categoryId ? list.filter((h) => h.categoryId === categoryId) : list;
-  }
-  /** Newest first; capped at `max` across all categories. */
-  add(categoryId: string, entryId: string): void {
-    const list = [{ categoryId, entryId, at: this.now().toISOString() }, ...this.all()].slice(0, this.max);
-    this.store.set(this.key, JSON.stringify(list));
-  }
-  clear(categoryId?: string): void {
-    this.store.set(this.key, JSON.stringify(categoryId ? this.all().filter((h) => h.categoryId !== categoryId) : []));
   }
 }

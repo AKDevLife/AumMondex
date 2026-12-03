@@ -117,7 +117,7 @@ describe('Ideas & Activities', () => {
     }
   });
 
-  it('favorites persist and can filter the list; history records picks', async () => {
+  it('favorites persist and can filter the list; no pick history is stored', async () => {
     const u = userEvent.setup();
     render(<App data={createAppData()} />);
     const first = (await screen.findAllByRole('article'))[0]!;
@@ -126,11 +126,10 @@ describe('Ideas & Activities', () => {
     expect(JSON.parse(localStorage.getItem('aummondex.favorites')!)).toEqual([{ categoryId: 'ideas-social', entryId: expect.any(String) }]);
     await u.click(screen.getByRole('button', { name: 'รายการโปรด (1)' }));
     expect(screen.getAllByRole('article').map((a) => a.getAttribute('aria-label'))).toEqual([name]);
-    expect(screen.getByRole('button', { name: 'ประวัติ' })).toHaveProperty('disabled', true);
     await u.click(screen.getByRole('button', { name: 'สุ่มเลือกให้ 1 อย่าง' }));
     await u.keyboard('{Escape}');
-    await u.click(screen.getByRole('button', { name: 'ประวัติ' }));
-    expect(within(screen.getByRole('dialog', { name: 'ประวัติการสุ่ม' })).getByRole('button', { name: new RegExp(name) })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'ประวัติ' })).toBeNull();
+    expect(localStorage.getItem('aummondex.history')).toBeNull();
     cleanup(); go('/ideas-social');
     render(<App data={createAppData()} />);
     expect(await screen.findByRole('button', { name: 'รายการโปรด (1)' })).toBeTruthy();
@@ -353,3 +352,45 @@ describe('Error states', () => {
   });
 });
 
+
+describe('Time & Focus tools', () => {
+  it('countdown validates, runs to zero, and resets', async () => {
+    go('/time-countdown');
+    const u = userEvent.setup();
+    render(<App data={createAppData()} />);
+    const min = await screen.findByLabelText('นาที');
+    await u.clear(min); await u.type(min, '0');
+    await u.click(screen.getByRole('button', { name: 'เริ่ม' }));
+    expect(screen.getByRole('alert').textContent).toMatch('มากกว่า 0');
+    await u.clear(screen.getByLabelText('วินาที')); await u.type(screen.getByLabelText('วินาที'), '1');
+    await u.click(screen.getByRole('button', { name: 'เริ่ม' }));
+    expect(screen.getByRole('button', { name: 'หยุดชั่วคราว' })).toBeTruthy();
+    expect(await screen.findByText('หมดเวลาแล้ว', {}, { timeout: 3000 })).toBeTruthy();
+    await u.click(screen.getByRole('button', { name: 'รีเซ็ต' }));
+    expect(screen.getByLabelText('วินาที')).toBeTruthy();
+    expect(localStorage.length).toBe(0);
+  });
+
+  it('stopwatch records laps in memory only', async () => {
+    go('/time-stopwatch');
+    const u = userEvent.setup();
+    render(<App data={createAppData()} />);
+    await u.click(await screen.findByRole('button', { name: 'เริ่ม' }));
+    await u.click(screen.getByRole('button', { name: 'รอบ (Lap)' }));
+    await u.click(screen.getByRole('button', { name: 'หยุด' }));
+    expect(within(screen.getByRole('region', { name: 'รอบ (1)' })).getAllByRole('listitem')).toHaveLength(1);
+    await u.click(screen.getByRole('button', { name: 'รีเซ็ต' }));
+    expect(screen.queryByRole('region', { name: /รอบ/ })).toBeNull();
+    expect(screen.getByRole('timer').textContent).toBe('00:00.00');
+  });
+
+  it('pomodoro shows default focus time and can skip to a break', async () => {
+    go('/time-focus');
+    const u = userEvent.setup();
+    render(<App data={createAppData()} />);
+    expect((await screen.findByRole('timer')).textContent).toBe('25:00');
+    await u.click(screen.getByRole('button', { name: 'ข้ามช่วงนี้' }));
+    expect(screen.getByRole('timer').textContent).toBe('05:00');
+    expect(screen.getByText(/^พักสั้น ·/)).toBeTruthy();
+  });
+});

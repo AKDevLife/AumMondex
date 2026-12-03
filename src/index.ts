@@ -11,6 +11,7 @@ export * from './services/comparison.js';
 export * from './services/random.js';
 export { StaticRepository, ReadOnlyRepositoryError } from './repository/StaticRepository.js';
 export * from './services/numberRandomizer.js';
+export * from './services/timer.js';
 export { CategoryFileRepository } from './repository/CategoryFileRepository.js';
 export * from './services/importExport.js';
 export { SupabaseRepository, mapSupabaseError } from './repository/SupabaseRepository.js';
