@@ -260,3 +260,18 @@ Stack: React 19 + Vite 8 + CSS Modules + design tokens (CSS variables). ไม�
   - `ErrorBoundary` ต่อหน้า — render error ไม่ทำให้ทั้งแอปล่ม (header/ค้นหายังใช้ได้), reset เมื่อเปลี่ยนหน้า
   - ไอคอน `home` ใน design system
 - Tests: **135 passed** (+404, +retry); typecheck/build ผ่าน + public build clean; browser-check 3 viewports (24 routes รวม 404) ALL PASSED
+
+## Expansion — Phase 6: Testing & QA (2026-12-03)
+- เพิ่ม `tests/phase6-qa.test.ts`: id ไม่ซ้ำทั้งระบบ, ชื่อไม่ซ้ำในหมวด, ทุก catalog มีข้อมูล, ทุก tool ผูกกับ spec ได้, id หมวด URL-safe + parent เป็น section, **การสุ่มไม่หลุดเงื่อนไข** (ทุกตัวกรอง multiselect × ทุกตัวเลือก × ทุก catalog)
+- เพิ่ม `npm run check:qa` (`scripts/qa-crawl.mjs`): ไล่ทุก URL ใน sitemap (52) × desktop/mobile — ต้องมี h1 (ไม่ใช่ 404/error), ไม่มี console error, ไม่ล้นแนวนอน, **ไม่มี request ไป host อื่น**, ลิงก์ภายในทุกอันอยู่ใน sitemap (51 ลิงก์), กดสุ่ม/คำนวณ/ล้างข้อมูลได้จริง
+- ผลรันจริง:
+  | ตรวจ | ผล |
+  |---|---|
+  | `npm test` | **146 passed** (14 files; integration 7 skipped — ไม่มี env `SUPABASE_IT_*` ใน session) |
+  | `npm run typecheck` / `npm run build` | ผ่าน + public build clean |
+  | `npm run check:qa` | ALL PASSED (104 page loads, 0 broken links, 0 third-party requests) |
+  | `npm run check:browser` (regression: สุ่มอาหาร, ตัวกรอง, เทียบ, สุ่มตัวเลข, คีย์บอร์ด) | ALL PASSED 3 viewports |
+  | `npm run check:licenses` / `npm audit` | OK / 0 vulnerabilities |
+  | Supabase security advisor | 1 WARN: Leaked Password Protection ปิดอยู่ (ตั้งค่าใน Dashboard → Auth; ต้องใช้ Pro plan) |
+- Regression: สุ่มตัวเลข, สุ่มเมนูอาหาร, routing เดิม (รวม `#/` legacy), navigation, responsive — ผ่าน (UI tests + browser-check)
+- Known issues: badminton/movie ค้างใน Supabase Dev; วันทำการไม่หักวันหยุดนักขัตฤกษ์; integration test ต้องรันในเครื่องที่มี env
