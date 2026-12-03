@@ -6,6 +6,8 @@ import type { CalcGroup, CalculatorSpec } from './types.js';
 import { unitCalculators } from './units.js';
 
 export * from './types.js';
+import { incomeTax, unitPrice, withholding } from './thaiTax.js';
+export { PIT_BRACKETS, progressiveTax } from './thaiTax.js';
 export { evaluateExpression } from './expression.js';
 export { changeBreakdown } from './everyday.js';
 export { fvAnnuity, loanPayment } from './finance.js';
@@ -15,7 +17,7 @@ export { num, fmt, round } from './util.js';
 export { bmiClass, bmrMifflin, buildRoutine, healthCalculators, fitnessTools, HEALTH_DISCLAIMER } from './health.js';
 
 /** Every spec-driven calculator (the basic keypad calculator is a separate tool). */
-export const calculators: readonly CalculatorSpec[] = [...everydayCalculators, ...financeCalculators, ...datetimeCalculators, ...unitCalculators, ...healthCalculators, ...fitnessTools];
+export const calculators: readonly CalculatorSpec[] = [...everydayCalculators, unitPrice, ...financeCalculators, incomeTax, withholding, ...datetimeCalculators, ...unitCalculators, ...healthCalculators, ...fitnessTools];
 export const findCalculator = (id: string) => calculators.find((c) => c.id === id);
 
 export const CALC_GROUPS: Record<Exclude<CalcGroup, 'health'>, { label: string; icon: string; description: string }> = {

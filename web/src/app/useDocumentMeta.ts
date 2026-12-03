@@ -8,6 +8,6 @@ export function useDocumentMeta(title: string | null, description?: string) {
     document.title = title ? `${title} | ${SITE}` : SITE;
     let meta = document.querySelector<HTMLMetaElement>('meta[name="description"]');
     if (!meta) { meta = document.createElement('meta'); meta.name = 'description'; document.head.appendChild(meta); }
-    meta.content = description ?? 'สุ่มไอเดีย กิจกรรม เมนูอาหาร และเครื่องมือช่วยตัดสินใจในชีวิตประจำวัน';
+    meta.content = description ?? 'รวมเครื่องมือเล็ก ๆ สำหรับชีวิตประจำวัน — ใช้ได้ทันที ไม่ต้องสมัคร';
   }, [title, description]);
 }

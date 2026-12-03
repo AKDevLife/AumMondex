@@ -4,6 +4,7 @@ import { BasicCalculator } from '../calculators/BasicCalculator';
 import { CalculatorView } from '../calculators/CalculatorView';
 import { NumberRandomizer } from './NumberRandomizer';
 import { CoinFlip, Dice, ListPicker, Wheel } from './RandomTools';
+import { PasswordGenerator, QrGenerator, TextCounter } from './TextTools';
 import { Countdown, FocusTimer, Stopwatch, TimeZoneConverter } from './TimeTools';
 
 /** Extension point: tool categories (kind: 'tool') resolve their UI by `toolId`. */
@@ -18,6 +19,9 @@ const tools: Readonly<Record<string, ComponentType>> = {
   coin: CoinFlip,
   'list-picker': ListPicker,
   wheel: Wheel,
+  'password-generator': PasswordGenerator,
+  'qr-generator': QrGenerator,
+  'text-counter': TextCounter,
 };
 
 // Stable component per calculator id (a new component each render would reset the user's inputs).

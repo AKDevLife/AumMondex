@@ -8,6 +8,7 @@
 | Core (registry, repository, services), Public UI, Admin (Supabase) | ✅ |
 | Expansion Phase 0–7: Audit · Ideas · Calculators · Health · Data/License · UI/UX · QA · Docs | ✅ |
 | งานบนแผนฟรี: MFA · backup รายวัน · วันหยุด ธปท. · รายการโปรดหน้าแรก · เพิ่มข้อมูล · monitoring · ตัดสินใจ production DB | ✅ |
+| เครื่องคำนวณภาษี/ราคาต่อหน่วย · SEO ต่อหน้า · PWA ออฟไลน์ · หมวดข้อความและรหัส | ✅ |
 | Utility-First: ลบประวัติการสุ่ม · หมวด Time & Focus · หมวดสุ่ม · เครื่องมือยอดนิยม · UX audit | ✅ |
 | งานที่ต้องใช้ Supabase Pro | ⏸ รอตัดสินใจ |
 
@@ -17,16 +18,16 @@
 - Public: https://aum-mon-dex.vercel.app · Admin: https://aum-mon-dex-admin.vercel.app — deploy อัตโนมัติจาก `main`
 - Database: Supabase `prilbkomcgeyiimwhtdm` (ชื่อ AumMondex-Dev) = **production** — แผนฟรีมีได้ 2 project
 - ข้อมูล: 146 รายการ published — อาหาร 30 · ไอเดีย 4 หมวด × 20 · กิจกรรมออกกำลังกาย 20 · ท่าออกกำลังกาย 16 (ตรงกับ `data/*.json`)
-- เครื่องมือ: เครื่องคำนวณ 34 ตัว (ทั่วไป/การเงิน/วันเวลา/แปลงหน่วย/สุขภาพ) + workout routine + เครื่องมือสุ่ม 5 ตัว (ตัวเลข/ลูกเต๋า/เหรียญ/รายชื่อ-แบ่งทีม/วงล้อ) + เวลาและโฟกัส 4 ตัว (นับถอยหลัง/จับเวลา/Pomodoro/แปลงเขตเวลา)
+- เครื่องมือ: เครื่องคำนวณ 37 ตัว (ทั่วไป/การเงิน/วันเวลา/แปลงหน่วย/สุขภาพ) + workout routine + เครื่องมือสุ่ม 5 ตัว (ตัวเลข/ลูกเต๋า/เหรียญ/รายชื่อ-แบ่งทีม/วงล้อ) + เวลาและโฟกัส 4 ตัว (นับถอยหลัง/จับเวลา/Pomodoro/แปลงเขตเวลา) + ข้อความและรหัส 3 ตัว (รหัสผ่าน/QR/นับคำ) · PWA ใช้งานออฟไลน์ได้
 - ความปลอดภัย: RLS + validation trigger + audit log · MFA (TOTP) บังคับที่ RLS · ปิด sign-up · รหัสผ่าน ≥10 · CSP/HSTS · ไม่มี third-party request
 - Operations: backup เข้ารหัสรายวัน 02:17 (`db-backup`) · health-check ทุก 30 นาที (`health-check`) — ล้มเหลว → GitHub ส่งอีเมล
 
 ## ผลทดสอบล่าสุด (2026-12-03)
 | ตรวจ | ผล |
 |---|---|
-| `npm test` | 182 passed (7 integration skipped — ต้องมี env `SUPABASE_IT_*`) |
+| `npm test` | 195 passed (7 integration skipped — ต้องมี env `SUPABASE_IT_*`) |
 | `npm run typecheck` / `build` | ผ่าน |
-| `npm run check:qa` | ALL PASSED (62 routes × desktop/mobile) |
+| `npm run check:qa` | ALL PASSED (69 routes × desktop/mobile) |
 | `npm run check:licenses` / `npm audit` | OK / 0 vulnerabilities |
 | `npm run check:browser` | ALL PASSED (desktop/tablet/mobile) |
 | `npm run check:health` (production) | ALL OK 6/6 |
@@ -36,6 +37,7 @@
 ## ขั้นตอนบังคับ
 - แก้ฐานข้อมูล: อนุมัติ → ทดสอบใน `begin … rollback` + `rls_test.sql` → รัน workflow `db-backup` → apply → `npm run check:health`
 - ขึ้นเว็บจริง: ผ่าน `docs/TESTING.md` (อัตโนมัติ) → merge เข้า `main` (ต้องอนุมัติ) → `npm run check:health`
+- ทุกปี: ตรวจอัตรา/ค่าลดหย่อนใน `src/calculators/thaiTax.ts` กับกรมสรรพากร
 - ทุกปี: อัปเดต `src/calculators/thaiHolidays.ts` เมื่อ ธปท. ประกาศวันหยุดปีถัดไป (มีข้อมูลถึง 2570)
 
 ## Known issues

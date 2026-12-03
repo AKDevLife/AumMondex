@@ -13,6 +13,7 @@ export { StaticRepository, ReadOnlyRepositoryError } from './repository/StaticRe
 export * from './services/numberRandomizer.js';
 export * from './services/timer.js';
 export * from './services/randomTools.js';
+export * from './services/textTools.js';
 export { CategoryFileRepository } from './repository/CategoryFileRepository.js';
 export * from './services/importExport.js';
 export { SupabaseRepository, mapSupabaseError } from './repository/SupabaseRepository.js';

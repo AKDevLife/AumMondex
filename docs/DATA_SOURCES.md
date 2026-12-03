@@ -20,14 +20,15 @@
 | `data/fitness-activities.json` | สุ่มกิจกรรมออกกำลังกาย | 20 | เขียนเอง | ของโปรเจกต์ |
 | `data/fitness-moves.json` | สุ่มท่าออกกำลังกาย | 16 | เขียนเอง | ของโปรเจกต์ |
 
-ไม่มีรูปภาพ ฟอนต์ภายนอก หรือ icon pack (ใช้ emoji ของระบบ)
+ไม่มีรูปภาพ ฟอนต์ภายนอก หรือ icon pack (ใช้ emoji ของระบบ) · ไอคอนแอป `web/public/icons/*` สร้างเอง (โลโก้ "AM")
 
 ## สูตรคำนวณ
 สูตรคณิตศาสตร์/การเงิน/สุขภาพเป็นข้อเท็จจริงทางวิชาการ (ไม่มีลิขสิทธิ์) — เขียนโค้ดเอง และอ้างอิงงานต้นทางใน UI ("สูตรและข้อจำกัด") และ `docs/FORMULAS.md` (WHO, Mifflin-St Jeor, Tanaka, Karvonen, Devine, Compendium of Physical Activities — ใช้เฉพาะค่าตัวเลข MET ไม่ได้คัดลอกข้อความ)
+- ภาษีไทย (`src/calculators/thaiTax.ts`): อัตราภาษีเงินได้บุคคลธรรมดา (ป.รัษฎากร ม.48(1), พ.ร.ฎ. ฉบับที่ 470), ค่าใช้จ่าย 50% ≤100,000, ลดหย่อนส่วนตัว 60,000, อัตราหัก ณ ที่จ่ายตาม ท.ป.4/2528 — ข้อเท็จจริงตามกฎหมาย (ไม่มีลิขสิทธิ์) จากกรมสรรพากร rd.go.th · **ต้องตรวจทุกปีภาษี**
 
 ## Dependencies
 - ตรวจด้วย `npm run check:licenses` (ไม่ต้องใช้เน็ต) — allowlist: MIT, ISC, 0BSD, BSD-2/3, Apache-2.0, BlueOak-1.0.0, CC0, Unlicense
-- Production (ที่อยู่ใน bundle): 12 แพ็กเกจ — MIT 11, 0BSD 1 ✅
+- Production (ที่อยู่ใน bundle): 13 แพ็กเกจ — MIT 12, 0BSD 1 ✅ (เพิ่ม `qrcode-generator` MIT — ตัวสร้าง QR, ไม่มี dependency ต่อ)
 - Dev-only (ไม่ส่งถึงผู้ใช้): MIT/Apache-2.0/ISC/BSD/BlueOak + MPL-2.0 ×3 (lightningcss — ใช้เชิงพาณิชย์ได้, เป็น build tool)
 - บริการที่มีค่าใช้จ่าย: Supabase Free plan, Vercel — ไม่มี API รายเดือนเพิ่ม
 

@@ -284,7 +284,7 @@ describe('Calculators', () => {
     render(<App data={createAppData()} />);
     expect(cardLinks('เครื่องคำนวณ').map((a) => a.textContent)).toEqual(['🧮คำนวณทั่วไป', '💰การเงิน', '📅วันและเวลา', '📐แปลงหน่วย']);
     await u.click(within(region('เครื่องคำนวณ')).getByRole('link', { name: /การเงิน/ }));
-    expect(cardLinks('การเงิน')).toHaveLength(6);
+    expect(cardLinks('การเงิน')).toHaveLength(8);
     await u.click(within(region('การเงิน')).getByRole('link', { name: /ค่างวดผ่อนชำระ/ }));
     expect(location.pathname).toBe('/calc-loan');
     expect(screen.getByText(/ไม่ใช่คำแนะนำการลงทุนหรือสินเชื่อ/)).toBeTruthy(); // disclaimer
@@ -469,5 +469,38 @@ describe('Wheel', () => {
     await u.click(screen.getByRole('button', { name: `ตัด “${w}” ออก` }));
     expect(screen.getByRole('img', { name: 'วงล้อ 2 ตัวเลือก' })).toBeTruthy();
     expect(localStorage.length).toBe(0);
+  });
+});
+
+describe('Text tools', () => {
+  it('password: generates per options, nothing stored', async () => {
+    go('/text-password');
+    const u = userEvent.setup();
+    render(<App data={createAppData()} />);
+    await u.click(await screen.findByRole('button', { name: 'สร้างรหัสผ่าน' }));
+    expect(screen.getByRole('status', { name: 'รหัสผ่านที่สร้าง' }).textContent).toHaveLength(16);
+    for (const n of ['ตัวพิมพ์เล็ก (a–z)', 'ตัวพิมพ์ใหญ่ (A–Z)', 'ตัวเลข (0–9)', 'สัญลักษณ์ (!@#…)']) await u.click(screen.getByRole('checkbox', { name: n }));
+    expect(screen.getByRole('button', { name: 'สร้างใหม่' })).toHaveProperty('disabled', true);
+    expect(localStorage.length).toBe(0);
+  });
+
+  it('QR renders for Thai text and shows a length error', async () => {
+    go('/text-qr');
+    const u = userEvent.setup();
+    render(<App data={createAppData()} />);
+    await u.type(await screen.findByRole('textbox'), 'สวัสดี');
+    expect(screen.getByRole('img', { name: /QR Code ขนาด \d+×\d+/ })).toBeTruthy();
+    fireEvent.change(screen.getByRole('textbox'), { target: { value: 'x'.repeat(1300) } });
+    expect(screen.getByText(/ยาวเกินไป/)).toBeTruthy();
+  });
+
+  it('text counter counts live', async () => {
+    go('/text-count');
+    const u = userEvent.setup();
+    render(<App data={createAppData()} />);
+    await u.type(await screen.findByRole('textbox'), 'one two three');
+    const stat = (k: string) => screen.getByText(k, { selector: 'dt' }).nextElementSibling!.textContent;
+    expect(stat('คำ')).toBe('3');
+    expect(stat('ตัวอักษร')).toBe('13');
   });
 });

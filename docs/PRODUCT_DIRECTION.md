@@ -27,6 +27,7 @@
 | Ideas & Activities | ✅ มีแล้ว |
 | Calculators | ✅ มีแล้ว |
 | Health & Fitness | ✅ มีแล้ว |
+| ข้อความและรหัส (`/text-tools`) — สร้างรหัสผ่าน · QR Code · นับคำ/ตัวอักษร | ✅ มีแล้ว (ประมวลผลในเครื่อง) |
 | Time & Focus (`/time-tools`) — นับถอยหลัง · จับเวลา (Lap) · Pomodoro · แปลงเขตเวลา | ✅ มีแล้ว (browser ล้วน ไม่บันทึกข้อมูล) |
 
 ## Data Strategy
@@ -37,6 +38,10 @@
 
 ## UX Standard (ทุกเครื่องมือ)
 หน้าจอเรียบง่าย · คำอธิบายสั้น · ช่องกรอกเท่าที่จำเป็น · ปุ่มดำเนินการชัดเจน · ผลลัพธ์ทันที · ปุ่ม Reset/Clear · รองรับ Mobile/Desktop · ไม่บังคับบันทึกผล
+
+## SEO & PWA
+- ทุก route มี HTML ของตัวเอง (`<id>.html`, title/description/canonical/OG) สร้างตอน build จาก registry; Vercel `cleanUrls`
+- PWA: `manifest.webmanifest` + `sw.js` (สร้างตอน build) — cache เฉพาะไฟล์ของเว็บ, ไม่ cache ข้อมูล Supabase/ข้อมูลผู้ใช้; หมวดที่ใช้ข้อมูลจาก Supabase ต้องออนไลน์
 
 ## หน้าแรก
 - "เครื่องมือยอดนิยม" = รายการคงที่ `FEATURED` ใน `src/categories/index.ts` (ไม่ติดตามการใช้งาน)

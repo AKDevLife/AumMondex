@@ -5,14 +5,15 @@ import { food } from './food.js';
 import { healthCategories } from './health.js';
 import { ideaCategories } from './ideas.js';
 import { randomCategories } from './randomNumber.js';
+import { textCategories } from './text.js';
 import { timeCategories } from './time.js';
 
 /** Home quick links (popular tools), in display order. Ids only — no usage tracking. */
-export const FEATURED = ['calc-basic', 'random-number', 'random-list', 'time-countdown', 'health-bmi', 'calc-percent', 'random-coin', 'time-focus'] as const;
+export const FEATURED = ['calc-basic', 'random-number', 'random-list', 'time-countdown', 'health-bmi', 'calc-percent', 'text-qr', 'time-focus'] as const;
 function withFeatured(c: CategoryDefinition): CategoryDefinition {
   const i = (FEATURED as readonly string[]).indexOf(c.id);
   return i < 0 ? c : { ...c, featured: i + 1 };
 }
 /** App categories (sections before their children). Add a category here — no UI change needed. */
-export const appCategories: readonly CategoryDefinition[] = [...ideaCategories, food, ...calculatorCategories, ...healthCategories, ...timeCategories, ...randomCategories].map(withFeatured);
+export const appCategories: readonly CategoryDefinition[] = [...ideaCategories, food, ...calculatorCategories, ...healthCategories, ...timeCategories, ...textCategories, ...randomCategories].map(withFeatured);
 export const createAppRegistry = () => new CategoryRegistry(appCategories);
