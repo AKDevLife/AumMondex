@@ -8,6 +8,7 @@ import { PullToRefresh, UpdateBanner } from './AppRefresh';
 import { QuickLinks } from '../features/home/QuickLinks';
 import { resolveTool } from '../features/tools/toolRegistry';
 import { ThemePicker } from '../theme/ThemePicker';
+import { InAppBanner } from '../features/inapp/OpenInBrowser';
 import { FeedbackButton } from '../features/feedback/FeedbackButton';
 import { Button } from '../ui/Button';
 import { Input } from '../ui/Field';
@@ -54,6 +55,7 @@ function Shell() {
       <a href="#main" className={s.skip}>ข้ามไปยังเนื้อหา</a>
       <PullToRefresh />
       <UpdateBanner />
+      <InAppBanner />
       <header className={s.header}>
         <div className={`container ${s.headerInner}`}>
           <a href="/" className={s.brand} aria-label="AumMondex หน้าแรก" onClick={(e) => { e.preventDefault(); setQuery(''); navigate(''); }}>

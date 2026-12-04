@@ -711,3 +711,26 @@ describe('Feedback (header icon)', () => {
     expect(await screen.findByText(/วันนี้ส่งครบ 10 ครั้งแล้ว/)).toBeTruthy();
   });
 });
+
+describe('In-app browser banner', () => {
+  it('shows only inside social apps, copies the link, can be dismissed', async () => {
+    const real = navigator.userAgent;
+    const set = (v: string) => Object.defineProperty(navigator, 'userAgent', { value: v, configurable: true });
+    const { unmount } = render(<App data={createAppData()} />);
+    expect(screen.queryByRole('region', { name: 'แนะนำให้เปิดในเบราว์เซอร์' })).toBeNull();
+    unmount();
+    set('Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Mobile/15E148 Instagram 330.0');
+    sessionStorage.clear();
+    try {
+      const u = userEvent.setup();
+      render(<App data={createAppData()} />);
+      const bar = screen.getByRole('region', { name: 'แนะนำให้เปิดในเบราว์เซอร์' });
+      expect(bar.textContent).toMatch(/เปิดใน Safari เพื่อแชร์และติดตั้งได้เต็มที่/);
+      await u.click(within(bar).getByRole('button', { name: 'คัดลอกลิงก์' }));
+      expect(await navigator.clipboard.readText()).toBe(location.href);
+      expect(screen.getByText(/ใน Safari แล้วกดติดตั้งอีกครั้ง/)).toBeTruthy(); // install card explains the hop
+      await u.click(within(bar).getByRole('button', { name: 'ปิดแถบแนะนำ' }));
+      expect(screen.queryByRole('region', { name: 'แนะนำให้เปิดในเบราว์เซอร์' })).toBeNull();
+    } finally { set(real); }
+  });
+});

@@ -5,6 +5,7 @@
 ## สถานะ
 | งาน | สถานะ |
 |---|---|
+| เปิดในแอปโซเชียล (Instagram/Facebook/Messenger/Threads/LINE/TikTok/X): แถบ "เปิดใน Safari/Chrome เพื่อแชร์และติดตั้งได้เต็มที่" + คัดลอกลิงก์ · ปุ่มติดตั้งพาไปเบราว์เซอร์จริง (LINE/Android เปิดอัตโนมัติ · iOS ลอง Safari แล้วแสดงวิธีทำ) | ✅ |
 | ส่งความคิดเห็น: ปุ่มไอคอน 💬 ข้างตั้งค่า → ฟอร์ม (หัวข้อ/รายละเอียด/ติดต่อกลับ, แนบหน้าอัตโนมัติ) → Admin แท็บ "ความคิดเห็น" + การ์ดบน Dashboard (สถานะ ใหม่/กำลังทำ/เสร็จ/ไม่ดำเนินการ + โน้ตภายใน) · จำกัด 10 ครั้ง/IP/วัน (เวลาไทย) + เพดานรวม 500/วัน ที่ฐานข้อมูล · ไม่เก็บ IP (เก็บ SHA-256 ผสม pepper+วันที่) · migration `20261203000100_feedback` | ✅ |
 | ติดดาวทุกเครื่องมือ → แสดงในรายการโปรดหน้าแรก · หารค่าใช้จ่ายแบบแยกตามรายการ (ใส่ชื่อคนก่อน → รายการ → เลือกคนหาร · ค่าบริการ/VAT · ปัดเศษให้ตรงยอด) + โหมดหารเท่ากัน · เสียงกดปุ่ม (Web Audio ไม่มีไฟล์) · ปุ่ม "ตั้งค่า" (เสียงกดปุ่ม/เพลงพื้นหลัง/โหมดสี/สีหลัก — เก็บในเครื่อง) | ✅ |
 | Core (registry, repository, services), Public UI, Admin (Supabase) | ✅ |
@@ -39,7 +40,7 @@
 ## ผลทดสอบล่าสุด (2026-12-03)
 | ตรวจ | ผล |
 |---|---|
-| `npm test` | 228 passed (7 integration skipped — ต้องมี env `SUPABASE_IT_*`) |
+| `npm test` | 231 passed (7 integration skipped — ต้องมี env `SUPABASE_IT_*`) |
 | `npm run typecheck` / `build` | ผ่าน |
 | `npm run check:qa` | ALL PASSED (75 routes × desktop/mobile) |
 | `npm run check:licenses` / `npm audit` | OK / 0 vulnerabilities |
