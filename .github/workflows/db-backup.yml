@@ -34,5 +34,5 @@ jobs:
             shred -u "$f"
           done
           ls -l backups
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: db-backup, path: backups/*.enc, retention-days: 30, if-no-files-found: error }
