@@ -630,7 +630,7 @@ describe('Bill split (itemized)', () => {
     const u = userEvent.setup();
     render(<App data={createAppData()} />);
     const name = await screen.findByRole('textbox', { name: 'ชื่อ' });
-    expect(screen.getByRole('button', { name: /แนบรูปสลิป/ })).toBeTruthy();
+    
     for (const n of ['เอ', 'บี', 'ซี']) { await u.type(name, n); await u.keyboard('{Enter}'); }
     expect(within(screen.getByRole('list', { name: 'รายชื่อ' })).getAllByRole('listitem')).toHaveLength(3);
     await u.click(screen.getByRole('button', { name: 'เพิ่มรายการ' }));

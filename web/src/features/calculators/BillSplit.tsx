@@ -5,7 +5,6 @@ import { Card } from '../../ui/Card';
 import { Input } from '../../ui/Field';
 import { useToast } from '../../ui/Toast';
 import { CalculatorView } from './CalculatorView';
-import { readReceipt } from './receiptOcr';
 import s from './BillSplit.module.css';
 
 type Mode = 'equal' | 'items';
@@ -38,20 +37,6 @@ function Itemized() {
   const [vat, setVat] = useState('0');
   const nextKey = useRef(1);
   const nameRef = useRef<HTMLInputElement>(null);
-  const fileRef = useRef<HTMLInputElement>(null);
-  const [scan, setScan] = useState<number | null>(null);
-
-  const onSlip = async (file?: File) => {
-    if (!file) return;
-    setScan(0);
-    try {
-      const items = await readReceipt(file, setScan);
-      if (!items.length) { toast('อ่านรายการจากรูปไม่ได้ ลองรูปที่ชัดขึ้น หรือพิมพ์เอง', 'error'); return; }
-      setRows((rs) => [...rs.filter((r) => r.name.trim() || r.price.trim()), ...items.map((it) => ({ key: nextKey.current++, name: it.name, qty: String(it.qty), price: String(it.price), sharedBy: people.map((_, i) => i) }))]);
-      toast(`เพิ่ม ${items.length} รายการจากสลิปแล้ว — ตรวจสอบอีกครั้ง`);
-    } catch { toast('อ่านรูปไม่สำเร็จ', 'error'); }
-    finally { setScan(null); if (fileRef.current) fileRef.current.value = ''; }
-  };
 
   const addPerson = (e?: FormEvent) => {
     e?.preventDefault();
@@ -107,10 +92,6 @@ function Itemized() {
         <Card as="section" aria-labelledby="bs-items">
           <h2 id="bs-items" className={s.stepTitle}><span className={s.stepNo}>2</span>รายการ</h2>
           <>
-            <input ref={fileRef} type="file" accept="image/*" hidden aria-label="รูปสลิป" onChange={(e) => onSlip(e.target.files?.[0])} />
-            <Button block variant="secondary" className={s.slip} disabled={scan !== null} onClick={() => fileRef.current?.click()}>
-              {scan !== null ? `กำลังอ่านสลิป… ${scan}%` : '📷 แนบรูปสลิป / ใบเสร็จ'}
-            </Button>
             <ul className={s.items}>
               {rows.map((r, k) => (
                 <li key={r.key} className={s.item}>
