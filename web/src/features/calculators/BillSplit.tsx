@@ -5,6 +5,8 @@ import { Card } from '../../ui/Card';
 import { Input } from '../../ui/Field';
 import { useToast } from '../../ui/Toast';
 import { CalculatorView } from './CalculatorView';
+import { Modal } from '../../ui/Modal';
+import { renderBillImage } from './billImage';
 import s from './BillSplit.module.css';
 
 type Mode = 'equal' | 'items';
@@ -64,6 +66,23 @@ function Itemized() {
     const text = [`หารบิล รวม ${baht(result.total)}`, ...result.people.map((p) => `• ${p.name}: ${baht(p.total)}`)].join('\n');
     try { await navigator.clipboard.writeText(text); toast('คัดลอกสรุปแล้ว — วางในแชทได้เลย'); } catch { toast('คัดลอกไม่สำเร็จ', 'error'); }
   };
+  const [image, setImage] = useState<string | null>(null);
+  const openSummary = async () => {
+    if (!result?.ok) return;
+    await document.fonts?.ready;
+    const accent = getComputedStyle(document.documentElement).getPropertyValue('--color-primary').trim() || '#2563eb';
+    try { setImage(renderBillImage(result.people, result.total, accent)); } catch { toast('สร้างรูปไม่สำเร็จ', 'error'); }
+  };
+  const fileName = `หารบิล-${new Date().toISOString().slice(0, 10)}.png`;
+  const share = async () => {
+    if (!image) return;
+    try {
+      const bin = atob(image.split(',')[1] ?? '');
+      const file = new File([Uint8Array.from(bin, (ch) => ch.charCodeAt(0))], fileName, { type: 'image/png' });
+      if (navigator.canShare?.({ files: [file] })) { await navigator.share({ files: [file], title: 'สรุปหารบิล' }); return; }
+    } catch (e) { if ((e as Error).name === 'AbortError') return; }
+    const a = document.createElement('a'); a.href = image; a.download = fileName; a.click();
+  };
 
   return (
     <div className={s.grid}>
@@ -120,7 +139,7 @@ function Itemized() {
         <div className={s.resultHead}>
           <h2 id="bs-result" className={s.stepTitle}><span className={s.stepNo}>3</span>แต่ละคนจ่าย</h2>
           <div className={s.actions}>
-            <Button size="sm" icon="copy" onClick={copy} disabled={!result?.ok}>คัดลอกสรุป</Button>
+            <Button size="sm" icon="share" onClick={openSummary} disabled={!result?.ok}>ดูสรุป / บันทึกรูป</Button>
             <Button size="sm" variant="ghost" icon="reset" onClick={reset} disabled={!people.length && !rows.length}>เริ่มใหม่</Button>
           </div>
         </div>
@@ -141,6 +160,14 @@ function Itemized() {
             </>
           )}
       </Card>
+      <Modal open={!!image} title="สรุปหารบิล" onClose={() => setImage(null)} sheet
+        footer={<div className={s.summaryActions}>
+          <Button icon="copy" onClick={copy}>คัดลอกข้อความ</Button>
+          <a className={s.saveLink} href={image ?? undefined} download={fileName}>บันทึกรูป</a>
+          <Button variant="primary" icon="share" onClick={share}>แชร์</Button>
+        </div>}>
+        {image && <img className={s.summaryImg} src={image} alt="ภาพสรุปหารบิล: ยอดของแต่ละคนและยอดรวม" />}
+      </Modal>
     </div>
   );
 }
