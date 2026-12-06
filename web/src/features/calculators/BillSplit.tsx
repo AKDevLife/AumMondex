@@ -33,8 +33,6 @@ function Itemized() {
   const [people, setPeople] = useState<string[]>([]);
   const [name, setName] = useState('');
   const [rows, setRows] = useState<Row[]>([]);
-  const [service, setService] = useState('0');
-  const [vat, setVat] = useState('0');
   const nextKey = useRef(1);
   const nameRef = useRef<HTMLInputElement>(null);
 
@@ -55,12 +53,12 @@ function Itemized() {
   const addRow = () => setRows((rs) => [...rs, { key: nextKey.current++, name: '', qty: '1', price: '', sharedBy: people.map((_, i) => i) }]);
   const patch = (key: number, p: Partial<Row>) => setRows((rs) => rs.map((r) => (r.key === key ? { ...r, ...p } : r)));
   const toggleWho = (r: Row, i: number) => patch(r.key, { sharedBy: r.sharedBy.includes(i) ? r.sharedBy.filter((k) => k !== i) : [...r.sharedBy, i].sort((a, b) => a - b) });
-  const reset = () => { setPeople([]); setRows([]); setService('0'); setVat('0'); setName(''); };
+  const reset = () => { setPeople([]); setRows([]); setName(''); };
 
   const filled = rows.filter((r) => r.price.trim() !== '');
   const result = useMemo(() => (people.length && filled.length
-    ? splitItemized({ people, items: filled.map((r) => ({ name: (num(r.qty) > 1 ? `${r.name} ×${num(r.qty)}` : r.name), price: num(r.price), sharedBy: r.sharedBy })), servicePct: num(service) || 0, vatPct: num(vat) || 0 })
-    : null), [people, filled, service, vat]);
+    ? splitItemized({ people, items: filled.map((r) => ({ name: (num(r.qty) > 1 ? `${r.name} ×${num(r.qty)}` : r.name), price: num(r.price), sharedBy: r.sharedBy })) })
+    : null), [people, filled]);
 
   const copy = async () => {
     if (!result?.ok) return;
@@ -115,10 +113,6 @@ function Itemized() {
               ))}
             </ul>
             <Button icon="plus" block onClick={addRow}>เพิ่มรายการ</Button>
-            <div className={s.extras}>
-              <Input label="ค่าบริการ (%)" type="text" inputMode="decimal" value={service} onChange={(e) => setService(e.target.value)} />
-              <Input label="VAT (%)" type="text" inputMode="decimal" value={vat} onChange={(e) => setVat(e.target.value)} />
-            </div>
           </>
         </Card>
       </div>
@@ -138,15 +132,12 @@ function Itemized() {
                 {result.people.map((p) => (
                   <li key={p.name} className={s.total}>
                     <div className={s.totalHead}><span className={s.avatar} aria-hidden="true">{p.name.slice(0, 1)}</span><strong>{p.name}</strong><span className={s.amount}>{baht(p.total)}</span></div>
-                    {p.items.length > 0 && <p className={s.breakdown}>{p.items.map((x) => `${x.name} ${x.amount.toLocaleString('th-TH', { maximumFractionDigits: 2 })}`).join(' · ')}{(p.service || p.vat) ? ` · บริการ+VAT ${(p.service + p.vat).toLocaleString('th-TH', { maximumFractionDigits: 2 })}` : ''}</p>}
+                    {p.items.length > 0 && <p className={s.breakdown}>{p.items.map((x) => `${x.name} ${x.amount.toLocaleString('th-TH', { maximumFractionDigits: 2 })}`).join(' · ')}</p>}
                   </li>
                 ))}
               </ul>
               <dl className={s.sum}>
-                <div><dt>ค่าอาหาร</dt><dd>{baht(result.food)}</dd></div>
-                {result.service > 0 && <div><dt>ค่าบริการ</dt><dd>{baht(result.service)}</dd></div>}
-                {result.vat > 0 && <div><dt>VAT</dt><dd>{baht(result.vat)}</dd></div>}
-                <div className={s.grand}><dt>รวมทั้งบิล</dt><dd>{baht(result.total)}</dd></div>
+                                <div className={s.grand}><dt>รวมทั้งบิล</dt><dd>{baht(result.total)}</dd></div>
               </dl>
             </>
           )}
