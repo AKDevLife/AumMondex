@@ -74,15 +74,26 @@ function Itemized() {
     try { setImage(renderBillImage(result.people, result.total, accent)); } catch { toast('สร้างรูปไม่สำเร็จ', 'error'); }
   };
   const fileName = `หารบิล-${new Date().toISOString().slice(0, 10)}.png`;
+  const imageFile = () => {
+    const bin = atob(image?.split(',')[1] ?? '');
+    return new File([Uint8Array.from(bin, (ch) => ch.charCodeAt(0))], fileName, { type: 'image/png' });
+  };
+  /** Share sheet (iOS: "บันทึกรูปภาพ" saves to Photos); otherwise download the file. */
   const share = async () => {
     if (!image) return;
+    const file = imageFile();
     try {
-      const bin = atob(image.split(',')[1] ?? '');
-      const file = new File([Uint8Array.from(bin, (ch) => ch.charCodeAt(0))], fileName, { type: 'image/png' });
       if (navigator.canShare?.({ files: [file] })) { await navigator.share({ files: [file], title: 'สรุปหารบิล' }); return; }
     } catch (e) { if ((e as Error).name === 'AbortError') return; }
-    const a = document.createElement('a'); a.href = image; a.download = fileName; a.click();
+    download(file);
   };
+  const download = (file: File) => {
+    const url = URL.createObjectURL(file);
+    const a = document.createElement('a'); a.href = url; a.download = fileName; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+  // iOS ignores <a download>: saving there goes through the share sheet.
+  const save = () => (/iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.userAgent)) ? share() : download(imageFile()));
 
   return (
     <div className={s.grid}>
@@ -163,10 +174,10 @@ function Itemized() {
       <Modal open={!!image} title="สรุปหารบิล" onClose={() => setImage(null)} sheet
         footer={<div className={s.summaryActions}>
           <Button icon="copy" onClick={copy}>คัดลอกข้อความ</Button>
-          <a className={s.saveLink} href={image ?? undefined} download={fileName}>บันทึกรูป</a>
+          <Button onClick={save}>บันทึกรูป</Button>
           <Button variant="primary" icon="share" onClick={share}>แชร์</Button>
         </div>}>
-        {image && <img className={s.summaryImg} src={image} alt="ภาพสรุปหารบิล: ยอดของแต่ละคนและยอดรวม" />}
+        {image && <><img className={s.summaryImg} src={image} alt="ภาพสรุปหารบิล: ยอดของแต่ละคนและยอดรวม" /><p className={s.hint}>หรือกดค้างที่รูปเพื่อบันทึก</p></>}
       </Modal>
     </div>
   );
