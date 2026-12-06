@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import {
-  COIN_LABEL, DICE_SIDES, MAX_COINS, MAX_DICE, cryptoRng, flipCoins, parseList, pickRandomMany, rollDice, shuffle, splitTeams, MAX_WHEEL_ITEMS, wheelIndexAt, wheelRotation, type Coin,
+  COIN_LABEL, MAX_COINS, MAX_DICE, cryptoRng, flipCoins, parseList, pickRandomMany, rollDice, shuffle, splitTeams, MAX_WHEEL_ITEMS, wheelIndexAt, wheelRotation, type Coin,
 } from '@core';
 import { Button } from '../../ui/Button';
 import { Card } from '../../ui/Card';
@@ -40,28 +40,49 @@ function Layout({ label, form, result, meta, copyText, onClear, empty }: {
 export function Dice() {
   const rng = useMemo(() => cryptoRng(), []);
   const [count, setCount] = useState('1');
-  const [sides, setSides] = useState('6');
   const [res, setRes] = useState<{ v: number[]; roll: number } | null>(null);
   const n = int(count), ok = inRange(n, 1, MAX_DICE);
-  const submit = (e: FormEvent) => { e.preventDefault(); if (ok) setRes((r) => ({ v: rollDice(n, +sides, rng), roll: (r?.roll ?? 0) + 1 })); };
+  const submit = (e: FormEvent) => { e.preventDefault(); if (ok) setRes((r) => ({ v: rollDice(n, 6, rng), roll: (r?.roll ?? 0) + 1 })); };
   const sum = res?.v.reduce((a, b) => a + b, 0) ?? 0;
   return (
     <Layout label="ตั้งค่าลูกเต๋า" empty="ยังไม่ได้ทอย" onClear={() => setRes(null)} copyText={res?.v.join(', ')}
-      meta={res ? `${res.v.length} ลูก · d${sides} · รวม ${sum}` : undefined}
+      meta={res ? `${res.v.length} ลูก · รวม ${sum}` : undefined}
       form={
         <form className={s.form} onSubmit={submit} noValidate>
-          <div className={s.pair}>
-            <Input label="จำนวนลูก" type="number" inputMode="numeric" min={1} max={MAX_DICE} value={count} onChange={(e) => setCount(e.target.value)} error={ok ? undefined : `1–${MAX_DICE}`} />
-            <Select label="จำนวนหน้า" value={sides} onChange={(e) => setSides(e.target.value)} options={DICE_SIDES.map((d) => ({ value: String(d), label: `d${d}` }))} />
-          </div>
+          <Input label="จำนวนลูก" type="number" inputMode="numeric" min={1} max={MAX_DICE} value={count} onChange={(e) => setCount(e.target.value)} error={ok ? undefined : `1–${MAX_DICE}`} />
           <Button type="submit" variant="primary" size="lg" icon="shuffle" block disabled={!ok}>{res ? 'ทอยอีกครั้ง' : 'ทอยลูกเต๋า'}</Button>
         </form>
       }
       result={res && (
-        <ol className={[s.items, res.v.length === 1 ? s.big : ''].join(' ')} aria-label="ผลการทอย">
-          {res.v.map((v, i) => <li key={`${res.roll}-${i}`} className={[s.item, s.die].join(' ')} style={{ animationDelay: `${i * 60}ms` }}>{v}</li>)}
+        <ol className={s.dice} aria-label="ผลการทอย">
+          {res.v.map((v, i) => <li key={`${res.roll}-${i}`} className={s.dieSlot}><span className="sr-only">{v}</span><Die value={v} rng={rng} delay={i * 80} /></li>)}
         </ol>
       )} />
+  );
+}
+
+const PIPS: Record<number, number[]> = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
+
+/** A 6-sided die face that tumbles through random faces, then lands on `value`. */
+function Die({ value, rng, delay }: { value: number; rng: () => number; delay: number }) {
+  const reduce = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const [face, setFace] = useState(reduce ? value : 1 + Math.floor(rng() * 6));
+  const [rolling, setRolling] = useState(!reduce);
+  useEffect(() => {
+    if (reduce) return;
+    const start = Date.now() + delay;
+    const t = setInterval(() => {
+      const el = Date.now() - start;
+      if (el < 0) return;
+      if (el > 800) { setFace(value); setRolling(false); clearInterval(t); return; }
+      setFace(1 + Math.floor(rng() * 6));
+    }, 80);
+    return () => clearInterval(t);
+  }, [value, rng, delay, reduce]);
+  return (
+    <span className={[s.dieFace, rolling ? s.rolling : s.landed].join(' ')} style={{ animationDelay: `${delay}ms` }} aria-hidden="true">
+      {Array.from({ length: 9 }, (_, k) => <i key={k} className={PIPS[face]!.includes(k) ? s.pip : undefined} />)}
+    </span>
   );
 }
 

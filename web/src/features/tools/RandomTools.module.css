@@ -27,12 +27,24 @@
 .pointer { position: absolute; left: 50%; top: -6px; transform: translateX(-50%); width: 0; height: 0;
   border-left: 14px solid transparent; border-right: 14px solid transparent; border-top: 26px solid var(--color-text); filter: drop-shadow(0 2px 2px rgb(0 0 0 / .3)); z-index: 1; }
 .winner { text-align: center; font-size: var(--text-xl); font-weight: 700; color: var(--color-primary-strong); margin-top: var(--space-4); min-height: 2em; overflow-wrap: anywhere; }
-.die { animation: dieRoll 0.9s cubic-bezier(0.2, 0.8, 0.3, 1) both; transform-origin: 50% 60%; }
-@keyframes dieRoll {
-  0% { opacity: 0; transform: translateY(-40px) rotate(-540deg) scale(0.6); filter: blur(2px); }
-  45% { opacity: 1; transform: translateY(6px) rotate(-120deg) scale(1.05); filter: blur(1px); }
-  65% { transform: translateY(-10px) rotate(20deg) scale(1); filter: none; }
-  80% { transform: translateY(0) rotate(-6deg); }
-  100% { transform: none; }
+.dice { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-4); list-style: none; margin: 0; padding: var(--space-4) 0; }
+.dieSlot { display: flex; }
+.dieFace {
+  width: 88px; height: 88px; padding: 12px; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr);
+  border-radius: 20px; background: #fff; border: 2px solid var(--color-border);
+  box-shadow: 0 6px 0 var(--color-border), 0 10px 18px rgb(15 23 42 / .15);
 }
-@media (prefers-reduced-motion: reduce) { .die { animation: pop 0.2s ease-out; } }
+.dice:has(> :only-child) .dieFace { width: 140px; height: 140px; padding: 20px; border-radius: 30px; }
+.dieFace i { display: block; place-self: center; width: 60%; aspect-ratio: 1; border-radius: 50%; }
+.dieFace i.pip { background: var(--color-text); }
+.rolling { animation: dieSpin 0.45s linear infinite; }
+.landed { animation: dieLand 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); }
+@keyframes dieSpin {
+  0% { transform: translateY(0) rotate(0deg) scale(1); }
+  25% { transform: translateY(-14px) rotate(90deg) scale(0.92); }
+  50% { transform: translateY(0) rotate(180deg) scale(1); }
+  75% { transform: translateY(-10px) rotate(270deg) scale(0.95); }
+  100% { transform: translateY(0) rotate(360deg) scale(1); }
+}
+@keyframes dieLand { 0% { transform: scale(1.15) rotate(-8deg); } 100% { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .rolling, .landed { animation: none; } }
