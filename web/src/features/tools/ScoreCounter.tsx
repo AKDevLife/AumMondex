@@ -1,0 +1,77 @@
+import { useRef, useState, type FormEvent } from 'react';
+import { Button } from '../../ui/Button';
+import { Card } from '../../ui/Card';
+import { Input } from '../../ui/Field';
+import { EmptyState } from '../../ui/States';
+import { useToast } from '../../ui/Toast';
+import s from './ScoreCounter.module.css';
+
+interface Player { key: number; name: string; score: number }
+const STEPS = [1, 5, 10];
+
+/** "นับคะแนน": add players, tap +/− to keep score. Kept in memory only (nothing stored). */
+export function ScoreCounter() {
+  const toast = useToast();
+  const [players, setPlayers] = useState<Player[]>([]);
+  const [name, setName] = useState('');
+  const [step, setStep] = useState(1);
+  const nextKey = useRef(1);
+  const nameRef = useRef<HTMLInputElement>(null);
+
+  const add = (e: FormEvent) => {
+    e.preventDefault();
+    const n = name.trim();
+    if (!n) return;
+    if (players.some((p) => p.name === n)) { toast('มีชื่อนี้แล้ว', 'error'); return; }
+    setPlayers((ps) => [...ps, { key: nextKey.current++, name: n, score: 0 }]);
+    setName('');
+    nameRef.current?.focus();
+  };
+  const bump = (key: number, d: number) => setPlayers((ps) => ps.map((p) => (p.key === key ? { ...p, score: p.score + d } : p)));
+  const remove = (key: number) => setPlayers((ps) => ps.filter((p) => p.key !== key));
+  const resetScores = () => setPlayers((ps) => ps.map((p) => ({ ...p, score: 0 })));
+  const top = players.length > 1 ? Math.max(...players.map((p) => p.score)) : NaN;
+  const leaders = players.filter((p) => p.score === top);
+
+  return (
+    <div className={s.wrap}>
+      <Card as="section" aria-label="เพิ่มผู้เล่น">
+        <form className={s.addRow} onSubmit={add}>
+          <Input ref={nameRef} label="ชื่อผู้เล่น" hideLabel placeholder="พิมพ์ชื่อแล้วกดเพิ่ม" value={name} onChange={(e) => setName(e.target.value)} maxLength={30} />
+          <Button type="submit" icon="plus" disabled={!name.trim()}>เพิ่มคน</Button>
+        </form>
+        <div className={s.steps} role="group" aria-label="บวกลบทีละ">
+          <span className={s.stepLabel}>กดทีละ</span>
+          {STEPS.map((n) => <button key={n} type="button" className={s.step} aria-pressed={step === n} onClick={() => setStep(n)}>{n}</button>)}
+        </div>
+      </Card>
+
+      <Card as="section" aria-labelledby="sc-title">
+        <div className={s.head}>
+          <h2 id="sc-title" className={s.title}>คะแนน</h2>
+          <Button size="sm" variant="ghost" icon="reset" onClick={resetScores} disabled={!players.some((p) => p.score !== 0)}>รีเซ็ตคะแนน</Button>
+        </div>
+        {!players.length ? <EmptyState icon="🏆" title="เพิ่มชื่อผู้เล่นเพื่อเริ่มนับคะแนน" /> : (
+          <ul className={s.list} aria-label="ผู้เล่น">
+            {players.map((p) => {
+              const lead = leaders.length < players.length && leaders.includes(p);
+              return (
+                <li key={p.key} className={[s.row, lead ? s.lead : ''].join(' ')}>
+                  <div className={s.who}>
+                    <span className={s.name}>{lead && <span aria-label="นำ">👑 </span>}{p.name}</span>
+                    <button type="button" className={s.remove} onClick={() => remove(p.key)} aria-label={`ลบ ${p.name}`}>×</button>
+                  </div>
+                  <div className={s.ctrl}>
+                    <button type="button" className={s.minus} onClick={() => bump(p.key, -step)} aria-label={`ลบคะแนน ${p.name}`}>−{step > 1 ? step : ''}</button>
+                    <output className={s.score} aria-label={`คะแนน ${p.name}`}>{p.score}</output>
+                    <button type="button" className={s.plus} onClick={() => bump(p.key, step)} aria-label={`เพิ่มคะแนน ${p.name}`}>+{step > 1 ? step : ''}</button>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </Card>
+    </div>
+  );
+}

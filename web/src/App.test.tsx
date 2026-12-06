@@ -735,3 +735,23 @@ describe('In-app browser banner', () => {
     } finally { set(real); }
   });
 });
+
+describe('Score counter', () => {
+  it('adds players and bumps scores with +/−', async () => {
+    go('/random-score');
+    const u = userEvent.setup();
+    render(<App data={createAppData()} />);
+    const name = await screen.findByRole('textbox', { name: 'ชื่อผู้เล่น' });
+    for (const n of ['เอ', 'บี']) { await u.type(name, n); await u.keyboard('{Enter}'); }
+    await u.click(screen.getByRole('button', { name: 'เพิ่มคะแนน เอ' }));
+    await u.click(screen.getByRole('button', { name: 'เพิ่มคะแนน เอ' }));
+    await u.click(screen.getByRole('button', { name: 'ลบคะแนน บี' }));
+    expect(screen.getByLabelText('คะแนน เอ').textContent).toBe('2');
+    expect(screen.getByLabelText('คะแนน บี').textContent).toBe('-1');
+    await u.click(screen.getByRole('button', { name: '5' }));
+    await u.click(screen.getByRole('button', { name: 'เพิ่มคะแนน บี' }));
+    expect(screen.getByLabelText('คะแนน บี').textContent).toBe('4');
+    await u.click(screen.getByRole('button', { name: 'รีเซ็ตคะแนน' }));
+    expect(screen.getByLabelText('คะแนน เอ').textContent).toBe('0');
+  });
+});

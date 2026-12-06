@@ -18,6 +18,7 @@ const tools: Readonly<Record<string, ComponentType>> = {
   coin: from(rand, 'CoinFlip'),
   'list-picker': from(rand, 'ListPicker'),
   wheel: from(rand, 'Wheel'),
+  'score-counter': from(() => import('./ScoreCounter'), 'ScoreCounter'),
   'password-generator': from(text, 'PasswordGenerator'),
   'qr-generator': from(text, 'QrGenerator'),
   'text-counter': from(text, 'TextCounter'),
