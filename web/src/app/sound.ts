@@ -1,7 +1,7 @@
 /**
  * UI sounds, synthesized with Web Audio (no audio files, no network, nothing to license).
  * - click: a soft short "tick" on every button/link press (on by default, can be turned off in Settings)
- * - ambient: a gentle generative pad as background music (off by default; browsers only allow audio
+ * - ambient: a light, cheerful generated loop as background music (off by default; browsers only allow audio
  *   after the visitor interacts, so it starts on the next tap)
  * Preferences are per device (like the color theme).
  */
@@ -40,38 +40,45 @@ export function playClick() {
   o.start(t); o.stop(t + 0.08);
 }
 
-// ── Ambient pad ───────────────────────────────────────────────────────────────
-const CHORDS = [[261.63, 329.63, 392.0, 493.88], [220.0, 261.63, 329.63, 392.0], [174.61, 220.0, 261.63, 329.63], [196.0, 246.94, 293.66, 392.0]]; // Cmaj7 Am7 Fmaj7 G6
-const BAR = 6; // seconds per chord
+// ── Ambient music: light, cheerful loop (major I–V–vi–IV, plucky arpeggio + soft pad + bass) ──
+const CHORDS = [[261.63, 329.63, 392.0], [196.0, 246.94, 293.66], [220.0, 261.63, 329.63], [174.61, 220.0, 261.63]]; // C G Am F
+const BAR = 2.4; // seconds per chord (≈100 BPM)
+const ARP = [0, 1, 2, 1, 0, 1, 2, 1].map((i, k) => ({ i, oct: k >= 4 ? 4 : 2 })); // 8 eighth notes, 2nd half an octave up
 let ambient: { out: GainNode; timer: number; step: number } | null = null;
 
+function note(a: AudioContext, out: GainNode, f: number, at: number, len: number, type: OscillatorType, peak: number) {
+  const o = a.createOscillator(), g = a.createGain();
+  o.type = type; o.frequency.value = f;
+  g.gain.setValueAtTime(0, at);
+  g.gain.linearRampToValueAtTime(peak, at + 0.015);
+  g.gain.exponentialRampToValueAtTime(0.0001, at + len);
+  o.connect(g).connect(out);
+  o.start(at); o.stop(at + len + 0.05);
+}
+
 function playChord(a: AudioContext, out: GainNode, freqs: number[], at: number) {
-  for (const f of freqs) {
-    for (const detune of [-4, 4]) {
-      const o = a.createOscillator(), g = a.createGain();
-      o.type = 'sine'; o.frequency.value = f / 2; o.detune.value = detune;
-      g.gain.setValueAtTime(0, at);
-      g.gain.linearRampToValueAtTime(0.06, at + 2);
-      g.gain.linearRampToValueAtTime(0.0, at + BAR + 2);
-      o.connect(g).connect(out);
-      o.start(at); o.stop(at + BAR + 2.2);
-    }
-  }
+  const eighth = BAR / 8;
+  ARP.forEach(({ i, oct }, k) => note(a, out, freqs[i]! * oct, at + k * eighth, eighth * 1.8, 'triangle', 0.05)); // bright pluck
+  for (const f of freqs) note(a, out, f, at, BAR * 0.95, 'sine', 0.025); // soft pad
+  note(a, out, freqs[0]! / 2, at, eighth * 3, 'sine', 0.08); // bass on 1
+  note(a, out, freqs[0]! / 2, at + eighth * 4, eighth * 3, 'sine', 0.06); // and 3
 }
 
 function startAmbient() {
   const a = audio(); if (!a || ambient) return;
   if (a.state === 'suspended') void a.resume();
   const out = a.createGain(), lp = a.createBiquadFilter();
-  lp.type = 'lowpass'; lp.frequency.value = 1100;
+  lp.type = 'lowpass'; lp.frequency.value = 3200;
   out.gain.setValueAtTime(0, a.currentTime);
-  out.gain.linearRampToValueAtTime(0.5, a.currentTime + 3);
+  out.gain.linearRampToValueAtTime(0.45, a.currentTime + 2);
   out.connect(lp).connect(a.destination);
   const state = { out, timer: 0, step: 0 };
+  let next = a.currentTime + 0.05; // audio-clock schedule keeps the rhythm steady despite timer jitter
   const tick = () => {
-    playChord(a, out, CHORDS[state.step % CHORDS.length]!, a.currentTime + 0.05);
-    state.step++;
-    state.timer = window.setTimeout(tick, BAR * 1000);
+    if (next < a.currentTime) next = a.currentTime + 0.05; // tab was suspended
+    playChord(a, out, CHORDS[state.step % CHORDS.length]!, next);
+    state.step++; next += BAR;
+    state.timer = window.setTimeout(tick, Math.max(0, (next - a.currentTime - 0.4) * 1000));
   };
   ambient = state;
   tick();
