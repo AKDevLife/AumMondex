@@ -2866,30 +2866,6 @@
       "updatedAt": "2026-12-06T00:00:00.000Z"
     },
     {
-      "id": "idea-d-night-market",
-      "categoryId": "ideas-daily",
-      "status": "published",
-      "fields": {
-        "name": "เดินตลาดกลางคืน",
-        "summary": "เดินชิมของกินและดูของตามตลาดกลางคืน",
-        "steps": "เลือกตลาดที่ใกล้ ตั้งงบ ลองของกินอย่างละนิด",
-        "topic": [
-          "free",
-          "holiday",
-          "outside"
-        ],
-        "budget": "100-300",
-        "duration": "1-3h",
-        "people": [
-          "1",
-          "2",
-          "3-5"
-        ]
-      },
-      "createdAt": "2026-12-06T00:00:00.000Z",
-      "updatedAt": "2026-12-06T00:00:00.000Z"
-    },
-    {
       "id": "idea-d-sunrise-temple",
       "categoryId": "ideas-daily",
       "status": "published",
@@ -3113,27 +3089,6 @@
         "name": "เรียนคีย์ลัดคอมพิวเตอร์",
         "summary": "ฝึกคีย์ลัด 5 อย่างที่ช่วยให้ทำงานเร็วขึ้น",
         "steps": "ค้นคีย์ลัดของโปรแกรมที่ใช้บ่อย เลือก 5 อย่าง เขียนโน้ตติดจอ แล้วใช้ทั้งวัน",
-        "topic": [
-          "free",
-          "home"
-        ],
-        "budget": "free",
-        "duration": "15-30",
-        "people": [
-          "1"
-        ]
-      },
-      "createdAt": "2026-12-06T00:00:00.000Z",
-      "updatedAt": "2026-12-06T00:00:00.000Z"
-    },
-    {
-      "id": "idea-d-typing-practice",
-      "categoryId": "ideas-daily",
-      "status": "published",
-      "fields": {
-        "name": "ฝึกพิมพ์สัมผัส",
-        "summary": "ฝึกพิมพ์เร็วขึ้นด้วยเว็บฝึกพิมพ์ฟรี",
-        "steps": "เปิดเว็บฝึกพิมพ์ จับเวลา 10 นาที แล้วจดความเร็วไว้เทียบครั้งหน้า",
         "topic": [
           "free",
           "home"
@@ -4649,6 +4604,1746 @@
       },
       "createdAt": "2026-12-06T00:00:00.000Z",
       "updatedAt": "2026-12-06T00:00:00.000Z"
+    },
+    {
+      "id": "idea-s-board-game",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "คืนบอร์ดเกม",
+        "summary": "รวมเพื่อนมาเล่นบอร์ดเกมหรือการ์ดเกมที่บ้าน",
+        "steps": "เลือกเกมที่เล่นได้ตามจำนวนคน อธิบายกติกาสั้น ๆ แล้วเล่นรอบทดลองก่อน",
+        "topic": [
+          "friends",
+          "group",
+          "family"
+        ],
+        "budget": "lt100",
+        "duration": "1-3h",
+        "people": [
+          "3-5",
+          "6+"
+        ],
+        "equipment": [
+          "บอร์ดเกมหรือไพ่",
+          "ขนม"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-s-potluck",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "ปาร์ตี้พอตลัค",
+        "summary": "ทุกคนนำอาหารมาคนละอย่างแล้วกินด้วยกัน ประหยัดและได้ลองหลายเมนู",
+        "steps": "สร้างกลุ่มแชต ให้แต่ละคนแจ้งเมนูล่วงหน้าเพื่อไม่ให้ซ้ำ เตรียมจานและแก้ว",
+        "topic": [
+          "friends",
+          "family",
+          "group"
+        ],
+        "budget": "100-300",
+        "duration": "1-3h",
+        "people": [
+          "3-5",
+          "6+"
+        ],
+        "equipment": [
+          "อาหารคนละ 1 อย่าง",
+          "จานและแก้ว"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-s-cook-together",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "ทำอาหารด้วยกัน",
+        "summary": "เลือกเมนูแล้วช่วยกันทำ แบ่งหน้าที่หั่น ผัด และจัดจาน",
+        "steps": "เลือกเมนูที่มีหลายขั้นตอนให้ทุกคนได้ช่วย แบ่งหน้าที่ก่อนเริ่ม",
+        "topic": [
+          "couple",
+          "family",
+          "friends"
+        ],
+        "budget": "100-300",
+        "duration": "1-3h",
+        "people": [
+          "2",
+          "3-5"
+        ],
+        "equipment": [
+          "วัตถุดิบ",
+          "อุปกรณ์ครัว"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-s-two-truths",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "สองจริงหนึ่งโกหก",
+        "summary": "แต่ละคนเล่าเรื่องตัวเอง 3 เรื่อง ที่เหลือทายว่าเรื่องไหนไม่จริง",
+        "steps": "ให้เวลาคิด 1 นาที เล่าทีละคน คนอื่นโหวต แล้วเฉลยพร้อมเล่าที่มา",
+        "topic": [
+          "icebreaker",
+          "group",
+          "friends"
+        ],
+        "budget": "free",
+        "duration": "15-30",
+        "people": [
+          "3-5",
+          "6+"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-s-question-cards",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "การ์ดคำถามชวนคุย",
+        "summary": "ผลัดกันตอบคำถามเชิงลึก เช่น ความทรงจำที่ชอบที่สุด หรือเป้าหมายปีนี้",
+        "steps": "เขียนคำถามใส่กระดาษ 10–20 ใบ ผลัดกันจับและตอบ ใครไม่อยากตอบข้ามได้",
+        "topic": [
+          "couple",
+          "family",
+          "friends",
+          "icebreaker"
+        ],
+        "budget": "free",
+        "duration": "30-60",
+        "people": [
+          "2",
+          "3-5"
+        ],
+        "equipment": [
+          "กระดาษ",
+          "ปากกา"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-s-picnic-date",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "เดตปิกนิก",
+        "summary": "ห่ออาหารไปนั่งกินในสวนสาธารณะด้วยกัน",
+        "steps": "เตรียมของกินที่ทั้งคู่ชอบ ผ้าปู และเพลย์ลิสต์เพลงเบา ๆ",
+        "topic": [
+          "couple"
+        ],
+        "budget": "100-300",
+        "duration": "1-3h",
+        "people": [
+          "2"
+        ],
+        "equipment": [
+          "ผ้าปู",
+          "อาหาร"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-s-family-album",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "ดูอัลบั้มรูปครอบครัว",
+        "summary": "เปิดรูปเก่าแล้วผลัดกันเล่าความทรงจำ",
+        "steps": "เลือกอัลบั้มหรือโฟลเดอร์รูป ให้ผู้ใหญ่เล่าเรื่องเบื้องหลัง แล้วเลือกรูปโปรดคนละรูป",
+        "topic": [
+          "family"
+        ],
+        "budget": "free",
+        "duration": "30-60",
+        "people": [
+          "3-5",
+          "6+"
+        ],
+        "equipment": [
+          "อัลบั้มรูปหรือมือถือ"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-s-scavenger",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "ล่าสมบัติในบ้าน",
+        "summary": "ซ่อนของแล้วเขียนคำใบ้ให้ทีมตามหา เหมาะกับเด็กและผู้ใหญ่",
+        "steps": "ซ่อนของ 5–10 ชิ้น เขียนคำใบ้เป็นลำดับ ให้แต่ละทีมเริ่มจากคำใบ้แรก",
+        "topic": [
+          "family",
+          "group"
+        ],
+        "budget": "free",
+        "duration": "30-60",
+        "people": [
+          "3-5",
+          "6+"
+        ],
+        "equipment": [
+          "กระดาษ",
+          "ของสำหรับซ่อน"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-s-karaoke",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "คาราโอเกะที่บ้าน",
+        "summary": "เปิดคาราโอเกะจากทีวีหรือมือถือ ผลัดกันเลือกเพลง",
+        "steps": "ต่อเสียงกับลำโพง ทำคิวเพลงให้ทุกคนได้ร้อง อาจตั้งธีมเพลงยุค 90",
+        "topic": [
+          "friends",
+          "family",
+          "group"
+        ],
+        "budget": "free",
+        "duration": "1-3h",
+        "people": [
+          "3-5",
+          "6+"
+        ],
+        "equipment": [
+          "ลำโพง",
+          "ไมค์ (ถ้ามี)"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-s-volunteer",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "อาสาทำความดีด้วยกัน",
+        "summary": "ชวนเพื่อนหรือครอบครัวไปเป็นอาสาสมัคร เช่น เก็บขยะชายหาดหรือช่วยศูนย์พักพิงสัตว์",
+        "steps": "หาโครงการอาสาใกล้บ้าน ลงทะเบียนล่วงหน้า และแต่งกายให้เหมาะกับงาน",
+        "topic": [
+          "friends",
+          "family",
+          "group"
+        ],
+        "budget": "free",
+        "duration": "gt3h",
+        "people": [
+          "2",
+          "3-5",
+          "6+"
+        ],
+        "equipment": [
+          "ถุงมือ",
+          "น้ำดื่ม"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-s-name-chain",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "เกมจำชื่อต่อกัน",
+        "summary": "แนะนำตัวพร้อมคำคุณศัพท์ที่ขึ้นต้นด้วยเสียงเดียวกับชื่อ คนต่อไปต้องทวนของคนก่อนหน้า",
+        "steps": "นั่งเป็นวง เริ่มจากคนแรก คนถัดไปทวนทุกคนก่อนหน้าแล้วต่อของตัวเอง",
+        "topic": [
+          "icebreaker",
+          "group"
+        ],
+        "budget": "free",
+        "duration": "lt15",
+        "people": [
+          "6+"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-s-memory-jar",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "โหลความทรงจำ",
+        "summary": "เขียนเรื่องดี ๆ ที่ทำด้วยกันใส่กระดาษเก็บในโหล แล้วเปิดอ่านตอนสิ้นปี",
+        "steps": "เตรียมโหลและกระดาษ ทุกครั้งที่มีเรื่องดีให้เขียนพร้อมวันที่แล้วพับใส่",
+        "topic": [
+          "couple",
+          "family"
+        ],
+        "budget": "lt100",
+        "duration": "lt15",
+        "people": [
+          "2",
+          "3-5"
+        ],
+        "equipment": [
+          "โหล",
+          "กระดาษโน้ต"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-s-sports-day",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "กีฬาสีเล็ก ๆ",
+        "summary": "แบ่งทีมเล่นเกมง่าย ๆ อย่างวิ่งผลัด ชักเย่อ หรือโยนบอลลงตะกร้า",
+        "steps": "หาลานกว้าง แบ่งทีมให้สมดุล เตรียมน้ำดื่ม และวอร์มอัปก่อนเล่น",
+        "topic": [
+          "group",
+          "friends",
+          "family"
+        ],
+        "budget": "lt100",
+        "duration": "1-3h",
+        "people": [
+          "6+"
+        ],
+        "equipment": [
+          "เชือก",
+          "ลูกบอล",
+          "น้ำดื่ม"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-s-quiz-night",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "ควิซไนต์",
+        "summary": "แบ่งทีมตอบคำถามความรู้ทั่วไป ทีมที่ได้คะแนนสูงสุดเลือกเมนูมื้อถัดไป",
+        "steps": "เตรียมคำถาม 20 ข้อ แบ่ง 4 หมวด ให้แต่ละทีมเขียนคำตอบลงกระดาษ",
+        "topic": [
+          "friends",
+          "group",
+          "family"
+        ],
+        "budget": "free",
+        "duration": "30-60",
+        "people": [
+          "3-5",
+          "6+"
+        ],
+        "equipment": [
+          "กระดาษ",
+          "ปากกา"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-s-sunset-ride",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "นั่งรถชมพระอาทิตย์ตก",
+        "summary": "ขับรถหรือปั่นจักรยานไปจุดชมวิวช่วงเย็น",
+        "steps": "เช็กเวลาพระอาทิตย์ตก ออกก่อน 1 ชั่วโมง เลือกจุดจอดที่ปลอดภัย",
+        "topic": [
+          "couple",
+          "friends"
+        ],
+        "budget": "lt100",
+        "duration": "1-3h",
+        "people": [
+          "2",
+          "3-5"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-s-movie-marathon",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "มาราธอนหนังภาคต่อ",
+        "summary": "ดูหนังทั้งชุดต่อกันกับเพื่อนหรือครอบครัว",
+        "steps": "เลือกหนัง 2–3 ภาค เตรียมของว่าง ตั้งเวลาพักระหว่างเรื่อง และคุยกันหลังจบ",
+        "topic": [
+          "friends",
+          "family",
+          "couple"
+        ],
+        "budget": "lt100",
+        "duration": "gt3h",
+        "people": [
+          "2",
+          "3-5"
+        ],
+        "equipment": [
+          "จอทีวีหรือโปรเจกเตอร์",
+          "ของว่าง"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-s-cook-off",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "แข่งทำอาหารเมนูเดียว",
+        "summary": "แบ่งทีมทำเมนูเดียวกันแล้วให้ทุกคนชิมโหวต",
+        "steps": "กำหนดเมนูและงบต่อทีม จำกัดเวลา 45 นาที แล้วชิมแบบไม่บอกว่าทีมไหนทำ",
+        "topic": [
+          "friends",
+          "group",
+          "family"
+        ],
+        "budget": "100-300",
+        "duration": "1-3h",
+        "people": [
+          "3-5",
+          "6+"
+        ],
+        "equipment": [
+          "วัตถุดิบตามเมนู",
+          "อุปกรณ์ครัว"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-s-letter-swap",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "เขียนจดหมายถึงกัน",
+        "summary": "เขียนจดหมายสั้น ๆ ถึงคนสำคัญแล้วแลกกันอ่าน",
+        "steps": "ให้ทุกคนเขียนเรื่องที่ประทับใจในอีกฝ่าย 5–10 บรรทัด แลกกันอ่านพร้อมกัน",
+        "topic": [
+          "couple",
+          "family",
+          "friends"
+        ],
+        "budget": "free",
+        "duration": "15-30",
+        "people": [
+          "2",
+          "3-5"
+        ],
+        "equipment": [
+          "กระดาษ",
+          "ปากกา"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-s-charades",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "เกมใบ้คำ",
+        "summary": "ทายคำจากท่าทางโดยห้ามพูด เหมาะกับทุกวัย",
+        "steps": "เขียนคำใส่กระดาษพับใส่โถ แบ่ง 2 ทีม ผลัดกันใบ้คนละ 1 นาที นับคะแนน",
+        "topic": [
+          "icebreaker",
+          "group",
+          "family"
+        ],
+        "budget": "free",
+        "duration": "30-60",
+        "people": [
+          "3-5",
+          "6+"
+        ],
+        "equipment": [
+          "กระดาษ",
+          "ปากกา",
+          "นาฬิกาจับเวลา"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-s-photo-walk-duo",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "เดินถ่ายรูปให้กัน",
+        "summary": "ผลัดกันเป็นช่างภาพถ่ายรูปให้อีกคนในย่านที่ชอบ",
+        "steps": "เลือกย่านที่มีสีสัน ตกลงธีมภาพ ผลัดกันถ่ายคนละ 20 นาที แล้วเลือกรูปที่ชอบที่สุด",
+        "topic": [
+          "couple",
+          "friends"
+        ],
+        "budget": "free",
+        "duration": "1-3h",
+        "people": [
+          "2"
+        ],
+        "equipment": [
+          "มือถือหรือกล้อง"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-s-cafe-board",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "คาเฟ่บอร์ดเกม",
+        "summary": "ไปร้านบอร์ดเกมที่มีเกมให้เลือกเยอะ",
+        "steps": "เลือกเกมที่ทุกคนเล่นเป็นหนึ่งเกม และเกมใหม่อีกหนึ่งเกม ผลัดกันอธิบายกติกา",
+        "topic": [
+          "friends",
+          "group"
+        ],
+        "budget": "100-300",
+        "duration": "1-3h",
+        "people": [
+          "3-5",
+          "6+"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-s-cook-class",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "เรียนทำอาหารด้วยกัน",
+        "summary": "ลงคลาสทำอาหารวันเดียวกับคนใกล้ตัว",
+        "steps": "หาคลาสสั้น 2–3 ชม. เลือกเมนูที่ทุกคนอยากทำ แล้วกินด้วยกันหลังเรียน",
+        "topic": [
+          "couple",
+          "friends"
+        ],
+        "budget": "gt500",
+        "duration": "1-3h",
+        "people": [
+          "2",
+          "3-5"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-s-park-games",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "เล่นเกมในสวน",
+        "summary": "ฟริสบี แบดมินตัน หรือเตะบอลเบา ๆ",
+        "steps": "นัดเวลาเย็น เตรียมลูกบอลหรือฟริสบี แบ่งทีมเล่นรอบละ 10 นาที",
+        "topic": [
+          "friends",
+          "family",
+          "group"
+        ],
+        "budget": "free",
+        "duration": "1-3h",
+        "people": [
+          "3-5",
+          "6+"
+        ],
+        "equipment": [
+          "ฟริสบี",
+          "ลูกบอล"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-s-recipe-swap",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "แลกสูตรอาหารครอบครัว",
+        "summary": "ให้ทุกคนเล่าเมนูประจำบ้านและเคล็ดลับ",
+        "steps": "แต่ละคนเขียนสูตร 1 เมนู เล่าที่มา แล้วเลือกเมนูไปทำด้วยกันครั้งหน้า",
+        "topic": [
+          "family",
+          "friends"
+        ],
+        "budget": "free",
+        "duration": "30-60",
+        "people": [
+          "3-5",
+          "6+"
+        ],
+        "equipment": [
+          "กระดาษ",
+          "ปากกา"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-s-would-you-rather",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "เกม \"เลือกอะไรดี\"",
+        "summary": "ถามคำถามสองทางให้เลือก แล้วให้เหตุผล",
+        "steps": "ผลัดกันตั้งคำถาม \"ถ้าต้องเลือกระหว่าง A กับ B\" ทุกคนตอบพร้อมกันแล้วเล่าเหตุผล",
+        "topic": [
+          "icebreaker",
+          "friends",
+          "group"
+        ],
+        "budget": "free",
+        "duration": "15-30",
+        "people": [
+          "2",
+          "3-5",
+          "6+"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-s-sunrise-trip",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "ดูพระอาทิตย์ขึ้นด้วยกัน",
+        "summary": "ตื่นเช้าไปจุดชมวิว แล้วกินข้าวเช้าด้วยกัน",
+        "steps": "เลือกจุดชมวิวใกล้เมือง ออกเดินทางก่อนฟ้าสาง พกเครื่องดื่มอุ่น ๆ",
+        "topic": [
+          "couple",
+          "friends"
+        ],
+        "budget": "lt100",
+        "duration": "1-3h",
+        "people": [
+          "2",
+          "3-5"
+        ],
+        "equipment": [
+          "เครื่องดื่มอุ่น",
+          "ผ้าคลุม"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-s-diy-pizza",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "ทำพิซซ่าหน้าตามใจ",
+        "summary": "ทุกคนแต่งหน้าพิซซ่าของตัวเอง",
+        "steps": "ซื้อแป้งพิซซ่าสำเร็จรูป วางวัตถุดิบให้เลือก แต่ละคนทำชิ้นของตัวเองแล้วอบ",
+        "topic": [
+          "family",
+          "friends"
+        ],
+        "budget": "300-500",
+        "duration": "1-3h",
+        "people": [
+          "3-5",
+          "6+"
+        ],
+        "equipment": [
+          "เตาอบ",
+          "แป้งพิซซ่า"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-s-two-word-story",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "แต่งนิทานคนละสองคำ",
+        "summary": "ช่วยกันแต่งเรื่องทีละคน ได้เรื่องฮา ๆ",
+        "steps": "นั่งเป็นวง ผลัดกันพูดต่อเรื่องคนละ 2 คำ จนครบ 5 รอบ แล้วอ่านทวนทั้งเรื่อง",
+        "topic": [
+          "icebreaker",
+          "group",
+          "family"
+        ],
+        "budget": "free",
+        "duration": "lt15",
+        "people": [
+          "3-5",
+          "6+"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-s-thrift-challenge",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "ช้อปมือสองงบ 100",
+        "summary": "แข่งกันหาของมือสองที่เจ๋งที่สุดในงบจำกัด",
+        "steps": "ไปตลาดนัดมือสอง ให้เวลา 30 นาที งบคนละ 100 บาท แล้วโหวตของที่ดีที่สุด",
+        "topic": [
+          "friends",
+          "group"
+        ],
+        "budget": "lt100",
+        "duration": "1-3h",
+        "people": [
+          "2",
+          "3-5"
+        ],
+        "equipment": [
+          "ถุงผ้า"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-s-video-call-game",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "เล่นเกมผ่านวิดีโอคอล",
+        "summary": "สำหรับเพื่อนที่อยู่ไกลกัน",
+        "steps": "นัดวิดีโอคอล เล่นเกมทายคำหรือควิซง่าย ๆ ให้คนหนึ่งเป็นพิธีกร",
+        "topic": [
+          "friends",
+          "family"
+        ],
+        "budget": "free",
+        "duration": "30-60",
+        "people": [
+          "3-5",
+          "6+"
+        ],
+        "equipment": [
+          "มือถือหรือคอมพิวเตอร์"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-s-garden-day",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "ปลูกต้นไม้ด้วยกัน",
+        "summary": "ทำสวนเล็ก ๆ ที่บ้านหรือระเบียง",
+        "steps": "ซื้อต้นกล้าและดิน แบ่งหน้าที่ขุด ปลูก รดน้ำ แล้วติดป้ายชื่อต้นไม้",
+        "topic": [
+          "family",
+          "couple"
+        ],
+        "budget": "100-300",
+        "duration": "1-3h",
+        "people": [
+          "2",
+          "3-5"
+        ],
+        "equipment": [
+          "ต้นกล้า",
+          "ดิน",
+          "กระถาง"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-s-compliment-circle",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "วงชมกัน",
+        "summary": "ทุกคนชมคนข้างขวาแบบเจาะจง",
+        "steps": "นั่งเป็นวง แต่ละคนบอกสิ่งที่ชื่นชมของคนข้างขวาหนึ่งอย่างพร้อมตัวอย่าง",
+        "topic": [
+          "icebreaker",
+          "group",
+          "family"
+        ],
+        "budget": "free",
+        "duration": "lt15",
+        "people": [
+          "3-5",
+          "6+"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-s-night-market",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "เดินตลาดกลางคืน",
+        "summary": "เดินชิม ช้อป และนั่งฟังดนตรีสด",
+        "steps": "กำหนดจุดนัดพบ แบ่งกันซื้อของกินคนละอย่างมาแชร์ แล้วเดินชมร้านทำมือ",
+        "topic": [
+          "friends",
+          "couple",
+          "group"
+        ],
+        "budget": "100-300",
+        "duration": "1-3h",
+        "people": [
+          "2",
+          "3-5",
+          "6+"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-s-team-puzzle",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "แข่งต่อจิ๊กซอว์เป็นทีม",
+        "summary": "แบ่งทีมต่อจิ๊กซอว์ชิ้นเท่ากัน ใครเสร็จก่อนชนะ",
+        "steps": "ซื้อจิ๊กซอว์ 2 กล่องเหมือนกัน แบ่งทีม จับเวลา และมีรางวัลเล็ก ๆ",
+        "topic": [
+          "group",
+          "family"
+        ],
+        "budget": "100-300",
+        "duration": "30-60",
+        "people": [
+          "3-5",
+          "6+"
+        ],
+        "equipment": [
+          "จิ๊กซอว์ 2 กล่อง"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-s-gratitude-dinner",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "มื้อเย็นขอบคุณกัน",
+        "summary": "ระหว่างกินข้าว ให้ทุกคนเล่าเรื่องดี ๆ ของสัปดาห์",
+        "steps": "ก่อนเริ่มกิน แต่ละคนเล่าสิ่งที่ขอบคุณหนึ่งอย่าง และเรื่องที่ภูมิใจหนึ่งอย่าง",
+        "topic": [
+          "family",
+          "couple"
+        ],
+        "budget": "free",
+        "duration": "30-60",
+        "people": [
+          "2",
+          "3-5"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-c-zine",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "ทำนิตยสารเล่มจิ๋ว",
+        "summary": "พับกระดาษ A4 เป็นหนังสือ 8 หน้า แล้ววาดหรือเขียนเรื่องที่ชอบ",
+        "steps": "พับกระดาษเป็น 8 ช่อง ตัดตรงกลาง พับเป็นเล่ม แล้วกำหนดธีมก่อนเริ่มวาด",
+        "topic": [
+          "creative",
+          "hobby"
+        ],
+        "budget": "free",
+        "duration": "30-60",
+        "people": [
+          "1",
+          "2"
+        ],
+        "equipment": [
+          "กระดาษ A4",
+          "ปากกาหรือสี"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-c-short-video",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "คลิปสั้น 30 วินาที",
+        "summary": "เล่าเรื่องในชีวิตประจำวันเป็นคลิปสั้น 30 วินาที",
+        "steps": "เขียนโครง 3 ฉาก ถ่ายฉากละ 10 วินาที ตัดต่อในมือถือ แล้วใส่ซับไตเติล",
+        "topic": [
+          "content",
+          "creative"
+        ],
+        "budget": "free",
+        "duration": "30-60",
+        "people": [
+          "1",
+          "2"
+        ],
+        "equipment": [
+          "มือถือ"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-c-learn-skill",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "เรียนทักษะใหม่ 20 นาที",
+        "summary": "เลือกทักษะเล็ก ๆ เช่น ผูกเงื่อน พับกระดาษ หรือคีย์ลัดคอมพิวเตอร์ แล้วฝึกวันละ 20 นาที",
+        "steps": "ตั้งเป้าหมายให้ชัด เช่น ผูกเงื่อนได้ 3 แบบ จับเวลา 20 นาที แล้วจดความคืบหน้า",
+        "topic": [
+          "growth",
+          "hobby"
+        ],
+        "budget": "free",
+        "duration": "15-30",
+        "people": [
+          "1"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-c-sketch-daily",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "สเก็ตช์ภาพวันละรูป",
+        "summary": "วาดสิ่งของรอบตัววันละรูป ไม่ต้องสวย เน้นความสม่ำเสมอ",
+        "steps": "ใช้สมุดเล่มเดียว วาดของ 1 ชิ้นใน 10 นาที ลงวันที่ทุกรูป",
+        "topic": [
+          "hobby",
+          "creative"
+        ],
+        "budget": "lt100",
+        "duration": "lt15",
+        "people": [
+          "1"
+        ],
+        "equipment": [
+          "สมุดวาดรูป",
+          "ดินสอ"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-c-blog-post",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "เขียนบทความแชร์ประสบการณ์",
+        "summary": "เขียนเรื่องที่ตัวเองรู้ดีเป็นบทความสั้น 500 คำ",
+        "steps": "เลือกหัวข้อ วางโครง 3 หัวข้อย่อย เขียนร่างแรกโดยไม่แก้ แล้วค่อยเกลาทีหลัง",
+        "topic": [
+          "content",
+          "growth"
+        ],
+        "budget": "free",
+        "duration": "1-3h",
+        "people": [
+          "1"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-c-personal-website",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "ทำเว็บไซต์ส่วนตัว",
+        "summary": "สร้างหน้าเว็บแนะนำตัวหรือผลงานด้วยเครื่องมือฟรี",
+        "steps": "เลือกแพลตฟอร์มสร้างเว็บฟรี เขียนประวัติสั้น ๆ ใส่ผลงาน 3 ชิ้น แล้วแชร์ลิงก์",
+        "topic": [
+          "project",
+          "content"
+        ],
+        "budget": "free",
+        "duration": "gt3h",
+        "people": [
+          "1"
+        ],
+        "equipment": [
+          "คอมพิวเตอร์"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-c-recipe-book",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "สมุดสูตรอาหารประจำบ้าน",
+        "summary": "รวบรวมสูตรอาหารของครอบครัวเป็นสมุดหรือไฟล์",
+        "steps": "สัมภาษณ์คนในบ้านเรื่องเมนูประจำ จดวัตถุดิบ ขั้นตอน และถ่ายรูปประกอบ",
+        "topic": [
+          "project",
+          "creative"
+        ],
+        "budget": "free",
+        "duration": "gt3h",
+        "people": [
+          "1",
+          "2",
+          "3-5"
+        ],
+        "equipment": [
+          "สมุดหรือคอมพิวเตอร์"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-c-upcycle",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "ดัดแปลงของเหลือใช้",
+        "summary": "เปลี่ยนขวด กล่อง หรือเสื้อเก่าให้เป็นของใช้ใหม่",
+        "steps": "เลือกของ 1 ชิ้น หาไอเดียว่าจะทำเป็นอะไร ทำความสะอาด แล้วลงมือตกแต่ง",
+        "topic": [
+          "creative",
+          "hobby"
+        ],
+        "budget": "lt100",
+        "duration": "1-3h",
+        "people": [
+          "1",
+          "2"
+        ],
+        "equipment": [
+          "ของเหลือใช้",
+          "กาว",
+          "กรรไกร"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-c-podcast",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "อัดพอดแคสต์ตอนแรก",
+        "summary": "คุยเรื่องที่สนใจกับเพื่อน 15 นาทีแล้วอัดเสียงไว้",
+        "steps": "ตั้งหัวข้อและคำถาม 5 ข้อ หาห้องเงียบ อัดด้วยมือถือ แล้วตัดช่วงที่ไม่ต้องการ",
+        "topic": [
+          "content",
+          "project"
+        ],
+        "budget": "free",
+        "duration": "30-60",
+        "people": [
+          "1",
+          "2"
+        ],
+        "equipment": [
+          "มือถือ",
+          "หูฟัง"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-c-language",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "ฝึกภาษาใหม่ 15 นาที",
+        "summary": "เรียนคำศัพท์และประโยคพื้นฐานของภาษาที่อยากรู้",
+        "steps": "เลือก 10 คำต่อวัน พูดออกเสียง เขียนประโยคตัวอย่าง แล้วทบทวนคำเมื่อวาน",
+        "topic": [
+          "growth"
+        ],
+        "budget": "free",
+        "duration": "lt15",
+        "people": [
+          "1"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-c-goal-map",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "ทำแผนเป้าหมาย 3 เดือน",
+        "summary": "เขียนเป้าหมายที่อยากทำให้สำเร็จใน 3 เดือน แล้วแบ่งเป็นขั้นตอนเล็ก ๆ",
+        "steps": "เลือกเป้าหมาย 1–3 ข้อ แตกเป็นงานรายสัปดาห์ แล้วกำหนดวันทบทวนทุกวันอาทิตย์",
+        "topic": [
+          "growth",
+          "project"
+        ],
+        "budget": "free",
+        "duration": "30-60",
+        "people": [
+          "1"
+        ],
+        "equipment": [
+          "สมุด",
+          "ปากกา"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-c-photo-series",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "ซีรีส์รูปถ่าย 7 วัน",
+        "summary": "ถ่ายรูปเรื่องเดียวกันทุกวัน 7 วัน เช่น ท้องฟ้าจากหน้าต่าง",
+        "steps": "เลือกเวลาและมุมเดิม ถ่ายวันละรูป แล้วนำมาเรียงต่อกันในวันสุดท้าย",
+        "topic": [
+          "content",
+          "creative"
+        ],
+        "budget": "free",
+        "duration": "lt15",
+        "people": [
+          "1"
+        ],
+        "equipment": [
+          "มือถือหรือกล้อง"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-c-diy-gift",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "ทำของขวัญเอง",
+        "summary": "ทำการ์ด ที่คั่นหนังสือ หรือขนมให้คนที่ใส่ใจ",
+        "steps": "เลือกคนรับและของที่เขาน่าจะชอบ เตรียมอุปกรณ์ เขียนข้อความสั้น ๆ แนบไปด้วย",
+        "topic": [
+          "creative",
+          "hobby"
+        ],
+        "budget": "lt100",
+        "duration": "1-3h",
+        "people": [
+          "1",
+          "2"
+        ],
+        "equipment": [
+          "กระดาษ",
+          "สี",
+          "อุปกรณ์ตกแต่ง"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-c-mini-garden",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "สวนขวดแก้ว",
+        "summary": "จัดสวนจิ๋วในโหลแก้วด้วยหิน ดิน และพืชอวบน้ำ",
+        "steps": "ใส่หินรองก้น ตามด้วยดิน ปลูกพืช แล้วตกแต่งด้วยหินสี วางในที่มีแสงรำไร",
+        "topic": [
+          "hobby",
+          "project"
+        ],
+        "budget": "100-300",
+        "duration": "30-60",
+        "people": [
+          "1",
+          "2"
+        ],
+        "equipment": [
+          "โหลแก้ว",
+          "หินและดิน",
+          "พืชอวบน้ำ"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-c-read-summary",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "อ่านแล้วสรุป 1 บท",
+        "summary": "อ่านหนังสือ 1 บท แล้วสรุปเป็นข้อความสั้นหรือแผนภาพ",
+        "steps": "อ่านจบบทโดยไม่จด แล้วปิดหนังสือเขียนสรุปจากความจำ ค่อยกลับไปเช็กสิ่งที่ตกหล่น",
+        "topic": [
+          "growth"
+        ],
+        "budget": "free",
+        "duration": "30-60",
+        "people": [
+          "1"
+        ],
+        "equipment": [
+          "หนังสือ",
+          "สมุด"
+        ]
+      },
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "idea-c-zine-poem",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "เขียนกลอนสั้นวันละบท",
+        "summary": "ฝึกเขียนกลอนหรือไฮกุสั้น ๆ จากสิ่งที่เห็นในวันนั้น",
+        "steps": "เลือกภาพหรือเหตุการณ์ 1 อย่าง เขียน 3–4 บรรทัด ไม่ต้องสมบูรณ์แบบ เก็บไว้ในสมุดเดียว",
+        "topic": [
+          "creative",
+          "growth"
+        ],
+        "budget": "free",
+        "duration": "lt15",
+        "people": [
+          "1"
+        ],
+        "equipment": [
+          "สมุดหรือแอปโน้ต"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-c-upcycle-tshirt",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "เปลี่ยนเสื้อเก่าเป็นถุงผ้า",
+        "summary": "ตัดเสื้อยืดเก่าทำถุงช้อปปิ้งแบบไม่ต้องเย็บ",
+        "steps": "ตัดแขนและคอเสื้อ กลับด้าน ตัดชายเป็นริ้วแล้วผูกปมปิดก้น กลับด้านอีกครั้ง",
+        "topic": [
+          "creative",
+          "hobby",
+          "project"
+        ],
+        "budget": "free",
+        "duration": "15-30",
+        "people": [
+          "1",
+          "2"
+        ],
+        "equipment": [
+          "เสื้อยืดเก่า",
+          "กรรไกร"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-c-timelapse",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "ถ่ายไทม์แลปส์",
+        "summary": "ตั้งมือถือถ่ายเมฆ เงา หรือเมืองแบบไทม์แลปส์",
+        "steps": "วางมือถือให้นิ่ง เปิดโหมดไทม์แลปส์ ถ่าย 20–30 นาที แล้วตัดต่อใส่เพลง",
+        "topic": [
+          "content",
+          "creative"
+        ],
+        "budget": "free",
+        "duration": "30-60",
+        "people": [
+          "1"
+        ],
+        "equipment": [
+          "มือถือ",
+          "ขาตั้งหรือที่วางนิ่ง ๆ"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-c-learn-chords",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "ฝึกคอร์ดเพลงแรก",
+        "summary": "เรียนคอร์ดพื้นฐาน 3–4 คอร์ดแล้วเล่นเพลงง่าย ๆ ได้ 1 เพลง",
+        "steps": "เลือกเพลงที่ใช้คอร์ดน้อย ฝึกเปลี่ยนคอร์ดช้า ๆ วันละ 15 นาที ต่อเนื่อง 1 สัปดาห์",
+        "topic": [
+          "hobby",
+          "growth"
+        ],
+        "budget": "free",
+        "duration": "15-30",
+        "people": [
+          "1"
+        ],
+        "equipment": [
+          "กีตาร์หรืออูคูเลเล่"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-c-budget-sheet",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "ทำตารางรายรับรายจ่าย",
+        "summary": "สร้างสเปรดชีตบันทึกเงินเข้าออกของตัวเอง",
+        "steps": "แบ่งหมวดรายจ่ายหลัก บันทึกย้อนหลัง 1 สัปดาห์ แล้วตั้งเป้าลดหมวดที่เกินงบ",
+        "topic": [
+          "project",
+          "growth"
+        ],
+        "budget": "free",
+        "duration": "30-60",
+        "people": [
+          "1"
+        ],
+        "equipment": [
+          "คอมพิวเตอร์หรือมือถือ"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-c-comic-strip",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "วาดการ์ตูน 4 ช่อง",
+        "summary": "เล่าเรื่องสั้น ๆ จากชีวิตประจำวันเป็นการ์ตูน",
+        "steps": "ตีกรอบ 4 ช่อง ช่องแรกปูเรื่อง ช่องสองสามเพิ่มปัญหา ช่องสุดท้ายหักมุม",
+        "topic": [
+          "creative",
+          "hobby"
+        ],
+        "budget": "free",
+        "duration": "30-60",
+        "people": [
+          "1"
+        ],
+        "equipment": [
+          "กระดาษ",
+          "ปากกา"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-c-macro-photo",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "ถ่ายภาพมาโครด้วยมือถือ",
+        "summary": "ถ่ายของชิ้นเล็กให้เห็นรายละเอียดที่มองข้าม",
+        "steps": "เลือกวัตถุ 5 อย่าง เข้าใกล้สุดที่โฟกัสได้ ใช้แสงธรรมชาติข้างหน้าต่าง",
+        "topic": [
+          "creative",
+          "content"
+        ],
+        "budget": "free",
+        "duration": "30-60",
+        "people": [
+          "1"
+        ],
+        "equipment": [
+          "มือถือ"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-c-typing-skill",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "ฝึกพิมพ์สัมผัส",
+        "summary": "เพิ่มความเร็วพิมพ์ทีละนิดทุกวัน",
+        "steps": "ฝึกวันละ 15 นาที โฟกัสความแม่นยำก่อนความเร็ว จดสถิติทุกครั้ง",
+        "topic": [
+          "growth"
+        ],
+        "budget": "free",
+        "duration": "15-30",
+        "people": [
+          "1"
+        ],
+        "equipment": [
+          "คอมพิวเตอร์"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-c-origami",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "พับกระดาษโอริงามิ",
+        "summary": "พับนก ดอกไม้ หรือกล่องจากกระดาษแผ่นเดียว",
+        "steps": "เริ่มจากแบบง่าย เช่น นกกระเรียน ทำตามขั้นตอนช้า ๆ แล้วลองพับซ้ำโดยไม่ดูแบบ",
+        "topic": [
+          "hobby",
+          "creative"
+        ],
+        "budget": "lt100",
+        "duration": "30-60",
+        "people": [
+          "1",
+          "2"
+        ],
+        "equipment": [
+          "กระดาษสี่เหลี่ยม"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-c-family-tree",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "ทำผังครอบครัว",
+        "summary": "รวบรวมชื่อและเรื่องเล่าของญาติเป็นแผนผัง",
+        "steps": "ถามผู้ใหญ่ในบ้าน จดชื่อ ปีเกิด และเรื่องเล่าสั้น ๆ แล้ววาดผังเชื่อมกัน",
+        "topic": [
+          "project"
+        ],
+        "budget": "free",
+        "duration": "1-3h",
+        "people": [
+          "1",
+          "2",
+          "3-5"
+        ],
+        "equipment": [
+          "กระดาษแผ่นใหญ่"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-c-playlist",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "ทำเพลย์ลิสต์ตามธีม",
+        "summary": "จัดเพลงตามอารมณ์หรือเหตุการณ์ เช่น ขับรถตอนเช้า",
+        "steps": "เลือกธีม คัดเพลง 15 เพลงเรียงจังหวะจากเบาไปหนัก ตั้งชื่อและปกเพลย์ลิสต์",
+        "topic": [
+          "creative",
+          "hobby"
+        ],
+        "budget": "free",
+        "duration": "30-60",
+        "people": [
+          "1"
+        ],
+        "equipment": [
+          "แอปฟังเพลง"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-c-bullet-journal",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "เริ่มบันทึกแบบบูลเล็ต",
+        "summary": "จดบันทึกเรียบง่ายด้วยสัญลักษณ์",
+        "steps": "แบ่งหน้าเป็นรายวัน ใช้จุดแทนเรื่องที่ทำ วงกลมแทนนัดหมาย และขีดแทนโน้ต",
+        "topic": [
+          "growth",
+          "hobby"
+        ],
+        "budget": "lt100",
+        "duration": "15-30",
+        "people": [
+          "1"
+        ],
+        "equipment": [
+          "สมุด",
+          "ปากกา"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-c-stop-motion",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "ทำแอนิเมชัน stop-motion",
+        "summary": "ถ่ายภาพทีละเฟรมแล้วต่อเป็นวิดีโอสั้น",
+        "steps": "ใช้ของเล่นหรือดินน้ำมัน ขยับทีละนิด ถ่าย 60 ภาพ แล้วต่อเป็นวิดีโอ 12 ภาพ/วินาที",
+        "topic": [
+          "content",
+          "creative"
+        ],
+        "budget": "free",
+        "duration": "1-3h",
+        "people": [
+          "1",
+          "2"
+        ],
+        "equipment": [
+          "มือถือ",
+          "ขาตั้งหรือที่วาง"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-c-hand-lettering",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "ฝึกเขียนตัวอักษรสวย",
+        "summary": "เขียนคำคมหรือชื่อเพื่อนด้วยลายมือตกแต่ง",
+        "steps": "ฝึกเส้นหนัก-เบา เขียนตัวอักษรทีละตัว แล้วรวมเป็นคำสั้น ๆ",
+        "topic": [
+          "hobby",
+          "creative"
+        ],
+        "budget": "lt100",
+        "duration": "30-60",
+        "people": [
+          "1"
+        ],
+        "equipment": [
+          "ปากกาหัวพู่กัน",
+          "กระดาษ"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-c-mind-map",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "ทำแผนที่ความคิดเรื่องที่สนใจ",
+        "summary": "แตกหัวข้อที่อยากรู้ให้เห็นภาพรวม",
+        "steps": "เขียนหัวข้อกลางหน้า แตกกิ่งย่อย 5 เรื่อง แล้วเลือกเรื่องที่อยากเรียนต่อหนึ่งเรื่อง",
+        "topic": [
+          "growth",
+          "project"
+        ],
+        "budget": "free",
+        "duration": "15-30",
+        "people": [
+          "1"
+        ],
+        "equipment": [
+          "กระดาษ",
+          "ปากกาสี"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-c-short-poem",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "แต่งกลอนสั้น",
+        "summary": "เขียนกลอนสี่หรือแปดบรรทัดจากสิ่งรอบตัว",
+        "steps": "เลือกสิ่งของหนึ่งอย่าง เขียนความรู้สึก 4 บรรทัด แล้วปรับคำให้คล้องจอง",
+        "topic": [
+          "creative"
+        ],
+        "budget": "free",
+        "duration": "15-30",
+        "people": [
+          "1"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-c-cooking-video",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "ถ่ายคลิปทำอาหาร 1 นาที",
+        "summary": "สอนเมนูง่าย ๆ แบบคลิปสั้น",
+        "steps": "วางแผน 5 ช็อต ถ่ายแนวตั้งด้วยแสงธรรมชาติ ตัดต่อให้ไม่เกิน 60 วินาที",
+        "topic": [
+          "content"
+        ],
+        "budget": "lt100",
+        "duration": "1-3h",
+        "people": [
+          "1",
+          "2"
+        ],
+        "equipment": [
+          "มือถือ"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-c-repair",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "ซ่อมของเล็ก ๆ ที่บ้าน",
+        "summary": "ลองซ่อมของที่พังนิดหน่อยแทนการทิ้ง",
+        "steps": "เลือกของหนึ่งชิ้น ค้นวิธีซ่อม เตรียมเครื่องมือ แล้วซ่อมอย่างระมัดระวัง",
+        "topic": [
+          "project",
+          "growth"
+        ],
+        "budget": "lt100",
+        "duration": "30-60",
+        "people": [
+          "1"
+        ],
+        "equipment": [
+          "เครื่องมือพื้นฐาน"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-c-mood-board",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "ทำมูดบอร์ด",
+        "summary": "รวมภาพ สี และคำ ที่สะท้อนสไตล์ที่ชอบ",
+        "steps": "ตัดภาพจากนิตยสารหรือรวมภาพในแอป จัดวางบนแผ่นเดียว แล้วหาจุดร่วมของภาพ",
+        "topic": [
+          "creative",
+          "project"
+        ],
+        "budget": "free",
+        "duration": "30-60",
+        "people": [
+          "1"
+        ],
+        "equipment": [
+          "นิตยสารเก่า",
+          "กาว"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "idea-c-learn-tool",
+      "categoryId": "ideas-daily",
+      "status": "published",
+      "fields": {
+        "name": "เรียนเครื่องมือใหม่ 1 อย่าง",
+        "summary": "เช่น สเปรดชีต แอปตัดต่อ หรือโปรแกรมวาดรูป",
+        "steps": "เลือกคลิปสอนพื้นฐาน 20 นาที ทำตามทีละขั้น แล้วสร้างชิ้นงานเล็ก ๆ ด้วยตัวเอง",
+        "topic": [
+          "growth",
+          "project"
+        ],
+        "budget": "free",
+        "duration": "1-3h",
+        "people": [
+          "1"
+        ],
+        "equipment": [
+          "คอมพิวเตอร์"
+        ]
+      },
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
     }
   ]
 }

@@ -16,7 +16,7 @@ const viewports = [
   ['tablet', { viewport: { width: 820, height: 1180 } }],
   ['mobile', devices['iPhone 13']],
 ];
-const routes = ['', 'ideas', 'ideas-daily', 'ideas-social', 'ideas-creative', 'ideas-challenge', 'food', 'random', 'random-number', 'random-dice', 'random-coin', 'random-list', 'random-wheel', 'text-tools', 'text-password', 'text-qr', 'text-count', 'text-baht', 'text-year', 'text-thai-digits', 'calc-income-tax', 'calc-withholding', 'calc-unit-price', 'calc-fuel', 'calc-installment', 'calc-work-hours', 'time-tools', 'time-countdown', 'time-stopwatch', 'time-focus', 'time-zone', 'calculators', 'calc-finance', 'calc-basic', 'calc-loan', 'calc-age', 'calc-unit-area', 'calc-change', 'health', 'health-calc', 'health-bmi', 'health-tdee', 'health-heart-rate', 'fitness-activities', 'fitness-moves', 'fitness-routine', 'no-such-page'];
+const routes = ['', 'ideas', 'ideas-daily', 'ideas-challenge', 'food', 'random', 'random-number', 'random-dice', 'random-coin', 'random-list', 'random-wheel', 'text-tools', 'text-password', 'text-qr', 'text-count', 'text-baht', 'text-year', 'text-thai-digits', 'calc-income-tax', 'calc-withholding', 'calc-unit-price', 'calc-fuel', 'calc-installment', 'calc-work-hours', 'time-tools', 'time-countdown', 'time-stopwatch', 'time-focus', 'time-zone', 'calculators', 'calc-finance', 'calc-basic', 'calc-loan', 'calc-age', 'calc-unit-area', 'calc-change', 'health', 'health-calc', 'health-bmi', 'health-tdee', 'health-heart-rate', 'fitness-activities', 'fitness-moves', 'fitness-routine', 'no-such-page'];
 let failed = 0;
 const fail = (m) => { failed++; console.log('  ✗', m); };
 

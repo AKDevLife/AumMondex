@@ -99,7 +99,7 @@ describe('Navigation: home → section → category (path routes)', () => {
 });
 
 describe('Ideas & Activities', () => {
-  beforeEach(() => go('/ideas-social'));
+  beforeEach(() => go('/ideas-daily'));
 
   it('filters by budget/duration/people (AND across, OR within) and Pick One only from results', async () => {
     const u = userEvent.setup();
@@ -109,7 +109,7 @@ describe('Ideas & Activities', () => {
     await u.click(within(f).getByRole('button', { name: 'ฟรี' }));
     await u.click(within(f).getByRole('button', { name: 'ต่ำกว่า 15 นาที' }));
     const names = screen.getAllByRole('article').map((a) => a.getAttribute('aria-label'));
-    const want = seed('ideas-social').filter((e) => e.fields.budget === 'free' && e.fields.duration === 'lt15').map((e) => String(e.fields.name));
+    const want = seed('ideas-daily').filter((e) => e.fields.budget === 'free' && e.fields.duration === 'lt15').map((e) => String(e.fields.name));
     expect(want.length).toBeGreaterThan(0);
     expect([...names].sort()).toEqual([...want].sort());
     await u.click(within(f).getByRole('button', { name: '15–30 นาที' })); // OR within duration
@@ -130,14 +130,14 @@ describe('Ideas & Activities', () => {
     const first = (await screen.findAllByRole('article'))[0]!;
     const name = first.getAttribute('aria-label')!;
     await u.click(within(first).getByRole('button', { name: `บันทึก ${name} เป็นรายการโปรด` }));
-    expect(JSON.parse(localStorage.getItem('aummondex.favorites')!)).toEqual([{ categoryId: 'ideas-social', entryId: expect.any(String) }]);
+    expect(JSON.parse(localStorage.getItem('aummondex.favorites')!)).toEqual([{ categoryId: 'ideas-daily', entryId: expect.any(String) }]);
     await u.click(screen.getByRole('button', { name: 'รายการโปรด (1)' }));
     expect(screen.getAllByRole('article').map((a) => a.getAttribute('aria-label'))).toEqual([name]);
     await u.click(screen.getByRole('button', { name: 'สุ่มเลือกให้ 1 อย่าง' }));
     await u.keyboard('{Escape}');
     expect(screen.queryByRole('button', { name: 'ประวัติ' })).toBeNull();
     expect(localStorage.getItem('aummondex.history')).toBeNull();
-    cleanup(); go('/ideas-social');
+    cleanup(); go('/ideas-daily');
     render(<App data={createAppData()} />);
     expect(await screen.findByRole('button', { name: 'รายการโปรด (1)' })).toBeTruthy();
     // home page lists favorites across categories and links to the entry
@@ -145,7 +145,7 @@ describe('Ideas & Activities', () => {
     render(<App data={createAppData()} />);
     const strip = await screen.findByRole('region', { name: 'รายการโปรดของคุณ' });
     await u.click(within(strip).getByRole('link', { name: new RegExp(name) }));
-    expect(window.location.pathname + window.location.search).toMatch(/^\/ideas-social\?item=/);
+    expect(window.location.pathname + window.location.search).toMatch(/^\/ideas-daily\?item=/);
     expect(await screen.findByRole('dialog')).toBeTruthy();
   });
 
@@ -160,11 +160,11 @@ describe('Ideas & Activities', () => {
     const u = userEvent.setup();
     let copied = '';
     Object.defineProperty(navigator, 'clipboard', { value: { writeText: async (t: string) => { copied = t; } }, configurable: true });
-    go('/ideas-social?item=idea-s-potluck');
+    go('/ideas-daily?item=idea-s-potluck');
     render(<App data={createAppData()} />);
     const dlg = await screen.findByRole('dialog', { name: 'ปาร์ตี้พอตลัค' });
     await u.click(within(dlg).getByRole('button', { name: 'แชร์' }));
-    expect(copied).toBe(`${location.origin}/ideas-social?item=idea-s-potluck`);
+    expect(copied).toBe(`${location.origin}/ideas-daily?item=idea-s-potluck`);
     expect(await screen.findByText('คัดลอกลิงก์แล้ว')).toBeTruthy();
     await u.keyboard('{Escape}');
     expect(location.search).toBe('');

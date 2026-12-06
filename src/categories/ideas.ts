@@ -42,24 +42,18 @@ function ideaCategory(o: { id: string; label: string; icon: string; order: numbe
 }
 
 export const ideasDaily = ideaCategory({
-  id: 'ideas-daily', label: 'วันนี้ทำอะไรดี', icon: '☀️', order: 1,
-  description: 'กิจกรรมประจำวัน ยามว่าง วันหยุด อยู่บ้าน หรือออกไปข้างนอก',
-  topics: { today: 'วันนี้ทำอะไรดี', free: 'ยามว่าง', holiday: 'วันหยุด', home: 'อยู่บ้าน', outside: 'ออกไปข้างนอก' },
-});
-export const ideasSocial = ideaCategory({
-  id: 'ideas-social', label: 'กิจกรรมกับคนอื่น', icon: '🫶', order: 2,
-  description: 'กิจกรรมกับเพื่อน คู่รัก ครอบครัว กลุ่ม และเกมละลายพฤติกรรม',
-  topics: { friends: 'กับเพื่อน', couple: 'คู่รัก', family: 'ครอบครัว', group: 'กลุ่ม', icebreaker: 'ละลายพฤติกรรม' },
-});
-export const ideasCreative = ideaCategory({
-  id: 'ideas-creative', label: 'ไอเดียสร้างสรรค์', icon: '🎨', order: 3,
-  description: 'ไอเดียสร้างสรรค์ งานอดิเรก คอนเทนต์ โปรเจกต์ส่วนตัว และพัฒนาตัวเอง',
-  topics: { creative: 'สร้างสรรค์', hobby: 'งานอดิเรก', content: 'สร้างคอนเทนต์', project: 'โปรเจกต์ส่วนตัว', growth: 'พัฒนาตัวเอง' },
+  id: 'ideas-daily', label: 'สุ่มกิจกรรม', icon: '☀️', order: 1,
+  description: 'สุ่มกิจกรรมทำได้ทุกวัน — คนเดียว กับเพื่อน คู่รัก ครอบครัว งานอดิเรก และไอเดียสร้างสรรค์',
+  topics: {
+    today: 'วันนี้ทำอะไรดี', free: 'ยามว่าง', holiday: 'วันหยุด', home: 'อยู่บ้าน', outside: 'ออกไปข้างนอก',
+    friends: 'กับเพื่อน', couple: 'คู่รัก', family: 'ครอบครัว', group: 'กลุ่ม', icebreaker: 'ละลายพฤติกรรม',
+    creative: 'สร้างสรรค์', hobby: 'งานอดิเรก', content: 'สร้างคอนเทนต์', project: 'โปรเจกต์ส่วนตัว', growth: 'พัฒนาตัวเอง',
+  },
 });
 export const ideasChallenge = ideaCategory({
-  id: 'ideas-challenge', label: 'ชาเลนจ์', icon: '🏁', order: 4,
+  id: 'ideas-challenge', label: 'ชาเลนจ์', icon: '🏁', order: 2,
   description: 'Daily Challenge, 7-Day Challenge และกิจกรรมท้าทายตัวเอง',
   topics: { daily: 'Daily Challenge', week: '7-Day Challenge', self: 'ท้าทายตัวเอง', think: 'ฝึกความคิดสร้างสรรค์' },
 });
 
-export const ideaCategories = [ideasSection, ideasDaily, ideasSocial, ideasCreative, ideasChallenge];
+export const ideaCategories = [ideasSection, ideasDaily, ideasChallenge];

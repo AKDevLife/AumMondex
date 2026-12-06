@@ -54,5 +54,17 @@
       "destination": "/"
     }
   ],
-  "cleanUrls": true
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/ideas-social",
+      "destination": "/ideas-daily",
+      "permanent": true
+    },
+    {
+      "source": "/ideas-creative",
+      "destination": "/ideas-daily",
+      "permanent": true
+    }
+  ]
 }
