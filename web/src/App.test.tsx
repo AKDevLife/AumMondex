@@ -636,11 +636,12 @@ describe('Bill split (itemized)', () => {
     await u.click(screen.getByRole('button', { name: 'เพิ่มรายการ' }));
     await u.type(screen.getByRole('textbox', { name: 'ชื่อรายการที่ 1' }), 'ส้มตำ');
     await u.type(screen.getByRole('textbox', { name: 'ราคารายการที่ 1' }), '90');
+    expect(within(screen.getByRole('group', { name: 'ใครหารรายการที่ 1' })).getByRole('button', { name: 'เอ' }).getAttribute('aria-pressed')).toBe('false');
+    await u.click(within(screen.getByRole('group', { name: 'ใครหารรายการที่ 1' })).getByRole('button', { name: 'ทุกคน' }));
     await u.click(screen.getByRole('button', { name: 'เพิ่มรายการ' }));
     await u.type(screen.getByRole('textbox', { name: 'ราคารายการที่ 2' }), '80');
     const who2 = screen.getByRole('group', { name: 'ใครหารรายการที่ 2' });
-    await u.click(within(who2).getByRole('button', { name: 'เอ' }));
-    await u.click(within(who2).getByRole('button', { name: 'บี' }));
+    await u.click(within(who2).getByRole('button', { name: 'ซี' }));
     const result = screen.getByRole('region', { name: /แต่ละคนจ่าย/ });
     const amount = (n: string) => within(result).getByText(n).parentElement!.textContent;
     expect(amount('เอ')).toMatch('30.00 บาท');

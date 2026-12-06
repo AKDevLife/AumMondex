@@ -42,7 +42,6 @@ function Itemized() {
     if (!n) return;
     if (people.includes(n)) { toast('มีชื่อนี้แล้ว', 'error'); return; }
     setPeople((p) => [...p, n]);
-    setRows((rs) => rs.map((r) => ({ ...r, sharedBy: [...r.sharedBy, people.length] }))); // new person joins existing "everyone" items
     setName('');
     nameRef.current?.focus();
   };
@@ -50,7 +49,7 @@ function Itemized() {
     setPeople((p) => p.filter((_, k) => k !== i));
     setRows((rs) => rs.map((r) => ({ ...r, sharedBy: r.sharedBy.filter((k) => k !== i).map((k) => (k > i ? k - 1 : k)) })));
   };
-  const addRow = () => setRows((rs) => [...rs, { key: nextKey.current++, name: '', qty: '1', price: '', sharedBy: people.map((_, i) => i) }]);
+  const addRow = () => setRows((rs) => [...rs, { key: nextKey.current++, name: '', qty: '1', price: '', sharedBy: [] }]);
   const patch = (key: number, p: Partial<Row>) => setRows((rs) => rs.map((r) => (r.key === key ? { ...r, ...p } : r)));
   const toggleWho = (r: Row, i: number) => patch(r.key, { sharedBy: r.sharedBy.includes(i) ? r.sharedBy.filter((k) => k !== i) : [...r.sharedBy, i].sort((a, b) => a - b) });
   const reset = () => { setPeople([]); setRows([]); setName(''); };
