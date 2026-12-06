@@ -75,29 +75,23 @@ export const vat: CalculatorSpec = {
 
 export const splitBill: CalculatorSpec = {
   id: 'calc-split', group: 'everyday', label: 'หารบิล', icon: '🧮',
-  description: 'หารบิลเท่ากันทุกคน หรือแยกตามรายการว่าแต่ละคนสั่งอะไร — รวมค่าบริการและ VAT',
+  description: 'หารบิลเท่ากันทุกคน หรือแยกตามรายการว่าแต่ละคนสั่งอะไร',
   customTool: 'bill-split',
   inputs: [
     { key: 'total', label: 'ยอดรวม', type: 'number', unit: 'บาท' },
     { key: 'people', label: 'จำนวนคน', type: 'number', default: '2' },
-    { key: 'service', label: 'ค่าบริการ', type: 'number', unit: '%', default: '0', optional: true },
-    { key: 'vat', label: 'VAT', type: 'number', unit: '%', default: '0', optional: true },
   ],
   compute(v) {
-    const p = parse(v, { total: { min: 0 }, people: { int: true, min: 1, max: 1000 }, service: { min: 0, max: 100, optional: true }, vat: { min: 0, max: 100, optional: true } });
+    const p = parse(v, { total: { min: 0 }, people: { int: true, min: 1, max: 1000 } });
     if (!p.ok) return p;
-    const { total, people, service, vat } = p.v;
-    const withService = total * (1 + service / 100);
-    const grand = withService * (1 + vat / 100);
-    const each = Math.ceil((grand / people) * 100) / 100; // round up to the satang so the bill is covered
+    const { total, people } = p.v;
+    const each = Math.ceil((total / people) * 100) / 100; // round up to the satang so the bill is covered
     return { ok: true, outputs: [
       { label: 'คนละ', value: baht(each), primary: true },
-      { label: 'ยอดสุทธิ', value: baht(round(grand)) },
       { label: 'เงินที่เก็บได้รวม', value: baht(round(each * people)) },
     ] };
   },
-  formula: 'ยอดสุทธิ = ยอดรวม × (1 + ค่าบริการ%) × (1 + VAT%) · คนละ = ยอดสุทธิ ÷ จำนวนคน (ปัดขึ้นเป็นสตางค์เพื่อให้เงินพอ)',
-  assumptions: ['ร้านส่วนใหญ่คิดค่าบริการก่อน แล้วจึงคิด VAT จากยอดรวมค่าบริการ'],
+  formula: 'คนละ = ยอดรวม ÷ จำนวนคน (ปัดขึ้นเป็นสตางค์เพื่อให้เงินพอ)',
 };
 
 const DENOMS = [1000, 500, 100, 50, 20, 10, 5, 2, 1, 0.5, 0.25];

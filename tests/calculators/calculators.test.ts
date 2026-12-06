@@ -38,9 +38,9 @@ describe('everyday', () => {
     expect(out(r, 'VAT 7%')).toBe('7.00 บาท');
   });
   it('split bill rounds up to the satang so the bill is covered', () => {
-    const r = run('calc-split', { total: '1000', people: '3', service: '10', vat: '7' });
-    expect(out(r, 'ยอดสุทธิ')).toBe('1,177.00 บาท');
-    expect(primary(r)).toBe('392.34 บาท');
+    const r = run('calc-split', { total: '1000', people: '3' });
+    expect(primary(r)).toBe('333.34 บาท');
+    expect(out(r, 'เงินที่เก็บได้รวม')).toBe('1,000.02 บาท');
     expect(errs(run('calc-split', { total: '100', people: '0' }))).toHaveProperty('people');
     expect(errs(run('calc-split', { total: '100', people: '2.5' }))).toHaveProperty('people');
   });
