@@ -177,7 +177,7 @@ function Itemized() {
           <Button onClick={save}>บันทึกรูป</Button>
           <Button variant="primary" icon="share" onClick={share}>แชร์</Button>
         </div>}>
-        {image && <><img className={s.summaryImg} src={image} alt="ภาพสรุปหารบิล: ยอดของแต่ละคนและยอดรวม" /><p className={s.hint}>หรือกดค้างที่รูปเพื่อบันทึก</p></>}
+        {image && <img className={s.summaryImg} src={image} alt="ภาพสรุปหารบิล: ยอดของแต่ละคนและยอดรวม" />}
       </Modal>
     </div>
   );
