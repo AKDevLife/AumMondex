@@ -39,7 +39,7 @@ function Layout({ label, form, result, meta, copyText, onClear, empty }: {
 
 export function Dice() {
   const rng = useMemo(() => cryptoRng(), []);
-  const [count, setCount] = useState('2');
+  const [count, setCount] = useState('1');
   const [sides, setSides] = useState('6');
   const [res, setRes] = useState<{ v: number[]; roll: number } | null>(null);
   const n = int(count), ok = inRange(n, 1, MAX_DICE);
@@ -59,7 +59,7 @@ export function Dice() {
       }
       result={res && (
         <ol className={[s.items, res.v.length === 1 ? s.big : ''].join(' ')} aria-label="ผลการทอย">
-          {res.v.map((v, i) => <li key={`${res.roll}-${i}`} className={s.item}>{v}</li>)}
+          {res.v.map((v, i) => <li key={`${res.roll}-${i}`} className={[s.item, s.die].join(' ')} style={{ animationDelay: `${i * 60}ms` }}>{v}</li>)}
         </ol>
       )} />
   );

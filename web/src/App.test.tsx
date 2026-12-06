@@ -428,9 +428,9 @@ describe('Random tools, time zone, quick links', () => {
     render(<App data={createAppData()} />);
     await u.click(await screen.findByRole('button', { name: 'ทอยลูกเต๋า' }));
     const vals = within(screen.getByRole('list', { name: 'ผลการทอย' })).getAllByRole('listitem').map((li) => Number(li.textContent));
-    expect(vals).toHaveLength(2);
+    expect(vals).toHaveLength(1); // default: 1 die
     expect(vals.every((v) => v >= 1 && v <= 6)).toBe(true);
-    expect(screen.getByText(new RegExp(`รวม ${vals[0]! + vals[1]!}$`))).toBeTruthy();
+    expect(screen.getByText(new RegExp(`รวม ${vals[0]!}$`))).toBeTruthy();
     await u.click(screen.getByRole('button', { name: 'ล้าง' }));
     expect(screen.getByText('ยังไม่ได้ทอย')).toBeTruthy();
   });
