@@ -74,7 +74,7 @@ export const vat: CalculatorSpec = {
 };
 
 export const splitBill: CalculatorSpec = {
-  id: 'calc-split', group: 'everyday', label: 'หารค่าใช้จ่าย', icon: '🧮',
+  id: 'calc-split', group: 'everyday', label: 'หารบิล', icon: '🧮',
   description: 'หารบิลเท่ากันทุกคน หรือแยกตามรายการว่าแต่ละคนสั่งอะไร — รวมค่าบริการและ VAT',
   customTool: 'bill-split',
   inputs: [

@@ -19,7 +19,9 @@
 .remove:hover { background: var(--color-danger-soft); color: var(--color-danger); }
 .items { list-style: none; margin: 0 0 var(--space-3); padding: 0; display: flex; flex-direction: column; gap: var(--space-3); }
 .item { padding: var(--space-3); border-radius: var(--radius-md); background: var(--color-row-diff); border: 1px solid var(--color-border); display: flex; flex-direction: column; gap: var(--space-2); }
-.itemTop { display: grid; grid-template-columns: minmax(0, 1fr) 110px 32px; gap: var(--space-2); align-items: start; }
+.itemTop > * { min-width: 0; }
+.itemTop > :first-child { grid-column: 1 / -1; }
+.itemTop { display: grid; grid-template-columns: 72px minmax(0, 1fr) 32px; gap: var(--space-2); align-items: start; }
 .itemTop .remove { margin-top: 6px; }
 .who { display: flex; flex-wrap: wrap; gap: 6px; }
 .whoAll, .whoChip { min-height: 34px; padding: 0 var(--space-3); border-radius: var(--radius-full); border: 1px solid var(--color-border-strong); background: var(--color-surface-strong); color: var(--color-text-muted); font-size: var(--text-sm); cursor: pointer; }
@@ -42,3 +44,4 @@
 .sum dd { margin: 0; font-variant-numeric: tabular-nums; }
 .grand { padding-top: var(--space-2); margin-top: var(--space-1); border-top: 1px solid var(--color-border); font-weight: 800; font-size: var(--text-base); }
 @media (max-width: 480px) { .itemTop { grid-template-columns: minmax(0, 1fr) 92px 32px; } }
+.slip { margin-bottom: var(--space-3); }

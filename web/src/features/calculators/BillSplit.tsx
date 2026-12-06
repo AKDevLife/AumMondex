@@ -5,14 +5,15 @@ import { Card } from '../../ui/Card';
 import { Input } from '../../ui/Field';
 import { useToast } from '../../ui/Toast';
 import { CalculatorView } from './CalculatorView';
+import { readReceipt } from './receiptOcr';
 import s from './BillSplit.module.css';
 
 type Mode = 'equal' | 'items';
-interface Row { key: number; name: string; price: string; sharedBy: number[] }
+interface Row { key: number; name: string; qty: string; price: string; sharedBy: number[] }
 const baht = (n: number) => `${n.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} บาท`;
 const num = (x: string) => (x.trim() === '' ? NaN : Number(x.replace(/,/g, '')));
 
-/** "หารค่าใช้จ่าย": equal split (generic calculator) or itemized — who had what. Nothing is stored. */
+/** "หารบิล": equal split (generic calculator) or itemized — who had what. Nothing is stored. */
 export function BillSplit() {
   // The calculator spec that declared this UI (its generic form is the "equal split" mode).
   const spec = calculators.find((c) => c.customTool === 'bill-split')!;
@@ -37,6 +38,20 @@ function Itemized() {
   const [vat, setVat] = useState('0');
   const nextKey = useRef(1);
   const nameRef = useRef<HTMLInputElement>(null);
+  const fileRef = useRef<HTMLInputElement>(null);
+  const [scan, setScan] = useState<number | null>(null);
+
+  const onSlip = async (file?: File) => {
+    if (!file) return;
+    setScan(0);
+    try {
+      const items = await readReceipt(file, setScan);
+      if (!items.length) { toast('อ่านรายการจากรูปไม่ได้ ลองรูปที่ชัดขึ้น หรือพิมพ์เอง', 'error'); return; }
+      setRows((rs) => [...rs.filter((r) => r.name.trim() || r.price.trim()), ...items.map((it) => ({ key: nextKey.current++, name: it.name, qty: String(it.qty), price: String(it.price), sharedBy: people.map((_, i) => i) }))]);
+      toast(`เพิ่ม ${items.length} รายการจากสลิปแล้ว — ตรวจสอบอีกครั้ง`);
+    } catch { toast('อ่านรูปไม่สำเร็จ', 'error'); }
+    finally { setScan(null); if (fileRef.current) fileRef.current.value = ''; }
+  };
 
   const addPerson = (e?: FormEvent) => {
     e?.preventDefault();
@@ -52,14 +67,14 @@ function Itemized() {
     setPeople((p) => p.filter((_, k) => k !== i));
     setRows((rs) => rs.map((r) => ({ ...r, sharedBy: r.sharedBy.filter((k) => k !== i).map((k) => (k > i ? k - 1 : k)) })));
   };
-  const addRow = () => setRows((rs) => [...rs, { key: nextKey.current++, name: '', price: '', sharedBy: people.map((_, i) => i) }]);
+  const addRow = () => setRows((rs) => [...rs, { key: nextKey.current++, name: '', qty: '1', price: '', sharedBy: people.map((_, i) => i) }]);
   const patch = (key: number, p: Partial<Row>) => setRows((rs) => rs.map((r) => (r.key === key ? { ...r, ...p } : r)));
   const toggleWho = (r: Row, i: number) => patch(r.key, { sharedBy: r.sharedBy.includes(i) ? r.sharedBy.filter((k) => k !== i) : [...r.sharedBy, i].sort((a, b) => a - b) });
   const reset = () => { setPeople([]); setRows([]); setService('0'); setVat('0'); setName(''); };
 
   const filled = rows.filter((r) => r.price.trim() !== '');
   const result = useMemo(() => (people.length && filled.length
-    ? splitItemized({ people, items: filled.map((r) => ({ name: r.name, price: num(r.price), sharedBy: r.sharedBy })), servicePct: num(service) || 0, vatPct: num(vat) || 0 })
+    ? splitItemized({ people, items: filled.map((r) => ({ name: (num(r.qty) > 1 ? `${r.name} ×${num(r.qty)}` : r.name), price: num(r.price), sharedBy: r.sharedBy })), servicePct: num(service) || 0, vatPct: num(vat) || 0 })
     : null), [people, filled, service, vat]);
 
   const copy = async () => {
@@ -86,22 +101,27 @@ function Itemized() {
                 </li>
               ))}
             </ul>
-          ) : <p className={s.hint}>เพิ่มชื่อทุกคนที่ร่วมจ่ายก่อน แล้วค่อยใส่รายการ</p>}
+          ) : <p className={s.hint}>เพิ่มชื่อทุกคนที่ร่วมจ่าย แล้วเลือกว่าใครหารรายการไหน</p>}
         </Card>
 
-        <Card as="section" aria-labelledby="bs-items" className={people.length ? undefined : s.disabled}>
+        <Card as="section" aria-labelledby="bs-items">
           <h2 id="bs-items" className={s.stepTitle}><span className={s.stepNo}>2</span>รายการ</h2>
-          {!people.length ? <p className={s.hint}>เพิ่มชื่อคนก่อน</p> : <>
+          <>
+            <input ref={fileRef} type="file" accept="image/*" hidden aria-label="รูปสลิป" onChange={(e) => onSlip(e.target.files?.[0])} />
+            <Button block variant="secondary" className={s.slip} disabled={scan !== null} onClick={() => fileRef.current?.click()}>
+              {scan !== null ? `กำลังอ่านสลิป… ${scan}%` : '📷 แนบรูปสลิป / ใบเสร็จ'}
+            </Button>
             <ul className={s.items}>
               {rows.map((r, k) => (
                 <li key={r.key} className={s.item}>
                   <div className={s.itemTop}>
                     <Input label={`ชื่อรายการที่ ${k + 1}`} hideLabel placeholder={`รายการที่ ${k + 1} เช่น ส้มตำ`} value={r.name} onChange={(e) => patch(r.key, { name: e.target.value })} maxLength={60} />
+                    <Input label={`จำนวนรายการที่ ${k + 1}`} hideLabel placeholder="จำนวน" type="text" inputMode="numeric" className={s.qty} value={r.qty} onChange={(e) => patch(r.key, { qty: e.target.value })} />
                     <Input label={`ราคารายการที่ ${k + 1}`} hideLabel placeholder="ราคา" type="text" inputMode="decimal" value={r.price} onChange={(e) => patch(r.key, { price: e.target.value })}
                       error={r.price.trim() && !(num(r.price) >= 0) ? 'ราคาไม่ถูกต้อง' : undefined} />
                     <button type="button" className={s.remove} onClick={() => setRows((rs) => rs.filter((x) => x.key !== r.key))} aria-label={`ลบรายการที่ ${k + 1}`}>×</button>
                   </div>
-                  <div className={s.who} role="group" aria-label={`ใครหารรายการที่ ${k + 1}`}>
+                  {people.length > 0 && <><div className={s.who} role="group" aria-label={`ใครหารรายการที่ ${k + 1}`}>
                     <button type="button" className={s.whoAll} onClick={() => patch(r.key, { sharedBy: r.sharedBy.length === people.length ? [] : people.map((_, i) => i) })}>
                       {r.sharedBy.length === people.length ? 'ทุกคน ✓' : 'ทุกคน'}
                     </button>
@@ -109,7 +129,7 @@ function Itemized() {
                       <button key={p} type="button" className={s.whoChip} aria-pressed={r.sharedBy.includes(i)} onClick={() => toggleWho(r, i)}>{p}</button>
                     ))}
                   </div>
-                  {!r.sharedBy.length && <p className={s.warn}>เลือกอย่างน้อย 1 คน</p>}
+                  {!r.sharedBy.length && <p className={s.warn}>เลือกอย่างน้อย 1 คน</p>}</>}
                 </li>
               ))}
             </ul>
@@ -118,7 +138,7 @@ function Itemized() {
               <Input label="ค่าบริการ (%)" type="text" inputMode="decimal" value={service} onChange={(e) => setService(e.target.value)} />
               <Input label="VAT (%)" type="text" inputMode="decimal" value={vat} onChange={(e) => setVat(e.target.value)} />
             </div>
-          </>}
+          </>
         </Card>
       </div>
 
