@@ -80,7 +80,7 @@ function Die({ value, rng, delay }: { value: number; rng: () => number; delay: n
     return () => clearInterval(t);
   }, [value, rng, delay, reduce]);
   return (
-    <span className={[s.dieFace, rolling ? s.rolling : s.landed].join(' ')} style={{ animationDelay: `${delay}ms` }} aria-hidden="true">
+    <span className={[s.dieFace, rolling ? s.rolling : s.landed, face === 1 ? s.one : ''].join(' ')} style={{ animationDelay: `${delay}ms` }} aria-hidden="true">
       {Array.from({ length: 9 }, (_, k) => <i key={k} className={PIPS[face]!.includes(k) ? s.pip : undefined} />)}
     </span>
   );
