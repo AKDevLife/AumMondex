@@ -14,7 +14,11 @@ export function ScoreCounter() {
   const toast = useToast();
   const [players, setPlayers] = useState<Player[]>([]);
   const [name, setName] = useState('');
-  const [step, setStep] = useState(1);
+  const [preset, setPreset] = useState(1);
+  const [custom, setCustom] = useState('');
+  const customN = Number(custom);
+  const customOk = custom.trim() !== '' && Number.isInteger(customN) && customN > 0 && customN <= 100000;
+  const step = customOk ? customN : preset;
   const nextKey = useRef(1);
   const nameRef = useRef<HTMLInputElement>(null);
 
@@ -42,7 +46,9 @@ export function ScoreCounter() {
         </form>
         <div className={s.steps} role="group" aria-label="บวกลบทีละ">
           <span className={s.stepLabel}>กดทีละ</span>
-          {STEPS.map((n) => <button key={n} type="button" className={s.step} aria-pressed={step === n} onClick={() => setStep(n)}>{n}</button>)}
+          {STEPS.map((n) => <button key={n} type="button" className={s.step} aria-pressed={!customOk && preset === n} onClick={() => { setPreset(n); setCustom(''); }}>{n}</button>)}
+          <input className={[s.custom, customOk ? s.customOn : ''].join(' ')} type="text" inputMode="numeric" placeholder="กรอกเอง" aria-label="กดทีละ (กรอกเอง)"
+            value={custom} onChange={(e) => setCustom(e.target.value.replace(/[^\d]/g, '').slice(0, 6))} />
         </div>
       </Card>
 

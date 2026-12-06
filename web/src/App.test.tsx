@@ -751,6 +751,9 @@ describe('Score counter', () => {
     await u.click(screen.getByRole('button', { name: '5' }));
     await u.click(screen.getByRole('button', { name: 'เพิ่มคะแนน บี' }));
     expect(screen.getByLabelText('คะแนน บี').textContent).toBe('4');
+    await u.type(screen.getByRole('textbox', { name: 'กดทีละ (กรอกเอง)' }), '20');
+    await u.click(screen.getByRole('button', { name: 'เพิ่มคะแนน บี' }));
+    expect(screen.getByLabelText('คะแนน บี').textContent).toBe('24');
     await u.click(screen.getByRole('button', { name: 'รีเซ็ตคะแนน' }));
     expect(screen.getByLabelText('คะแนน เอ').textContent).toBe('0');
   });
