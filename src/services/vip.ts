@@ -1,6 +1,10 @@
 /** VIP (monthly, manual PromptPay + slip, admin approval). UI talks to `VipService` only. */
 import type { VipPack } from './vipPack.js';
 
+/** Free VIP trial for everyone (decision 2026-12-07): VIP looks unlocked without sign-in until this time; payment QR hidden meanwhile. */
+export const VIP_TRIAL_UNTIL = '2027-01-07T00:00:00+07:00';
+export const vipTrialActive = (now = Date.now()) => now < Date.parse(VIP_TRIAL_UNTIL);
+
 export const VIP_LIMITS = {
   perDay: 5,
   maxBytes: 5 * 1024 * 1024,

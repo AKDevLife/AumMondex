@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
-import { packChoice, packOptions, type PackItem, type PackKind, type VipPack, type VipService, type VipStatus } from '@core';
+import { packChoice, packOptions, type PackItem, type PackKind, type VipPack, type VipService, type VipStatus, vipTrialActive } from '@core';
 
 /**
  * App-wide VIP state. Visitors who never signed in for VIP never load the Supabase client: the service is
@@ -16,6 +16,7 @@ const writeCache = (s: VipStatus | null) => {
 };
 /** Cached "VIP on this device" (until expiry) — for applying looks before React starts. */
 export function cachedVipActive(now = Date.now()): boolean {
+  if (vipTrialActive(now)) return true;
   const c = readCache();
   return !!c?.until && Date.parse(c.until) > now;
 }
@@ -60,7 +61,7 @@ export function VipProvider({ vip, children }: { vip?: VipService; children: Rea
 
   const signOut = useCallback(async () => { await vip?.signOut(); apply(null); }, [vip, apply]);
   // Before the first answer, trust the cache (offline / slow network) so VIP looks do not flicker.
-  const active = status === undefined ? cachedVipActive() : !!status?.active;
+  const active = vipTrialActive() || (status === undefined ? cachedVipActive() : !!status?.active);
 
   const [pack, setPack] = useState<VipPack | null>(null);
   const confirmed = !!status?.active;

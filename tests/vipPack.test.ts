@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { FREE_PACK, packChoice, packOptions, parsePack } from '../src/services/vipPack.js';
+import { VIP_TRIAL_UNTIL, vipTrialActive } from '../src/services/vip.js';
 
 const pack = parsePack(JSON.parse(readFileSync('supabase/vip-assets/packs/v1.json', 'utf8')));
 
@@ -30,5 +31,13 @@ describe('VIP content pack', () => {
     expect(parsePack(null)).toBeNull();
     expect(parsePack({ version: 2 })).toBeNull();
     expect(parsePack({ ...pack, dice: [{ id: 1 }] })).toBeNull();
+  });
+});
+
+describe('VIP free trial', () => {
+  it('is on until the trial end, then off', () => {
+    const end = Date.parse(VIP_TRIAL_UNTIL);
+    expect(vipTrialActive(end - 1)).toBe(true);
+    expect(vipTrialActive(end)).toBe(false);
   });
 });

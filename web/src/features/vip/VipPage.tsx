@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
-import { VIP_LIMITS, VIP_PAYMENT_QR, VipRateLimitError, promptPayWithAmount, validateSlip, validateVipEmail, type VipService, type VipStatus } from '@core';
+import { VIP_LIMITS, VIP_PAYMENT_QR, VipRateLimitError, promptPayWithAmount, validateSlip, validateVipEmail, VIP_TRIAL_UNTIL, vipTrialActive, type VipService, type VipStatus } from '@core';
 import { qrMatrix, qrSvgPath } from '@core/services/qr';
 import { Button } from '../../ui/Button';
 import { Card } from '../../ui/Card';
@@ -101,6 +101,13 @@ export function VipPage({ vip, onPrivacy }: { vip: VipService; onPrivacy: () => 
         </ul>
       </header>
 
+      {vipTrialActive() && (
+        <Card className={s.payCard}>
+          <p>🎉 <strong>ช่วงทดลอง: ทุกคนใช้ VIP ได้ฟรี</strong> ถึง {fmtDate(VIP_TRIAL_UNTIL)} ไม่ต้องสมัครหรือชำระเงิน</p>
+        </Card>
+      )}
+
+      {!vipTrialActive() && <>
       <ol className={s.steps} aria-label="ขั้นตอนสมัคร">
         <li><b>1</b>โอนผ่าน PromptPay</li><li><b>2</b>แนบสลิป + อีเมล</li><li><b>3</b>รออนุมัติ แล้วเข้าสู่ระบบ</li>
       </ol>
@@ -129,6 +136,7 @@ export function VipPage({ vip, onPrivacy }: { vip: VipService; onPrivacy: () => 
       </section>
 
       <RequestForm vip={vip} onPrivacy={onPrivacy} />
+      </>}
       <p className={s.center}><Button variant="ghost" onClick={() => go(false)}>← สมัครแล้ว? เข้าสู่ระบบ</Button></p>
       <TrustNote />
     </article>
