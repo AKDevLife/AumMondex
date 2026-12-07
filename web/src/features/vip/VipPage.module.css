@@ -1,0 +1,21 @@
+.page { max-width: 46rem; line-height: 1.7; }
+.page h2 { font-size: var(--text-lg); font-weight: 700; margin: var(--space-8) 0 var(--space-3); }
+.hero h1 { font-size: var(--text-2xl); font-weight: 800; margin: 0; }
+.vip { background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; border-radius: 0.5rem; padding: 0 0.4em; }
+.price { font-size: var(--text-2xl); font-weight: 800; color: var(--color-primary); margin: var(--space-2) 0; }
+.price span { font-size: var(--text-base); font-weight: 400; color: var(--color-text-muted); }
+.muted { color: var(--color-text-muted); }
+.small { font-size: var(--text-sm); color: var(--color-text-muted); margin: 0; }
+.small a { color: inherit; }
+.warn { color: var(--color-warning-text); font-weight: 600; }
+.perks { list-style: none; padding: 0; margin: var(--space-4) 0 0; display: grid; gap: var(--space-2); }
+.perks li { display: flex; gap: var(--space-2); }
+.payCard { display: flex; gap: var(--space-4); align-items: center; flex-wrap: wrap; padding: var(--space-4); }
+.payCard p { margin: 0 0 var(--space-1); }
+.qr { width: 11rem; height: 11rem; border-radius: 0.5rem; border: 1px solid var(--color-border); }
+.form { display: grid; gap: var(--space-3); max-width: 28rem; }
+.row { display: flex; gap: var(--space-2); flex-wrap: wrap; }
+.status { margin-top: var(--space-6); padding: var(--space-4); }
+.status p { margin: 0 0 var(--space-2); }
+.done { padding: var(--space-4); }
+.done p { margin: var(--space-2) 0 0; }

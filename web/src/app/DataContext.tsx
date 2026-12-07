@@ -1,11 +1,12 @@
 import { createContext, useContext, type ReactNode } from 'react';
-import type { CategoryRegistry, EntryRepository, FeedbackSender } from '@core';
+import type { CategoryRegistry, EntryRepository, FeedbackSender, VipService } from '@core';
 
 export interface AppData {
   registry: CategoryRegistry;
   repository: EntryRepository;
   /** "ส่งความคิดเห็น" in the header; hidden when absent. */
   feedback?: FeedbackSender;
+  vip?: VipService;
 }
 const Ctx = createContext<AppData | null>(null);
 

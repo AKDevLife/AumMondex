@@ -210,5 +210,40 @@ select pg_temp.ok('stale request without slip purged', app_private.purge_stale_v
 select pg_temp.ok('stale request row gone', not exists (select 1 from public.vip_requests where email = 'it-vip3@example.test'));
 select pg_temp.ok('VIP cron jobs scheduled', (select count(*) from cron.job where jobname in ('vip-stale-requests', 'feedback-retention')) = 2);
 
+-- VIP device binding (migration 20261207000200)
+reset role;
+insert into public.vip_members (email, vip_until) values ('it-dev@example.test', now() + interval '10 days'), ('it-exp@example.test', now() - interval '1 day');
+insert into storage.objects (bucket_id, name) values ('vip-assets', 'music/it-test.mp3');
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000000c1","role":"authenticated","email":"it-dev@example.test","session_id":"11111111-1111-1111-1111-111111111111"}', true);
+set local role authenticated;
+select pg_temp.ok('device: unclaimed is not current', (public.my_vip() ->> 'current')::boolean = false and (public.my_vip() ->> 'claimed')::boolean = false);
+select pg_temp.ok('device: unclaimed cannot read VIP assets', (select count(*) from storage.objects where bucket_id = 'vip-assets') = 0);
+select pg_temp.ok('device: claim makes session current', (public.claim_vip_device() ->> 'current')::boolean);
+select pg_temp.ok('device: current VIP reads VIP assets', (select count(*) from storage.objects where bucket_id = 'vip-assets') = 1);
+reset role;
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000000c1","role":"authenticated","email":"it-dev@example.test","session_id":"22222222-2222-2222-2222-222222222222"}', true);
+set local role authenticated;
+select pg_temp.ok('device: second device claims (latest wins)', (public.claim_vip_device() ->> 'current')::boolean);
+reset role;
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000000c1","role":"authenticated","email":"it-dev@example.test","session_id":"11111111-1111-1111-1111-111111111111"}', true);
+set local role authenticated;
+select pg_temp.ok('device: first device no longer current', (public.my_vip() ->> 'current')::boolean = false and (public.my_vip() ->> 'claimed')::boolean);
+select pg_temp.ok('device: replaced device cannot read VIP assets', (select count(*) from storage.objects where bucket_id = 'vip-assets') = 0);
+select pg_temp.ok('device: cannot upload VIP assets', pg_temp.try($$insert into storage.objects (bucket_id, name) values ('vip-assets', 'x/hack.mp3')$$) = '42501');
+select pg_temp.ok('device: cannot set own session directly', pg_temp.try($$update public.vip_members set current_session = '11111111-1111-1111-1111-111111111111'$$) = '42501');
+reset role;
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000000c2","role":"authenticated","email":"it-exp@example.test","session_id":"33333333-3333-3333-3333-333333333333"}', true);
+set local role authenticated;
+select pg_temp.ok('device: expired VIP claims but cannot read assets', (public.claim_vip_device() ->> 'current')::boolean and (select count(*) from storage.objects where bucket_id = 'vip-assets') = 0);
+reset role;
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000000c3","role":"authenticated","email":"it-none@example.test","session_id":"44444444-4444-4444-4444-444444444444"}', true);
+set local role authenticated;
+select pg_temp.ok('device: non-member gets empty status', (public.claim_vip_device() ->> 'vip_until') is null and (public.my_vip() ->> 'current')::boolean = false);
+reset role;
+select pg_temp.act(null);
+select pg_temp.ok('device: anon cannot call my_vip', pg_temp.try($$select public.my_vip()$$) = '42501');
+reset role;
+select pg_temp.ok('device: vip_members in realtime publication', exists (select 1 from pg_publication_tables where pubname = 'supabase_realtime' and tablename = 'vip_members'));
+
 select n, name, pass, info from t_results order by n;
 rollback;
