@@ -5,7 +5,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { InMemoryRepository, exportEntries, importEntries, type Entry } from '@core';
-import { createAppRegistry } from '@core/categories/index';
+import { createCatalogRegistry } from '@core/categories/catalog';
 import { ToastProvider } from '../../web/src/ui/Toast';
 import { applyMode, loadMode } from '../../web/src/theme/useColorMode';
 import { AdminApp } from './AdminApp';
@@ -14,7 +14,7 @@ import { memoryFeedback } from './memoryFeedback';
 import '../../web/src/styles/tokens.css';
 import '../../web/src/styles/base.css';
 
-const registry = createAppRegistry();
+const registry = createCatalogRegistry();
 const repo = new InMemoryRepository(registry);
 const files = import.meta.glob<{ entries: Entry[] }>('../../data/*.json', { eager: true, import: 'default' });
 const now = Date.now();

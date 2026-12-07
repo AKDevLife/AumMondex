@@ -32,6 +32,9 @@ export default defineConfig(({ mode }) => {
     server: { host: '127.0.0.1', port: 5175, strictPort: true, open: '/prod.html' },
     build: { outDir: '../dist/admin', emptyOutDir: true, rolldownOptions: {
       input: fileURLToPath(new URL('./admin/prod.html', import.meta.url)),
+      // Calculator modules are pure definitions; the `@core` barrel re-exports them, so tell the bundler
+      // they have no side effects and can be dropped when Admin does not use them (~80 kB).
+      treeshake: { moduleSideEffects: (id: string) => !/[\\/]src[\\/]calculators[\\/]/.test(id) },
       // Vendor chunks keep every file < 500 kB and cache across admin releases.
       output: { codeSplitting: { groups: [
         { name: 'react', test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/ },
