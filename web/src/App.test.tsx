@@ -698,25 +698,39 @@ describe('Installed app: pull to refresh + update notice', () => {
 });
 
 describe('Star any tool', () => {
-  it('stars a tool and shows it under "รายการโปรดของคุณ" on the home page; unstar removes it', async () => {
-    go('/calc-vat');
-    const u = userEvent.setup();
+  it('free users see a locked star that links to VIP', async () => {
+    localStorage.clear(); go('/calc-vat');
     render(<App data={createAppData()} />);
+    const lock = await screen.findByRole('link', { name: /ติดดาว คำนวณ VAT.*\(VIP\)/ });
+    expect(lock.getAttribute('href')).toBe('/vip?join=1');
+    expect(screen.queryByRole('button', { name: /ติดดาว คำนวณ VAT/ })).toBeNull();
+  });
+
+  it('VIP stars a tool and shows it under "รายการโปรดของคุณ" on the home page; unstar removes it', async () => {
+    localStorage.clear(); go('/calc-vat');
+    const data = createAppData();
+    const vip = data.vip as InMemoryVipService;
+    vip.members.set('v@x.co', new Date(Date.now() + 86400000).toISOString());
+    await vip.sendLink('v@x.co', '/vip'); vip.openLink();
+    localStorage.setItem('aummondex.vip.auth', 'session');
+    const u = userEvent.setup();
+    render(<App data={data} />);
     const star = await screen.findByRole('button', { name: /ติดดาว คำนวณ VAT/ });
     expect(star.getAttribute('aria-pressed')).toBe('false');
     await u.click(star);
     expect(screen.getByRole('button', { name: /เอา คำนวณ VAT 7% ออกจากรายการโปรด/ }).getAttribute('aria-pressed')).toBe('true');
     expect(JSON.parse(localStorage.getItem('aummondex.favtools')!)).toEqual(['calc-vat']);
     cleanup(); go('/');
-    render(<App data={createAppData()} />);
+    render(<App data={data} />);
     const strip = await screen.findByRole('region', { name: 'รายการโปรดของคุณ' });
     await u.click(within(strip).getByRole('link', { name: /คำนวณ VAT 7%/ }));
     expect(location.pathname).toBe('/calc-vat');
     await u.click(await screen.findByRole('button', { name: /ออกจากรายการโปรด/ }));
     cleanup(); go('/');
-    render(<App data={createAppData()} />);
+    render(<App data={data} />);
     await screen.findAllByRole('link');
     expect(screen.queryByRole('region', { name: 'รายการโปรดของคุณ' })).toBeNull();
+    localStorage.clear();
   });
 });
 
