@@ -221,7 +221,7 @@ set local role authenticated;
 select pg_temp.ok('device: unclaimed is not current', (public.my_vip() ->> 'current')::boolean = false and (public.my_vip() ->> 'claimed')::boolean = false);
 select pg_temp.ok('device: unclaimed cannot read VIP assets', (select count(*) from storage.objects where bucket_id = 'vip-assets') = 0);
 select pg_temp.ok('device: claim makes session current', (public.claim_vip_device() ->> 'current')::boolean);
-select pg_temp.ok('device: current VIP reads VIP assets', (select count(*) from storage.objects where bucket_id = 'vip-assets') = 1);
+select pg_temp.ok('device: current VIP reads VIP assets', exists (select 1 from storage.objects where bucket_id = 'vip-assets' and name = 'music/it-test.mp3'));
 reset role;
 select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000000c1","role":"authenticated","email":"it-dev@example.test","session_id":"22222222-2222-2222-2222-222222222222"}', true);
 set local role authenticated;

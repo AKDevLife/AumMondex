@@ -166,7 +166,7 @@ export function VipPage({ vip, onPrivacy }: { vip: VipService; onPrivacy: () => 
 function TrustNote() {
   return (
     <p className={`${s.small} ${s.center} ${s.trust}`}>
-      ดูแลโดย Kidsanan (ผู้พัฒนา AumMondex) · ติดต่อ/ขอคืนเงิน: <a href="mailto:aklife.money@gmail.com">aklife.money@gmail.com</a> · <a href="/terms">เงื่อนไข VIP</a>
+      ดูแลโดย Kidsanan (ผู้พัฒนา AumMondex) · ติดต่อ: <a href="mailto:aklife.money@gmail.com">aklife.money@gmail.com</a> · <a href="/terms">เงื่อนไข VIP</a>
     </p>
   );
 }
