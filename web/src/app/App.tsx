@@ -18,6 +18,7 @@ import { ToastProvider } from '../ui/Toast';
 import { DataProvider, useAppData, type AppData } from './DataContext';
 import { useDocumentMeta } from './useDocumentMeta';
 import { useRoute } from './useRoute';
+import { VipProvider, useVip } from './vipState';
 import s from './App.module.css';
 
 const PAGE_META = {
@@ -50,6 +51,7 @@ function Shell() {
   const { registry } = data;
   const { route, navigate, setItem } = useRoute(registry);
   const [query, setQuery] = useState('');
+  const vipActive = useVip().active;
   const current = route.categoryId ? registry.get(route.categoryId) : undefined;
   const parent = current?.parent ? registry.get(current.parent) : undefined;
   const page = route.page ? PAGE_META[route.page] : undefined;
@@ -81,7 +83,7 @@ function Shell() {
               onChange={(e) => setQuery(e.target.value)} />
           </form>
           <div className={s.actions}>
-            {data.vip && <Button size="sm" variant="ghost" className={s.vipLink} onClick={() => navigate('vip')} aria-label="VIP">👑<span className={s.vipText}> VIP</span></Button>}
+            {data.vip && <Button size="sm" variant="ghost" className={`${s.vipLink} ${vipActive ? s.vipOn : ''}`} onClick={() => navigate('vip')} aria-label="VIP">👑<span className={s.vipText}> VIP</span></Button>}
             {data.feedback && <FeedbackButton sender={data.feedback} />}
             <ThemePicker />
           </div>
@@ -140,7 +142,7 @@ function Shell() {
 export function App({ data }: { data: AppData }) {
   return (
     <DataProvider value={data}>
-      <ToastProvider><Shell /></ToastProvider>
+      <VipProvider vip={data.vip}><ToastProvider><Shell /></ToastProvider></VipProvider>
     </DataProvider>
   );
 }

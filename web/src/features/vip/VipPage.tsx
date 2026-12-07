@@ -4,6 +4,7 @@ import { qrMatrix, qrSvgPath } from '@core/services/qr';
 import { Button } from '../../ui/Button';
 import { Card } from '../../ui/Card';
 import { Input } from '../../ui/Field';
+import { useVip } from '../../app/vipState';
 import s from './VipPage.module.css';
 
 /** What VIP unlocks (product decision 2026-12-07, docs/PRODUCT_DIRECTION.md). */
@@ -22,17 +23,16 @@ const errText = (e: unknown) => (e instanceof Error ? e.message : 'เกิด�
 
 export function VipPage({ vip, onPrivacy }: { vip: VipService; onPrivacy: () => void }) {
   const [price, setPrice] = useState<number | null>(null);
-  const [status, setStatusRaw] = useState<VipStatus | null | undefined>(undefined);
-  const [replaced, setReplaced] = useState(false);
+  const { status: st, refresh, signOut } = useVip();
   // A replaced device is already signed out: show the notice, not a member card.
-  const setStatus = (st: VipStatus | null) => { setReplaced(!!st?.replaced); setStatusRaw(st?.replaced ? null : st); };
+  const replaced = !!st?.replaced;
+  const status = st && !st.replaced ? st : null;
   useEffect(() => {
     let live = true;
     vip.price().then((p) => live && setPrice(p)).catch(() => live && setPrice(null));
-    vip.status().then((st) => live && setStatus(st)).catch(() => live && setStatus(null));
-    const stop = vip.watch((st) => live && setStatus(st));
-    return () => { live = false; stop(); };
-  }, [vip]);
+    void refresh();
+    return () => { live = false; };
+  }, [vip, refresh]);
 
   const qr = useMemo(() => { const m = qrMatrix(VIP_PAYMENT_QR); return m ? qrSvgPath(m) : null; }, []);
   const priceText = price === null ? '…' : `${price.toLocaleString('th-TH')} บาท`;
@@ -55,7 +55,7 @@ export function VipPage({ vip, onPrivacy }: { vip: VipService; onPrivacy: () => 
           <p className={s.muted}>ต้องการใช้บนเครื่องนี้? ยืนยันอีเมลอีกครั้งด้านล่าง เครื่องอื่นจะหลุดแทน</p>
         </Card>
       )}
-      {status && <StatusCard status={status} onSignOut={async () => { await vip.signOut(); setStatus(null); }} />}
+      {status && <StatusCard status={status} onSignOut={() => void signOut()} />}
 
       <section aria-labelledby="pay-title">
         <h2 id="pay-title">1. โอนเงินผ่าน PromptPay</h2>

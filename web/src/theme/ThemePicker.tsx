@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Button } from '../ui/Button';
 import { Modal } from '../ui/Modal';
-import { THEMES } from './themes';
+import { CUSTOM_PREFIX, THEMES, isFreeTheme, themeFromColor } from './themes';
+import { useVip } from '../app/vipState';
 import { useSound } from '../app/sound';
 import { MODES, useColorMode } from './useColorMode';
 import { useTheme } from './useTheme';
@@ -9,7 +10,11 @@ import s from './ThemePicker.module.css';
 
 /** Header "ตั้งค่า" → sheet with sound, light/dark mode and color theme. Applies instantly; remembered per device. */
 export function ThemePicker() {
-  const [theme, setTheme] = useTheme();
+  const vip = useVip().active;
+  const [theme, setTheme] = useTheme(vip);
+  const [locked, setLocked] = useState(false);
+  const custom = theme.startsWith(CUSTOM_PREFIX) ? theme.slice(CUSTOM_PREFIX.length) : '#2563eb';
+  const pick = (id: string) => { if (vip || isFreeTheme(id)) { setTheme(id); setLocked(false); } else setLocked(true); };
   const [mode, setMode] = useColorMode();
   const sound = useSound();
   const [open, setOpen] = useState(false);
@@ -33,18 +38,34 @@ export function ThemePicker() {
             </button>
           ))}
         </div>
-        <h3 className={s.groupTitle}>สีหลัก</h3>
+        <h3 className={s.groupTitle}>สีหลัก {!vip && <span className={s.vipHint}>👑 สีอื่น ๆ สำหรับ VIP</span>}</h3>
         <div className={s.grid} role="radiogroup" aria-label="สีธีม">
-          {THEMES.map((t) => (
-            <button key={t.id} type="button" role="radio" aria-checked={t.id === theme} className={s.swatch} onClick={() => setTheme(t.id)}>
-              <span className={s.preview} aria-hidden="true">
-                <span style={{ background: t.primary }} />
-                <span style={{ background: t.soft, borderColor: t.primary }} />
-              </span>
-              <span className={s.name}>{t.label}</span>
-            </button>
-          ))}
+          {THEMES.map((t) => {
+            const lockedTheme = !vip && !isFreeTheme(t.id);
+            return (
+              <button key={t.id} type="button" role="radio" aria-checked={t.id === theme && !lockedTheme} className={s.swatch}
+                onClick={() => pick(t.id)} aria-label={lockedTheme ? `${t.label} (VIP)` : t.label} data-locked={lockedTheme || undefined}>
+                <span className={s.preview} aria-hidden="true">
+                  <span style={{ background: t.primary }} />
+                  <span style={{ background: t.soft, borderColor: t.primary }} />
+                </span>
+                <span className={s.name}>{lockedTheme ? '🔒 ' : ''}{t.label}</span>
+              </button>
+            );
+          })}
+          <label className={s.swatch} data-locked={!vip || undefined} data-checked={(theme.startsWith(CUSTOM_PREFIX) && vip) || undefined}
+            onClick={(e) => { if (!vip) { e.preventDefault(); setLocked(true); } }}>
+            <span className={s.preview} aria-hidden="true"><span className={s.wheel} /></span>
+            <span className={s.name}>{vip ? '' : '🔒 '}เลือกสีเอง</span>
+            <input type="color" className="sr-only" value={custom} disabled={!vip} aria-label="เลือกสีเอง (VIP)"
+              onChange={(e) => { const t = themeFromColor(e.target.value); if (t) setTheme(t.id); }} />
+          </label>
         </div>
+        {locked && (
+          <p className={s.vipHint} role="status">
+            สีนี้สำหรับสมาชิก VIP — <a href="/vip">ดูรายละเอียด VIP</a>
+          </p>
+        )}
       </Modal>
     </>
   );

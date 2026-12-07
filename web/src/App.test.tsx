@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { CategoryRegistry, InMemoryFeedbackSender, StaticRepository, type CategoryDefinition, type Entry } from '@core';
+import { CategoryRegistry, InMemoryFeedbackSender, InMemoryVipService, StaticRepository, type CategoryDefinition, type Entry } from '@core';
 import { appCategories } from '@core/categories/index';
 import { App } from './app/App';
 import { createAppData } from './app/createAppData';
@@ -247,21 +247,57 @@ describe('Number randomizer', () => {
 });
 
 describe('Theme picker', () => {
-  it('applies a color theme instantly and remembers it', async () => {
+  it('applies a free color theme instantly and remembers it; VIP colors are locked', async () => {
     localStorage.clear();
     const u = userEvent.setup();
     render(<App data={createAppData()} />);
     await u.click(screen.getByRole('button', { name: 'ตั้งค่า' }));
     const dlg = screen.getByRole('dialog', { name: 'ตั้งค่า' });
     expect(within(within(dlg).getByRole('radiogroup', { name: 'สีธีม' })).getAllByRole('radio')).toHaveLength(10);
-    await u.click(within(dlg).getByRole('radio', { name: 'ม่วง' }));
-    expect(document.documentElement.dataset.theme).toBe('violet');
-    expect(document.documentElement.style.getPropertyValue('--color-primary')).toBe('#7c3aed');
-    expect(within(dlg).getByRole('radio', { name: 'ม่วง' }).getAttribute('aria-checked')).toBe('true');
-    expect(localStorage.getItem('aummondex.theme')).toBe('violet');
+    await u.click(within(dlg).getByRole('radio', { name: 'ดำ' }));
+    expect(document.documentElement.dataset.theme).toBe('slate');
+    expect(document.documentElement.style.getPropertyValue('--color-primary')).toBe('#334155');
+    expect(within(dlg).getByRole('radio', { name: 'ดำ' }).getAttribute('aria-checked')).toBe('true');
+    expect(localStorage.getItem('aummondex.theme')).toBe('slate');
+    // VIP color without VIP: not applied, explains how to unlock
+    await u.click(within(dlg).getByRole('radio', { name: 'ม่วง (VIP)' }));
+    expect(document.documentElement.dataset.theme).toBe('slate');
+    expect(within(dlg).getByText(/สีนี้สำหรับสมาชิก VIP/)).toBeTruthy();
     cleanup();
     render(<App data={createAppData()} />);
+    expect(document.documentElement.dataset.theme).toBe('slate');
+    localStorage.clear();
+  });
+
+  it('VIP unlocks every color, the custom color and the gold header badge; signing in elsewhere locks again', async () => {
+    localStorage.clear();
+    window.history.pushState(null, '', '/vip');
+    const data = createAppData();
+    const vip = data.vip as InMemoryVipService;
+    vip.members.set('v@x.co', new Date(Date.now() + 86400000).toISOString());
+    await vip.sendLink('v@x.co', '/vip'); vip.openLink();
+    const u = userEvent.setup();
+    render(<App data={data} />);
+    expect(await screen.findByText(/เป็น VIP ถึง/)).toBeTruthy();
+    await u.click(screen.getByRole('button', { name: 'ตั้งค่า' }));
+    const dlg = screen.getByRole('dialog', { name: 'ตั้งค่า' });
+    await u.click(within(dlg).getByRole('radio', { name: 'ม่วง' }));
     expect(document.documentElement.dataset.theme).toBe('violet');
+    expect((within(dlg).getByLabelText('เลือกสีเอง (VIP)') as HTMLInputElement).disabled).toBe(false);
+    expect(screen.getByRole('button', { name: 'VIP' }).className).toMatch(/vipOn/);
+    vip.signInElsewhere();
+    await waitFor(() => expect(document.documentElement.dataset.theme).toBe('blue'));
+    expect(await screen.findByText(/อีเมลนี้เข้าสู่ระบบบนเครื่องอื่นแล้ว/)).toBeTruthy();
+    window.history.pushState(null, '', '/');
+    localStorage.clear();
+  });
+
+  it('a saved VIP color falls back to blue when VIP is not active', () => {
+    localStorage.clear();
+    localStorage.setItem('aummondex.theme', 'violet');
+    render(<App data={createAppData()} />);
+    expect(document.documentElement.dataset.theme).toBe('blue');
+    expect(localStorage.getItem('aummondex.theme')).toBe('violet');
     localStorage.clear();
   });
 
