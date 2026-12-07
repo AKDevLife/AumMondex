@@ -45,6 +45,7 @@
 | `npm run check:qa` | ALL PASSED (75 routes × desktop/mobile) |
 | `npm run check:licenses` / `npm audit` | OK / 0 vulnerabilities |
 | `npm run check:browser` | ALL PASSED (desktop/tablet/mobile) |
+| `npm run check:browser -- https://aum-mon-dex.vercel.app/` (production, 2026-12-07) | ALL PASSED (desktop/tablet/mobile) — URL ต้องมี `/` ท้าย |
 | `npm run check:health` (production, 2026-12-07) | ALL OK 9/9 (รวม Supabase: 759 published, 0 drafts visible to anon) |
 | `supabase/tests/rls_test.sql` + feedback migration (rollback) | 53/55 — 2 ข้อ "last admin" ไม่ผ่านเพราะมี admin จริงอยู่แล้ว (ไม่ใช่บั๊ก) |
 | Supabase security advisor | 1 WARN: leaked-password protection (Pro) |
