@@ -11,6 +11,7 @@ import { Dashboard, type ActivityRow } from './Dashboard';
 import { relativeTime } from './time';
 import { EntryForm } from './EntryForm';
 import { FeedbackInbox, type FeedbackAdmin } from './FeedbackInbox';
+import { VipInbox, type VipAdmin, type VipRequestItem } from './VipInbox';
 import { ImportDialog } from './ImportDialog';
 import s from './admin.module.css';
 
@@ -31,7 +32,7 @@ export interface AdminPermissions {
 }
 export const FULL_PERMISSIONS: AdminPermissions = { canCreate: true, canEdit: () => true, canPublish: true, canDelete: true, canImport: true };
 
-export type AdminView = 'dashboard' | 'entries' | 'feedback' | 'activity';
+export type AdminView = 'dashboard' | 'entries' | 'feedback' | 'vip' | 'activity';
 
 interface Props {
   registry: CategoryRegistry;
@@ -44,6 +45,8 @@ interface Props {
   activity?: () => Promise<ActivityRow[]>;
   /** User feedback inbox: adds the "ความคิดเห็น" tab and a dashboard panel. */
   feedback?: FeedbackAdmin;
+  /** VIP requests (slip review) and members: adds the "คำขอ VIP" tab. */
+  vip?: VipAdmin;
   /** Public site, linked from the header and dashboard. */
   siteUrl?: string;
   /** Extra header content (local/dev tools). */
@@ -52,7 +55,7 @@ interface Props {
   initialView?: AdminView;
 }
 
-export function AdminApp({ registry, api, permissions: perm = FULL_PERMISSIONS, user, onSignOut, activity, feedback, siteUrl, headerExtra, banner, initialView = 'dashboard' }: Props) {
+export function AdminApp({ registry, api, permissions: perm = FULL_PERMISSIONS, user, onSignOut, activity, feedback, vip, siteUrl, headerExtra, banner, initialView = 'dashboard' }: Props) {
   const toast = useToast();
   const categories = useMemo(() => registry.list().filter((c) => (c.kind ?? 'catalog') === 'catalog'), [registry]);
   const [view, setView] = useState<AdminView>(initialView);
@@ -87,6 +90,16 @@ export function AdminApp({ registry, api, permissions: perm = FULL_PERMISSIONS, 
   }, [feedback]);
   useEffect(() => { void reloadInbox(); }, [reloadInbox]);
   const newFeedback = inbox?.filter((i) => i.status === 'new').length ?? 0;
+
+  const [vipRequests, setVipRequests] = useState<VipRequestItem[] | null>(null);
+  const [vipError, setVipError] = useState<string | null>(null);
+  const reloadVip = useCallback(async () => {
+    if (!vip) return;
+    setVipError(null);
+    try { setVipRequests(await vip.listRequests()); } catch (e) { setVipError((e as Error).message); }
+  }, [vip]);
+  useEffect(() => { void reloadVip(); }, [reloadVip]);
+  const pendingVip = vipRequests?.filter((r) => r.status === 'pending' && r.hasSlip).length ?? 0;
 
   const entries = useMemo(() => (all ? all.filter((e) => e.categoryId === categoryId) : null), [all, categoryId]);
   const countOf = useCallback((id: string) => (all ?? []).filter((e) => e.categoryId === id).length, [all]);
@@ -136,6 +149,7 @@ export function AdminApp({ registry, api, permissions: perm = FULL_PERMISSIONS, 
   const tabs: { id: AdminView; label: string; icon: string; count?: number }[] = [
     { id: 'dashboard', label: 'ภาพรวม', icon: '📊' }, { id: 'entries', label: 'จัดการข้อมูล', icon: '🗂️' },
     ...(feedback ? [{ id: 'feedback' as const, label: 'ความคิดเห็น', icon: '💬', count: newFeedback }] : []),
+    ...(vip ? [{ id: 'vip' as const, label: 'คำขอ VIP', icon: '👑', count: pendingVip }] : []),
     ...(activity ? [{ id: 'activity' as const, label: 'ประวัติการแก้ไข', icon: '🕘' }] : []),
   ];
   const userName = user?.email.split('@')[0];
@@ -176,6 +190,7 @@ export function AdminApp({ registry, api, permissions: perm = FULL_PERMISSIONS, 
         )}
 
         {view === 'feedback' && feedback && <FeedbackInbox api={feedback} items={inbox} error={inboxError} onChanged={reloadInbox} />}
+        {view === 'vip' && vip && <VipInbox api={vip} requests={vipRequests} error={vipError} onChanged={reloadVip} />}
 
         {view === 'activity' && activity && <ActivityTable load={activity} />}
 

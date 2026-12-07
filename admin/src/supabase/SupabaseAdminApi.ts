@@ -4,6 +4,7 @@ import {
 } from '@core';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { AdminApi } from '../ApiRepository';
+import type { VipMemberItem, VipRequestItem } from '../VipInbox';
 
 export type Role = 'viewer' | 'editor' | 'admin';
 export interface AuditRow { id: number; at: string; actor_email: string | null; action: string; target_table: string; target_id: string }
@@ -51,6 +52,48 @@ export class SupabaseAdminApi implements AdminApi {
     if (error) throw new Error(error.message);
     if (!data?.length) throw new Error('ไม่มีสิทธิ์ลบ');
   }
+  // ── VIP (RLS: staff read; review_vip_request: admin + MFA; slip delete: admin) ──
+  async listVipRequests(limit = 500): Promise<VipRequestItem[]> {
+    const [{ data, error }, files] = await Promise.all([
+      this.db.from('vip_requests').select('id, created_at, email, slip_path, amount, status, admin_note, reviewed_at')
+        .order('created_at', { ascending: false }).limit(limit),
+      this.db.storage.from('vip-slips').list('', { limit: 1000 }),
+    ]);
+    if (error) throw new Error(error.message);
+    const have = new Set((files.data ?? []).map((f) => f.name));
+    return (data ?? []).map((r) => ({
+      id: r.id, createdAt: r.created_at, email: r.email, slipPath: r.slip_path, amount: r.amount, status: r.status,
+      adminNote: r.admin_note, reviewedAt: r.reviewed_at, hasSlip: have.has(r.slip_path),
+    }));
+  }
+  async listVipMembers(): Promise<VipMemberItem[]> {
+    const { data, error } = await this.db.from('vip_members').select('email, vip_until, device_claimed_at').order('vip_until', { ascending: false });
+    if (error) throw new Error(error.message);
+    return (data ?? []).map((m) => ({ email: m.email, vipUntil: m.vip_until, deviceClaimedAt: m.device_claimed_at }));
+  }
+  /** Downloads through the authenticated client (no public/signed URL), shown as an object URL. */
+  async vipSlipUrl(path: string): Promise<string | null> {
+    const { data, error } = await this.db.storage.from('vip-slips').download(path);
+    return error || !data ? null : URL.createObjectURL(data);
+  }
+  async reviewVip(id: number, approve: boolean, note?: string): Promise<{ vipUntil: string | null }> {
+    const { data, error } = await this.db.rpc('review_vip_request', { p_id: id, p_approve: approve, p_note: note ?? null });
+    if (error) throw new Error(error.code === '42501' ? 'เฉพาะ admin ที่อนุมัติได้' : error.message);
+    return { vipUntil: (data as { vip_until: string | null }).vip_until };
+  }
+  /** Privacy policy: slip images are deleted 30 days after review (Storage API, so the file itself goes). */
+  async purgeOldVipSlips(): Promise<number> {
+    const cutoff = new Date(Date.now() - 30 * 86400000).toISOString();
+    const { data, error } = await this.db.from('vip_requests').select('slip_path').neq('status', 'pending').lt('reviewed_at', cutoff).limit(1000);
+    if (error || !data?.length) return 0;
+    const { data: files } = await this.db.storage.from('vip-slips').list('', { limit: 1000 });
+    const have = new Set((files ?? []).map((f) => f.name));
+    const paths = data.map((r) => r.slip_path as string).filter((p) => have.has(p));
+    if (!paths.length) return 0;
+    const res = await this.db.storage.from('vip-slips').remove(paths);
+    return res.error ? 0 : (res.data?.length ?? 0);
+  }
+
   async auditLog(limit = 100): Promise<AuditRow[]> {
     const { data, error } = await this.db.from('audit_log').select('id, at, actor_email, action, target_table, target_id').order('at', { ascending: false }).limit(limit);
     if (error) throw new Error(error.message);
