@@ -1,22 +1,22 @@
 # Deployment
 
-รายละเอียด Vercel: [`deploy/README.md`](../deploy/README.md) · Supabase: [`supabase/README.md`](../supabase/README.md)
+Hosting = Cloudflare Pages (Vercel ยังเปิดอยู่ช่วงย้าย) — รายละเอียด: [`deploy/README.md`](../deploy/README.md) · Supabase: [`supabase/README.md`](../supabase/README.md)
 
 ## สภาพปัจจุบัน
-| | URL | Vercel root | Env |
+| | URL | Cloudflare build (Vercel root) | Env (+ `NODE_VERSION=22`) |
 |---|---|---|---|
-| Public | https://aum-mon-dex.vercel.app | `deploy/web` | `VITE_DATA_SOURCE=supabase`, `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY` |
-| Admin | https://aum-mon-dex-admin.vercel.app | `deploy/admin` | `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY` |
+| Public | https://aummondex.pages.dev | `npm run build:cf` → `dist/web` (`deploy/web`) | `VITE_DATA_SOURCE=supabase`, `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY` |
+| Admin | https://aummondex-admin.pages.dev | `npm run build:cf-admin` → `dist/admin` (`deploy/admin`) | `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY` |
 
 Supabase: AumMondex-Dev (`prilbkomcgeyiimwhtdm`) = **production** (ไม่มี project แยก). **ห้ามใช้ service-role key ใน frontend**
 
 ## ขั้นตอน release
 1. ผ่าน [TESTING.md](TESTING.md) ส่วนอัตโนมัติ
 2. ถ้ามีหมวดใหม่: `npm run db:sync-categories` → รัน `supabase/seed/category_schemas.sql` → เพิ่ม entries (Production Admin หรือ SQL)
-3. Merge เข้า `main` (Vercel Production Branch) → Vercel build อัตโนมัติ
+3. Merge เข้า `main` (Production Branch) → Cloudflare Pages build อัตโนมัติ
 4. ตรวจหลัง deploy:
    ```bash
-   curl -sI https://aum-mon-dex.vercel.app/ | grep -iE 'content-security|strict-transport|x-frame|x-content-type'
+   curl -sI https://aummondex.pages.dev/ | grep -iE 'content-security|strict-transport|x-frame|x-content-type'
    ```
 5. `npm run check:health` — และ workflow `health-check` รันอัตโนมัติทุก 30 นาที (ล้มเหลว → อีเมล)
 

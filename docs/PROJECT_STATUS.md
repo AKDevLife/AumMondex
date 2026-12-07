@@ -26,7 +26,7 @@
 ทิศทางปัจจุบัน: Everyday Utility Platform — ดู `docs/PRODUCT_DIRECTION.md`
 
 ## ระบบที่ใช้งานจริง
-- Public: https://aum-mon-dex.vercel.app · Admin: https://aum-mon-dex-admin.vercel.app — deploy อัตโนมัติจาก `main`
+- Public: https://aummondex.pages.dev · Admin: https://aummondex-admin.pages.dev — deploy อัตโนมัติจาก `main`
 - Database: Supabase `prilbkomcgeyiimwhtdm` (ชื่อ AumMondex-Dev) = **production** — แผนฟรีมีได้ 2 project
 - ข้อมูล: 256 รายการ published — อาหาร 60 · ไอเดีย 4 หมวด × 35 · กิจกรรมออกกำลังกาย 30 · ท่าออกกำลังกาย 26 (ตรงกับ `data/*.json` ตรวจแล้ว 2026-12-03)
 - Bundle: JS หลัก 370 kB (gzip 111 kB) จากเดิม 818 kB (gzip 212 kB) — เครื่องมือ/ข้อมูล/ตัวอ่าน Supabase โหลดเมื่อใช้

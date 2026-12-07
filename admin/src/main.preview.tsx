@@ -51,7 +51,7 @@ applyMode(loadMode());
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode><ToastProvider>
-    <AdminApp feedback={feedback} registry={registry} api={api} activity={activity} siteUrl="https://aum-mon-dex.vercel.app"
+    <AdminApp feedback={feedback} registry={registry} api={api} activity={activity} siteUrl="https://aummondex.pages.dev"
       user={{ email: 'preview@example.com', roleLabel: 'ผู้ดูแล (ตัวอย่าง)' }} onSignOut={() => alert('preview')}
       banner="โหมดตัวอย่าง (Preview) · ข้อมูลจำลองในเบราว์เซอร์ ไม่เชื่อมฐานข้อมูลจริง" />
   </ToastProvider></StrictMode>,

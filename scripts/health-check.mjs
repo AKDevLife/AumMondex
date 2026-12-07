@@ -5,8 +5,8 @@ import { existsSync, readFileSync } from 'node:fs';
 
 const env = { ...process.env };
 if (existsSync('.env.local')) for (const l of readFileSync('.env.local', 'utf8').split('\n')) { const m = l.match(/^(\w+)=(.*)$/); if (m && !env[m[1]]) env[m[1]] = m[2]; }
-const SITE = env.SITE_URL || 'https://aum-mon-dex.vercel.app';
-const ADMIN = env.ADMIN_URL || 'https://aum-mon-dex-admin.vercel.app';
+const SITE = env.SITE_URL || 'https://aummondex.pages.dev';
+const ADMIN = env.ADMIN_URL || 'https://aummondex-admin.pages.dev';
 const MIN = Number(env.MIN_ENTRIES || 100), MAX_MS = Number(env.MAX_MS || 5000);
 const results = [];
 

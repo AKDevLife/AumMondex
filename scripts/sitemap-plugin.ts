@@ -35,7 +35,7 @@ export function pageHead(site: string, path: string, title: string | null, descr
  * Build-time SEO from the Category Registry: sitemap.xml, robots.txt, and one static HTML per route
  * (`<id>.html`, served at `/<id>` via Vercel cleanUrls) with its own head. Same app shell — the SPA takes over.
  */
-export function sitemapPlugin(site = process.env.SITE_URL ?? 'https://aum-mon-dex.vercel.app'): Plugin {
+export function sitemapPlugin(site = process.env.SITE_URL ?? 'https://aummondex.pages.dev'): Plugin {
   let config: ResolvedConfig;
   return {
     name: 'aummondex-sitemap',

@@ -29,7 +29,7 @@ const page = (icon, title, desc, crumb) => `<!doctype html><html lang="th"><body
       <div style="margin-top:18px;font-size:32px;line-height:1.45;opacity:.92;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${esc(desc)}</div>
     </div>
   </div>
-  <div style="font-size:28px;opacity:.85">ใช้ได้ทันที · ไม่ต้องสมัคร · aum-mon-dex.vercel.app</div>
+  <div style="font-size:28px;opacity:.85">ใช้ได้ทันที · ไม่ต้องสมัคร · aummondex.pages.dev</div>
 </div></body></html>`;
 
 const byId = new Map(appCategories.map((c) => [c.id, c]));

@@ -18,7 +18,7 @@ npm run check:health
 ```
 (also runs every 30 min via `.github/workflows/health-check.yml`)
 
-# Cloudflare Pages (migration, Vercel still live)
+# Cloudflare Pages (primary: aummondex.pages.dev / aummondex-admin.pages.dev; Vercel still live during migration)
 
 Headers/redirects come from the same `deploy/<name>/vercel.json` — `scripts/cf-pages-config.mjs` writes `_headers` + `_redirects` into the build output, so edit only `vercel.json`.
 
