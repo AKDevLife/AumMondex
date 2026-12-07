@@ -30,6 +30,13 @@ export default defineConfig(({ mode }) => {
     plugins: [react(), csp(env.VITE_SUPABASE_URL ?? '')],
     resolve: { alias: [{ find: /^@core$/, replacement: `${core}/browser.ts` }, { find: /^@core\/(.*)$/, replacement: `${core}/$1` }] },
     server: { host: '127.0.0.1', port: 5175, strictPort: true, open: '/prod.html' },
-    build: { outDir: '../dist/admin', emptyOutDir: true, rollupOptions: { input: fileURLToPath(new URL('./admin/prod.html', import.meta.url)) } },
+    build: { outDir: '../dist/admin', emptyOutDir: true, rolldownOptions: {
+      input: fileURLToPath(new URL('./admin/prod.html', import.meta.url)),
+      // Vendor chunks keep every file < 500 kB and cache across admin releases.
+      output: { codeSplitting: { groups: [
+        { name: 'react', test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/ },
+        { name: 'supabase', test: /node_modules[\\/](@supabase|iceberg-js)[\\/]/ },
+      ] } },
+    } },
   };
 });
