@@ -131,5 +131,24 @@ select pg_temp.ok('admin deletes feedback', pg_temp.try($$delete from public.fee
 select pg_temp.ok('feedback changes audited', (select count(*) from public.audit_log where target_table = 'feedback') >= 12);
 reset role;
 
+-- retention checks (migration 20261207000000)
+insert into public.feedback (kind, message, contact, created_at) values
+  ('other', 'it-retention old message', 'old@example.test', now() - interval '13 months'),
+  ('other', 'it-retention recent message', 'recent@example.test', now() - interval '11 months');
+update public.feedback set status = 'done' where message = 'it-retention old message';
+select pg_temp.ok('purge deletes only >12 months', app_private.purge_old_feedback() = 1);
+select pg_temp.ok('old feedback gone', not exists (select 1 from public.feedback where message = 'it-retention old message'));
+select pg_temp.ok('recent feedback kept', exists (select 1 from public.feedback where message = 'it-retention recent message'));
+select pg_temp.ok('no audit copy of purged contact', not exists (select 1 from public.audit_log where target_table = 'feedback' and (coalesce(before::text,'') || coalesce(after::text,'')) like '%old@example.test%'));
+select pg_temp.ok('purge summary audited', exists (select 1 from public.audit_log where action = 'retention_purge' and (after->>'count')::int = 1));
+select pg_temp.ok('second purge is a no-op', app_private.purge_old_feedback() = 0);
+select pg_temp.ok('cron job scheduled', exists (select 1 from cron.job where jobname = 'feedback-retention' and schedule = '23 20 * * *'));
+set local role anon;
+select pg_temp.ok('anon cannot run purge', pg_temp.try($$select app_private.purge_old_feedback()$$) = '42501');
+reset role;
+set local role authenticated;
+select pg_temp.ok('authenticated cannot run purge', pg_temp.try($$select app_private.purge_old_feedback()$$) = '42501');
+reset role;
+
 select n, name, pass, info from t_results order by n;
 rollback;

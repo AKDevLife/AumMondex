@@ -32,7 +32,7 @@ interface Props {
 }
 
 const DAY = 86_400_000;
-const ACTION_LABEL: Record<string, string> = { INSERT: 'เพิ่ม', UPDATE: 'แก้ไข', DELETE: 'ลบ', insert: 'เพิ่ม', update: 'แก้ไข', delete: 'ลบ' };
+const ACTION_LABEL: Record<string, string> = { INSERT: 'เพิ่ม', UPDATE: 'แก้ไข', DELETE: 'ลบ', insert: 'เพิ่ม', update: 'แก้ไข', delete: 'ลบ', retention_purge: 'ลบอัตโนมัติ (ครบ 12 เดือน)' };
 
 /** Admin home: the state of everything at a glance, with a next step for each thing that needs attention. */
 export function Dashboard(p: Props) {
