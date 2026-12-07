@@ -10,8 +10,8 @@
 .warn { color: var(--color-warning-text); font-weight: 600; }
 .perks { list-style: none; padding: 0; margin: var(--space-4) 0 0; display: grid; gap: var(--space-2); }
 .perks li { display: flex; gap: var(--space-2); }
-.payCard { display: flex; gap: var(--space-4); align-items: center; flex-wrap: wrap; padding: var(--space-4); }
-.payCard p { margin: 0 0 var(--space-1); }
+.payCard { display: flex; flex-direction: column; gap: var(--space-3); align-items: center; text-align: center; padding: var(--space-4); }
+.payCard p { margin: 0 0 var(--space-2); }
 .qr { width: 11rem; height: 11rem; border-radius: 0.5rem; border: 1px solid var(--color-border); }
 .form { display: grid; gap: var(--space-3); max-width: 28rem; }
 .row { display: flex; gap: var(--space-2); flex-wrap: wrap; }

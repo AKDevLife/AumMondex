@@ -109,9 +109,9 @@ export function VipPage({ vip, onPrivacy }: { vip: VipService; onPrivacy: () => 
             </svg>
           )}
           <div>
-            <p>สแกนด้วยแอปธนาคาร ยอด <strong>{priceText}</strong> จะขึ้นให้อัตโนมัติ</p>
-            <p className={s.verify}>🔐 ชื่อบัญชีที่ต้องขึ้นในแอปธนาคาร: <strong>นาย กฤษนันท์ ประดู่ทอง</strong> — ถ้าไม่ตรง อย่าโอน</p>
-            <p className={s.muted}>ใช้มือถือเครื่องนี้โอน? กดบันทึก QR แล้วเลือก "สแกนจากรูป" ในแอปธนาคาร · เก็บสลิปไว้แนบในขั้นต่อไป</p>
+            <p>ยอด <strong>{priceText}</strong></p>
+            <p className={s.verify}>🔐 ชื่อบัญชี: <strong>นาย กฤษนันท์ ประดู่ทอง</strong></p>
+            <p className={s.small}>โอนจากมือถือเครื่องนี้? บันทึก QR แล้ว "สแกนจากรูป" ในแอปธนาคาร</p>
             <Button size="sm" onClick={saveQr} disabled={!matrix}>บันทึกรูป QR</Button>
           </div>
         </Card>
