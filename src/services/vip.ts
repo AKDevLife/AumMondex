@@ -13,8 +13,14 @@ export interface VipStatus {
   email: string;
   /** ISO time; null = never approved. */
   vipUntil: string | null;
+  /** VIP is usable here: not expired AND this device is the email's current device. */
   active: boolean;
+  /** This device was replaced by a newer sign-in elsewhere (one device at a time; it is signed out). */
+  replaced?: boolean;
 }
+
+/** How often an open page re-checks the device binding when Realtime is unavailable. */
+export const VIP_RECHECK_MS = 60_000;
 
 export interface VipService {
   price(): Promise<number>;
@@ -24,6 +30,11 @@ export interface VipService {
   sendLink(email: string, redirectTo: string): Promise<void>;
   /** Status of the signed-in email on this device (null = not signed in). Completes a sign-in link in the URL. */
   status(): Promise<VipStatus | null>;
+  /**
+   * Calls `onChange` when this device's VIP status changes (Realtime push when another device takes over,
+   * plus a periodic and on-focus re-check). Returns an unsubscribe function.
+   */
+  watch(onChange: (s: VipStatus | null) => void): () => void;
   signOut(): Promise<void>;
 }
 
@@ -48,15 +59,26 @@ export function validateSlip(slip: { size: number; type: string } | null | undef
   return null;
 }
 
-export const vipStatusOf = (email: string, vipUntil: string | null, now = Date.now()): VipStatus =>
-  ({ email, vipUntil, active: vipUntil !== null && Date.parse(vipUntil) > now });
+export const vipStatusOf = (email: string, vipUntil: string | null, current = true, now = Date.now()): VipStatus =>
+  ({ email, vipUntil, active: current && vipUntil !== null && Date.parse(vipUntil) > now });
 
-/** Dev/tests: same validation and daily limit as the server; `openLink()` simulates clicking the emailed link. */
+/**
+ * Dev/tests: same validation and daily limit as the server. `openLink()` simulates clicking the emailed link;
+ * `signInElsewhere()` simulates the same email signing in on another device (this one is replaced).
+ */
 export class InMemoryVipService implements VipService {
   readonly requests: { email: string; size: number }[] = [];
   readonly members = new Map<string, string>();
   private signedIn: string | null = null;
   private linkFor: string | null = null;
+  private readonly listeners = new Set<(s: VipStatus | null) => void>();
+  watch(onChange: (s: VipStatus | null) => void) { this.listeners.add(onChange); return () => { this.listeners.delete(onChange); }; }
+  signInElsewhere() {
+    if (!this.signedIn) return;
+    const replaced: VipStatus = { ...vipStatusOf(this.signedIn, this.members.get(this.signedIn) ?? null, false), replaced: true };
+    this.signedIn = null;
+    this.listeners.forEach((l) => l(replaced));
+  }
   async price() { return 39; }
   async submitRequest(email: string, slip: Blob & { type: string }) {
     const err = validateVipEmail(email) ?? validateSlip(slip);
@@ -80,5 +102,10 @@ export class LazyVipService implements VipService {
   async submitRequest(email: string, slip: Blob & { type: string }) { return (await this.s).submitRequest(email, slip); }
   async sendLink(email: string, redirectTo: string) { return (await this.s).sendLink(email, redirectTo); }
   async status() { return (await this.s).status(); }
+  watch(onChange: (s: VipStatus | null) => void) {
+    let stop: (() => void) | null = null, closed = false;
+    void this.s.then((svc) => { if (!closed) stop = svc.watch(onChange); });
+    return () => { closed = true; stop?.(); };
+  }
   async signOut() { return (await this.s).signOut(); }
 }

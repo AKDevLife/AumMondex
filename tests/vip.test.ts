@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { InMemoryVipService, LazyVipService, VipRateLimitError, VIP_LIMITS, validateSlip, validateVipEmail, vipStatusOf } from '../src/services/vip.js';
+import { sessionIdOf } from '../src/repository/SupabaseVipService.js';
+import { InMemoryVipService, LazyVipService, VipRateLimitError, VIP_LIMITS, validateSlip, validateVipEmail, vipStatusOf, type VipStatus } from '../src/services/vip.js';
 
 const img = (type = 'image/png', size = 1000) => new Blob([new Uint8Array(size)], { type });
 
@@ -17,8 +18,8 @@ describe('VIP validation', () => {
   });
   it('status from expiry', () => {
     expect(vipStatusOf('a@b.co', null).active).toBe(false);
-    expect(vipStatusOf('a@b.co', '2026-01-02T00:00:00Z', Date.parse('2026-01-01')).active).toBe(true);
-    expect(vipStatusOf('a@b.co', '2026-01-02T00:00:00Z', Date.parse('2026-01-03')).active).toBe(false);
+    expect(vipStatusOf('a@b.co', '2026-01-02T00:00:00Z', true, Date.parse('2026-01-01')).active).toBe(true);
+    expect(vipStatusOf('a@b.co', '2026-01-02T00:00:00Z', true, Date.parse('2026-01-03')).active).toBe(false);
   });
 });
 
@@ -44,5 +45,32 @@ describe('InMemoryVipService (+ Lazy wrapper)', () => {
     expect((await m.status())?.email).toBe('x@y.co');
     await m.signOut();
     expect(await m.status()).toBeNull();
+  });
+  it('one device at a time: signing in elsewhere notifies and signs out this device', async () => {
+    const m = new InMemoryVipService();
+    m.members.set('x@y.co', new Date(Date.now() + 86400000).toISOString());
+    await m.sendLink('x@y.co', '/vip'); m.openLink();
+    const seen: (VipStatus | null)[] = [];
+    const stop = new LazyVipService(async () => m).watch((s) => seen.push(s));
+    await new Promise((r) => setTimeout(r, 0));
+    m.signInElsewhere();
+    expect(seen).toHaveLength(1);
+    expect(seen[0]).toMatchObject({ email: 'x@y.co', active: false, replaced: true });
+    expect(await m.status()).toBeNull();
+    stop();
+    m.signInElsewhere();
+    expect(seen).toHaveLength(1);
+  });
+  it('a non-current device is never active, even before expiry', () => {
+    expect(vipStatusOf('a@b.co', '2999-01-01T00:00:00Z', false).active).toBe(false);
+  });
+});
+
+describe('sessionIdOf', () => {
+  const b64u = (o: object) => btoa(JSON.stringify(o)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  it('reads the session_id claim of a JWT', () => {
+    expect(sessionIdOf(`x.${b64u({ session_id: 'abc-123', email: 'a@b.co' })}.sig`)).toBe('abc-123');
+    expect(sessionIdOf('garbage')).toBeNull();
+    expect(sessionIdOf(`x.${b64u({ sub: 'u' })}.s`)).toBeNull();
   });
 });

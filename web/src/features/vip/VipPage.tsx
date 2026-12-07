@@ -22,12 +22,16 @@ const errText = (e: unknown) => (e instanceof Error ? e.message : 'เกิด�
 
 export function VipPage({ vip, onPrivacy }: { vip: VipService; onPrivacy: () => void }) {
   const [price, setPrice] = useState<number | null>(null);
-  const [status, setStatus] = useState<VipStatus | null | undefined>(undefined);
+  const [status, setStatusRaw] = useState<VipStatus | null | undefined>(undefined);
+  const [replaced, setReplaced] = useState(false);
+  // A replaced device is already signed out: show the notice, not a member card.
+  const setStatus = (st: VipStatus | null) => { setReplaced(!!st?.replaced); setStatusRaw(st?.replaced ? null : st); };
   useEffect(() => {
     let live = true;
     vip.price().then((p) => live && setPrice(p)).catch(() => live && setPrice(null));
     vip.status().then((st) => live && setStatus(st)).catch(() => live && setStatus(null));
-    return () => { live = false; };
+    const stop = vip.watch((st) => live && setStatus(st));
+    return () => { live = false; stop(); };
   }, [vip]);
 
   const qr = useMemo(() => { const m = qrMatrix(VIP_PAYMENT_QR); return m ? qrSvgPath(m) : null; }, []);
@@ -45,6 +49,12 @@ export function VipPage({ vip, onPrivacy }: { vip: VipService; onPrivacy: () => 
         {PERKS.map(([icon, text]) => <li key={text}><span aria-hidden="true">{icon}</span>{text}</li>)}
       </ul>
 
+      {replaced && (
+        <Card className={s.status} role="alert">
+          <p>🔒 <strong>อีเมลนี้เข้าสู่ระบบบนเครื่องอื่นแล้ว</strong> — VIP ใช้ได้ครั้งละ 1 เครื่อง (เครื่องที่เข้าสู่ระบบล่าสุด)</p>
+          <p className={s.muted}>ต้องการใช้บนเครื่องนี้? ยืนยันอีเมลอีกครั้งด้านล่าง เครื่องอื่นจะหลุดแทน</p>
+        </Card>
+      )}
       {status && <StatusCard status={status} onSignOut={async () => { await vip.signOut(); setStatus(null); }} />}
 
       <section aria-labelledby="pay-title">
@@ -78,6 +88,7 @@ function StatusCard({ status, onSignOut }: { status: VipStatus; onSignOut: () =>
         : status.vipUntil
           ? <p>VIP หมดอายุเมื่อ {fmtDate(status.vipUntil)} — โอนและแนบสลิปเพื่อต่ออายุ</p>
           : <p>ยังไม่มีสถานะ VIP — ถ้าส่งสลิปแล้ว รอผู้ดูแลตรวจสอบ แล้วกลับมาดูอีกครั้ง</p>}
+      <p className={s.small}>VIP ใช้ได้ครั้งละ 1 เครื่อง — ถ้าเข้าสู่ระบบด้วยอีเมลนี้บนเครื่องอื่น เครื่องนี้จะหลุดอัตโนมัติ</p>
       <Button size="sm" variant="ghost" onClick={onSignOut}>ออกจากระบบบนเครื่องนี้</Button>
     </Card>
   );
