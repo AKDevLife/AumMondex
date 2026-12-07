@@ -28,12 +28,12 @@
 ## ระบบที่ใช้งานจริง
 - Public: https://aummondex.pages.dev · Admin: https://aummondex-admin.pages.dev — Cloudflare Pages (แผนฟรี) deploy อัตโนมัติจาก `main`; Vercel (`aum-mon-dex*.vercel.app`) เหลือแค่ redirect 308
 - Database: Supabase `prilbkomcgeyiimwhtdm` (ชื่อ AumMondex-Dev) = **production** — แผนฟรีมีได้ 2 project
-- ข้อมูล: 256 รายการ published — อาหาร 60 · ไอเดีย 4 หมวด × 35 · กิจกรรมออกกำลังกาย 30 · ท่าออกกำลังกาย 26 (ตรงกับ `data/*.json` ตรวจแล้ว 2026-12-03)
+- ข้อมูล: 759 รายการ published (ไม่มี draft) — อาหาร 400 · ไอเดียประจำวัน 268 · ไอเดียชาเลนจ์ 35 · กิจกรรมออกกำลังกาย 30 · ท่าออกกำลังกาย 26 (ตรงกับ `data/*.json` ตรวจแล้ว 2026-12-07)
 - Bundle: JS หลัก 370 kB (gzip 111 kB) จากเดิม 818 kB (gzip 212 kB) — เครื่องมือ/ข้อมูล/ตัวอ่าน Supabase โหลดเมื่อใช้
 - เครื่องมือ: เครื่องคำนวณ 40 ตัว (ทั่วไป/การเงิน/วันเวลา/แปลงหน่วย/สุขภาพ) + workout routine + เครื่องมือสุ่ม 5 ตัว (ตัวเลข/ลูกเต๋า/เหรียญ/รายชื่อ-แบ่งทีม/วงล้อ) + เวลาและโฟกัส 4 ตัว (นับถอยหลัง/จับเวลา/Pomodoro/แปลงเขตเวลา) + ข้อความและรหัส 6 ตัว (รหัสผ่าน/QR/นับคำ/คำอ่านบาท/ปี พ.ศ.–ค.ศ./เลขไทย) · PWA ใช้งานออฟไลน์ได้ (หมวดข้อมูล: เฉพาะที่เคยเปิดออนไลน์)
 - Feedback: anon เรียกได้เฉพาะ RPC `submit_feedback` (อ่าน/เขียนตารางตรงไม่ได้) · IP จาก `cf-connecting-ip` (ตรวจแล้วปลอม X-Forwarded-For ไม่ได้) · viewer อ่าน, editor เปลี่ยนสถานะ/โน้ต, admin ลบ · แก้ไข/ลบบันทึก audit log
 - ความปลอดภัย: RLS + validation trigger + audit log · MFA (TOTP) บังคับที่ RLS · ปิด sign-up · รหัสผ่าน ≥10 · CSP/HSTS · ไม่มี third-party request
-- Operations: health-check แจ้งเตือนเมื่อข้อมูล published < 240 (`MIN_ENTRIES` ใน workflow — ปรับเมื่อข้อมูลเปลี่ยนมาก) · Dependabot (`.github/dependabot.yml`) เปิด PR อัปเดตรายสัปดาห์ (ห้าม auto-merge)
+- Operations: health-check แจ้งเตือนเมื่อข้อมูล published < 700 (`MIN_ENTRIES` ใน workflow — ปรับเมื่อข้อมูลเปลี่ยนมาก) · Dependabot (`.github/dependabot.yml`) เปิด PR อัปเดตรายสัปดาห์ (ห้าม auto-merge)
 - Operations: health-check ตรวจ title ต่อหน้า · SPA fallback (ไม่ใช่ 404 ของ Vercel) · sw.js no-cache · og:image
 - Operations: backup เข้ารหัสรายวัน 02:17 (`db-backup`) · health-check ทุก 30 นาที (`health-check`) — ล้มเหลว → GitHub ส่งอีเมล
 
