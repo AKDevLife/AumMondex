@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { BG_THEMES } from './bgThemes';
 import { DEFAULT_THEME, THEMES, findTheme, themeVars } from './themes';
 
 const lum = (hex: string) => {
@@ -13,7 +14,7 @@ describe('color themes', () => {
     expect(new Set(THEMES.map((t) => t.id)).size).toBe(6);
     expect(findTheme('nope').id).toBe(DEFAULT_THEME);
   });
-  it.each(THEMES.map((t) => [t.label, t] as const))('%s meets WCAG AA', (_l, t) => {
+  it.each([...THEMES, ...BG_THEMES.filter((b) => b.id !== 'default').map((b) => findTheme('bg:' + b.id))].map((t) => [t.label, t] as const))('%s meets WCAG AA', (_l, t) => {
     expect(contrast('#ffffff', t.primary)).toBeGreaterThanOrEqual(4.5); // white text on buttons/chips
     expect(contrast('#ffffff', t.hover)).toBeGreaterThanOrEqual(4.5);
     expect(contrast(t.strong, t.soft)).toBeGreaterThanOrEqual(4.5);     // badges / tags
