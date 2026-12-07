@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
-import { VIP_LIMITS, VIP_PAYMENT_QR, VipRateLimitError, validateSlip, validateVipEmail, type VipService, type VipStatus } from '@core';
+import { VIP_LIMITS, VIP_PAYMENT_QR, VipRateLimitError, promptPayWithAmount, validateSlip, validateVipEmail, type VipService, type VipStatus } from '@core';
 import { qrMatrix, qrSvgPath } from '@core/services/qr';
 import { Button } from '../../ui/Button';
 import { Card } from '../../ui/Card';
@@ -34,7 +34,19 @@ export function VipPage({ vip, onPrivacy }: { vip: VipService; onPrivacy: () => 
     return () => { live = false; };
   }, [vip, refresh]);
 
-  const qr = useMemo(() => { const m = qrMatrix(VIP_PAYMENT_QR); return m ? qrSvgPath(m) : null; }, []);
+  // The real PromptPay QR with the current price filled in (bank app shows the amount); no QR until the price loads.
+  const matrix = useMemo(() => (price ? qrMatrix(promptPayWithAmount(VIP_PAYMENT_QR, price)) : null), [price]);
+  const qr = matrix ? qrSvgPath(matrix) : null;
+  /** On a phone you cannot scan your own screen: save the QR, then pick it in the bank app ("สแกนจากรูป"). */
+  const saveQr = () => {
+    if (!matrix) return;
+    const cell = 12, quiet = 4, n = matrix.length, size = (n + quiet * 2) * cell;
+    const c = document.createElement('canvas'); c.width = c.height = size;
+    const g = c.getContext('2d'); if (!g) return;
+    g.fillStyle = '#fff'; g.fillRect(0, 0, size, size); g.fillStyle = '#000';
+    matrix.forEach((row, y) => row.forEach((on, x) => { if (on) g.fillRect((x + quiet) * cell, (y + quiet) * cell, cell, cell); }));
+    const a = document.createElement('a'); a.href = c.toDataURL('image/png'); a.download = `AumMondex-VIP-${price}บาท.png`; a.click();
+  };
   const priceText = price === null ? '…' : `${price.toLocaleString('th-TH')} บาท`;
 
   return (
@@ -66,9 +78,10 @@ export function VipPage({ vip, onPrivacy }: { vip: VipService; onPrivacy: () => 
             </svg>
           )}
           <div>
-            <p>สแกนด้วยแอปธนาคาร แล้วโอน <strong>{priceText}</strong></p>
-            <p className={s.warn}>⚠️ QR ตัวอย่าง (ทดสอบ) — ยังไม่ต้องโอนจริง</p>
-            <p className={s.muted}>เก็บสลิปไว้แนบในขั้นต่อไป</p>
+            <p>สแกนด้วยแอปธนาคาร ยอด <strong>{priceText}</strong> จะขึ้นให้อัตโนมัติ</p>
+            <p className={s.muted}>ชื่อบัญชีที่ต้องขึ้นในแอปธนาคาร: <strong>นาย กฤษนันท์ ประดู่ทอง</strong> (PromptPay) — ถ้าไม่ตรง อย่าโอน</p>
+            <p className={s.muted}>ใช้มือถือเครื่องนี้โอน? กดบันทึก QR แล้วเลือก "สแกนจากรูป" ในแอปธนาคาร · เก็บสลิปไว้แนบในขั้นต่อไป</p>
+            <Button size="sm" onClick={saveQr} disabled={!matrix}>บันทึกรูป QR</Button>
           </div>
         </Card>
       </section>

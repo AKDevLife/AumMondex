@@ -7,8 +7,11 @@ export const VIP_LIMITS = {
   types: { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' } as Record<string, string>,
 } as const;
 
-/** Placeholder PromptPay payload until the real account is set (the QR just encodes this text). */
-export const VIP_PAYMENT_QR = 'test';
+/**
+ * Static PromptPay Thai QR of the account that receives VIP payments (from the owner's K PLUS QR).
+ * The /vip page adds the current price to it (promptPayWithAmount), so the bank app shows the amount.
+ */
+export const VIP_PAYMENT_QR = '00020101021129390016A000000677010111031500499904486592053037645802TH63045AD8';
 
 export interface VipStatus {
   email: string;
