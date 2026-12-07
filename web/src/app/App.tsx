@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState } from 'react';
+import { lazy, Suspense, useState, type ComponentType } from 'react';
 import { searchCategories, type CategoryDefinition } from '@core';
 import { CatalogView, CategoryIntro } from '../features/catalog/CatalogView';
 import { FavoritesStrip } from '../features/home/FavoritesStrip';
@@ -27,9 +27,17 @@ const PAGE_META = {
   terms: { title: 'เงื่อนไขการใช้งาน', description: 'เงื่อนไขการใช้งานและข้อจำกัดความรับผิดของ AumMondex' },
   vip: { title: 'VIP', description: 'ปลดล็อกสี ธีม เสียง และลูกเล่นพิเศษของ AumMondex แบบรายเดือน' },
 } as const;
-const VipPage = lazy(() => import('../features/vip/VipPage').then((m) => ({ default: m.VipPage })));
-const TermsPage = lazy(() => import('../features/legal/TermsPage').then((m) => ({ default: m.TermsPage })));
-const PrivacyPage = lazy(() => import('../features/legal/PrivacyPage').then((m) => ({ default: m.PrivacyPage })));
+/** Shown while a missing chunk (new deploy rolling out) triggers a reload (main.tsx) instead of a blank page. */
+function Reloading() { return <p role="status" style={{ textAlign: 'center', padding: '2rem' }}>กำลังโหลดเวอร์ชันใหม่…</p>; }
+function lazyPage<M extends Record<K, ComponentType<any>>, K extends keyof M>(load: () => Promise<M | undefined>, key: K) {
+  return lazy(async (): Promise<{ default: M[K] }> => {
+    try { const m = await load(); return { default: m?.[key] ?? (Reloading as unknown as M[K]) }; }
+    catch { return { default: Reloading as unknown as M[K] }; }
+  });
+}
+const VipPage = lazyPage(() => import('../features/vip/VipPage'), 'VipPage');
+const TermsPage = lazyPage(() => import('../features/legal/TermsPage'), 'TermsPage');
+const PrivacyPage = lazyPage(() => import('../features/legal/PrivacyPage'), 'PrivacyPage');
 
 /** Picks the view by category kind; no category-id branching. */
 function CategoryPage({ category, item, onItemChange, onOpen }: { category: CategoryDefinition; item: string | null; onItemChange: (id: string | null) => void; onOpen: (id: string) => void }) {
