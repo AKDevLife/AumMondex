@@ -254,7 +254,7 @@ describe('Theme picker', () => {
     render(<App data={createAppData()} />);
     await u.click(screen.getByRole('button', { name: 'ตั้งค่า' }));
     const dlg = screen.getByRole('dialog', { name: 'ตั้งค่า' });
-    expect(within(within(dlg).getByRole('radiogroup', { name: 'สีธีม' })).getAllByRole('radio')).toHaveLength(6);
+    expect(within(within(dlg).getByRole('radiogroup', { name: 'สีธีม' })).getAllByRole('radio')).toHaveLength(11); // 6 colors + 5 background themes
     await u.click(within(dlg).getByRole('radio', { name: 'ดำ' }));
     expect(document.documentElement.dataset.theme).toBe('slate');
     expect(document.documentElement.style.getPropertyValue('--color-primary')).toBe('#334155');
@@ -324,8 +324,12 @@ describe('Theme picker', () => {
     const dice = await within(dlg).findByRole('radiogroup', { name: 'สกินลูกเต๋า' });
     await u.click(within(dice).getByRole('radio', { name: /ทองคำ/ }));
     await u.click(within(within(dlg).getByRole('radiogroup', { name: 'ลายเหรียญ' })).getByRole('radio', { name: /แมว/ }));
-    await u.click(within(within(dlg).getByRole('radiogroup', { name: 'ธีมพื้นหลัง' })).getByRole('radio', { name: /พาสเทล/ }));
+    await u.click(within(within(dlg).getByRole('radiogroup', { name: 'สีธีม' })).getByRole('radio', { name: /พาสเทล/ }));
     expect(document.documentElement.dataset.bg).toBe('pastel');
+    expect(document.documentElement.dataset.theme).toBe('bg:pastel'); // buttons follow the background theme
+    await u.click(within(within(dlg).getByRole('radiogroup', { name: 'สีธีม' })).getByRole('radio', { name: 'เขียว' }));
+    expect(document.documentElement.dataset.bg).toBeUndefined(); // a plain color clears the background theme
+    await u.click(within(within(dlg).getByRole('radiogroup', { name: 'สีธีม' })).getByRole('radio', { name: /พาสเทล/ }));
     expect(within(within(dlg).getByRole('radiogroup', { name: 'แนวเพลงพื้นหลัง' })).getAllByRole('radio').length).toBeGreaterThan(4);
     await u.click(within(dlg).getByRole('button', { name: 'เสร็จสิ้น' }));
     cleanup();
@@ -349,7 +353,7 @@ describe('Theme picker', () => {
     render(<App data={createAppData()} />);
     expect(document.documentElement.dataset.bg).toBeUndefined();
     await u.click(screen.getByRole('button', { name: 'ตั้งค่า' }));
-    expect(screen.getByText(/ธีมพิเศษ \(พาสเทล, AMOLED, เทศกาล\)/)).toBeTruthy();
+    expect(screen.getByRole('radio', { name: 'ธีมพาสเทล (VIP)' })).toBeTruthy();
     localStorage.clear();
   });
 

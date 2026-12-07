@@ -3,6 +3,7 @@
  * Semantic colors (emerald "winner", danger, warning) are shared across themes on purpose.
  * Contrast of every theme is checked in themes.test.ts.
  */
+import { BG_PREFIX, BG_THEMES } from './bgThemes';
 export interface ColorTheme {
   id: string;
   label: string;
@@ -43,14 +44,20 @@ export function themeVars(t: ColorTheme): Record<string, string> {
 }
 
 export function findTheme(id: string | null | undefined): ColorTheme {
+  if (id?.startsWith(BG_PREFIX)) {
+    const b = BG_THEMES.find((x) => x.id === id.slice(BG_PREFIX.length) && x.id !== 'default');
+    const t = b && themeFromColor(b.accent);
+    if (b && t) return { ...t, id, label: b.label };
+  }
   if (id?.startsWith(CUSTOM_PREFIX)) { const t = themeFromColor(id.slice(CUSTOM_PREFIX.length)); if (t) return t; }
   return THEMES.find((t) => t.id === id) ?? THEMES.find((t) => t.id === DEFAULT_THEME)!;
 }
 
 /** The theme actually shown: VIP-only choices fall back to the default when VIP is not active. */
-export function effectiveTheme(id: string | null | undefined, vip: boolean): ColorTheme {
+export function effectiveTheme(id: string | null | undefined, vip: boolean, bgVip = vip): ColorTheme {
   const t = findTheme(id);
-  return vip || isFreeTheme(t.id) ? t : findTheme(DEFAULT_THEME);
+  const ok = t.id.startsWith(BG_PREFIX) ? bgVip : vip || isFreeTheme(t.id);
+  return ok ? t : findTheme(DEFAULT_THEME);
 }
 
 // ── custom color (VIP): derive the 4 tokens from one pick, darkening until WCAG AA holds ──

@@ -17,7 +17,7 @@ startInstallCapture();
 startSound();
 
 // Apply saved theme + light/dark mode before the first render (no flash of the default look).
-applyTheme(loadTheme() ?? '', cachedHas('colors'));
+applyTheme(loadTheme() ?? '', cachedHas('colors'), document.documentElement, cachedHas('themes'));
 applyBg(cachedBg(), cachedHas('themes'));
 applyMode(loadMode());
 

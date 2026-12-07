@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { Button } from '../ui/Button';
 import { Modal } from '../ui/Modal';
-import { CUSTOM_PREFIX, THEMES, isFreeTheme, themeFromColor } from './themes';
+import { CUSTOM_PREFIX, THEMES, findTheme, isFreeTheme, themeFromColor } from './themes';
 import { PERK_OF_KIND, useVip, useVipItem } from '../app/vipState';
 import { previewClick } from '../app/sound';
-import { BG_THEMES } from './bgThemes';
+import { BG_PREFIX, BG_THEMES } from './bgThemes';
 import type { PackKind } from '@core';
 import { useSound } from '../app/sound';
 import { MODES, useColorMode } from './useColorMode';
@@ -13,11 +13,19 @@ import s from './ThemePicker.module.css';
 
 /** Header "ตั้งค่า" → sheet with sound, light/dark mode and color theme. Applies instantly; remembered per device. */
 export function ThemePicker() {
-  const vip = useVip().has('colors');
-  const [theme, setTheme] = useTheme(vip);
+  const { has, choose } = useVip();
+  const vip = has('colors'), bgVip = has('themes');
+  const [theme, setThemeRaw] = useTheme(vip, bgVip);
   const [locked, setLocked] = useState(false);
   const custom = theme.startsWith(CUSTOM_PREFIX) ? theme.slice(CUSTOM_PREFIX.length) : '#2563eb';
+  // A plain color clears the background theme; a background theme sets background + matching buttons.
+  const setTheme = (id: string) => { setThemeRaw(id); choose('bg', id.startsWith(BG_PREFIX) ? id.slice(BG_PREFIX.length) : 'default'); };
   const pick = (id: string) => { if (vip || isFreeTheme(id)) { setTheme(id); setLocked(false); } else setLocked(true); };
+  const pickBg = (id: string) => {
+    if (!bgVip) { setLocked(true); return; }
+    setTheme(BG_PREFIX + id); setLocked(false);
+    if (BG_THEMES.find((b) => b.id === id)?.dark) setMode('dark');
+  };
   const [mode, setMode] = useColorMode();
   const sound = useSound();
   const [open, setOpen] = useState(false);
@@ -41,7 +49,7 @@ export function ThemePicker() {
             </button>
           ))}
         </div>
-        <h3 className={s.groupTitle}>สีหลัก {!vip && <span className={s.vipHint}>👑 สีอื่น ๆ สำหรับ VIP</span>}</h3>
+        <h3 className={s.groupTitle}>สีหลักและธีม {!vip && <span className={s.vipHint}>👑 สีอื่น ๆ และธีมพิเศษ สำหรับ VIP</span>}</h3>
         <div className={s.grid} role="radiogroup" aria-label="สีธีม">
           {[...THEMES].sort((a, b) => Number(isFreeTheme(b.id)) - Number(isFreeTheme(a.id))).map((t) => {
             const lockedTheme = !vip && !isFreeTheme(t.id);
@@ -63,8 +71,21 @@ export function ThemePicker() {
             <input type="color" className="sr-only" value={custom} disabled={!vip} aria-label="เลือกสีเอง (VIP)"
               onChange={(e) => { const t = themeFromColor(e.target.value); if (t) setTheme(t.id); }} />
           </label>
+          {BG_THEMES.filter((b) => b.id !== 'default').map((b) => {
+            const t = findTheme(BG_PREFIX + b.id);
+            return (
+              <button key={b.id} type="button" role="radio" aria-checked={t.id === theme && bgVip} className={s.swatch}
+                onClick={() => pickBg(b.id)} aria-label={bgVip ? `ธีม${b.label}` : `ธีม${b.label} (VIP)`} data-locked={!bgVip || undefined}>
+                <span className={s.preview} aria-hidden="true">
+                  <span style={{ background: t.primary }} />
+                  <span style={{ background: t.soft, borderColor: t.primary }}>{b.icon}</span>
+                </span>
+                <span className={s.name}>{bgVip ? '' : '🔒 '}{b.label}</span>
+              </button>
+            );
+          })}
         </div>
-        <VipSection onDark={() => setMode('dark')} />
+        <VipSection />
         {locked && (
           <p className={s.vipHint} role="status">
             สีนี้สำหรับสมาชิก VIP — <a href="/vip?join=1">ดูรายละเอียด VIP</a>
@@ -96,22 +117,19 @@ const PACK_ROWS: { kind: PackKind; title: string }[] = [
 ];
 
 /** VIP looks & sounds. Non-VIP visitors see what is included and a link to /vip. */
-function VipSection({ onDark }: { onDark: () => void }) {
-  const { any, has, pack, choices, choose } = useVip();
-  if (!any || !(['themes', 'sounds', 'skins', 'bills', 'icons'] as const).some(has)) {
+function VipSection() {
+  const { any, has, pack } = useVip();
+  if (!any || !(['sounds', 'skins', 'bills', 'icons'] as const).some(has)) {
     return (
       <>
         <h3 className={s.groupTitle}>👑 ตกแต่ง VIP</h3>
-        <p className={s.vipHint}>ธีมพิเศษ (พาสเทล, AMOLED, เทศกาล) · เพลงหลายแนว · เสียงปุ่มหลายแบบ · สกินลูกเต๋า/วงล้อ/เหรียญ · เทมเพลตรูปบิล · ไอคอนแอป — <a href="/vip?join=1">สมัคร VIP</a></p>
+        <p className={s.vipHint}>เพลงหลายแนว · เสียงปุ่มหลายแบบ · สกินลูกเต๋า/วงล้อ/เหรียญ · เทมเพลตรูปบิล · ไอคอนแอป — <a href="/vip?join=1">สมัคร VIP</a></p>
       </>
     );
   }
-  const bg = choices.bg ?? 'default';
   return (
     <>
       <h3 className={s.groupTitle}>👑 ตกแต่ง VIP {!pack && <span className={s.vipHint}>กำลังโหลดชุด VIP…</span>}</h3>
-      {has('themes') && <Chooser title="ธีมพื้นหลัง" items={BG_THEMES.map((b) => ({ id: b.id, label: `${b.icon} ${b.label}` }))} selected={bg}
-        onPick={(id) => { choose('bg', id); if (BG_THEMES.find((b) => b.id === id)?.dark) onDark(); }} />}
       {PACK_ROWS.filter((r) => has(PERK_OF_KIND[r.kind])).map((r) => <PackChooser key={r.kind} kind={r.kind} title={r.title} />)}
     </>
   );
