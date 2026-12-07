@@ -43,7 +43,7 @@ export function ThemePicker() {
         </div>
         <h3 className={s.groupTitle}>สีหลัก {!vip && <span className={s.vipHint}>👑 สีอื่น ๆ สำหรับ VIP</span>}</h3>
         <div className={s.grid} role="radiogroup" aria-label="สีธีม">
-          {THEMES.map((t) => {
+          {[...THEMES].sort((a, b) => Number(isFreeTheme(b.id)) - Number(isFreeTheme(a.id))).map((t) => {
             const lockedTheme = !vip && !isFreeTheme(t.id);
             return (
               <button key={t.id} type="button" role="radio" aria-checked={t.id === theme && !lockedTheme} className={s.swatch}
