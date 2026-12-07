@@ -719,6 +719,18 @@ describe('Star any tool', () => {
     expect(screen.queryByRole('img', { name: /QR Code/ })).toBeNull();
   });
 
+  it('/vip during a promotion: offer first, no email needed; sign-in is a small link', async () => {
+    localStorage.clear(); go('/vip');
+    const data = createAppData();
+    (data.vip as InMemoryVipService).promo = { perks: ['colors'], until: new Date(Date.now() + 86400000).toISOString(), hidePayment: true };
+    render(<App data={data} />);
+    expect(await screen.findByText(/ใช้ได้เลย ไม่ต้องสมัคร/)).toBeTruthy();
+    expect(screen.queryByLabelText(/อีเมล/)).toBeNull();
+    expect(screen.queryByRole('button', { name: 'สมัคร VIP' })).toBeNull();
+    await userEvent.click(screen.getByRole('button', { name: 'สมาชิก VIP เข้าสู่ระบบ' }));
+    expect(screen.getByLabelText(/อีเมล/)).toBeTruthy();
+  });
+
   it('VIP claims a promotion gift once and the expiry moves forward', async () => {
     localStorage.clear(); go('/vip');
     const data = createAppData();

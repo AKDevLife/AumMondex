@@ -64,6 +64,9 @@ export function VipPage({ vip, onPrivacy }: { vip: VipService; onPrivacy: () => 
 
   const [join, setJoin] = useState(() => new URLSearchParams(window.location.search).has('join'));
   const go = (j: boolean) => { setJoin(j); window.scrollTo?.(0, 0); };
+  const [showLogin, setShowLogin] = useState(false);
+  // During a promotion visitors need nothing: show the offer first, sign-in only for paying members.
+  const promoFirst = !!promo && !status && !replaced && !showLogin;
 
   if (!join) {
     return (
@@ -71,7 +74,7 @@ export function VipPage({ vip, onPrivacy }: { vip: VipService; onPrivacy: () => 
         <header className={`${s.hero} ${s.center}`}>
           <div className={s.crown} aria-hidden="true">👑</div>
           <h1 id="vip-title">AumMondex <span className={s.vip}>VIP</span></h1>
-          <p className={s.muted}>{status ? 'บัญชี VIP บนเครื่องนี้' : 'เข้าสู่ระบบด้วยอีเมลที่สมัคร VIP ไว้'}</p>
+          <p className={s.muted}>{status ? 'บัญชี VIP บนเครื่องนี้' : promoFirst ? 'ช่วงโปรโมชั่น ใช้ฟีเจอร์ VIP ได้ทันที' : 'เข้าสู่ระบบด้วยอีเมลที่สมัคร VIP ไว้'}</p>
         </header>
         {replaced && (
           <Card className={s.status} role="alert">
@@ -79,12 +82,25 @@ export function VipPage({ vip, onPrivacy }: { vip: VipService; onPrivacy: () => 
             <p className={s.muted}>ต้องการใช้บนเครื่องนี้? เข้าสู่ระบบอีกครั้งด้านล่าง เครื่องอื่นจะหลุดแทน</p>
           </Card>
         )}
-        {status ? <><StatusCard status={status} onSignOut={() => void signOut()} /><Gifts vip={vip} onClaimed={() => void refresh()} /></> : <ActivateForm vip={vip} />}
+        {promoFirst && promo && (
+          <Card className={`${s.status} ${s.center}`} highlight>
+            <p>🎉 <strong>ใช้ได้เลย ไม่ต้องสมัคร ไม่ต้องกรอกอีเมล</strong></p>
+            <p>ทุกคนใช้ฟีเจอร์ VIP ได้ฟรีถึง <strong>{fmtDate(promo.until)}</strong></p>
+            <p className={s.muted}>{promo.perks.map((k) => VIP_PERK_LABELS[k]).join(' · ')}</p>
+            <p className={s.muted}>ลองได้ที่ปุ่ม "ตั้งค่า" มุมขวาบน และในเครื่องมือต่าง ๆ</p>
+            <a href="/" className={s.full}>เริ่มใช้งาน →</a>
+          </Card>
+        )}
+        {status ? <><StatusCard status={status} onSignOut={() => void signOut()} /><Gifts vip={vip} onClaimed={() => void refresh()} /></>
+          : promoFirst ? <p className={s.center}><Button size="sm" variant="ghost" onClick={() => setShowLogin(true)}>สมาชิก VIP เข้าสู่ระบบ</Button></p>
+          : <ActivateForm vip={vip} />}
+        {!(promo?.hidePayment && !status) && <>
         <div className={s.divider}><span>{status?.active ? 'ต่ออายุ' : 'ยังไม่เป็นสมาชิก?'}</span></div>
         <Card className={`${s.status} ${s.center}`}>
           <p>{status?.active ? 'ต่ออายุ VIP ล่วงหน้าได้ เวลาจะนับต่อจากวันหมดเดิม' : `${priceText} / เดือน ปลดล็อกธีม เสียง และลูกเล่นเพิ่ม`}</p>
           <Button variant="primary" className={s.full} onClick={() => go(true)}>{status?.vipUntil ? 'ต่ออายุ VIP' : 'สมัคร VIP'}</Button>
         </Card>
+        </>}
         <TrustNote />
       </article>
     );
