@@ -11,7 +11,7 @@ const core = fileURLToPath(new URL('./src', import.meta.url));
 // frame-ancestors / HSTS / X-Content-Type-Options must be set as HTTP headers by the host (not possible via <meta>).
 function csp(supabaseUrl: string): Plugin {
   const policy = [
-    "default-src 'self'", "script-src 'self'", "style-src 'self' 'unsafe-inline'", "img-src 'self' data:",
+    "default-src 'self'", "script-src 'self'", "style-src 'self' 'unsafe-inline'", "img-src 'self' data: blob:",
     `connect-src 'self' ${supabaseUrl} ${supabaseUrl.replace('https://', 'wss://')}`,
     "base-uri 'none'", "form-action 'self'", "object-src 'none'",
   ].join('; ');

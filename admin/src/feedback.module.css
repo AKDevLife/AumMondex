@@ -26,3 +26,4 @@
 .dl dt { color: var(--color-text-muted); }
 .dl dd { margin: 0; overflow-wrap: anywhere; }
 .warn { margin: 0; color: var(--color-danger); font-size: var(--text-sm); }
+.slip { max-width: 100%; max-height: 60vh; object-fit: contain; border-radius: var(--radius-md); border: 1px solid var(--color-border); background: #fff; align-self: center; }
