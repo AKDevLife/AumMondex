@@ -31,7 +31,7 @@
 - ข้อมูล: 759 รายการ published (ไม่มี draft) — อาหาร 400 · ไอเดียประจำวัน 268 · ไอเดียชาเลนจ์ 35 · กิจกรรมออกกำลังกาย 30 · ท่าออกกำลังกาย 26 (ตรงกับ `data/*.json` ตรวจแล้ว 2026-12-07)
 - Bundle: JS หลัก 370 kB (gzip 111 kB) จากเดิม 818 kB (gzip 212 kB) — เครื่องมือ/ข้อมูล/ตัวอ่าน Supabase โหลดเมื่อใช้
 - เครื่องมือ: เครื่องคำนวณ 40 ตัว (ทั่วไป/การเงิน/วันเวลา/แปลงหน่วย/สุขภาพ) + workout routine + เครื่องมือสุ่ม 5 ตัว (ตัวเลข/ลูกเต๋า/เหรียญ/รายชื่อ-แบ่งทีม/วงล้อ) + เวลาและโฟกัส 4 ตัว (นับถอยหลัง/จับเวลา/Pomodoro/แปลงเขตเวลา) + ข้อความและรหัส 6 ตัว (รหัสผ่าน/QR/นับคำ/คำอ่านบาท/ปี พ.ศ.–ค.ศ./เลขไทย) · PWA ใช้งานออฟไลน์ได้ (หมวดข้อมูล: เฉพาะที่เคยเปิดออนไลน์)
-- Feedback: anon เรียกได้เฉพาะ RPC `submit_feedback` (อ่าน/เขียนตารางตรงไม่ได้) · IP จาก `cf-connecting-ip` (ตรวจแล้วปลอม X-Forwarded-For ไม่ได้) · viewer อ่าน, editor เปลี่ยนสถานะ/โน้ต, admin ลบ · แก้ไข/ลบบันทึก audit log
+- Feedback: anon เรียกได้เฉพาะ RPC `submit_feedback` (อ่าน/เขียนตารางตรงไม่ได้) · IP จาก `cf-connecting-ip` (ตรวจแล้วปลอม X-Forwarded-For ไม่ได้) · viewer อ่าน, editor เปลี่ยนสถานะ/โน้ต, admin ลบ · แก้ไข/ลบบันทึก audit log · เก็บ 12 เดือน: pg_cron `feedback-retention` 03:23 น. ลบ feedback + สำเนาใน audit_log (เหลือแถวสรุป `retention_purge`)
 - ความปลอดภัย: RLS + validation trigger + audit log · MFA (TOTP) บังคับที่ RLS · ปิด sign-up · รหัสผ่าน ≥10 · CSP/HSTS · ไม่มี third-party request
 - Operations: health-check แจ้งเตือนเมื่อข้อมูล published < 700 (`MIN_ENTRIES` ใน workflow — ปรับเมื่อข้อมูลเปลี่ยนมาก) · Dependabot (`.github/dependabot.yml`) เปิด PR อัปเดตรายสัปดาห์ (ห้าม auto-merge)
 - Operations: health-check ตรวจ title ต่อหน้า · SPA fallback (ไม่ใช่ 404 ของ Vercel) · sw.js no-cache · og:image
@@ -47,7 +47,7 @@
 | `npm run check:browser` | ALL PASSED (desktop/tablet/mobile) |
 | `npm run check:browser -- https://aum-mon-dex.vercel.app/` (production, 2026-12-07) | ALL PASSED (desktop/tablet/mobile) — URL ต้องมี `/` ท้าย |
 | `npm run check:health` (production, 2026-12-07) | ALL OK 9/9 (รวม Supabase: 759 published, 0 drafts visible to anon) |
-| `supabase/tests/rls_test.sql` + feedback migration (rollback) | 53/55 — 2 ข้อ "last admin" ไม่ผ่านเพราะมี admin จริงอยู่แล้ว (ไม่ใช่บั๊ก) |
+| `supabase/tests/rls_test.sql` + retention migration (rollback, 2026-12-07) | 62/64 — 2 ข้อ "last admin" ไม่ผ่านเพราะมี admin จริงอยู่แล้ว (ไม่ใช่บั๊ก); retention 9/9 |
 | Supabase security advisor | 1 WARN: leaked-password protection (Pro) |
 
 ## Dependency updates (2026-12-07)
@@ -63,7 +63,14 @@
 - `_headers`/`_redirects` สร้างจาก `deploy/<site>/vercel.json` ด้วย `scripts/cf-pages-config.mjs` (PR #14)
 - URL ในโค้ด/OG images (74)/docs → pages.dev (PR #15); Vercel redirect ทุก path ไป pages.dev (PR #16)
 - ทดสอบ: `check:health` ALL OK 9/9 (pages.dev), `check:browser` ALL PASSED, public ดึง Supabase ได้ (200, ไม่มี console error), admin login + MFA ผ่าน (ผู้ใช้ทดสอบเอง), Vercel → pages.dev 308 คง path/query
-- ค้าง: ลบ Vercel projects (~1–2 สัปดาห์) → Supabase Auth Site URL = admin pages.dev + ลบ redirect URL ของ Vercel → ลบ `vercel.json` (ย้าย headers ไป config ของ Cloudflare) · ส่ง sitemap ใน Search Console
+- Supabase Auth: Site URL = admin pages.dev, ลบ redirect URL ของ Vercel แล้ว (login ผ่าน)
+- ค้าง: ลบ Vercel projects (~21 ธ.ค.) → ลบ `vercel.json` (ย้าย headers ไป config ของ Cloudflare) + ลบ host Vercel จาก allowlist · ส่ง sitemap ใน Search Console
+
+## Privacy / PDPA (2026-12-07)
+- หน้า `/privacy` (`web/src/features/legal/PrivacyPage.tsx`, lazy) — ผู้ควบคุมข้อมูล Kidsanan, ติดต่อ aklife.money@gmail.com; ลิงก์ที่ footer ทุกหน้า + ฟอร์ม feedback (PR #19)
+- Feedback retention 12 เดือน: migration `20261207000000_feedback_retention.sql` (PR #20) — db-backup run 47753607000 ก่อน apply; ตรวจแล้ว pg_cron 1.6.4, job active, anon เรียกไม่ได้, advisor ไม่มีคำเตือนใหม่
+- ถ้าเปลี่ยนการเก็บข้อมูล (เช่นเพิ่ม analytics/ฟิลด์ใหม่) ต้องแก้ `PrivacyPage.tsx` และวันที่ปรับปรุงด้วย
+- ค้าง: หน้าเงื่อนไขการใช้งาน/ข้อจำกัดความรับผิด
 
 ## ขั้นตอนบังคับ
 - แก้ฐานข้อมูล: อนุมัติ → ทดสอบใน `begin … rollback` + `rls_test.sql` → รัน workflow `db-backup` → apply → `npm run check:health`
