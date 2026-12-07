@@ -40,3 +40,10 @@
 .vipHint a { color: var(--color-primary); }
 .wheel { background: conic-gradient(#ef4444, #f59e0b, #eab308, #22c55e, #06b6d4, #3b82f6, #8b5cf6, #ec4899, #ef4444); }
 .swatch[data-checked] { box-shadow: 0 0 0 2px var(--color-primary), var(--shadow-md); font-weight: 700; }
+
+.chooser { display: flex; flex-direction: column; gap: var(--space-1); margin-bottom: var(--space-3); }
+.chooserTitle { font-size: var(--text-sm); font-weight: 600; color: var(--color-text-muted); }
+.chips { display: flex; flex-wrap: wrap; gap: var(--space-1); }
+.chip { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 var(--space-3); border-radius: 999px; border: 1px solid var(--color-border); background: var(--color-surface); color: var(--color-text); font: inherit; font-size: var(--text-sm); cursor: pointer; }
+.chip[aria-checked="true"] { border-color: var(--color-primary); box-shadow: 0 0 0 1px var(--color-primary); font-weight: 700; }
+.chipSwatch { width: 16px; height: 16px; border-radius: 50%; border: 1px solid var(--color-border); }

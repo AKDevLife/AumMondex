@@ -292,6 +292,51 @@ describe('Theme picker', () => {
     localStorage.clear();
   });
 
+  it('VIP pack: settings list VIP items; dice skin and coin design apply; free users see the VIP hints', async () => {
+    localStorage.clear();
+    window.history.pushState(null, '', '/vip');
+    const data = createAppData();
+    const vip = data.vip as InMemoryVipService;
+    vip.packData = JSON.parse(readFileSync('supabase/vip-assets/packs/v1.json', 'utf8'));
+    vip.members.set('v@x.co', new Date(Date.now() + 86400000).toISOString());
+    await vip.sendLink('v@x.co', '/vip'); vip.openLink();
+    const u = userEvent.setup();
+    render(<App data={data} />);
+    expect(await screen.findByText(/เป็น VIP ถึง/)).toBeTruthy();
+    await u.click(screen.getByRole('button', { name: 'ตั้งค่า' }));
+    const dlg = screen.getByRole('dialog', { name: 'ตั้งค่า' });
+    const dice = await within(dlg).findByRole('radiogroup', { name: 'สกินลูกเต๋า' });
+    await u.click(within(dice).getByRole('radio', { name: /ทองคำ/ }));
+    await u.click(within(within(dlg).getByRole('radiogroup', { name: 'ลายเหรียญ' })).getByRole('radio', { name: /แมว/ }));
+    await u.click(within(within(dlg).getByRole('radiogroup', { name: 'ธีมพื้นหลัง' })).getByRole('radio', { name: /พาสเทล/ }));
+    expect(document.documentElement.dataset.bg).toBe('pastel');
+    expect(within(within(dlg).getByRole('radiogroup', { name: 'แนวเพลงพื้นหลัง' })).getAllByRole('radio').length).toBeGreaterThan(4);
+    await u.click(within(dlg).getByRole('button', { name: 'เสร็จสิ้น' }));
+    cleanup();
+    localStorage.setItem('aummondex.vip.auth', 'session'); // what the Supabase client persists for a signed-in device
+
+    window.history.pushState(null, '', '/random-dice');
+    render(<App data={data} />);
+    await u.click(await screen.findByRole('button', { name: 'ทอยลูกเต๋า' }));
+    expect((await screen.findByRole('list', { name: 'ผลการทอย' })).getAttribute('style')).toMatch(/--die-bg: #fbbf24/);
+    cleanup();
+    window.history.pushState(null, '', '/random-coin');
+    render(<App data={data} />);
+    await u.click(await screen.findByRole('button', { name: 'โยนเหรียญ' }));
+    expect((await screen.findByRole('list', { name: 'ผลการโยน' })).textContent).toMatch(/🐱 หัว|🐾 ก้อย/);
+    cleanup();
+
+    vip.signInElsewhere();
+    window.history.pushState(null, '', '/');
+    localStorage.removeItem('aummondex.vip.cache');
+    localStorage.removeItem('aummondex.vip.auth');
+    render(<App data={createAppData()} />);
+    expect(document.documentElement.dataset.bg).toBeUndefined();
+    await u.click(screen.getByRole('button', { name: 'ตั้งค่า' }));
+    expect(screen.getByText(/ธีมพิเศษ \(พาสเทล, AMOLED, เทศกาล\)/)).toBeTruthy();
+    localStorage.clear();
+  });
+
   it('a saved VIP color falls back to blue when VIP is not active', () => {
     localStorage.clear();
     localStorage.setItem('aummondex.theme', 'violet');

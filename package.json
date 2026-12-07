@@ -13,6 +13,7 @@
     "admin:prod": "vite --config vite.admin.prod.config.ts",
     "build:admin": "vite build --config vite.admin.prod.config.ts",
     "build:cf": "npm run build && node scripts/cf-pages-config.mjs web dist/web",
+    "vip:upload-assets": "node scripts/upload-vip-assets.mjs",
     "build:cf-admin": "npm run build:admin && node scripts/cf-pages-config.mjs admin dist/admin",
     "db:sync-categories": "npm run build && node scripts/db-sync-categories.mjs",
     "check:qa": "node scripts/qa-crawl.mjs",

@@ -2,7 +2,10 @@ import { useState } from 'react';
 import { Button } from '../ui/Button';
 import { Modal } from '../ui/Modal';
 import { CUSTOM_PREFIX, THEMES, isFreeTheme, themeFromColor } from './themes';
-import { useVip } from '../app/vipState';
+import { useVip, useVipItem } from '../app/vipState';
+import { previewClick } from '../app/sound';
+import { BG_THEMES } from './bgThemes';
+import type { PackKind } from '@core';
 import { useSound } from '../app/sound';
 import { MODES, useColorMode } from './useColorMode';
 import { useTheme } from './useTheme';
@@ -61,6 +64,7 @@ export function ThemePicker() {
               onChange={(e) => { const t = themeFromColor(e.target.value); if (t) setTheme(t.id); }} />
           </label>
         </div>
+        <VipSection onDark={() => setMode('dark')} />
         {locked && (
           <p className={s.vipHint} role="status">
             สีนี้สำหรับสมาชิก VIP — <a href="/vip">ดูรายละเอียด VIP</a>
@@ -78,5 +82,72 @@ function Switch({ label, hint, icon, on, onChange }: { label: string; hint: stri
       <span className={s.switchText}><span className={s.switchLabel}>{label}</span><span className={s.switchHint}>{hint}</span></span>
       <span className={s.track} aria-hidden="true"><span className={s.thumb} /></span>
     </button>
+  );
+}
+
+const PACK_ROWS: { kind: PackKind; title: string }[] = [
+  { kind: 'music', title: 'แนวเพลงพื้นหลัง' },
+  { kind: 'clicks', title: 'เสียงปุ่ม' },
+  { kind: 'dice', title: 'สกินลูกเต๋า' },
+  { kind: 'wheels', title: 'ธีมวงล้อสุ่ม' },
+  { kind: 'coins', title: 'ลายเหรียญ' },
+  { kind: 'bills', title: 'เทมเพลตรูปสรุปบิล' },
+  { kind: 'icons', title: 'ไอคอนแอป' },
+];
+
+/** VIP looks & sounds. Non-VIP visitors see what is included and a link to /vip. */
+function VipSection({ onDark }: { onDark: () => void }) {
+  const { active, pack, choices, choose } = useVip();
+  if (!active) {
+    return (
+      <>
+        <h3 className={s.groupTitle}>👑 ตกแต่ง VIP</h3>
+        <p className={s.vipHint}>ธีมพิเศษ (พาสเทล, AMOLED, เทศกาล) · เพลงหลายแนว · เสียงปุ่มหลายแบบ · สกินลูกเต๋า/วงล้อ/เหรียญ · เทมเพลตรูปบิล · ไอคอนแอป — <a href="/vip">สมัคร VIP</a></p>
+      </>
+    );
+  }
+  const bg = choices.bg ?? 'default';
+  return (
+    <>
+      <h3 className={s.groupTitle}>👑 ตกแต่ง VIP {!pack && <span className={s.vipHint}>กำลังโหลดชุด VIP…</span>}</h3>
+      <Chooser title="ธีมพื้นหลัง" items={BG_THEMES.map((b) => ({ id: b.id, label: `${b.icon} ${b.label}` }))} selected={bg}
+        onPick={(id) => { choose('bg', id); if (BG_THEMES.find((b) => b.id === id)?.dark) onDark(); }} />
+      {PACK_ROWS.map((r) => <PackChooser key={r.kind} kind={r.kind} title={r.title} />)}
+    </>
+  );
+}
+
+function PackChooser({ kind, title }: { kind: PackKind; title: string }) {
+  const { options, selected, choose } = useVipItem(kind);
+  return (
+    <Chooser title={title} selected={selected}
+      items={options.map((o) => ({ id: o.id, label: 'icon' in o && typeof o.icon === 'string' ? `${o.icon} ${o.label}` : o.label, swatch: swatchOf(o) }))}
+      onPick={(id) => { choose(id); if (kind === 'clicks') { const p = options.find((o) => o.id === id); if (p && 'wave' in p && 'from' in p) previewClick(p as never); } }} />
+  );
+}
+
+/** A color hint for skins/templates/icons so the chips are recognisable. */
+function swatchOf(o: object): string | undefined {
+  const r = o as Record<string, unknown>;
+  if (typeof r.from === 'string' && r.from && typeof r.to === 'string') return `linear-gradient(135deg, ${r.from}, ${r.to})`;
+  if (Array.isArray(r.colors)) return `conic-gradient(${(r.colors as string[]).join(', ')})`;
+  if (typeof r.accent === 'string' && typeof r.bg === 'string') return `linear-gradient(135deg, ${r.bg} 50%, ${r.accent} 50%)`;
+  if (typeof r.bg === 'string' && r.bg && typeof r.pip === 'string') return `radial-gradient(circle, ${r.pip} 25%, ${r.bg} 27%)`;
+  if (typeof r.bg === 'string' && r.bg) return r.bg;
+  return undefined;
+}
+
+function Chooser({ title, items, selected, onPick }: { title: string; items: { id: string; label: string; swatch?: string }[]; selected: string; onPick: (id: string) => void }) {
+  return (
+    <div className={s.chooser}>
+      <span className={s.chooserTitle}>{title}</span>
+      <div className={s.chips} role="radiogroup" aria-label={title}>
+        {items.map((i) => (
+          <button key={i.id} type="button" role="radio" aria-checked={i.id === selected} className={s.chip} onClick={() => onPick(i.id)}>
+            {i.swatch && <span className={s.chipSwatch} style={{ background: i.swatch }} aria-hidden="true" />}{i.label}
+          </button>
+        ))}
+      </div>
+    </div>
   );
 }

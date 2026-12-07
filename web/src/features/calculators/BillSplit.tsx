@@ -1,12 +1,13 @@
-import { useMemo, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { calculators, splitItemized } from '@core';
 import { Button } from '../../ui/Button';
 import { Card } from '../../ui/Card';
-import { Input } from '../../ui/Field';
+import { Checkbox, Input } from '../../ui/Field';
 import { useToast } from '../../ui/Toast';
 import { CalculatorView } from './CalculatorView';
 import { Modal } from '../../ui/Modal';
 import { renderBillImage } from './billImage';
+import { useVipItem } from '../../app/vipState';
 import s from './BillSplit.module.css';
 
 type Mode = 'equal' | 'items';
@@ -67,12 +68,17 @@ function Itemized() {
     try { await navigator.clipboard.writeText(text); toast('คัดลอกสรุปแล้ว — วางในแชทได้เลย'); } catch { toast('คัดลอกไม่สำเร็จ', 'error'); }
   };
   const [image, setImage] = useState<string | null>(null);
+  const bill = useVipItem('bills');
+  const [title, setTitle] = useState('');
+  const [watermark, setWatermark] = useState(true);
   const openSummary = async () => {
     if (!result?.ok) return;
     await document.fonts?.ready;
     const accent = getComputedStyle(document.documentElement).getPropertyValue('--color-primary').trim() || '#2563eb';
-    try { setImage(renderBillImage(result.people, result.total, accent)); } catch { toast('สร้างรูปไม่สำเร็จ', 'error'); }
+    try { setImage(renderBillImage(result.people, result.total, accent, bill.vip ? { template: bill.item, title, watermark } : {})); } catch { toast('สร้างรูปไม่สำเร็จ', 'error'); }
   };
+  // Re-draw when VIP options change while the summary is open.
+  useEffect(() => { if (image) void openSummary(); }, [watermark, bill.item.id]); // eslint-disable-line react-hooks/exhaustive-deps
   const fileName = `หารบิล-${new Date().toISOString().slice(0, 10)}.png`;
   const imageFile = () => {
     const bin = atob(image?.split(',')[1] ?? '');
@@ -177,6 +183,14 @@ function Itemized() {
           <Button onClick={save}>บันทึกรูป</Button>
           <Button variant="primary" icon="share" onClick={share}>แชร์</Button>
         </div>}>
+        {bill.vip ? (
+          <div className={s.vipOpts}>
+            <Input label="👑 ชื่อทริป / ร้าน (ไม่บังคับ)" value={title} maxLength={40} onChange={(e) => setTitle(e.target.value)}
+              onBlur={() => void openSummary()} placeholder="เช่น ทริปเชียงใหม่, งานเลี้ยงรุ่น" />
+            <Checkbox label="ไม่ใส่ลายน้ำ AumMondex" checked={!watermark} onChange={(e) => setWatermark(!e.target.checked)} />
+            <span className={s.vipHint}>เทมเพลต: {bill.item.label} — เปลี่ยนได้ใน ตั้งค่า → ตกแต่ง VIP</span>
+          </div>
+        ) : <p className={s.vipHint}>👑 VIP: เลือกเทมเพลตรูป ไม่มีลายน้ำ และใส่ชื่อทริปหรือร้านได้ — <a href="/vip">ดู VIP</a></p>}
         {image && <img className={s.summaryImg} src={image} alt="ภาพสรุปหารบิล: ยอดของแต่ละคนและยอดรวม" />}
       </Modal>
     </div>

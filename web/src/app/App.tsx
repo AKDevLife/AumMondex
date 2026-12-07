@@ -19,6 +19,7 @@ import { DataProvider, useAppData, type AppData } from './DataContext';
 import { useDocumentMeta } from './useDocumentMeta';
 import { useRoute } from './useRoute';
 import { VipProvider, useVip } from './vipState';
+import { VipEffects } from './VipEffects';
 import s from './App.module.css';
 
 const PAGE_META = {
@@ -142,7 +143,7 @@ function Shell() {
 export function App({ data }: { data: AppData }) {
   return (
     <DataProvider value={data}>
-      <VipProvider vip={data.vip}><ToastProvider><Shell /></ToastProvider></VipProvider>
+      <VipProvider vip={data.vip}><VipEffects /><ToastProvider><Shell /></ToastProvider></VipProvider>
     </DataProvider>
   );
 }

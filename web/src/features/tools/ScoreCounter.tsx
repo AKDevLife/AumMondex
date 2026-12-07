@@ -1,4 +1,6 @@
-import { useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from 'react';
+import { useVip } from '../../app/vipState';
+import { playFanfare } from '../../app/sound';
 import { Button } from '../../ui/Button';
 import { Card } from '../../ui/Card';
 import { Input } from '../../ui/Field';
@@ -8,6 +10,8 @@ import s from './ScoreCounter.module.css';
 
 interface Player { key: number; name: string; score: number }
 const STEPS = [1, 5, 10];
+/** VIP: a color per player (readable with white text). */
+const PLAYER_COLORS = ['#2563eb', '#dc2626', '#059669', '#9333ea', '#c2410c', '#0e7490', '#be185d', '#4d7c0f'];
 
 /** "นับคะแนน": add players, tap +/− to keep score. Kept in memory only (nothing stored). */
 export function ScoreCounter() {
@@ -36,6 +40,18 @@ export function ScoreCounter() {
   const resetScores = () => setPlayers((ps) => ps.map((p) => ({ ...p, score: 0 })));
   const top = players.length > 1 ? Math.max(...players.map((p) => p.score)) : NaN;
   const leaders = players.filter((p) => p.score === top);
+  const vip = useVip().active;
+  // VIP: short fanfare when someone takes the lead alone.
+  const soleLeader = leaders.length === 1 && players.length > 1 ? leaders[0]!.key : null;
+  const prevLeader = useRef<number | null>(null);
+  useEffect(() => {
+    if (vip && soleLeader !== null && soleLeader !== prevLeader.current && top > 0) playFanfare();
+    prevLeader.current = soleLeader;
+  }, [vip, soleLeader, top]);
+  const board = useRef<HTMLElement>(null);
+  const [full, setFull] = useState(false);
+  useEffect(() => { const on = () => setFull(!!document.fullscreenElement); document.addEventListener('fullscreenchange', on); return () => document.removeEventListener('fullscreenchange', on); }, []);
+  const toggleFull = () => { if (document.fullscreenElement) void document.exitFullscreen(); else void board.current?.requestFullscreen?.(); };
 
   return (
     <div className={s.wrap}>
@@ -52,17 +68,23 @@ export function ScoreCounter() {
         </div>
       </Card>
 
-      <Card as="section" aria-labelledby="sc-title">
+      <section ref={board} className={[s.board, full ? s.full : ''].join(' ')} aria-labelledby="sc-title">
+      <Card as="div">
         <div className={s.head}>
           <h2 id="sc-title" className={s.title}>คะแนน</h2>
-          <Button size="sm" variant="ghost" icon="reset" onClick={resetScores} disabled={!players.some((p) => p.score !== 0)}>รีเซ็ตคะแนน</Button>
+          <div className={s.headActions}>
+            {vip && typeof document !== 'undefined' && document.fullscreenEnabled && <Button size="sm" variant="ghost" onClick={toggleFull}>{full ? 'ออกจากเต็มจอ' : '⛶ เต็มจอ'}</Button>}
+            <Button size="sm" variant="ghost" icon="reset" onClick={resetScores} disabled={!players.some((p) => p.score !== 0)}>รีเซ็ตคะแนน</Button>
+          </div>
         </div>
+        {!vip && <p className={s.vipHint}>👑 VIP: สีประจำผู้เล่น เสียงตอนขึ้นนำ และโหมดเต็มจอ — <a href="/vip">ดู VIP</a></p>}
         {!players.length ? <EmptyState icon="🏆" title="เพิ่มชื่อผู้เล่นเพื่อเริ่มนับคะแนน" /> : (
           <ul className={s.list} aria-label="ผู้เล่น">
-            {players.map((p) => {
+            {players.map((p, i) => {
               const lead = leaders.length < players.length && leaders.includes(p);
+              const color = vip ? { '--player': PLAYER_COLORS[i % PLAYER_COLORS.length] } as CSSProperties : undefined;
               return (
-                <li key={p.key} className={[s.row, lead ? s.lead : ''].join(' ')}>
+                <li key={p.key} className={[s.row, lead ? s.lead : '', vip ? s.colored : ''].join(' ')} style={color}>
                   <div className={s.who}>
                     <span className={s.name}>{lead && <span aria-label="นำ">👑 </span>}{p.name}</span>
                     <button type="button" className={s.remove} onClick={() => remove(p.key)} aria-label={`ลบ ${p.name}`}>×</button>
@@ -78,6 +100,7 @@ export function ScoreCounter() {
           </ul>
         )}
       </Card>
+      </section>
     </div>
   );
 }

@@ -1,0 +1,34 @@
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { FREE_PACK, packChoice, packOptions, parsePack } from '../src/services/vipPack.js';
+
+const pack = parsePack(JSON.parse(readFileSync('supabase/vip-assets/packs/v1.json', 'utf8')));
+
+describe('VIP content pack', () => {
+  it('the uploaded pack file is valid and adds VIP items to every kind', () => {
+    expect(pack).not.toBeNull();
+    for (const k of ['music', 'clicks', 'dice', 'wheels', 'coins', 'bills', 'icons'] as const) {
+      expect(pack![k].length, k).toBeGreaterThanOrEqual(4);
+      expect(new Set(pack![k].map((i) => i.id)).size, k).toBe(pack![k].length);
+      expect(pack![k].some((i) => i.id === 'default'), k).toBe(false);
+    }
+  });
+  it('music presets are playable (chords, positive bar, known waveforms)', () => {
+    for (const m of pack!.music) {
+      expect(m.bar).toBeGreaterThan(0.5);
+      expect(m.chords.every((c) => c.length >= 3 && c.every((f) => f > 50 && f < 2000))).toBe(true);
+      expect(['sine', 'triangle', 'square', 'sawtooth']).toContain(m.wave);
+    }
+  });
+  it('free users get one free item per kind; a saved VIP choice falls back without the pack', () => {
+    expect(packOptions('dice', null)).toEqual(FREE_PACK.dice);
+    expect(packChoice('dice', 'gold', null).id).toBe('default');
+    expect(packChoice('dice', 'gold', pack).id).toBe('gold');
+    expect(packOptions('music', pack)[0]!.id).toBe('default');
+  });
+  it('rejects malformed packs', () => {
+    expect(parsePack(null)).toBeNull();
+    expect(parsePack({ version: 2 })).toBeNull();
+    expect(parsePack({ ...pack, dice: [{ id: 1 }] })).toBeNull();
+  });
+});

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type FormEvent, type ReactNode } from 'react';
 import {
   COIN_LABEL, MAX_COINS, MAX_DICE, cryptoRng, flipCoins, parseList, pickRandomMany, rollDice, shuffle, splitTeams, MAX_WHEEL_ITEMS, wheelIndexAt, wheelRotation, type Coin,
 } from '@core';
@@ -7,6 +7,7 @@ import { Card } from '../../ui/Card';
 import { Input, Select, Textarea } from '../../ui/Field';
 import { EmptyState } from '../../ui/States';
 import { useToast } from '../../ui/Toast';
+import { useVipItem } from '../../app/vipState';
 import s from './RandomTools.module.css';
 
 const int = (x: string) => (x.trim() === '' ? NaN : Number(x));
@@ -39,6 +40,8 @@ function Layout({ label, form, result, meta, copyText, onClear, empty }: {
 
 export function Dice() {
   const rng = useMemo(() => cryptoRng(), []);
+  const skin = useVipItem('dice').item;
+  const skinVars = { '--die-bg': skin.bg, '--die-pip': skin.pip, '--die-one': skin.one, '--die-border': skin.border } as CSSProperties;
   const [count, setCount] = useState('1');
   const [res, setRes] = useState<{ v: number[]; roll: number } | null>(null);
   const n = int(count), ok = inRange(n, 1, MAX_DICE);
@@ -54,7 +57,7 @@ export function Dice() {
         </form>
       }
       result={res && (
-        <ol className={s.dice} aria-label="ผลการทอย">
+        <ol className={s.dice} aria-label="ผลการทอย" style={skinVars}>
           {res.v.map((v, i) => <li key={`${res.roll}-${i}`} className={s.dieSlot}><span className="sr-only">{v}</span><Die value={v} rng={rng} delay={i * 80} /></li>)}
         </ol>
       )} />
@@ -88,6 +91,8 @@ function Die({ value, rng, delay }: { value: number; rng: () => number; delay: n
 
 export function CoinFlip() {
   const rng = useMemo(() => cryptoRng(), []);
+  const coin = useVipItem('coins').item;
+  const coinStyle = coin.bg ? { background: coin.bg, color: coin.fg } : undefined;
   const [count, setCount] = useState('1');
   const [res, setRes] = useState<{ v: Coin[]; roll: number } | null>(null);
   const n = int(count), ok = inRange(n, 1, MAX_COINS);
@@ -104,7 +109,7 @@ export function CoinFlip() {
       }
       result={res && (
         <ol className={[s.items, res.v.length === 1 ? s.big : ''].join(' ')} aria-label="ผลการโยน">
-          {res.v.map((c, i) => <li key={`${res.roll}-${i}`} className={s.item}>{COIN_LABEL[c]}</li>)}
+          {res.v.map((c, i) => <li key={`${res.roll}-${i}`} className={s.item} style={coinStyle}>{coin.id === 'default' ? COIN_LABEL[c] : c === 'heads' ? coin.heads : coin.tails}</li>)}
         </ol>
       )} />
   );
@@ -164,10 +169,14 @@ const WHEEL_PRESETS: { label: string; items: string }[] = [
   { label: 'A–D', items: 'A\nB\nC\nD' },
   { label: 'จริง / กล้า', items: 'จริง\nกล้า' },
 ];
+/** Readable label color on a wheel segment. */
+const inkOn = (hex: string) => { const v = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)); return 0.299 * v[0]! + 0.587 * v[1]! + 0.114 * v[2]! > 170 ? '#1f2937' : '#fff'; };
 const WHEEL_COLORS = ['#ef4444', '#f59e0b', '#10b981', '#3b82f6', '#8b5cf6', '#ec4899', '#14b8a6', '#f97316'];
 
 export function Wheel() {
   const rng = useMemo(() => cryptoRng(), []);
+  const wheel = useVipItem('wheels').item;
+  const colors = wheel.colors.length ? wheel.colors : WHEEL_COLORS;
   const [text, setText] = useState('');
   const [removeWinner, setRemoveWinner] = useState(false);
   const [rotation, setRotation] = useState(0);
@@ -232,8 +241,8 @@ export function Wheel() {
               const label = it.length > 14 ? `${it.slice(0, 13)}…` : it;
               return (
                 <g key={i}>
-                  <path d={`M${R} ${R} L${pt(a0)} A${R} ${R} 0 ${seg > 180 ? 1 : 0} 1 ${pt(a1)} Z`} fill={WHEEL_COLORS[(i + (n % WHEEL_COLORS.length === 1 && i === n - 1 ? 1 : 0)) % WHEEL_COLORS.length]} stroke="#fff" strokeWidth="0.6" />
-                  <text x={R} y={R} transform={`rotate(${mid - 90} ${R} ${R}) translate(${R * 0.58} 0)`} fill="#fff" fontSize={n > 12 ? 6 : 8} fontWeight={700} textAnchor="middle" dominantBaseline="middle">{label}</text>
+                  <path d={`M${R} ${R} L${pt(a0)} A${R} ${R} 0 ${seg > 180 ? 1 : 0} 1 ${pt(a1)} Z`} fill={colors[(i + (n % colors.length === 1 && i === n - 1 ? 1 : 0)) % colors.length]} stroke={wheel.stroke} strokeWidth="0.6" />
+                  <text x={R} y={R} transform={`rotate(${mid - 90} ${R} ${R}) translate(${R * 0.58} 0)`} fill={inkOn(colors[(i + (n % colors.length === 1 && i === n - 1 ? 1 : 0)) % colors.length]!)} fontSize={n > 12 ? 6 : 8} fontWeight={700} textAnchor="middle" dominantBaseline="middle">{label}</text>
                 </g>
               );
             })}

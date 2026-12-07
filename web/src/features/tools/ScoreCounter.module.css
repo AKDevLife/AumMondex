@@ -23,3 +23,13 @@
 .steps { flex-wrap: wrap; }
 .custom { width: 96px; height: 40px; border-radius: var(--radius-full); border: 1px solid var(--color-border); background: var(--color-surface); text-align: center; font-weight: 700; font-size: 16px; color: var(--color-text); }
 .customOn { border-color: var(--color-primary); box-shadow: 0 0 0 2px var(--color-primary-soft); }
+
+.headActions { display: flex; gap: var(--space-1); flex-wrap: wrap; justify-content: flex-end; }
+.vipHint { font-size: var(--text-xs); color: var(--color-text-muted); margin: 0 0 var(--space-3); }
+.vipHint a { color: var(--color-primary); }
+.colored { border-left: 6px solid var(--player); }
+.colored .plus { background: var(--player); }
+.colored .name { color: var(--player); }
+.full { background: var(--color-bg); background-image: var(--bg-gradient); padding: var(--space-4); overflow: auto; }
+.full .score { font-size: 3rem; }
+.full .name { font-size: var(--text-xl); }
