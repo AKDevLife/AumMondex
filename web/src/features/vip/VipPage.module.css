@@ -37,3 +37,5 @@
 .perkIcon { font-size: 1.3rem; }
 .verify { background: var(--color-surface-2, rgba(0,0,0,.04)); border-radius: 0.5rem; padding: var(--space-2); }
 .trust { margin-top: var(--space-8); }
+.file input[type='file'] { padding: var(--space-2) var(--space-2); min-height: 0; line-height: 1.5; cursor: pointer; }
+.file input[type='file']::file-selector-button { border: 0; border-radius: var(--radius-full); padding: var(--space-2) var(--space-4); margin-right: var(--space-3); background: var(--color-primary-soft); color: var(--color-primary-strong, var(--color-primary)); font: inherit; font-weight: 600; cursor: pointer; }
