@@ -719,6 +719,22 @@ describe('Star any tool', () => {
     expect(screen.queryByRole('img', { name: /QR Code/ })).toBeNull();
   });
 
+  it('VIP claims a promotion gift once and the expiry moves forward', async () => {
+    localStorage.clear(); go('/vip');
+    const data = createAppData();
+    const vip = data.vip as InMemoryVipService;
+    const until = new Date(Date.now() + 10 * 86400000);
+    vip.members.set('v@x.co', until.toISOString());
+    await vip.sendLink('v@x.co', '/vip'); vip.openLink();
+    localStorage.setItem('aummondex.vip.auth', 'session');
+    vip.giftList = [{ id: 1, name: 'ปีใหม่', days: 7, until: new Date(Date.now() + 86400000).toISOString() }];
+    render(<App data={data} />);
+    await userEvent.click(await screen.findByRole('button', { name: 'รับของขวัญ +7 วัน' }));
+    expect(await screen.findByText(/รับแล้ว!/)).toBeTruthy();
+    expect(Date.parse(vip.members.get('v@x.co')!) - until.getTime()).toBe(7 * 86400000);
+    expect(screen.queryByRole('button', { name: /รับของขวัญ/ })).toBeNull();
+  });
+
   it('VIP stars a tool and shows it under "รายการโปรดของคุณ" on the home page; unstar removes it', async () => {
     localStorage.clear(); go('/calc-vat');
     const data = createAppData();

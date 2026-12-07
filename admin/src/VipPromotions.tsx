@@ -8,7 +8,11 @@ import { useToast } from '../../web/src/ui/Toast';
 import a from './admin.module.css';
 import s from './feedback.module.css';
 
-export interface PromotionItem { id?: number; name: string; startsAt: string; endsAt: string; perks: VipPerk[]; hidePayment: boolean; enabled: boolean }
+export interface PromotionItem { id?: number; name: string; startsAt: string; endsAt: string; perks: VipPerk[]; hidePayment: boolean; enabled: boolean;
+  /** Extra VIP days for existing members (0 = no gift). */
+  bonusDays: number;
+  /** Members who claimed the gift (read-only). */
+  claims?: number }
 /** Promotion port (Supabase table vip_promotions in production; RLS: editor+ writes). */
 export interface PromotionAdmin {
   list(): Promise<PromotionItem[]>;
@@ -30,7 +34,7 @@ const stateOf = (p: PromotionItem, now = Date.now()) =>
 const blank = (): PromotionItem => {
   const start = new Date(); start.setMinutes(0, 0, 0);
   const end = new Date(start); end.setMonth(end.getMonth() + 1);
-  return { name: '', startsAt: start.toISOString(), endsAt: end.toISOString(), perks: [...VIP_PERKS], hidePayment: false, enabled: true };
+  return { name: '', startsAt: start.toISOString(), endsAt: end.toISOString(), perks: [...VIP_PERKS], hidePayment: false, enabled: true, bonusDays: 0 };
 };
 
 /** "โปรโมชั่น VIP": open chosen VIP perks to every visitor for a date range. */
@@ -67,7 +71,7 @@ export function VipPromotions({ api }: { api: PromotionAdmin }) {
             const st = stateOf(p);
             return (
               <li key={p.id} className={s.item}>
-                <div><strong>{p.name}</strong> <Badge tone={st.tone}>{st.label}</Badge>{p.hidePayment && <Badge tone="neutral">ซ่อน QR</Badge>}</div>
+                <div><strong>{p.name}</strong> <Badge tone={st.tone}>{st.label}</Badge>{p.hidePayment && <Badge tone="neutral">ซ่อน QR</Badge>}{p.bonusDays > 0 && <Badge tone="primary">🎁 VIP +{p.bonusDays} วัน · รับแล้ว {p.claims ?? 0} คน</Badge>}</div>
                 <div className={s.meta}>{fmt(p.startsAt)} – {fmt(p.endsAt)}</div>
                 <div className={s.meta}>{p.perks.length === VIP_PERKS.length ? 'ทุกสิทธิ์' : p.perks.map((k) => VIP_PERK_LABELS[k]).join(' · ') || '—'}</div>
                 {api.canEdit && (
@@ -93,7 +97,7 @@ function PromoForm({ value, onSave, onCancel }: { value: PromotionItem; onSave: 
     e.preventDefault();
     if (!p.name.trim()) return setErr('ใส่ชื่อโปรโมชั่น');
     if (Date.parse(p.endsAt) <= Date.parse(p.startsAt)) return setErr('วันสิ้นสุดต้องหลังวันเริ่ม');
-    if (!p.perks.length) return setErr('เลือกสิทธิ์อย่างน้อย 1 อย่าง');
+    if (!p.perks.length && !p.bonusDays) return setErr('เลือกสิทธิ์อย่างน้อย 1 อย่าง หรือแจกวัน VIP');
     setErr(null); onSave({ ...p, name: p.name.trim() });
   };
   const toggle = (k: VipPerk) => setP((x) => ({ ...x, perks: x.perks.includes(k) ? x.perks.filter((y) => y !== k) : [...x.perks, k] }));
@@ -106,6 +110,8 @@ function PromoForm({ value, onSave, onCancel }: { value: PromotionItem; onSave: 
         <legend>สิทธิ์ที่เปิดให้ทุกคน</legend>
         {VIP_PERKS.map((k) => <Checkbox key={k} label={VIP_PERK_LABELS[k]} checked={p.perks.includes(k)} onChange={() => toggle(k)} />)}
       </fieldset>
+      <Input label="แจก VIP ที่มีอยู่เพิ่ม (วัน)" type="number" min={0} max={365} hint="0 = ไม่แจก · VIP กดรับเองในหน้า /vip ได้ครั้งเดียวระหว่างโปรโมชั่น (รวมคนที่หมดอายุหลังโปรโมชั่นเริ่ม)"
+        value={p.bonusDays} onChange={(e) => setP({ ...p, bonusDays: Math.max(0, Math.min(365, Math.floor(Number(e.target.value) || 0))) })} />
       <Checkbox label="ซ่อน QR และฟอร์มสมัครระหว่างโปรโมชั่น" checked={p.hidePayment} onChange={(e) => setP({ ...p, hidePayment: e.target.checked })} />
       <Checkbox label="เปิดใช้งาน" checked={p.enabled} onChange={(e) => setP({ ...p, enabled: e.target.checked })} />
       {err && <p role="alert">{err}</p>}

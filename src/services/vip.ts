@@ -10,6 +10,8 @@ export const VIP_PERK_LABELS: Record<VipPerk, string> = {
 };
 /** Active promotion (merged on the server); null = none. */
 export interface VipPromotion { perks: VipPerk[]; until: string; hidePayment: boolean }
+/** Extra VIP days a promotion gives existing members (claimed once, while it runs). */
+export interface VipGift { id: number; name: string; days: number; until: string }
 export const promoActive = (p: VipPromotion | null | undefined, now = Date.now()): p is VipPromotion => !!p && Date.parse(p.until) > now;
 
 export const VIP_LIMITS = {
@@ -54,6 +56,10 @@ export interface VipService {
   watch(onChange: (s: VipStatus | null) => void): () => void;
   /** VIP content pack from the private bucket — only the current VIP session can download it (else null). */
   pack(): Promise<VipPack | null>;
+  /** Gifts the signed-in VIP can claim now ([] when none / not signed in). */
+  gifts(): Promise<VipGift[]>;
+  /** Claims a gift; returns the new VIP expiry (ISO). */
+  claimGift(id: number): Promise<string>;
   signOut(): Promise<void>;
 }
 
@@ -114,6 +120,16 @@ export class InMemoryVipService implements VipService {
   }
   async price() { return 39; }
   promo: VipPromotion | null = null;
+  giftList: VipGift[] = [];
+  async gifts() { const st = await this.status(); return st?.active ? this.giftList.map((g) => ({ ...g })) : []; }
+  async claimGift(id: number) {
+    const st = await this.status(); const g = this.giftList.find((x) => x.id === id);
+    if (!st || !g) throw new Error('รับของขวัญไม่ได้');
+    this.giftList = this.giftList.filter((x) => x.id !== id);
+    const until = new Date(Math.max(Date.now(), Date.parse(st.vipUntil ?? '0')) + g.days * 86400000).toISOString();
+    this.members.set(st.email, until);
+    return until;
+  }
   async promotion() { return this.promo; }
   async submitRequest(email: string, slip: Blob & { type: string }) {
     const err = validateVipEmail(email) ?? validateSlip(slip);
@@ -144,5 +160,7 @@ export class LazyVipService implements VipService {
     return () => { closed = true; stop?.(); };
   }
   async pack() { return (await this.s).pack(); }
+  async gifts() { return (await this.s).gifts(); }
+  async claimGift(id: number) { return (await this.s).claimGift(id); }
   async signOut() { return (await this.s).signOut(); }
 }

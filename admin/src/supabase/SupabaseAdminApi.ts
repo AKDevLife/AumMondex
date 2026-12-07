@@ -55,12 +55,12 @@ export class SupabaseAdminApi implements AdminApi {
   }
   // ── VIP promotions (RLS: staff read, editor+ write) ──
   async listPromotions(): Promise<PromotionItem[]> {
-    const { data, error } = await this.db.from('vip_promotions').select('id, name, starts_at, ends_at, perks, hide_payment, enabled').order('starts_at', { ascending: false });
+    const { data, error } = await this.db.from('vip_promotions').select('id, name, starts_at, ends_at, perks, hide_payment, enabled, bonus_days, vip_gift_claims(count)').order('starts_at', { ascending: false });
     if (error) throw new Error(error.message);
-    return (data ?? []).map((p) => ({ id: p.id, name: p.name, startsAt: p.starts_at, endsAt: p.ends_at, perks: p.perks, hidePayment: p.hide_payment, enabled: p.enabled }));
+    return (data ?? []).map((p) => ({ id: p.id, name: p.name, startsAt: p.starts_at, endsAt: p.ends_at, perks: p.perks, hidePayment: p.hide_payment, enabled: p.enabled, bonusDays: p.bonus_days, claims: (p.vip_gift_claims as unknown as { count: number }[])?.[0]?.count ?? 0 }));
   }
   async savePromotion(p: PromotionItem): Promise<void> {
-    const row = { name: p.name, starts_at: p.startsAt, ends_at: p.endsAt, perks: p.perks, hide_payment: p.hidePayment, enabled: p.enabled };
+    const row = { name: p.name, starts_at: p.startsAt, ends_at: p.endsAt, perks: p.perks, hide_payment: p.hidePayment, enabled: p.enabled, bonus_days: p.bonusDays };
     const { error } = p.id ? await this.db.from('vip_promotions').update({ ...row, updated_at: new Date().toISOString() }).eq('id', p.id) : await this.db.from('vip_promotions').insert(row);
     if (error) throw new Error(error.message);
   }

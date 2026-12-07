@@ -273,5 +273,31 @@ select pg_temp.act(null);
 select pg_temp.ok('promo: future promotion not active', public.vip_promotion() is null);
 reset role;
 
+-- VIP gifts (extra days for existing VIPs)
+do $$ begin if exists (select 1 from information_schema.columns where table_name = 'vip_promotions' and column_name = 'bonus_days') then
+  execute $q$insert into public.vip_promotions (name, starts_at, ends_at, bonus_days) values ('it-gift', now() - interval '1 hour', now() + interval '1 day', 7)$q$;
+  update public.vip_members set current_session = '33333333-3333-3333-3333-333333333333' where email = 'it-exp@example.test';
+  perform set_config('it.gift', (select max(id)::text from public.vip_promotions where name = 'it-gift'), true);
+end if; end $$;
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000000c1","role":"authenticated","email":"it-dev@example.test","session_id":"22222222-2222-2222-2222-222222222222"}', true);
+set local role authenticated;
+select pg_temp.ok('gift: VIP sees claimable gift', json_array_length(public.my_vip_gifts()) = 1);
+select pg_temp.ok('gift: claim extends by 7 days', public.claim_vip_gift((select (public.my_vip_gifts() -> 0 ->> 'id')::bigint)) > now() + interval '16 days');
+select pg_temp.ok('gift: claimed gift disappears', json_array_length(public.my_vip_gifts()) = 0);
+select pg_temp.ok('gift: cannot claim twice', pg_temp.try($$select public.claim_vip_gift(current_setting('it.gift')::bigint)$$) = '23505');
+select pg_temp.ok('gift: cannot write claims directly', pg_temp.try($$insert into public.vip_gift_claims (promotion_id, email, days) values (1, 'it-dev@example.test', 99)$$) = '42501');
+reset role;
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000000c1","role":"authenticated","email":"it-dev@example.test","session_id":"11111111-1111-1111-1111-111111111111"}', true);
+set local role authenticated;
+select pg_temp.ok('gift: replaced device cannot claim', json_array_length(public.my_vip_gifts()) = 0);
+reset role;
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000000c2","role":"authenticated","email":"it-exp@example.test","session_id":"33333333-3333-3333-3333-333333333333"}', true);
+set local role authenticated;
+select pg_temp.ok('gift: expired before promotion is not eligible', json_array_length(public.my_vip_gifts()) = 0);
+reset role;
+select pg_temp.act(null);
+select pg_temp.ok('gift: anon cannot claim', pg_temp.try($$select public.claim_vip_gift(1)$$) = '42501');
+reset role;
+
 select n, name, pass, info from t_results order by n;
 rollback;

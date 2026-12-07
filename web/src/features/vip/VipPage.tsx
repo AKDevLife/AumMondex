@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
-import { VIP_LIMITS, VIP_PAYMENT_QR, VipRateLimitError, promptPayWithAmount, validateSlip, validateVipEmail, VIP_PERK_LABELS, type VipService, type VipStatus } from '@core';
+import { VIP_LIMITS, VIP_PAYMENT_QR, VipRateLimitError, promptPayWithAmount, validateSlip, validateVipEmail, VIP_PERK_LABELS, type VipGift, type VipService, type VipStatus } from '@core';
 import { qrMatrix, qrSvgPath } from '@core/services/qr';
 import { Button } from '../../ui/Button';
 import { Card } from '../../ui/Card';
@@ -79,7 +79,7 @@ export function VipPage({ vip, onPrivacy }: { vip: VipService; onPrivacy: () => 
             <p className={s.muted}>ต้องการใช้บนเครื่องนี้? เข้าสู่ระบบอีกครั้งด้านล่าง เครื่องอื่นจะหลุดแทน</p>
           </Card>
         )}
-        {status ? <StatusCard status={status} onSignOut={() => void signOut()} /> : <ActivateForm vip={vip} />}
+        {status ? <><StatusCard status={status} onSignOut={() => void signOut()} /><Gifts vip={vip} onClaimed={() => void refresh()} /></> : <ActivateForm vip={vip} />}
         <div className={s.divider}><span>{status?.active ? 'ต่ออายุ' : 'ยังไม่เป็นสมาชิก?'}</span></div>
         <Card className={`${s.status} ${s.center}`}>
           <p>{status?.active ? 'ต่ออายุ VIP ล่วงหน้าได้ เวลาจะนับต่อจากวันหมดเดิม' : `${priceText} / เดือน ปลดล็อกธีม เสียง และลูกเล่นเพิ่ม`}</p>
@@ -166,6 +166,39 @@ function StatusCard({ status, onSignOut }: { status: VipStatus; onSignOut: () =>
           : <p>ยังไม่มีสถานะ VIP — ถ้าส่งสลิปแล้ว รอผู้ดูแลตรวจสอบ แล้วกลับมาดูอีกครั้ง</p>}
       <p className={s.small}>VIP ใช้ได้ครั้งละ 1 เครื่อง — ถ้าเข้าสู่ระบบด้วยอีเมลนี้บนเครื่องอื่น เครื่องนี้จะหลุดอัตโนมัติ</p>
       <Button size="sm" variant="ghost" onClick={onSignOut}>ออกจากระบบบนเครื่องนี้</Button>
+    </Card>
+  );
+}
+
+/** Promotion gifts for members: extra VIP days, claimed once per promotion while it runs. */
+function Gifts({ vip, onClaimed }: { vip: VipService; onClaimed: () => void }) {
+  const [gifts, setGifts] = useState<VipGift[]>([]);
+  const [busy, setBusy] = useState<number | null>(null);
+  const [msg, setMsg] = useState<string | null>(null);
+  useEffect(() => {
+    let live = true;
+    vip.gifts().then((g) => live && setGifts(g), () => {});
+    return () => { live = false; };
+  }, [vip]);
+  const claim = async (g: VipGift) => {
+    setBusy(g.id); setMsg(null);
+    try {
+      const until = await vip.claimGift(g.id);
+      setGifts((xs) => xs.filter((x) => x.id !== g.id));
+      setMsg(`🎉 รับแล้ว! VIP ถึง ${fmtDate(until)}`);
+      onClaimed();
+    } catch (e) { setMsg(errText(e)); } finally { setBusy(null); }
+  };
+  if (!gifts.length && !msg) return null;
+  return (
+    <Card className={s.status} highlight>
+      {gifts.map((g) => (
+        <div key={g.id}>
+          <p>🎁 <strong>ของขวัญสำหรับ VIP: +{g.days} วัน</strong> ({g.name}) — รับได้ถึง {fmtDate(g.until)}</p>
+          <Button size="sm" variant="primary" disabled={busy !== null} onClick={() => void claim(g)}>{busy === g.id ? 'กำลังรับ…' : `รับของขวัญ +${g.days} วัน`}</Button>
+        </div>
+      ))}
+      {msg && <p role="status">{msg}</p>}
     </Card>
   );
 }
