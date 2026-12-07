@@ -23,7 +23,9 @@ import s from './App.module.css';
 const PAGE_META = {
   privacy: { title: 'นโยบายความเป็นส่วนตัว', description: 'ข้อมูลที่ AumMondex เก็บ ใช้ และสิทธิของคุณตาม PDPA' },
   terms: { title: 'เงื่อนไขการใช้งาน', description: 'เงื่อนไขการใช้งานและข้อจำกัดความรับผิดของ AumMondex' },
+  vip: { title: 'VIP', description: 'ปลดล็อกสี ธีม เสียง และลูกเล่นพิเศษของ AumMondex แบบรายเดือน' },
 } as const;
+const VipPage = lazy(() => import('../features/vip/VipPage').then((m) => ({ default: m.VipPage })));
 const TermsPage = lazy(() => import('../features/legal/TermsPage').then((m) => ({ default: m.TermsPage })));
 const PrivacyPage = lazy(() => import('../features/legal/PrivacyPage').then((m) => ({ default: m.PrivacyPage })));
 
@@ -79,6 +81,7 @@ function Shell() {
               onChange={(e) => setQuery(e.target.value)} />
           </form>
           <div className={s.actions}>
+            {data.vip && <Button size="sm" variant="ghost" className={s.vipLink} onClick={() => navigate('vip')} aria-label="VIP">👑<span className={s.vipText}> VIP</span></Button>}
             {data.feedback && <FeedbackButton sender={data.feedback} />}
             <ThemePicker />
           </div>
@@ -90,6 +93,9 @@ function Shell() {
           <HomeView categories={cards} query={query} onOpen={open} onClearQuery={() => setQuery('')} />
         ) : route.page === 'privacy' ? (
           <Suspense fallback={<p className="sr-only" role="status">กำลังโหลด…</p>}><PrivacyPage /></Suspense>
+        ) : route.page === 'vip' ? (
+          data.vip ? <Suspense fallback={<p className="sr-only" role="status">กำลังโหลด…</p>}><VipPage vip={data.vip} onPrivacy={() => navigate('privacy')} /></Suspense>
+            : <EmptyState icon="👑" title="VIP ยังไม่เปิดให้บริการ" />
         ) : route.page === 'terms' ? (
           <Suspense fallback={<p className="sr-only" role="status">กำลังโหลด…</p>}><TermsPage onPrivacy={() => navigate('privacy')} /></Suspense>
         ) : route.notFound ? (
@@ -124,6 +130,8 @@ function Shell() {
         <a href="/privacy" onClick={(e) => { e.preventDefault(); navigate('privacy'); }}>นโยบายความเป็นส่วนตัว</a>
         <span aria-hidden="true"> · </span>
         <a href="/terms" onClick={(e) => { e.preventDefault(); navigate('terms'); }}>เงื่อนไขการใช้งาน</a>
+        <span aria-hidden="true"> · </span>
+        <a href="/vip" onClick={(e) => { e.preventDefault(); navigate('vip'); }}>VIP</a>
       </footer>
     </>
   );

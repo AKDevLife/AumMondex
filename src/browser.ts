@@ -20,4 +20,5 @@ export { LazyRepository } from './repository/LazyRepository.js';
 export * from './services/categorySearch.js';
 export * from './services/personal.js';
 export * from './services/feedback.js';
+export * from './services/vip.js';
 export * from './calculators/index.js';

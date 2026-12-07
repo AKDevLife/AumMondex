@@ -1,5 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { InMemoryFeedbackSender, LazyFeedbackSender, LazyRepository, RpcFeedbackSender, StaticRepository, SupabaseRepository, type Entry } from '@core';
+import { InMemoryFeedbackSender, InMemoryVipService, LazyFeedbackSender, LazyVipService, LazyRepository, RpcFeedbackSender, StaticRepository, SupabaseRepository, type Entry } from '@core';
 import { createAppRegistry } from '@core/categories/index';
 import type { AppData } from './DataContext';
 
@@ -27,11 +27,19 @@ export function createAppData(source: DataSource = 'static', env: Record<string,
       repository: new LazyRepository(async () => new SupabaseRepository((await client()) as unknown as Pick<SupabaseClient, 'from'>)),
       // Feedback goes through the rate-limited `submit_feedback` RPC only (anon cannot touch the table).
       feedback: new LazyFeedbackSender(async () => new RpcFeedbackSender(await client())),
+      // VIP needs auth (email OTP) + storage (slip upload): the full client, loaded only when VIP is used.
+      vip: new LazyVipService(async () => {
+        const [{ createClient }, { SupabaseVipService }] = await Promise.all([
+          import('@supabase/supabase-js'), import('@core/repository/SupabaseVipService'),
+        ]);
+        return new SupabaseVipService(createClient(url, key, { auth: { storageKey: 'aummondex.vip.auth', detectSessionInUrl: true, flowType: 'implicit' } }));
+      }),
     };
   }
   return {
     registry,
     feedback: new InMemoryFeedbackSender(),
+    vip: new InMemoryVipService(),
     repository: new LazyRepository(async () => {
       const files = import.meta.glob<{ version: number; entries: Entry[] }>('../../../data/*.json', { import: 'default' });
       const loaded = await Promise.all(Object.values(files).map((load) => load()));

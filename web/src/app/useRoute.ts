@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import type { CategoryRegistry } from '@core';
 
 /** Static (non-category) pages, served at `/<id>`. */
-export const STATIC_PAGES = ['privacy', 'terms'] as const;
+export const STATIC_PAGES = ['privacy', 'terms', 'vip'] as const;
 export type StaticPage = (typeof STATIC_PAGES)[number];
 
 export interface Route { categoryId: string; item: string | null; notFound?: boolean; page?: StaticPage }
