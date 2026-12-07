@@ -22,4 +22,5 @@ export * from './services/personal.js';
 export * from './services/feedback.js';
 export * from './services/vip.js';
 export * from './services/vipPack.js';
+export * from './services/promptpay.js';
 export * from './calculators/index.js';
