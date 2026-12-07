@@ -36,3 +36,4 @@
 @media (prefers-color-scheme: dark) { :root:not([data-mode="light"]) .starOn { background: rgba(245, 158, 11, 0.18); color: #fcd34d; } }
 @media (max-width: 480px) { .starText { display: none; } .star { padding: 0 var(--space-3); } }
 @keyframes pop { 50% { transform: scale(1.35); } }
+.starLocked { opacity: 0.55; filter: grayscale(1); text-decoration: none; }

@@ -37,8 +37,8 @@ function StarButton({ category }: { category: CategoryDefinition }) {
   const toast = useToast();
   const on = ids.includes(category.id);
   if (!vip) return (
-    <a href="/vip?join=1" className={s.star} aria-label={`ติดดาว ${category.label} (VIP)`} title="ติดดาวเครื่องมือไว้ที่หน้าแรก — สำหรับสมาชิก VIP">
-      <span aria-hidden="true">🔒</span><span className={s.starText}>ติดดาว (VIP)</span>
+    <a href="/vip?join=1" className={`${s.star} ${s.starLocked}`} aria-label={`ติดดาว ${category.label} (VIP)`} title="ติดดาวเครื่องมือไว้ที่หน้าแรก — สำหรับสมาชิก VIP">
+      <span aria-hidden="true">☆</span><span className={s.starText}>ติดดาว</span>
     </a>
   );
   return (
