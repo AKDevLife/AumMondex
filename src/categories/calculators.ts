@@ -1,11 +1,6 @@
 import { CALC_GROUPS, calculators } from '../calculators/index.js';
 import type { CategoryDefinition } from '../domain/types.js';
-
-const EMPTY = { fields: [], filters: [], display: { titleField: '', cardFields: [], detailFields: [], compareFields: [] } } as const;
-const section = (id: string, label: string, icon: string, description: string, order: number, parent?: string): CategoryDefinition =>
-  ({ id, label, icon, description, order, kind: 'section', ...(parent ? { parent } : {}), ...EMPTY });
-const tool = (id: string, label: string, icon: string, description: string, order: number, parent: string, toolId: string): CategoryDefinition =>
-  ({ id, label, icon, description, order, kind: 'tool', toolId, parent, ...EMPTY });
+import { section, tool } from './helpers.js';
 
 /** Calculators section → 4 group sections → one tool category per calculator spec (generated). */
 export { section, tool };
