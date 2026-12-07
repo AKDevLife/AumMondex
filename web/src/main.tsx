@@ -27,3 +27,13 @@ createRoot(document.getElementById('root')!).render(
 
 // Offline support (PWA) + "new version" notice. Production only; the SW caches the app shell, never user input.
 if (import.meta.env.PROD) registerServiceWorker();
+
+// A new deploy removed this page's old code chunks (lazy page failed to load → blank screen): reload once into the new version.
+window.addEventListener('vite:preloadError', (e) => {
+  const KEY = 'aummondex.chunkReload';
+  if (sessionStorage.getItem(KEY)) return;
+  sessionStorage.setItem(KEY, '1');
+  e.preventDefault();
+  location.reload();
+});
+window.addEventListener('load', () => setTimeout(() => sessionStorage.removeItem('aummondex.chunkReload'), 10_000));
