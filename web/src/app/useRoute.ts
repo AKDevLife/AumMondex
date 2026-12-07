@@ -1,7 +1,11 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { CategoryRegistry } from '@core';
 
-export interface Route { categoryId: string; item: string | null; notFound?: boolean }
+/** Static (non-category) pages, served at `/<id>`. */
+export const STATIC_PAGES = ['privacy'] as const;
+export type StaticPage = (typeof STATIC_PAGES)[number];
+
+export interface Route { categoryId: string; item: string | null; notFound?: boolean; page?: StaticPage }
 
 /** Legacy `#/<id>` links (before path routing) → `/<id>` without a reload. */
 function migrateHash() {
@@ -15,6 +19,7 @@ function parse(registry: CategoryRegistry): Route {
   const id = decodeURIComponent(window.location.pathname.replace(/^\/+|\/+$/g, ''));
   const item = new URLSearchParams(window.location.search).get('item');
   if (registry.has(id)) return { categoryId: id, item };
+  if ((STATIC_PAGES as readonly string[]).includes(id)) return { categoryId: '', item: null, page: id as StaticPage };
   return id ? { categoryId: '', item: null, notFound: true } : { categoryId: '', item: null };
 }
 

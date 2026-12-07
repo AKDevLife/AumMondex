@@ -78,7 +78,7 @@ export function FeedbackButton({ sender }: { sender: FeedbackSender }) {
             <Input label="ช่องทางติดต่อกลับ (ไม่บังคับ)" value={contact} maxLength={FEEDBACK_LIMITS.contactMax} placeholder="อีเมล หรือ LINE ID"
               autoComplete="email" onChange={(e) => setContact(e.target.value)} />
             <p className={s.small}>
-              แนบหน้าที่เปิดอยู่ให้อัตโนมัติ · ไม่เก็บ IP (ใช้รหัสทางเดียวเพื่อจำกัด {FEEDBACK_LIMITS.perDay} ครั้ง/วัน) · ไม่ต้องใส่ข้อมูลส่วนตัว
+              แนบหน้าที่เปิดอยู่ให้อัตโนมัติ · ไม่เก็บ IP (ใช้รหัสทางเดียวเพื่อจำกัด {FEEDBACK_LIMITS.perDay} ครั้ง/วัน) · ไม่ต้องใส่ข้อมูลส่วนตัว · <a href="/privacy" target="_blank" rel="noopener">นโยบายความเป็นส่วนตัว</a>
             </p>
           </form>
         )}
