@@ -8,9 +8,9 @@ const lum = (hex: string) => {
 const contrast = (a: string, b: string) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x! + 0.05) / (y! + 0.05); };
 
 describe('color themes', () => {
-  it('has 10 unique themes with a valid default', () => {
-    expect(THEMES).toHaveLength(10);
-    expect(new Set(THEMES.map((t) => t.id)).size).toBe(10);
+  it('has 6 unique themes with a valid default', () => {
+    expect(THEMES).toHaveLength(6);
+    expect(new Set(THEMES.map((t) => t.id)).size).toBe(6);
     expect(findTheme('nope').id).toBe(DEFAULT_THEME);
   });
   it.each(THEMES.map((t) => [t.label, t] as const))('%s meets WCAG AA', (_l, t) => {
