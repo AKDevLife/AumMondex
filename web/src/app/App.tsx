@@ -1,4 +1,4 @@
-import { Suspense, useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { searchCategories, type CategoryDefinition } from '@core';
 import { CatalogView, CategoryIntro } from '../features/catalog/CatalogView';
 import { FavoritesStrip } from '../features/home/FavoritesStrip';
@@ -19,6 +19,8 @@ import { DataProvider, useAppData, type AppData } from './DataContext';
 import { useDocumentMeta } from './useDocumentMeta';
 import { useRoute } from './useRoute';
 import s from './App.module.css';
+
+const PrivacyPage = lazy(() => import('../features/legal/PrivacyPage').then((m) => ({ default: m.PrivacyPage })));
 
 /** Picks the view by category kind; no category-id branching. */
 function CategoryPage({ category, item, onItemChange, onOpen }: { category: CategoryDefinition; item: string | null; onItemChange: (id: string | null) => void; onOpen: (id: string) => void }) {
@@ -43,7 +45,8 @@ function Shell() {
   const [query, setQuery] = useState('');
   const current = route.categoryId ? registry.get(route.categoryId) : undefined;
   const parent = current?.parent ? registry.get(current.parent) : undefined;
-  useDocumentMeta(route.notFound ? 'ไม่พบหน้านี้' : current?.label ?? null, current?.description);
+  useDocumentMeta(route.notFound ? 'ไม่พบหน้านี้' : route.page === 'privacy' ? 'นโยบายความเป็นส่วนตัว' : current?.label ?? null,
+    route.page === 'privacy' ? 'ข้อมูลที่ AumMondex เก็บ ใช้ และสิทธิของคุณตาม PDPA' : current?.description);
 
   const open = (id: string) => { setQuery(''); navigate(id); };
   const searching = query.trim() !== '';
@@ -77,9 +80,11 @@ function Shell() {
         </div>
       </header>
       <main id="main" className={`container ${s.main}`} tabIndex={-1}>
-        <ErrorBoundary key={`${route.categoryId}|${route.notFound ? '404' : ''}`} onHome={() => navigate('')}>
+        <ErrorBoundary key={`${route.categoryId}|${route.notFound ? '404' : route.page ?? ''}`} onHome={() => navigate('')}>
         {cards ? (
           <HomeView categories={cards} query={query} onOpen={open} onClearQuery={() => setQuery('')} />
+        ) : route.page === 'privacy' ? (
+          <Suspense fallback={<p className="sr-only" role="status">กำลังโหลด…</p>}><PrivacyPage /></Suspense>
         ) : route.notFound ? (
           <section aria-labelledby="nf-title">
             <h1 id="nf-title" className="sr-only">ไม่พบหน้านี้</h1>
@@ -108,6 +113,9 @@ function Shell() {
         )}
         </ErrorBoundary>
       </main>
+      <footer className={`container ${s.footer}`}>
+        <a href="/privacy" onClick={(e) => { e.preventDefault(); navigate('privacy'); }}>นโยบายความเป็นส่วนตัว</a>
+      </footer>
     </>
   );
 }
