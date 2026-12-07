@@ -14,14 +14,10 @@ export interface ColorTheme {
 
 export const THEMES: readonly ColorTheme[] = [
   { id: 'blue', label: 'น้ำเงิน', primary: '#2563eb', hover: '#1d4ed8', strong: '#1e40af', soft: '#eff6ff' },
-  { id: 'indigo', label: 'คราม', primary: '#4f46e5', hover: '#4338ca', strong: '#3730a3', soft: '#eef2ff' },
   { id: 'violet', label: 'ม่วง', primary: '#7c3aed', hover: '#6d28d9', strong: '#5b21b6', soft: '#f5f3ff' },
   { id: 'rose', label: 'ชมพู', primary: '#be123c', hover: '#9f1239', strong: '#881337', soft: '#fff1f2' },
   { id: 'orange', label: 'ส้ม', primary: '#c2410c', hover: '#9a3412', strong: '#7c2d12', soft: '#fff7ed' },
-  { id: 'amber', label: 'อำพัน', primary: '#b45309', hover: '#92400e', strong: '#78350f', soft: '#fffbeb' },
   { id: 'emerald', label: 'เขียว', primary: '#047857', hover: '#065f46', strong: '#064e3b', soft: '#ecfdf5' },
-  { id: 'teal', label: 'เขียวอมฟ้า', primary: '#0f766e', hover: '#115e59', strong: '#134e4a', soft: '#f0fdfa' },
-  { id: 'sky', label: 'ฟ้า', primary: '#0369a1', hover: '#075985', strong: '#0c4a6e', soft: '#f0f9ff' },
   { id: 'slate', label: 'ดำ', primary: '#334155', hover: '#1e293b', strong: '#0f172a', soft: '#f1f5f9' },
 ];
 export const DEFAULT_THEME = 'blue';

@@ -253,7 +253,7 @@ describe('Theme picker', () => {
     render(<App data={createAppData()} />);
     await u.click(screen.getByRole('button', { name: 'ตั้งค่า' }));
     const dlg = screen.getByRole('dialog', { name: 'ตั้งค่า' });
-    expect(within(within(dlg).getByRole('radiogroup', { name: 'สีธีม' })).getAllByRole('radio')).toHaveLength(10);
+    expect(within(within(dlg).getByRole('radiogroup', { name: 'สีธีม' })).getAllByRole('radio')).toHaveLength(6);
     await u.click(within(dlg).getByRole('radio', { name: 'ดำ' }));
     expect(document.documentElement.dataset.theme).toBe('slate');
     expect(document.documentElement.style.getPropertyValue('--color-primary')).toBe('#334155');
