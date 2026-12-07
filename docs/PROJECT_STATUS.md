@@ -26,7 +26,7 @@
 ทิศทางปัจจุบัน: Everyday Utility Platform — ดู `docs/PRODUCT_DIRECTION.md`
 
 ## ระบบที่ใช้งานจริง
-- Public: https://aummondex.pages.dev · Admin: https://aummondex-admin.pages.dev — deploy อัตโนมัติจาก `main`
+- Public: https://aummondex.pages.dev · Admin: https://aummondex-admin.pages.dev — Cloudflare Pages (แผนฟรี) deploy อัตโนมัติจาก `main`; Vercel (`aum-mon-dex*.vercel.app`) เหลือแค่ redirect 308
 - Database: Supabase `prilbkomcgeyiimwhtdm` (ชื่อ AumMondex-Dev) = **production** — แผนฟรีมีได้ 2 project
 - ข้อมูล: 256 รายการ published — อาหาร 60 · ไอเดีย 4 หมวด × 35 · กิจกรรมออกกำลังกาย 30 · ท่าออกกำลังกาย 26 (ตรงกับ `data/*.json` ตรวจแล้ว 2026-12-03)
 - Bundle: JS หลัก 370 kB (gzip 111 kB) จากเดิม 818 kB (gzip 212 kB) — เครื่องมือ/ข้อมูล/ตัวอ่าน Supabase โหลดเมื่อใช้
@@ -56,6 +56,14 @@
 - `dependabot.yml` ignore semver-major ของ `typescript` และ `@types/node` (PR #7, #9) — อัปเกรด TS 7 ให้ทำเป็นงานแยก
 - ทดสอบ: #4/#6 typecheck ผ่าน + `npm test` 230 passed/7 skipped; `db-backup` run 47730378777 success ทุกขั้น (actions v7)
 - `check:health` โหลด `.env` อัตโนมัติ (`--env-file-if-exists`, PR #11); workflow `health-check` run 47730904561 success
+
+## ย้าย hosting Vercel → Cloudflare Pages (2026-12-07)
+- เหตุผล: Vercel Hobby ห้ามใช้เชิงพาณิชย์; Cloudflare Pages ฟรีใช้เชิงพาณิชย์ได้ bandwidth ไม่จำกัด
+- Projects: `aummondex` (`npm run build:cf` → `dist/web`), `aummondex-admin` (`npm run build:cf-admin` → `dist/admin`), env + `NODE_VERSION=22`
+- `_headers`/`_redirects` สร้างจาก `deploy/<site>/vercel.json` ด้วย `scripts/cf-pages-config.mjs` (PR #14)
+- URL ในโค้ด/OG images (74)/docs → pages.dev (PR #15); Vercel redirect ทุก path ไป pages.dev (PR #16)
+- ทดสอบ: `check:health` ALL OK 9/9 (pages.dev), `check:browser` ALL PASSED, public ดึง Supabase ได้ (200, ไม่มี console error), admin login + MFA ผ่าน (ผู้ใช้ทดสอบเอง), Vercel → pages.dev 308 คง path/query
+- ค้าง: ลบ Vercel projects (~1–2 สัปดาห์) → Supabase Auth Site URL = admin pages.dev + ลบ redirect URL ของ Vercel → ลบ `vercel.json` (ย้าย headers ไป config ของ Cloudflare) · ส่ง sitemap ใน Search Console
 
 ## ขั้นตอนบังคับ
 - แก้ฐานข้อมูล: อนุมัติ → ทดสอบใน `begin … rollback` + `rls_test.sql` → รัน workflow `db-backup` → apply → `npm run check:health`
