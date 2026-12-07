@@ -77,7 +77,7 @@ export function ScoreCounter() {
             <Button size="sm" variant="ghost" icon="reset" onClick={resetScores} disabled={!players.some((p) => p.score !== 0)}>รีเซ็ตคะแนน</Button>
           </div>
         </div>
-        {!vip && <p className={s.vipHint}>👑 VIP: สีประจำผู้เล่น เสียงตอนขึ้นนำ และโหมดเต็มจอ — <a href="/vip">ดู VIP</a></p>}
+        {!vip && <p className={s.vipHint}>👑 VIP: สีประจำผู้เล่น เสียงตอนขึ้นนำ และโหมดเต็มจอ — <a href="/vip?join=1">ดู VIP</a></p>}
         {!players.length ? <EmptyState icon="🏆" title="เพิ่มชื่อผู้เล่นเพื่อเริ่มนับคะแนน" /> : (
           <ul className={s.list} aria-label="ผู้เล่น">
             {players.map((p, i) => {

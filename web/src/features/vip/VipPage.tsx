@@ -49,25 +49,45 @@ export function VipPage({ vip, onPrivacy }: { vip: VipService; onPrivacy: () => 
   };
   const priceText = price === null ? '…' : `${price.toLocaleString('th-TH')} บาท`;
 
+  const [join, setJoin] = useState(() => new URLSearchParams(window.location.search).has('join'));
+  const go = (j: boolean) => { setJoin(j); window.scrollTo?.(0, 0); };
+
+  if (!join) {
+    return (
+      <article className={s.page} aria-labelledby="vip-title">
+        <header className={s.hero}>
+          <h1 id="vip-title">AumMondex <span className={s.vip}>VIP</span></h1>
+          <p className={s.muted}>{status ? 'บัญชี VIP บนเครื่องนี้' : 'เข้าสู่ระบบด้วยอีเมลที่สมัคร VIP ไว้'}</p>
+        </header>
+        {replaced && (
+          <Card className={s.status} role="alert">
+            <p>🔒 <strong>อีเมลนี้เข้าสู่ระบบบนเครื่องอื่นแล้ว</strong> — VIP ใช้ได้ครั้งละ 1 เครื่อง (เครื่องที่เข้าสู่ระบบล่าสุด)</p>
+            <p className={s.muted}>ต้องการใช้บนเครื่องนี้? เข้าสู่ระบบอีกครั้งด้านล่าง เครื่องอื่นจะหลุดแทน</p>
+          </Card>
+        )}
+        {status ? <StatusCard status={status} onSignOut={() => void signOut()} /> : <ActivateForm vip={vip} />}
+        <Card className={s.status}>
+          <p>{status?.active ? 'ต่ออายุ VIP ล่วงหน้าได้ เวลาจะนับต่อจากวันหมดเดิม' : `ยังไม่เป็น VIP? ${priceText} / เดือน ปลดล็อกธีม เสียง และลูกเล่นเพิ่ม`}</p>
+          <Button variant="primary" onClick={() => go(true)}>{status?.vipUntil ? 'ต่ออายุ VIP' : 'สมัคร VIP'}</Button>
+        </Card>
+      </article>
+    );
+  }
+
   return (
     <article className={s.page} aria-labelledby="vip-title">
       <header className={s.hero}>
-        <h1 id="vip-title">AumMondex <span className={s.vip}>VIP</span></h1>
+        <h1 id="vip-title">สมัคร AumMondex <span className={s.vip}>VIP</span></h1>
         <p className={s.price}>{priceText} <span>/ เดือน</span></p>
         <p className={s.muted}>เครื่องมือทุกตัวยังใช้ฟรีเหมือนเดิม VIP คือของตกแต่งและลูกเล่นเพิ่ม เพื่อสนับสนุนการพัฒนาเว็บ</p>
       </header>
 
-      <ul className={s.perks}>
-        {PERKS.map(([icon, text]) => <li key={text}><span aria-hidden="true">{icon}</span>{text}</li>)}
-      </ul>
-
-      {replaced && (
-        <Card className={s.status} role="alert">
-          <p>🔒 <strong>อีเมลนี้เข้าสู่ระบบบนเครื่องอื่นแล้ว</strong> — VIP ใช้ได้ครั้งละ 1 เครื่อง (เครื่องที่เข้าสู่ระบบล่าสุด)</p>
-          <p className={s.muted}>ต้องการใช้บนเครื่องนี้? ยืนยันอีเมลอีกครั้งด้านล่าง เครื่องอื่นจะหลุดแทน</p>
-        </Card>
-      )}
-      {status && <StatusCard status={status} onSignOut={() => void signOut()} />}
+      <section aria-labelledby="perks-title">
+        <h2 id="perks-title">สิทธิประโยชน์ VIP</h2>
+        <ul className={s.perks}>
+          {PERKS.map(([icon, text]) => <li key={text}><span aria-hidden="true">{icon}</span>{text}</li>)}
+        </ul>
+      </section>
 
       <section aria-labelledby="pay-title">
         <h2 id="pay-title">1. โอนเงินผ่าน PromptPay</h2>
@@ -87,7 +107,7 @@ export function VipPage({ vip, onPrivacy }: { vip: VipService; onPrivacy: () => 
       </section>
 
       <RequestForm vip={vip} onPrivacy={onPrivacy} />
-      {!status && <ActivateForm vip={vip} />}
+      <Button variant="ghost" onClick={() => go(false)}>← สมัครแล้ว? เข้าสู่ระบบ</Button>
     </article>
   );
 }
@@ -130,7 +150,7 @@ function RequestForm({ vip, onPrivacy }: { vip: VipService; onPrivacy: () => voi
       {sent ? (
         <Card className={s.done} role="status">
           <strong>✅ ส่งสลิปแล้ว</strong>
-          <p>ผู้ดูแลจะตรวจสอบยอดเงินและเปิดสถานะ VIP ให้อีเมล <strong>{email.trim().toLowerCase()}</strong> (ปกติภายใน 24 ชั่วโมง) จากนั้นกด "เปิดใช้ VIP บนเครื่องนี้" ด้านล่าง</p>
+          <p>ผู้ดูแลจะตรวจสอบยอดเงินและเปิดสถานะ VIP ให้อีเมล <strong>{email.trim().toLowerCase()}</strong> (ปกติภายใน 24 ชั่วโมง) จากนั้นกด "สมัครแล้ว? เข้าสู่ระบบ" ด้านล่าง</p>
         </Card>
       ) : (
         <form className={s.form} onSubmit={submit} noValidate>
@@ -168,8 +188,8 @@ function ActivateForm({ vip }: { vip: VipService }) {
 
   return (
     <section aria-labelledby="act-title">
-      <h2 id="act-title">3. เปิดใช้ VIP บนเครื่องนี้</h2>
-      <p className={s.muted}>หลังผู้ดูแลอนุมัติแล้ว ยืนยันอีเมลด้วยลิงก์ที่ส่งไปทางอีเมล (ทำครั้งเดียวต่อเครื่อง ไม่ต้องตั้งรหัสผ่าน)</p>
+      <h2 id="act-title">เข้าสู่ระบบ VIP</h2>
+      <p className={s.muted}>กรอกอีเมลที่สมัคร VIP ระบบจะส่งลิงก์เข้าสู่ระบบไปทางอีเมล (ไม่ต้องตั้งรหัสผ่าน)</p>
       {sentTo ? (
         <Card className={s.done} role="status">
           <strong>📧 ส่งลิงก์ไปที่ {sentTo} แล้ว</strong>
@@ -180,7 +200,7 @@ function ActivateForm({ vip }: { vip: VipService }) {
         <form className={s.form} onSubmit={send} noValidate>
           <Input label="อีเมลที่ผูกกับ VIP" type="email" autoComplete="email" inputMode="email" value={email}
             onChange={(e) => { setEmail(e.target.value); setError(null); }} error={error ?? undefined} />
-          <Button type="submit" disabled={busy}>{busy ? 'กำลังส่ง…' : 'ส่งลิงก์ยืนยันไปที่อีเมล'}</Button>
+          <Button type="submit" disabled={busy}>{busy ? 'กำลังส่ง…' : 'ส่งลิงก์เข้าสู่ระบบ'}</Button>
         </form>
       )}
     </section>

@@ -67,7 +67,7 @@ export function ThemePicker() {
         <VipSection onDark={() => setMode('dark')} />
         {locked && (
           <p className={s.vipHint} role="status">
-            สีนี้สำหรับสมาชิก VIP — <a href="/vip">ดูรายละเอียด VIP</a>
+            สีนี้สำหรับสมาชิก VIP — <a href="/vip?join=1">ดูรายละเอียด VIP</a>
           </p>
         )}
       </Modal>
@@ -102,7 +102,7 @@ function VipSection({ onDark }: { onDark: () => void }) {
     return (
       <>
         <h3 className={s.groupTitle}>👑 ตกแต่ง VIP</h3>
-        <p className={s.vipHint}>ธีมพิเศษ (พาสเทล, AMOLED, เทศกาล) · เพลงหลายแนว · เสียงปุ่มหลายแบบ · สกินลูกเต๋า/วงล้อ/เหรียญ · เทมเพลตรูปบิล · ไอคอนแอป — <a href="/vip">สมัคร VIP</a></p>
+        <p className={s.vipHint}>ธีมพิเศษ (พาสเทล, AMOLED, เทศกาล) · เพลงหลายแนว · เสียงปุ่มหลายแบบ · สกินลูกเต๋า/วงล้อ/เหรียญ · เทมเพลตรูปบิล · ไอคอนแอป — <a href="/vip?join=1">สมัคร VIP</a></p>
       </>
     );
   }
