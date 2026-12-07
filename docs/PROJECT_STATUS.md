@@ -76,6 +76,15 @@
 - ข้อความในหน้า legal ห้ามใช้ชื่อหมวดตรง ๆ (test "No hardcoded categories") — ใช้คำกลาง ๆ แทน
 - ไม่ใช่คำปรึกษาทางกฎหมาย: ถ้าใช้เชิงพาณิชย์ควรให้นักกฎหมายตรวจ privacy + terms
 
+## VIP รายเดือน (เริ่ม 2026-12-07; ดู `docs/PRODUCT_DIRECTION.md`)
+- ราคา 39 บาท/เดือน (`app_private.secrets.vip_price_thb`) · โอน PromptPay เข้าบัญชี Admin → แนบสลิป + อีเมล → Admin ตรวจในแอปธนาคารแล้วอนุมัติ → +1 เดือน (นับต่อจากวันหมดเดิม)
+- เฟส 1 (PR #29): migration `20261207000100_vip.sql` — `vip_members`, `vip_requests`, bucket ส่วนตัว `vip-slips` (5 MB, jpg/png/webp, anon อัปโหลดได้เฉพาะ path ของคำขอตัวเองภายใน 15 นาที), RPC `submit_vip_request` (5/IP/วัน), `vip_price`, `review_vip_request` (admin+MFA), cron ลบคำขอที่ไม่มีสลิป > 1 วัน — db-backup 47765018762
+- เฟส 2 (PR #30): หน้า `/vip` (QR ทดสอบ `test`, ฟอร์มสลิป, ยืนยันอีเมลด้วยลิงก์) + migration `20261207000200_vip_device.sql` — VIP ใช้ได้ครั้งละ 1 เครื่อง (login ล่าสุดชนะ: `claim_vip_device`/`my_vip`, Realtime + ตรวจซ้ำ 60 วินาที/ตอนกลับมาที่แท็บ), bucket ส่วนตัว `vip-assets` อ่านได้เฉพาะ session VIP ปัจจุบัน — db-backup 47780012054
+- Supabase Auth: เปิด sign-up, redirect `https://aummondex.pages.dev/vip` — อีเมลในตัว (ฟรี) ส่งได้ ~2 ฉบับ/ชม. และแก้ template ไม่ได้ จึงใช้ลิงก์แทนรหัส OTP; ตั้ง SMTP (เช่น Resend) เมื่อโควตาไม่พอ
+- ทดสอบ: `npm test` 241 passed/7 skipped · rls_test + VIP (rollback) 105/107 (2 ข้อ "last admin" เดิม) · production: `/vip` ราคา/QR/validation ไม่มี error, `check:health` ALL OK · ยังไม่ทดสอบ: ส่งสลิปจริง, ลิงก์อีเมล, การเตะเครื่องเดิม (ต้องใช้อีเมลจริงของผู้ใช้)
+- ข้อจำกัด: สี/CSS ปลดล็อกฝั่ง client ได้ (ยอมรับ, มีข้อห้ามใน `/terms`); ไฟล์ VIP ป้องกันด้วย bucket ส่วนตัว
+- ค้าง: เฟส 3 แท็บคำขอ VIP ใน Admin · เฟส 4 ฟีเจอร์ VIP + จำกัดสีฟรีเหลือน้ำเงิน/ดำ · เฟส 5 แก้ `/privacy` (อีเมล, สลิป) · เปลี่ยน QR ทดสอบเป็น PromptPay จริง
+
 ## ขั้นตอนบังคับ
 - แก้ฐานข้อมูล: อนุมัติ → ทดสอบใน `begin … rollback` + `rls_test.sql` → รัน workflow `db-backup` → apply → `npm run check:health`
 - ขึ้นเว็บจริง: ผ่าน `docs/TESTING.md` (อัตโนมัติ) → merge เข้า `main` (ต้องอนุมัติ) → `npm run check:health`
