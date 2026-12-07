@@ -1,5 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { InMemoryFeedbackSender, InMemoryVipService, LazyFeedbackSender, LazyVipService, LazyRepository, RpcFeedbackSender, StaticRepository, SupabaseRepository, type Entry } from '@core';
+import { InMemoryFeedbackSender, InMemoryVipService, LazyFeedbackSender, LazyVipService, LazyRepository, fetchVipPromotion, RpcFeedbackSender, StaticRepository, SupabaseRepository, type Entry } from '@core';
 import { createAppRegistry } from '@core/categories/index';
 import type { AppData } from './DataContext';
 
@@ -33,7 +33,7 @@ export function createAppData(source: DataSource = 'static', env: Record<string,
           import('@supabase/supabase-js'), import('@core/repository/SupabaseVipService'),
         ]);
         return new SupabaseVipService(createClient(url, key, { auth: { storageKey: 'aummondex.vip.auth', detectSessionInUrl: true, flowType: 'implicit' } }));
-      }),
+      }, () => fetchVipPromotion(url, key)),
     };
   }
   return {

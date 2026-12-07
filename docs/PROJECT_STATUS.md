@@ -102,7 +102,7 @@
 - ทุกปี: อัปเดต `src/calculators/thaiHolidays.ts` เมื่อ ธปท. ประกาศวันหยุดปีถัดไป (มีข้อมูลถึง 2570)
 
 ## Known issues
-- ช่วงทดลอง VIP ฟรีทุกคนถึง 7 ม.ค. 2570 (`VIP_TRIAL_UNTIL` ใน `src/services/vip.ts`): ซ่อน QR/ฟอร์มสมัคร, ปลดล็อกฟีเจอร์ VIP ฝั่ง client — แต่ VIP pack (เพลง/สกิน/เทมเพลต) ยังโหลดได้เฉพาะ VIP จริง (bucket policy) จนกว่าจะอนุมัติแก้ policy; ครบกำหนดระบบกลับเป็นปกติอัตโนมัติ
+- โปรโมชั่น VIP (migration `20261208000000_vip_promotions`, apply 2026-12-08 หลัง db-backup): Admin แท็บ VIP → "โปรโมชั่น VIP" ตั้งช่วงวัน/เลือกสิทธิ์ 8 กลุ่ม/ซ่อน QR (editor+); ทุกคนอ่านผ่าน RPC `vip_promotion()`; VIP pack เปิดให้ anon อ่านเมื่อโปรโมชั่นมีสิทธิ์ sounds/skins/bills/icons; โปรโมชั่นปัจจุบัน "ทดลอง VIP ฟรี 1 เดือน" ถึง 7 ม.ค. 2570 (ทุกสิทธิ์ + ซ่อน QR) · rls_test: ข้อใหม่ 10 ข้อผ่าน (fail เดิม 3 ข้อ: 34, 35, 98 มีก่อนแล้ว)
 - วันหยุดนักขัตฤกษ์มีข้อมูลปี 2567–2570 เท่านั้น (ปีอื่นแสดงหมายเหตุ)
 - ไม่มี project staging แยก — แก้ฐานข้อมูลคือแก้ production
 - `rls_test.sql` ข้อ "cannot remove last admin" / "admin grants role" ไม่ผ่านบนฐานข้อมูลที่มี admin จริง

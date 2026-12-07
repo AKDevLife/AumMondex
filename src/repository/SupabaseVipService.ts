@@ -1,7 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import {
   VIP_LIMITS, VIP_RECHECK_MS, VipRateLimitError, normalizeEmail, validateSlip, validateVipEmail, vipStatusOf,
-  type VipService, type VipStatus,
+  type VipPromotion, type VipService, type VipStatus,
 } from '../services/vip.js';
 import { parsePack } from '../services/vipPack.js';
 
@@ -12,6 +12,12 @@ import { parsePack } from '../services/vipPack.js';
  */
 export class SupabaseVipService implements VipService {
   constructor(private readonly db: Pick<SupabaseClient, 'rpc' | 'storage' | 'auth' | 'channel' | 'removeChannel'>) {}
+
+  async promotion() {
+    const { data, error } = await this.db.rpc('vip_promotion');
+    if (error) throw new Error(error.message);
+    return (data as VipPromotion | null) ?? null;
+  }
 
   async price() {
     const { data, error } = await this.db.rpc('vip_price');

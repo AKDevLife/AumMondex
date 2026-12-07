@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
-import { VIP_LIMITS, VIP_PAYMENT_QR, VipRateLimitError, promptPayWithAmount, validateSlip, validateVipEmail, VIP_TRIAL_UNTIL, vipTrialActive, type VipService, type VipStatus } from '@core';
+import { VIP_LIMITS, VIP_PAYMENT_QR, VipRateLimitError, promptPayWithAmount, validateSlip, validateVipEmail, VIP_PERK_LABELS, type VipService, type VipStatus } from '@core';
 import { qrMatrix, qrSvgPath } from '@core/services/qr';
 import { Button } from '../../ui/Button';
 import { Card } from '../../ui/Card';
@@ -24,7 +24,7 @@ const errText = (e: unknown) => (e instanceof Error ? e.message : 'เกิด�
 
 export function VipPage({ vip, onPrivacy }: { vip: VipService; onPrivacy: () => void }) {
   const [price, setPrice] = useState<number | null>(null);
-  const { status: st, refresh, signOut } = useVip();
+  const { status: st, refresh, signOut, promo } = useVip();
   // A replaced device is already signed out: show the notice, not a member card.
   const replaced = !!st?.replaced;
   const status = st && !st.replaced ? st : null;
@@ -101,13 +101,16 @@ export function VipPage({ vip, onPrivacy }: { vip: VipService; onPrivacy: () => 
         </ul>
       </header>
 
-      {vipTrialActive() && (
+      {promo && (
         <Card className={s.payCard}>
-          <p>🎉 <strong>ช่วงทดลอง: ทุกคนใช้ VIP ได้ฟรี</strong> ถึง {fmtDate(VIP_TRIAL_UNTIL)} ไม่ต้องสมัครหรือชำระเงิน</p>
+          <div>
+            <p>🎉 <strong>โปรโมชั่น: ทุกคนใช้ได้ฟรี</strong> ถึง {fmtDate(promo.until)} ไม่ต้องสมัคร</p>
+            <p className={s.muted}>{promo.perks.map((k) => VIP_PERK_LABELS[k]).join(' · ')}</p>
+          </div>
         </Card>
       )}
 
-      {!vipTrialActive() && <>
+      {!promo?.hidePayment && <>
       <ol className={s.steps} aria-label="ขั้นตอนสมัคร">
         <li><b>1</b>โอนผ่าน PromptPay</li><li><b>2</b>แนบสลิป + อีเมล</li><li><b>3</b>รออนุมัติ แล้วเข้าสู่ระบบ</li>
       </ol>

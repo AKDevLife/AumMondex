@@ -1,4 +1,5 @@
 import type { VipAdmin, VipMemberItem, VipRequestItem } from './VipInbox';
+import type { PromotionAdmin, PromotionItem } from './VipPromotions';
 
 /** In-memory VIP admin for the design preview and tests (no network). Mirrors review_vip_request. */
 export function memoryVip(seed: VipRequestItem[], members: VipMemberItem[] = [], perms: { canReview?: boolean } = {}):
@@ -28,5 +29,20 @@ export function memoryVip(seed: VipRequestItem[], members: VipMemberItem[] = [],
       m.vipUntil = from.toISOString();
       return { vipUntil: m.vipUntil };
     },
+  };
+}
+
+/** In-memory promotions for the design preview and tests. */
+export function memoryPromotions(seed: PromotionItem[] = [], canEdit = true): PromotionAdmin & { items: PromotionItem[] } {
+  const items = seed.map((p) => ({ ...p }));
+  let next = items.reduce((m, p) => Math.max(m, p.id ?? 0), 0) + 1;
+  return {
+    items, canEdit,
+    list: async () => items.map((p) => ({ ...p })),
+    save: async (p) => {
+      const i = items.findIndex((x) => x.id === p.id);
+      if (i >= 0) items[i] = { ...p }; else items.push({ ...p, id: next++ });
+    },
+    remove: async (id) => { const i = items.findIndex((x) => x.id === id); if (i >= 0) items.splice(i, 1); },
   };
 }

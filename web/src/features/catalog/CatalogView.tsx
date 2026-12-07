@@ -33,7 +33,7 @@ export function CategoryIntro({ category }: { category: CategoryDefinition }) {
 /** ☆/★ — pin this tool to "รายการโปรดของคุณ" on the home page (stored on this device only). VIP only. */
 function StarButton({ category }: { category: CategoryDefinition }) {
   const { ids, toggle } = useFavoriteTools();
-  const { active: vip } = useVip();
+  const vip = useVip().has('favorites');
   const toast = useToast();
   const on = ids.includes(category.id);
   if (!vip) return (

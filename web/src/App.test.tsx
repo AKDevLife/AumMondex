@@ -4,8 +4,6 @@ import { join } from 'node:path';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-// Tests cover paid VIP behaviour; the free trial is tested separately.
-vi.mock('@core', async (orig) => ({ ...(await orig<typeof import('@core')>()), vipTrialActive: () => false }));
 
 import { CategoryRegistry, InMemoryFeedbackSender, InMemoryVipService, StaticRepository, type CategoryDefinition, type Entry } from '@core';
 import { appCategories } from '@core/categories/index';
@@ -707,6 +705,18 @@ describe('Star any tool', () => {
     const lock = await screen.findByRole('link', { name: /ติดดาว คำนวณ VAT.*\(VIP\)/ });
     expect(lock.getAttribute('href')).toBe('/vip?join=1');
     expect(screen.queryByRole('button', { name: /ติดดาว คำนวณ VAT/ })).toBeNull();
+  });
+
+  it('a promotion opens only its perks to everyone and can hide the payment QR', async () => {
+    localStorage.clear(); go('/calc-vat');
+    const data = createAppData();
+    (data.vip as InMemoryVipService).promo = { perks: ['favorites'], until: new Date(Date.now() + 86400000).toISOString(), hidePayment: true };
+    const { unmount } = render(<App data={data} />);
+    expect(await screen.findByRole('button', { name: /ติดดาว คำนวณ VAT/ })).toBeTruthy();
+    unmount(); go('/vip?join=1');
+    render(<App data={data} />);
+    expect(await screen.findByText(/โปรโมชั่น: ทุกคนใช้ได้ฟรี/)).toBeTruthy();
+    expect(screen.queryByRole('img', { name: /QR Code/ })).toBeNull();
   });
 
   it('VIP stars a tool and shows it under "รายการโปรดของคุณ" on the home page; unstar removes it', async () => {

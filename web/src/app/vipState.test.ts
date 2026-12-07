@@ -1,7 +1,5 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from 'vitest';
-// Tests cover paid VIP behaviour; the free trial is tested separately.
-vi.mock('@core', async (orig) => ({ ...(await orig<typeof import('@core')>()), vipTrialActive: () => false }));
 
 import { cachedVipActive } from './vipState';
 

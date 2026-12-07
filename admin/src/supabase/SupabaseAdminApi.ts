@@ -5,6 +5,7 @@ import {
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { AdminApi } from '../ApiRepository';
 import type { VipMemberItem, VipRequestItem } from '../VipInbox';
+import type { PromotionItem } from '../VipPromotions';
 
 export type Role = 'viewer' | 'editor' | 'admin';
 export interface AuditRow { id: number; at: string; actor_email: string | null; action: string; target_table: string; target_id: string }
@@ -52,6 +53,22 @@ export class SupabaseAdminApi implements AdminApi {
     if (error) throw new Error(error.message);
     if (!data?.length) throw new Error('ไม่มีสิทธิ์ลบ');
   }
+  // ── VIP promotions (RLS: staff read, editor+ write) ──
+  async listPromotions(): Promise<PromotionItem[]> {
+    const { data, error } = await this.db.from('vip_promotions').select('id, name, starts_at, ends_at, perks, hide_payment, enabled').order('starts_at', { ascending: false });
+    if (error) throw new Error(error.message);
+    return (data ?? []).map((p) => ({ id: p.id, name: p.name, startsAt: p.starts_at, endsAt: p.ends_at, perks: p.perks, hidePayment: p.hide_payment, enabled: p.enabled }));
+  }
+  async savePromotion(p: PromotionItem): Promise<void> {
+    const row = { name: p.name, starts_at: p.startsAt, ends_at: p.endsAt, perks: p.perks, hide_payment: p.hidePayment, enabled: p.enabled };
+    const { error } = p.id ? await this.db.from('vip_promotions').update({ ...row, updated_at: new Date().toISOString() }).eq('id', p.id) : await this.db.from('vip_promotions').insert(row);
+    if (error) throw new Error(error.message);
+  }
+  async deletePromotion(id: number): Promise<void> {
+    const { error } = await this.db.from('vip_promotions').delete().eq('id', id);
+    if (error) throw new Error(error.message);
+  }
+
   // ── VIP (RLS: staff read; review_vip_request: admin + MFA; slip delete: admin) ──
   async listVipRequests(limit = 500): Promise<VipRequestItem[]> {
     const [{ data, error }, files] = await Promise.all([

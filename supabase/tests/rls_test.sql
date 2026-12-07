@@ -14,6 +14,8 @@ insert into public.admin_roles (user_id, role) values
   ('00000000-0000-0000-0000-00000000000a', 'admin'),
   ('00000000-0000-0000-0000-00000000000e', 'editor'),
   ('00000000-0000-0000-0000-00000000000f', 'viewer');
+-- promotions may be live in production: switch them off for these tests (rolled back)
+do $$ begin if to_regclass('public.vip_promotions') is not null then execute 'update public.vip_promotions set enabled = false'; end if; end $$;
 insert into public.entries (id, category_id, status, fields) values
   ('it-pub', 'food', 'published', '{"name":"pub"}'), ('it-draft', 'food', 'draft', '{"name":"draft"}');
 
@@ -244,6 +246,32 @@ select pg_temp.act(null);
 select pg_temp.ok('device: anon cannot call my_vip', pg_temp.try($$select public.my_vip()$$) = '42501');
 reset role;
 select pg_temp.ok('device: vip_members in realtime publication', exists (select 1 from pg_publication_tables where pubname = 'supabase_realtime' and tablename = 'vip_members'));
+
+-- VIP promotions
+select pg_temp.act(null);
+select pg_temp.ok('promo: anon sees null when none active', public.vip_promotion() is null);
+select pg_temp.ok('promo: anon cannot read table', pg_temp.try($$select 1 from public.vip_promotions$$) = '42501');
+select pg_temp.ok('promo: anon cannot insert', pg_temp.try($$insert into public.vip_promotions (name, starts_at, ends_at) values ('x', now(), now() + interval '1 day')$$) = '42501');
+reset role;
+select pg_temp.act('00000000-0000-0000-0000-00000000000f');
+select pg_temp.ok('promo: viewer cannot insert', pg_temp.try($$insert into public.vip_promotions (name, starts_at, ends_at) values ('x', now(), now() + interval '1 day')$$) = '42501');
+reset role;
+select pg_temp.act('00000000-0000-0000-0000-00000000000e');
+select pg_temp.ok('promo: editor rejects unknown perk', pg_temp.try($$insert into public.vip_promotions (name, starts_at, ends_at, perks) values ('x', now(), now() + interval '1 day', '{hack}')$$) = '23514');
+select pg_temp.ok('promo: editor creates', pg_temp.try($$insert into public.vip_promotions (name, starts_at, ends_at, perks, hide_payment) values ('it', now() - interval '1 hour', now() + interval '1 day', '{colors,skins}', true)$$) like 'ok:%');
+reset role;
+select pg_temp.act(null);
+select pg_temp.ok('promo: anon sees merged perks', (public.vip_promotion() -> 'perks')::jsonb = '["colors","skins"]'::jsonb and (public.vip_promotion() ->> 'hidePayment')::boolean);
+select pg_temp.ok('promo: anon can read pack bucket during pack promo', app_private.promo_pack_open());
+reset role;
+update public.vip_promotions set perks = '{colors}' where name = 'it';
+select pg_temp.act(null);
+select pg_temp.ok('promo: pack closed without pack perks', not app_private.promo_pack_open());
+reset role;
+update public.vip_promotions set starts_at = now() + interval '1 day', ends_at = now() + interval '2 day' where name = 'it';
+select pg_temp.act(null);
+select pg_temp.ok('promo: future promotion not active', public.vip_promotion() is null);
+reset role;
 
 select n, name, pass, info from t_results order by n;
 rollback;

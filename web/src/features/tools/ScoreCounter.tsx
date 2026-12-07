@@ -40,7 +40,7 @@ export function ScoreCounter() {
   const resetScores = () => setPlayers((ps) => ps.map((p) => ({ ...p, score: 0 })));
   const top = players.length > 1 ? Math.max(...players.map((p) => p.score)) : NaN;
   const leaders = players.filter((p) => p.score === top);
-  const vip = useVip().active;
+  const vip = useVip().has('score');
   // VIP: short fanfare when someone takes the lead alone.
   const soleLeader = leaders.length === 1 && players.length > 1 ? leaders[0]!.key : null;
   const prevLeader = useRef<number | null>(null);
