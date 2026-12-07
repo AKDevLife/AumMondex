@@ -46,7 +46,19 @@ export function VipPage({ vip, onPrivacy }: { vip: VipService; onPrivacy: () => 
     const g = c.getContext('2d'); if (!g) return;
     g.fillStyle = '#fff'; g.fillRect(0, 0, size, size); g.fillStyle = '#000';
     matrix.forEach((row, y) => row.forEach((on, x) => { if (on) g.fillRect((x + quiet) * cell, (y + quiet) * cell, cell, cell); }));
-    const a = document.createElement('a'); a.href = c.toDataURL('image/png'); a.download = `AumMondex-VIP-${price}บาท.png`; a.click();
+    const name = `AumMondex-VIP-${price}THB.png`;
+    c.toBlob(async (blob) => {
+      if (!blob) return;
+      const file = new File([blob], name, { type: 'image/png' });
+      // iPhone/Android: the share sheet has "Save Image" (a download link does nothing in iOS Safari).
+      if (navigator.canShare?.({ files: [file] })) {
+        try { await navigator.share({ files: [file] }); return; } catch (e) { if ((e as Error).name === 'AbortError') return; }
+      }
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = name;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 10_000);
+    }, 'image/png');
   };
   const priceText = price === null ? '…' : `${price.toLocaleString('th-TH')} บาท`;
 
