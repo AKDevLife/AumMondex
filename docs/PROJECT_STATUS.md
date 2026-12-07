@@ -30,6 +30,7 @@
 - Database: Supabase `prilbkomcgeyiimwhtdm` (ชื่อ AumMondex-Dev) = **production** — แผนฟรีมีได้ 2 project
 - ข้อมูล: 759 รายการ published (ไม่มี draft) — อาหาร 400 · ไอเดียประจำวัน 268 · ไอเดียชาเลนจ์ 35 · กิจกรรมออกกำลังกาย 30 · ท่าออกกำลังกาย 26 (ตรงกับ `data/*.json` ตรวจแล้ว 2026-12-07)
 - Bundle: JS หลัก 370 kB (gzip 111 kB) จากเดิม 818 kB (gzip 212 kB) — เครื่องมือ/ข้อมูล/ตัวอ่าน Supabase โหลดเมื่อใช้
+- Admin bundle (2026-12-07, PR #25): แยก vendor chunk ใน `vite.admin.prod.config.ts` — app 170 kB · react 218 kB · supabase 217 kB (gzip 45/68/56 kB) จากเดิมไฟล์เดียว 607 kB; ไม่มี chunk > 500 kB · ยังมีโค้ดเครื่องคำนวณ ~82 kB ติดมา (import categories ทั้งหมด)
 - เครื่องมือ: เครื่องคำนวณ 40 ตัว (ทั่วไป/การเงิน/วันเวลา/แปลงหน่วย/สุขภาพ) + workout routine + เครื่องมือสุ่ม 5 ตัว (ตัวเลข/ลูกเต๋า/เหรียญ/รายชื่อ-แบ่งทีม/วงล้อ) + เวลาและโฟกัส 4 ตัว (นับถอยหลัง/จับเวลา/Pomodoro/แปลงเขตเวลา) + ข้อความและรหัส 6 ตัว (รหัสผ่าน/QR/นับคำ/คำอ่านบาท/ปี พ.ศ.–ค.ศ./เลขไทย) · PWA ใช้งานออฟไลน์ได้ (หมวดข้อมูล: เฉพาะที่เคยเปิดออนไลน์)
 - Feedback: anon เรียกได้เฉพาะ RPC `submit_feedback` (อ่าน/เขียนตารางตรงไม่ได้) · IP จาก `cf-connecting-ip` (ตรวจแล้วปลอม X-Forwarded-For ไม่ได้) · viewer อ่าน, editor เปลี่ยนสถานะ/โน้ต, admin ลบ · แก้ไข/ลบบันทึก audit log · เก็บ 12 เดือน: pg_cron `feedback-retention` 03:23 น. ลบ feedback + สำเนาใน audit_log (เหลือแถวสรุป `retention_purge`)
 - ความปลอดภัย: RLS + validation trigger + audit log · MFA (TOTP) บังคับที่ RLS · ปิด sign-up · รหัสผ่าน ≥10 · CSP/HSTS · ไม่มี third-party request
@@ -71,6 +72,7 @@
 - Feedback retention 12 เดือน: migration `20261207000000_feedback_retention.sql` (PR #20) — db-backup run 47753607000 ก่อน apply; ตรวจแล้ว pg_cron 1.6.4, job active, anon เรียกไม่ได้, advisor ไม่มีคำเตือนใหม่
 - ถ้าเปลี่ยนการเก็บข้อมูล (เช่นเพิ่ม analytics/ฟิลด์ใหม่) ต้องแก้ `PrivacyPage.tsx` และวันที่ปรับปรุงด้วย
 - หน้า `/terms` เงื่อนไขการใช้งาน + ข้อจำกัดความรับผิด (`TermsPage.tsx`, lazy; PR #22) — footer มีลิงก์ privacy · terms; ตรวจบน production แล้ว (title + 9 หัวข้อ, `check:health` ALL OK)
+- `check:browser` รับ URL มีหรือไม่มี `/` ท้ายก็ได้ (PR #24)
 - ข้อความในหน้า legal ห้ามใช้ชื่อหมวดตรง ๆ (test "No hardcoded categories") — ใช้คำกลาง ๆ แทน
 - ไม่ใช่คำปรึกษาทางกฎหมาย: ถ้าใช้เชิงพาณิชย์ควรให้นักกฎหมายตรวจ privacy + terms
 
