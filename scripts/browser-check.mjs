@@ -9,7 +9,8 @@ const { chromium, devices } = require('playwright');
 const JAPANESE = JSON.parse(readFileSync(new URL('../data/food.json', import.meta.url), 'utf8')).entries
   .filter((e) => e.status === 'published' && e.fields.cuisine === 'japanese').length;
 
-const url = process.argv[2] ?? 'http://localhost:4173/';
+// Accept the base URL with or without a trailing slash (routes are appended to it).
+const url = (process.argv[2] ?? 'http://localhost:4173/').replace(/\/*$/, '/');
 const shotDir = process.argv[3];
 const viewports = [
   ['desktop', { viewport: { width: 1366, height: 900 } }],
