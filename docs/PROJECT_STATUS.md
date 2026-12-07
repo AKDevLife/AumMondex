@@ -45,7 +45,7 @@
 | `npm run check:qa` | ALL PASSED (75 routes × desktop/mobile) |
 | `npm run check:licenses` / `npm audit` | OK / 0 vulnerabilities |
 | `npm run check:browser` | ALL PASSED (desktop/tablet/mobile) |
-| `npm run check:health` (production) | ALL OK 6/6 |
+| `npm run check:health` (production, 2026-12-07) | ALL OK 9/9 (รวม Supabase: 759 published, 0 drafts visible to anon) |
 | `supabase/tests/rls_test.sql` + feedback migration (rollback) | 53/55 — 2 ข้อ "last admin" ไม่ผ่านเพราะมี admin จริงอยู่แล้ว (ไม่ใช่บั๊ก) |
 | Supabase security advisor | 1 WARN: leaked-password protection (Pro) |
 
@@ -54,6 +54,7 @@
 - Closed: #5 TypeScript 7.0.2 (build ล้มบน Vercel preview), #6 @types/node 26 (ไม่ตรง runtime Node 22)
 - `dependabot.yml` ignore semver-major ของ `typescript` และ `@types/node` (PR #7, #9) — อัปเกรด TS 7 ให้ทำเป็นงานแยก
 - ทดสอบ: #4/#6 typecheck ผ่าน + `npm test` 230 passed/7 skipped; `db-backup` run 47730378777 success ทุกขั้น (actions v7)
+- `check:health` โหลด `.env` อัตโนมัติ (`--env-file-if-exists`, PR #11); workflow `health-check` run 47730904561 success
 
 ## ขั้นตอนบังคับ
 - แก้ฐานข้อมูล: อนุมัติ → ทดสอบใน `begin … rollback` + `rls_test.sql` → รัน workflow `db-backup` → apply → `npm run check:health`
