@@ -25,15 +25,20 @@ createRoot(document.getElementById('root')!).render(
   <StrictMode><App data={createAppData((import.meta.env.VITE_DATA_SOURCE as DataSource | undefined) ?? 'static', import.meta.env)} /></StrictMode>,
 );
 
+const CHUNK_RELOAD_KEY = 'aummondex.chunkReload';
+const CHUNK_RELOAD_DELAYS = [0, 2_000, 5_000, 10_000];
+
 // Offline support (PWA) + "new version" notice. Production only; the SW caches the app shell, never user input.
 if (import.meta.env.PROD) registerServiceWorker();
 
-// A new deploy removed this page's old code chunks (lazy page failed to load → blank screen): reload once into the new version.
+// During/after a deploy a code chunk can be missing for a moment (old chunks removed, or the new ones not yet
+// on every edge; the host then answers with index.html). Reload into the current version, retrying a few times
+// with a growing delay so a deploy still rolling out does not leave a blank page.
 window.addEventListener('vite:preloadError', (e) => {
-  const KEY = 'aummondex.chunkReload';
-  if (sessionStorage.getItem(KEY)) return;
-  sessionStorage.setItem(KEY, '1');
   e.preventDefault();
-  location.reload();
+  const n = Number(sessionStorage.getItem(CHUNK_RELOAD_KEY) ?? '0');
+  if (n >= CHUNK_RELOAD_DELAYS.length) return;
+  sessionStorage.setItem(CHUNK_RELOAD_KEY, String(n + 1));
+  setTimeout(() => location.reload(), CHUNK_RELOAD_DELAYS[n]);
 });
-window.addEventListener('load', () => setTimeout(() => sessionStorage.removeItem('aummondex.chunkReload'), 10_000));
+window.addEventListener('load', () => setTimeout(() => sessionStorage.removeItem(CHUNK_RELOAD_KEY), 30_000));
