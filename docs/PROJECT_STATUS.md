@@ -84,7 +84,10 @@
 - ทดสอบ: `npm test` 241 passed/7 skipped · rls_test + VIP (rollback) 105/107 (2 ข้อ "last admin" เดิม) · production: `/vip` ราคา/QR/validation ไม่มี error, `check:health` ALL OK · ยังไม่ทดสอบ: ส่งสลิปจริง, ลิงก์อีเมล, การเตะเครื่องเดิม (ต้องใช้อีเมลจริงของผู้ใช้)
 - ข้อจำกัด: สี/CSS ปลดล็อกฝั่ง client ได้ (ยอมรับ, มีข้อห้ามใน `/terms`); ไฟล์ VIP ป้องกันด้วย bucket ส่วนตัว
 - เฟส 3 (PR #32): Admin แท็บ "คำขอ VIP" — ดูสลิป (ดาวน์โหลดผ่าน session → blob URL, CSP admin `img-src blob:`), อนุมัติ +1 เดือน (ต้องมีสลิป)/ปฏิเสธ (ต้องมีเหตุผล) เฉพาะ admin, รายชื่อสมาชิก, ลบสลิปที่ตรวจแล้ว > 30 วันผ่าน Storage API เมื่อ admin เปิดแท็บ — `npm test` 246 passed/7 skipped, production CSP ตรวจแล้ว · ยังไม่ทดสอบ end-to-end กับบัญชีจริง
-- ค้าง: เฟส 4 ฟีเจอร์ VIP + จำกัดสีฟรีเหลือน้ำเงิน/ดำ · เฟส 5 แก้ `/privacy` (อีเมล, สลิป) · เปลี่ยน QR ทดสอบเป็น PromptPay จริง
+- เฟส 4 (ฟีเจอร์ VIP): 4a สี — ฟรีเหลือน้ำเงิน/ดำ, VIP ทุกสี + เลือกสีเอง (ปรับให้ผ่าน WCAG AA อัตโนมัติ), ปุ่ม 👑 สีทอง · 4b ธีมพื้นหลัง (พาสเทล, AMOLED, ปีใหม่, สงกรานต์, ลอยกระทง) · 4c เพลง 5 แนว + เสียงปุ่ม 5 แบบ · 4d สกินลูกเต๋า/ธีมวงล้อ/ลายเหรียญ · 4e รูปบิล 5 เทมเพลต + ชื่อทริป/ร้าน + ปิดลายน้ำ · 4f นับคะแนน: สีผู้เล่น/เสียงตอนนำ/เต็มจอ · 4g ไอคอนแอป 6 แบบ (favicon + apple-touch-icon + manifest blob; CSP `manifest-src blob:`)
+- ชุดข้อมูล VIP (`supabase/vip-assets/packs/v1.json`: เพลง/เสียง/สกิน/เทมเพลต/ไอคอน) อยู่ใน bucket ส่วนตัว `vip-assets` — ดาวน์โหลดได้เฉพาะ session VIP ปัจจุบัน, ไม่อยู่ใน public build (ตรวจแล้ว); สี/ธีมพื้นหลัง/ลายน้ำ/นับคะแนน ตรวจฝั่ง client (ยอมรับ) · อัปโหลดชุด: Supabase dashboard → Storage → vip-assets → `packs/v1.json` (หรือ `npm run vip:upload-assets` พร้อม service-role key ทาง env — ห้าม commit)
+- ทดสอบเฟส 4: `npm test` 264 passed/7 skipped, `check:browser` ALL PASSED, public build clean
+- ค้าง: อัปโหลด `packs/v1.json` · เฟส 5 แก้ `/privacy` (อีเมล, สลิป) · เปลี่ยน QR ทดสอบเป็น PromptPay จริง
 
 ## ขั้นตอนบังคับ
 - แก้ฐานข้อมูล: อนุมัติ → ทดสอบใน `begin … rollback` + `rls_test.sql` → รัน workflow `db-backup` → apply → `npm run check:health`

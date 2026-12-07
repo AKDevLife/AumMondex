@@ -21,4 +21,5 @@ export * from './services/categorySearch.js';
 export * from './services/personal.js';
 export * from './services/feedback.js';
 export * from './services/vip.js';
+export * from './services/vipPack.js';
 export * from './calculators/index.js';

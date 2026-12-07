@@ -24,3 +24,4 @@
 .footer a { color: inherit; }
 .vipLink { font-weight: 700; }
 @media (max-width: 480px) { .vipText { display: none; } }
+.vipOn { background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; }

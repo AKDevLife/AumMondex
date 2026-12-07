@@ -6,6 +6,9 @@ import './styles/tokens.css';
 import './styles/base.css';
 import { applyMode, loadMode } from './theme/useColorMode';
 import { applyTheme, loadTheme } from './theme/useTheme';
+import { cachedBg, cachedVipActive } from './app/vipState';
+import { applyBg } from './theme/bgThemes';
+import './styles/vipThemes.css';
 import { startInstallCapture } from './app/install';
 import { startSound } from './app/sound';
 import { registerServiceWorker } from './app/AppRefresh';
@@ -14,7 +17,8 @@ startInstallCapture();
 startSound();
 
 // Apply saved theme + light/dark mode before the first render (no flash of the default look).
-applyTheme(loadTheme() ?? '');
+applyTheme(loadTheme() ?? '', cachedVipActive());
+applyBg(cachedBg(), cachedVipActive());
 applyMode(loadMode());
 
 createRoot(document.getElementById('root')!).render(

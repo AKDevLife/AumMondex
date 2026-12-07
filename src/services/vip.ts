@@ -1,4 +1,5 @@
 /** VIP (monthly, manual PromptPay + slip, admin approval). UI talks to `VipService` only. */
+import type { VipPack } from './vipPack.js';
 
 export const VIP_LIMITS = {
   perDay: 5,
@@ -35,6 +36,8 @@ export interface VipService {
    * plus a periodic and on-focus re-check). Returns an unsubscribe function.
    */
   watch(onChange: (s: VipStatus | null) => void): () => void;
+  /** VIP content pack from the private bucket — only the current VIP session can download it (else null). */
+  pack(): Promise<VipPack | null>;
   signOut(): Promise<void>;
 }
 
@@ -72,6 +75,9 @@ export class InMemoryVipService implements VipService {
   private signedIn: string | null = null;
   private linkFor: string | null = null;
   private readonly listeners = new Set<(s: VipStatus | null) => void>();
+  /** Pack served to an active VIP (tests set it; the static build ships none). */
+  packData: VipPack | null = null;
+  async pack() { const st = await this.status(); return st?.active ? this.packData : null; }
   watch(onChange: (s: VipStatus | null) => void) { this.listeners.add(onChange); return () => { this.listeners.delete(onChange); }; }
   signInElsewhere() {
     if (!this.signedIn) return;
@@ -107,5 +113,6 @@ export class LazyVipService implements VipService {
     void this.s.then((svc) => { if (!closed) stop = svc.watch(onChange); });
     return () => { closed = true; stop?.(); };
   }
+  async pack() { return (await this.s).pack(); }
   async signOut() { return (await this.s).signOut(); }
 }

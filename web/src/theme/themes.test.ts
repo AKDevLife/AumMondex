@@ -23,3 +23,29 @@ describe('color themes', () => {
     expect(themeVars(THEMES[0]!)['--primary-rgb']).toBe('37, 99, 235');
   });
 });
+
+describe('VIP colors', () => {
+  it('free users get blue and black only; VIP choices fall back to blue', async () => {
+    const { FREE_THEMES, effectiveTheme } = await import('./themes');
+    expect(FREE_THEMES).toEqual(['blue', 'slate']);
+    expect(findTheme('slate').label).toBe('ดำ');
+    expect(effectiveTheme('rose', false).id).toBe('blue');
+    expect(effectiveTheme('slate', false).id).toBe('slate');
+    expect(effectiveTheme('rose', true).id).toBe('rose');
+    expect(effectiveTheme('custom:#ff00aa', false).id).toBe('blue');
+    expect(effectiveTheme('custom:#ff00aa', true).id).toBe('custom:#ff00aa');
+  });
+  it.each(['#ffff00', '#00ff00', '#ff00aa', '#7dd3fc', '#000000', '#ffffff', '#123456'])('custom %s is made WCAG AA', async (hex) => {
+    const { themeFromColor } = await import('./themes');
+    const t = themeFromColor(hex)!;
+    expect(contrast('#ffffff', t.primary)).toBeGreaterThanOrEqual(4.5);
+    expect(contrast('#ffffff', t.hover)).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(t.strong, t.soft)).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(t.primary, '#f8fafc')).toBeGreaterThanOrEqual(4.5);
+  });
+  it('rejects invalid custom colors', async () => {
+    const { themeFromColor } = await import('./themes');
+    expect(themeFromColor('red')).toBeNull();
+    expect(findTheme('custom:nope').id).toBe('blue');
+  });
+});

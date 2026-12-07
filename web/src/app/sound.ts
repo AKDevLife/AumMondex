@@ -6,6 +6,7 @@
  * Preferences are per device (like the color theme).
  */
 import { useCallback, useEffect, useState } from 'react';
+import { FREE_PACK, type ClickPreset, type MusicPreset } from '@core';
 
 const KEY = { click: 'aummondex.sound.click', ambient: 'aummondex.sound.ambient' } as const;
 type Kind = keyof typeof KEY;
@@ -23,27 +24,45 @@ function audio(): AudioContext | null {
 }
 
 const prefs = { click: load('click'), ambient: load('ambient') };
+// Current presets: the free ones, or the VIP choice (set by VipEffects once the VIP pack is loaded).
+let clickPreset: ClickPreset = FREE_PACK.clicks[0]!;
+let music: MusicPreset = FREE_PACK.music[0]!;
+export function setClickPreset(p: ClickPreset) { clickPreset = p; }
+/** Switch the music; restarts the loop if it is playing. */
+export function setMusicPreset(p: MusicPreset) {
+  if (p.id === music.id) return;
+  music = p;
+  if (ambient) { stopAmbient(); window.setTimeout(startAmbient, 1100); }
+}
+/** Short rising fanfare (VIP scoreboard: someone takes the lead). Plays even if clicks are off. */
+export function playFanfare() {
+  const a = audio(); if (!a) return;
+  if (a.state === 'suspended') void a.resume();
+  const out = a.createGain(); out.gain.value = 0.6; out.connect(a.destination);
+  [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => note(a, out, f, a.currentTime + i * 0.09, 0.25, 'triangle', 0.08));
+}
+/** Short preview of a click sound (settings picker). */
+export function previewClick(p: ClickPreset) { const prev = clickPreset, on = prefs.click; clickPreset = p; prefs.click = true; playClick(); clickPreset = prev; prefs.click = on; }
 
 /** Soft "tick" — short, quiet, slightly varied so repeated taps don't sound robotic. */
 export function playClick() {
   if (!prefs.click) return;
   const a = audio(); if (!a) return;
   if (a.state === 'suspended') void a.resume();
+  const p = clickPreset;
   const t = a.currentTime, o = a.createOscillator(), g = a.createGain();
-  o.type = 'triangle';
-  o.frequency.setValueAtTime(880 + Math.random() * 120, t);
-  o.frequency.exponentialRampToValueAtTime(520, t + 0.05);
+  o.type = p.wave;
+  o.frequency.setValueAtTime(p.from * (1 + Math.random() * 0.12), t);
+  o.frequency.exponentialRampToValueAtTime(p.to, t + p.dur * 0.7);
   g.gain.setValueAtTime(0.0001, t);
-  g.gain.exponentialRampToValueAtTime(0.07, t + 0.004);
-  g.gain.exponentialRampToValueAtTime(0.0001, t + 0.07);
+  g.gain.exponentialRampToValueAtTime(p.gain, t + 0.004);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + p.dur);
   o.connect(g).connect(a.destination);
-  o.start(t); o.stop(t + 0.08);
+  o.start(t); o.stop(t + p.dur + 0.01);
 }
 
-// ── Ambient music: light, cheerful loop (major I–V–vi–IV, plucky arpeggio + soft pad + bass) ──
-const CHORDS = [[261.63, 329.63, 392.0], [196.0, 246.94, 293.66], [220.0, 261.63, 329.63], [174.61, 220.0, 261.63]]; // C G Am F
-const BAR = 2.4; // seconds per chord (≈100 BPM)
-const ARP = [0, 1, 2, 1, 0, 1, 2, 1].map((i, k) => ({ i, oct: k >= 4 ? 4 : 2 })); // 8 eighth notes, 2nd half an octave up
+// ── Ambient music: a generated loop from the current preset (chords → plucky arpeggio + soft pad + bass).
+// Free preset: light, cheerful C G Am F at ≈100 BPM; VIP presets change chords, tempo, timbre and filter.
 let ambient: { out: GainNode; timer: number; step: number } | null = null;
 
 function note(a: AudioContext, out: GainNode, f: number, at: number, len: number, type: OscillatorType, peak: number) {
@@ -57,9 +76,9 @@ function note(a: AudioContext, out: GainNode, f: number, at: number, len: number
 }
 
 function playChord(a: AudioContext, out: GainNode, freqs: number[], at: number) {
-  const eighth = BAR / 8;
-  ARP.forEach(({ i, oct }, k) => note(a, out, freqs[i]! * oct, at + k * eighth, eighth * 1.8, 'triangle', 0.05)); // bright pluck
-  for (const f of freqs) note(a, out, f, at, BAR * 0.95, 'sine', 0.025); // soft pad
+  const m = music, eighth = m.bar / 8;
+  m.arp.forEach((i, k) => note(a, out, freqs[i % freqs.length]! * (k >= 4 ? 4 : 2), at + k * eighth, eighth * 1.8, m.wave, 0.05)); // pluck, 2nd half an octave up
+  for (const f of freqs) note(a, out, f, at, m.bar * 0.95, m.pad, 0.025); // soft pad
   note(a, out, freqs[0]! / 2, at, eighth * 3, 'sine', 0.08); // bass on 1
   note(a, out, freqs[0]! / 2, at + eighth * 4, eighth * 3, 'sine', 0.06); // and 3
 }
@@ -68,16 +87,17 @@ function startAmbient() {
   const a = audio(); if (!a || ambient) return;
   if (a.state === 'suspended') void a.resume();
   const out = a.createGain(), lp = a.createBiquadFilter();
-  lp.type = 'lowpass'; lp.frequency.value = 3200;
+  lp.type = 'lowpass'; lp.frequency.value = music.cutoff;
   out.gain.setValueAtTime(0, a.currentTime);
-  out.gain.linearRampToValueAtTime(0.45, a.currentTime + 2);
+  out.gain.linearRampToValueAtTime(music.volume, a.currentTime + 2);
   out.connect(lp).connect(a.destination);
   const state = { out, timer: 0, step: 0 };
   let next = a.currentTime + 0.05; // audio-clock schedule keeps the rhythm steady despite timer jitter
   const tick = () => {
     if (next < a.currentTime) next = a.currentTime + 0.05; // tab was suspended
-    playChord(a, out, CHORDS[state.step % CHORDS.length]!, next);
-    state.step++; next += BAR;
+    const m = music;
+    playChord(a, out, m.chords[state.step % m.chords.length]!, next);
+    state.step++; next += m.bar;
     state.timer = window.setTimeout(tick, Math.max(0, (next - a.currentTime - 0.4) * 1000));
   };
   ambient = state;

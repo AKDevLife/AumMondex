@@ -3,6 +3,7 @@ import {
   VIP_LIMITS, VIP_RECHECK_MS, VipRateLimitError, normalizeEmail, validateSlip, validateVipEmail, vipStatusOf,
   type VipService, type VipStatus,
 } from '../services/vip.js';
+import { parsePack } from '../services/vipPack.js';
 
 /**
  * VIP over Supabase with the publishable key: RPC `submit_vip_request` (rate-limited) → Storage upload to
@@ -89,6 +90,12 @@ export class SupabaseVipService implements VipService {
       document.removeEventListener('visibilitychange', onVisible);
       if (channel) void this.db.removeChannel(channel);
     };
+  }
+
+  async pack() {
+    const { data, error } = await this.db.storage.from('vip-assets').download('packs/v1.json');
+    if (error || !data) return null; // not VIP / not the current device (bucket policy) / offline
+    try { return parsePack(JSON.parse(await data.text())); } catch { return null; }
   }
 
   private async replaced(email: string, vipUntil: string | null): Promise<VipStatus> {
