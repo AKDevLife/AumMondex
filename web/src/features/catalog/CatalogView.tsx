@@ -6,6 +6,7 @@ import { Card } from '../../ui/Card';
 import { Modal } from '../../ui/Modal';
 import { EmptyState, LoadingState } from '../../ui/States';
 import { useToast } from '../../ui/Toast';
+import { useVip } from '../../app/vipState';
 import { CompareTable } from './CompareTable';
 import { CompareToolbar } from './CompareToolbar';
 import { FieldList, entrySubtitle, entryTitle } from './FieldList';
@@ -29,11 +30,17 @@ export function CategoryIntro({ category }: { category: CategoryDefinition }) {
   );
 }
 
-/** ☆/★ — pin this tool to "รายการโปรดของคุณ" on the home page (stored on this device only). */
+/** ☆/★ — pin this tool to "รายการโปรดของคุณ" on the home page (stored on this device only). VIP only. */
 function StarButton({ category }: { category: CategoryDefinition }) {
   const { ids, toggle } = useFavoriteTools();
+  const { active: vip } = useVip();
   const toast = useToast();
   const on = ids.includes(category.id);
+  if (!vip) return (
+    <a href="/vip?join=1" className={s.star} aria-label={`ติดดาว ${category.label} (VIP)`} title="ติดดาวเครื่องมือไว้ที่หน้าแรก — สำหรับสมาชิก VIP">
+      <span aria-hidden="true">🔒</span><span className={s.starText}>ติดดาว (VIP)</span>
+    </a>
+  );
   return (
     <button type="button" className={[s.star, on && s.starOn].filter(Boolean).join(' ')} aria-pressed={on}
       aria-label={on ? `เอา ${category.label} ออกจากรายการโปรด` : `ติดดาว ${category.label} ไว้ที่หน้าแรก`}

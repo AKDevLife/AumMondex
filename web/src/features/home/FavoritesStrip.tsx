@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useAppData } from '../../app/DataContext';
 import { useAllFavorites, useFavoriteTools } from '../../app/personal';
+import { useVip } from '../../app/vipState';
 import s from './HomeView.module.css';
 
 type Item = { categoryId: string; entryId: string; title: string; icon?: string; category: string };
@@ -9,7 +10,9 @@ type Item = { categoryId: string; entryId: string; title: string; icon?: string;
 export function FavoritesStrip({ onOpenItem, onOpen }: { onOpenItem: (categoryId: string, entryId: string) => void; onOpen: (categoryId: string) => void }) {
   const { registry, repository } = useAppData();
   const favs = useAllFavorites();
-  const tools = useFavoriteTools().ids.filter((id) => registry.has(id)).map((id) => registry.get(id));
+  const { active: vip } = useVip();
+  const starred = useFavoriteTools().ids;
+  const tools = (vip ? starred : []).filter((id) => registry.has(id)).map((id) => registry.get(id));
   const [items, setItems] = useState<Item[]>([]);
   useEffect(() => {
     let alive = true;
