@@ -14,6 +14,8 @@ insert into public.admin_roles (user_id, role) values
   ('00000000-0000-0000-0000-00000000000a', 'admin'),
   ('00000000-0000-0000-0000-00000000000e', 'editor'),
   ('00000000-0000-0000-0000-00000000000f', 'viewer');
+-- promotions may be live in production: switch them off for these tests (rolled back)
+do $$ begin if to_regclass('public.vip_promotions') is not null then execute 'update public.vip_promotions set enabled = false'; end if; end $$;
 insert into public.entries (id, category_id, status, fields) values
   ('it-pub', 'food', 'published', '{"name":"pub"}'), ('it-draft', 'food', 'draft', '{"name":"draft"}');
 
@@ -244,6 +246,58 @@ select pg_temp.act(null);
 select pg_temp.ok('device: anon cannot call my_vip', pg_temp.try($$select public.my_vip()$$) = '42501');
 reset role;
 select pg_temp.ok('device: vip_members in realtime publication', exists (select 1 from pg_publication_tables where pubname = 'supabase_realtime' and tablename = 'vip_members'));
+
+-- VIP promotions
+select pg_temp.act(null);
+select pg_temp.ok('promo: anon sees null when none active', public.vip_promotion() is null);
+select pg_temp.ok('promo: anon cannot read table', pg_temp.try($$select 1 from public.vip_promotions$$) = '42501');
+select pg_temp.ok('promo: anon cannot insert', pg_temp.try($$insert into public.vip_promotions (name, starts_at, ends_at) values ('x', now(), now() + interval '1 day')$$) = '42501');
+reset role;
+select pg_temp.act('00000000-0000-0000-0000-00000000000f');
+select pg_temp.ok('promo: viewer cannot insert', pg_temp.try($$insert into public.vip_promotions (name, starts_at, ends_at) values ('x', now(), now() + interval '1 day')$$) = '42501');
+reset role;
+select pg_temp.act('00000000-0000-0000-0000-00000000000e');
+select pg_temp.ok('promo: editor rejects unknown perk', pg_temp.try($$insert into public.vip_promotions (name, starts_at, ends_at, perks) values ('x', now(), now() + interval '1 day', '{hack}')$$) = '23514');
+select pg_temp.ok('promo: editor creates', pg_temp.try($$insert into public.vip_promotions (name, starts_at, ends_at, perks, hide_payment) values ('it', now() - interval '1 hour', now() + interval '1 day', '{colors,skins}', true)$$) like 'ok:%');
+reset role;
+select pg_temp.act(null);
+select pg_temp.ok('promo: anon sees merged perks', (public.vip_promotion() -> 'perks')::jsonb = '["colors","skins"]'::jsonb and (public.vip_promotion() ->> 'hidePayment')::boolean);
+select pg_temp.ok('promo: anon can read pack bucket during pack promo', app_private.promo_pack_open());
+reset role;
+update public.vip_promotions set perks = '{colors}' where name = 'it';
+select pg_temp.act(null);
+select pg_temp.ok('promo: pack closed without pack perks', not app_private.promo_pack_open());
+reset role;
+update public.vip_promotions set starts_at = now() + interval '1 day', ends_at = now() + interval '2 day' where name = 'it';
+select pg_temp.act(null);
+select pg_temp.ok('promo: future promotion not active', public.vip_promotion() is null);
+reset role;
+
+-- VIP gifts (extra days for existing VIPs)
+do $$ begin if exists (select 1 from information_schema.columns where table_name = 'vip_promotions' and column_name = 'bonus_days') then
+  execute $q$insert into public.vip_promotions (name, starts_at, ends_at, bonus_days) values ('it-gift', now() - interval '1 hour', now() + interval '1 day', 7)$q$;
+  update public.vip_members set current_session = '33333333-3333-3333-3333-333333333333' where email = 'it-exp@example.test';
+  perform set_config('it.gift', (select max(id)::text from public.vip_promotions where name = 'it-gift'), true);
+end if; end $$;
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000000c1","role":"authenticated","email":"it-dev@example.test","session_id":"22222222-2222-2222-2222-222222222222"}', true);
+set local role authenticated;
+select pg_temp.ok('gift: VIP sees claimable gift', json_array_length(public.my_vip_gifts()) = 1);
+select pg_temp.ok('gift: claim extends by 7 days', public.claim_vip_gift((select (public.my_vip_gifts() -> 0 ->> 'id')::bigint)) > now() + interval '16 days');
+select pg_temp.ok('gift: claimed gift disappears', json_array_length(public.my_vip_gifts()) = 0);
+select pg_temp.ok('gift: cannot claim twice', pg_temp.try($$select public.claim_vip_gift(current_setting('it.gift')::bigint)$$) = '23505');
+select pg_temp.ok('gift: cannot write claims directly', pg_temp.try($$insert into public.vip_gift_claims (promotion_id, email, days) values (1, 'it-dev@example.test', 99)$$) = '42501');
+reset role;
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000000c1","role":"authenticated","email":"it-dev@example.test","session_id":"11111111-1111-1111-1111-111111111111"}', true);
+set local role authenticated;
+select pg_temp.ok('gift: replaced device cannot claim', json_array_length(public.my_vip_gifts()) = 0);
+reset role;
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000000c2","role":"authenticated","email":"it-exp@example.test","session_id":"33333333-3333-3333-3333-333333333333"}', true);
+set local role authenticated;
+select pg_temp.ok('gift: expired before promotion is not eligible', json_array_length(public.my_vip_gifts()) = 0);
+reset role;
+select pg_temp.act(null);
+select pg_temp.ok('gift: anon cannot claim', pg_temp.try($$select public.claim_vip_gift(1)$$) = '42501');
+reset role;
 
 select n, name, pass, info from t_results order by n;
 rollback;

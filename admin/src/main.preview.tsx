@@ -11,7 +11,7 @@ import { applyMode, loadMode } from '../../web/src/theme/useColorMode';
 import { AdminApp } from './AdminApp';
 import type { AdminApi } from './ApiRepository';
 import { memoryFeedback } from './memoryFeedback';
-import { memoryVip } from './memoryVip';
+import { memoryPromotions, memoryVip } from './memoryVip';
 import '../../web/src/styles/tokens.css';
 import '../../web/src/styles/base.css';
 
@@ -48,6 +48,7 @@ const vip = memoryVip([
   { id: 2, createdAt: ago(5), email: 'malee@example.com', slipPath: 'b.png', amount: 39, status: 'pending', adminNote: null, reviewedAt: null, hasSlip: false },
   { id: 1, createdAt: ago(80), email: 'nida@example.com', slipPath: 'c.jpg', amount: 39, status: 'approved', adminNote: null, reviewedAt: ago(78), hasSlip: true },
 ], [{ email: 'nida@example.com', vipUntil: new Date(Date.now() + 26 * 86400000).toISOString(), deviceClaimedAt: ago(70) }]);
+const promotions = memoryPromotions([{ id: 1, name: 'ทดลอง VIP ฟรี 1 เดือน', startsAt: ago(24), endsAt: new Date(Date.now() + 30 * 86400000).toISOString(), perks: ['colors', 'themes', 'sounds', 'skins', 'bills', 'score', 'favorites', 'icons'], hidePayment: true, enabled: true, bonusDays: 7, claims: 3 }]);
 const feedback = memoryFeedback([
   fb(1, 1, 'new_tool', 'อยากได้เครื่องมือคำนวณค่าไฟฟ้าตามหน่วยที่ใช้ แยกตามอัตราก้าวหน้าของการไฟฟ้า', '/'),
   fb(2, 5, 'improve', 'หน้าหารค่าใช้จ่าย อยากให้บันทึกชื่อเพื่อนที่ใช้บ่อยไว้', '/calc-split'),
@@ -58,7 +59,7 @@ applyMode(loadMode());
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode><ToastProvider>
-    <AdminApp feedback={feedback} vip={vip} registry={registry} api={api} activity={activity} siteUrl="https://aummondex.pages.dev"
+    <AdminApp feedback={feedback} vip={vip} promotions={promotions} registry={registry} api={api} activity={activity} siteUrl="https://aummondex.pages.dev"
       user={{ email: 'preview@example.com', roleLabel: 'ผู้ดูแล (ตัวอย่าง)' }} onSignOut={() => alert('preview')}
       banner="โหมดตัวอย่าง (Preview) · ข้อมูลจำลองในเบราว์เซอร์ ไม่เชื่อมฐานข้อมูลจริง" />
   </ToastProvider></StrictMode>,

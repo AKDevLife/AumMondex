@@ -1,6 +1,19 @@
 /** VIP (monthly, manual PromptPay + slip, admin approval). UI talks to `VipService` only. */
 import type { VipPack } from './vipPack.js';
 
+/** VIP perks a promotion can open to everyone (same list as the vip_promotions check constraint). */
+export const VIP_PERKS = ['colors', 'themes', 'sounds', 'skins', 'bills', 'score', 'favorites', 'icons'] as const;
+export type VipPerk = (typeof VIP_PERKS)[number];
+export const VIP_PERK_LABELS: Record<VipPerk, string> = {
+  colors: 'สีหลักทุกสี + สีเอง', themes: 'ธีมพื้นหลังพิเศษ', sounds: 'เพลงและเสียงปุ่ม', skins: 'สกินลูกเต๋า/วงล้อ/เหรียญ',
+  bills: 'เทมเพลตรูปหารบิล', score: 'นับคะแนน VIP', favorites: 'ติดดาวเครื่องมือ', icons: 'ไอคอนแอป + ตรา VIP',
+};
+/** Active promotion (merged on the server); null = none. */
+export interface VipPromotion { perks: VipPerk[]; until: string; hidePayment: boolean }
+/** Extra VIP days a promotion gives existing members (claimed once, while it runs). */
+export interface VipGift { id: number; name: string; days: number; until: string }
+export const promoActive = (p: VipPromotion | null | undefined, now = Date.now()): p is VipPromotion => !!p && Date.parse(p.until) > now;
+
 export const VIP_LIMITS = {
   perDay: 5,
   maxBytes: 5 * 1024 * 1024,
@@ -28,6 +41,8 @@ export const VIP_RECHECK_MS = 60_000;
 
 export interface VipService {
   price(): Promise<number>;
+  /** Promotion open to everyone right now (null = none). Must not need the Supabase client. */
+  promotion(): Promise<VipPromotion | null>;
   /** Registers the request, then uploads the slip to the path the server returned. */
   submitRequest(email: string, slip: Blob & { type: string }): Promise<{ remaining: number }>;
   /** Emails a one-time sign-in link back to `redirectTo` (creates the auth user on first use). */
@@ -41,7 +56,22 @@ export interface VipService {
   watch(onChange: (s: VipStatus | null) => void): () => void;
   /** VIP content pack from the private bucket — only the current VIP session can download it (else null). */
   pack(): Promise<VipPack | null>;
+  /** Gifts the signed-in VIP can claim now ([] when none / not signed in). */
+  gifts(): Promise<VipGift[]>;
+  /** Claims a gift; returns the new VIP expiry (ISO). */
+  claimGift(id: number): Promise<string>;
   signOut(): Promise<void>;
+}
+
+/** Perks whose content comes from the VIP pack. */
+export const PACK_PERKS: VipPerk[] = ['sounds', 'skins', 'bills', 'icons'];
+
+/** Reads the promotion with one plain REST call (keeps the Supabase client out of the page for free visitors). */
+export async function fetchVipPromotion(url: string, key: string, f: typeof fetch = fetch): Promise<VipPromotion | null> {
+  const r = await f(`${url}/rest/v1/rpc/vip_promotion`, { method: 'POST', headers: { apikey: key, 'Content-Type': 'application/json' }, body: '{}' });
+  if (!r.ok) throw new Error(`promotion ${r.status}`);
+  const d = (await r.json()) as VipPromotion | null;
+  return d && Array.isArray(d.perks) ? { perks: d.perks.filter((k): k is VipPerk => (VIP_PERKS as readonly string[]).includes(k)), until: d.until, hidePayment: !!d.hidePayment } : null;
 }
 
 export class VipRateLimitError extends Error {
@@ -80,7 +110,7 @@ export class InMemoryVipService implements VipService {
   private readonly listeners = new Set<(s: VipStatus | null) => void>();
   /** Pack served to an active VIP (tests set it; the static build ships none). */
   packData: VipPack | null = null;
-  async pack() { const st = await this.status(); return st?.active ? this.packData : null; }
+  async pack() { const st = await this.status(); return st?.active || this.promo?.perks.some((k) => PACK_PERKS.includes(k)) ? this.packData : null; }
   watch(onChange: (s: VipStatus | null) => void) { this.listeners.add(onChange); return () => { this.listeners.delete(onChange); }; }
   signInElsewhere() {
     if (!this.signedIn) return;
@@ -89,6 +119,18 @@ export class InMemoryVipService implements VipService {
     this.listeners.forEach((l) => l(replaced));
   }
   async price() { return 39; }
+  promo: VipPromotion | null = null;
+  giftList: VipGift[] = [];
+  async gifts() { const st = await this.status(); return st?.active ? this.giftList.map((g) => ({ ...g })) : []; }
+  async claimGift(id: number) {
+    const st = await this.status(); const g = this.giftList.find((x) => x.id === id);
+    if (!st || !g) throw new Error('รับของขวัญไม่ได้');
+    this.giftList = this.giftList.filter((x) => x.id !== id);
+    const until = new Date(Math.max(Date.now(), Date.parse(st.vipUntil ?? '0')) + g.days * 86400000).toISOString();
+    this.members.set(st.email, until);
+    return until;
+  }
+  async promotion() { return this.promo; }
   async submitRequest(email: string, slip: Blob & { type: string }) {
     const err = validateVipEmail(email) ?? validateSlip(slip);
     if (err) throw new Error(err);
@@ -105,7 +147,8 @@ export class InMemoryVipService implements VipService {
 /** Loads the real service on first use (keeps the Supabase client out of the initial bundle). */
 export class LazyVipService implements VipService {
   private p?: Promise<VipService>;
-  constructor(private readonly load: () => Promise<VipService>) {}
+  constructor(private readonly load: () => Promise<VipService>, private readonly promo?: () => Promise<VipPromotion | null>) {}
+  async promotion() { return this.promo ? this.promo() : (await this.s).promotion(); }
   private get s() { return (this.p ??= this.load()); }
   async price() { return (await this.s).price(); }
   async submitRequest(email: string, slip: Blob & { type: string }) { return (await this.s).submitRequest(email, slip); }
@@ -117,5 +160,7 @@ export class LazyVipService implements VipService {
     return () => { closed = true; stop?.(); };
   }
   async pack() { return (await this.s).pack(); }
+  async gifts() { return (await this.s).gifts(); }
+  async claimGift(id: number) { return (await this.s).claimGift(id); }
   async signOut() { return (await this.s).signOut(); }
 }

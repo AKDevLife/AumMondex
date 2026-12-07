@@ -52,7 +52,7 @@ function Shell() {
   const { registry } = data;
   const { route, navigate, setItem } = useRoute(registry);
   const [query, setQuery] = useState('');
-  const vipActive = useVip().active;
+  const vipActive = useVip().has('icons');
   const current = route.categoryId ? registry.get(route.categoryId) : undefined;
   const parent = current?.parent ? registry.get(current.parent) : undefined;
   const page = route.page ? PAGE_META[route.page] : undefined;

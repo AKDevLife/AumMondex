@@ -8,6 +8,7 @@ import { EmptyState, LoadingState } from '../../../web/src/ui/States';
 import { AdminApp } from '../AdminApp';
 import type { FeedbackAdmin } from '../FeedbackInbox';
 import type { VipAdmin } from '../VipInbox';
+import type { PromotionAdmin } from '../VipPromotions';
 import s from '../admin.module.css';
 import { MfaGate, sessionAal } from './MfaGate';
 import { SupabaseAdminApi, permissionsFor, type Role } from './SupabaseAdminApi';
@@ -128,6 +129,10 @@ export function AuthGate({ db, registry }: { db: SupabaseClient; registry: Categ
     purgeOldSlips: () => api.purgeOldVipSlips(),
     canReview: role === 'admin',
   } : undefined), [api, role]);
+  const promotions = useMemo<PromotionAdmin | undefined>(() => (role ? {
+    list: () => api.listPromotions(), save: (p) => api.savePromotion(p), remove: (id) => api.deletePromotion(id),
+    canEdit: role !== 'viewer',
+  } : undefined), [api, role]);
 
   if (session === undefined) return <LoadingState label="กำลังตรวจสอบการเข้าสู่ระบบ…" />;
   if (!session) return <LoginForm db={db} />;
@@ -143,7 +148,7 @@ export function AuthGate({ db, registry }: { db: SupabaseClient; registry: Categ
   const activity = role === 'admin' ? auditFeed : undefined;
   return (
     <AdminApp registry={registry} api={api} permissions={permissionsFor(role)}
-      user={{ email: session.user.email ?? '', roleLabel: ROLE_LABEL[role] }} onSignOut={signOut} activity={activity} feedback={feedback} vip={vip} siteUrl={SITE_URL}
+      user={{ email: session.user.email ?? '', roleLabel: ROLE_LABEL[role] }} onSignOut={signOut} activity={activity} feedback={feedback} vip={vip} promotions={promotions} siteUrl={SITE_URL}
       banner="Production Admin · ทุกการเปลี่ยนแปลงถูกตรวจสิทธิ์และบันทึก audit log ที่ฐานข้อมูล" />
   );
 }

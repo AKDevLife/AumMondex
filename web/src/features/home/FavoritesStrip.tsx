@@ -10,7 +10,7 @@ type Item = { categoryId: string; entryId: string; title: string; icon?: string;
 export function FavoritesStrip({ onOpenItem, onOpen }: { onOpenItem: (categoryId: string, entryId: string) => void; onOpen: (categoryId: string) => void }) {
   const { registry, repository } = useAppData();
   const favs = useAllFavorites();
-  const { active: vip } = useVip();
+  const vip = useVip().has('favorites');
   const starred = useFavoriteTools().ids;
   const tools = (vip ? starred : []).filter((id) => registry.has(id)).map((id) => registry.get(id));
   const [items, setItems] = useState<Item[]>([]);

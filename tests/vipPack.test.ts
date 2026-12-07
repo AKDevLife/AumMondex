@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { FREE_PACK, packChoice, packOptions, parsePack } from '../src/services/vipPack.js';
+import { promoActive } from '../src/services/vip.js';
 
 const pack = parsePack(JSON.parse(readFileSync('supabase/vip-assets/packs/v1.json', 'utf8')));
 
@@ -30,5 +31,14 @@ describe('VIP content pack', () => {
     expect(parsePack(null)).toBeNull();
     expect(parsePack({ version: 2 })).toBeNull();
     expect(parsePack({ ...pack, dice: [{ id: 1 }] })).toBeNull();
+  });
+});
+
+describe('VIP promotion', () => {
+  it('is active only before its end', () => {
+    const p = { perks: ['colors' as const], until: '2027-01-07T00:00:00+07:00', hidePayment: true };
+    expect(promoActive(p, Date.parse(p.until) - 1)).toBe(true);
+    expect(promoActive(p, Date.parse(p.until))).toBe(false);
+    expect(promoActive(null)).toBe(false);
   });
 });

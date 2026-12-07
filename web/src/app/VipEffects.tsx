@@ -7,15 +7,16 @@ import ICON_SVG from '../../public/icons/icon.svg?raw';
 
 /** Applies VIP looks/sounds app-wide (renders nothing). Free defaults whenever VIP is not active. */
 export function VipEffects() {
-  const { active, choices } = useVip();
+  const { has, choices } = useVip();
+  const themes = has('themes'), icons = has('icons');
   const bg = choices.bg ?? 'default';
   const music = useVipItem('music').item;
   const click = useVipItem('clicks').item;
   const icon = useVipItem('icons').item;
   useEffect(() => { setMusicPreset(music); }, [music]);
   useEffect(() => { setClickPreset(click); }, [click]);
-  useEffect(() => { applyBg(bg, active); }, [bg, active]);
-  useEffect(() => { void applyAppIcon(active ? icon : null); }, [icon, active]);
+  useEffect(() => { applyBg(bg, themes); }, [bg, themes]);
+  useEffect(() => { void applyAppIcon(icons ? icon : null); }, [icon, icons]);
   return null;
 }
 

@@ -1,7 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import {
   VIP_LIMITS, VIP_RECHECK_MS, VipRateLimitError, normalizeEmail, validateSlip, validateVipEmail, vipStatusOf,
-  type VipService, type VipStatus,
+  type VipGift, type VipPromotion, type VipService, type VipStatus,
 } from '../services/vip.js';
 import { parsePack } from '../services/vipPack.js';
 
@@ -12,6 +12,25 @@ import { parsePack } from '../services/vipPack.js';
  */
 export class SupabaseVipService implements VipService {
   constructor(private readonly db: Pick<SupabaseClient, 'rpc' | 'storage' | 'auth' | 'channel' | 'removeChannel'>) {}
+
+  async promotion() {
+    const { data, error } = await this.db.rpc('vip_promotion');
+    if (error) throw new Error(error.message);
+    return (data as VipPromotion | null) ?? null;
+  }
+
+  async gifts() {
+    if (!(await this.who())) return [];
+    const { data, error } = await this.db.rpc('my_vip_gifts');
+    if (error) throw new Error(error.message);
+    return (data as VipGift[] | null) ?? [];
+  }
+
+  async claimGift(id: number) {
+    const { data, error } = await this.db.rpc('claim_vip_gift', { p_promotion_id: id });
+    if (error) throw new Error(error.code === '23505' ? 'รับของขวัญนี้ไปแล้ว' : 'รับของขวัญไม่สำเร็จ ลองใหม่อีกครั้ง');
+    return String(data);
+  }
 
   async price() {
     const { data, error } = await this.db.rpc('vip_price');

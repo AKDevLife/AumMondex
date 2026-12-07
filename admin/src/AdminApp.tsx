@@ -12,6 +12,7 @@ import { relativeTime } from './time';
 import { EntryForm } from './EntryForm';
 import { FeedbackInbox, type FeedbackAdmin } from './FeedbackInbox';
 import { VipInbox, type VipAdmin, type VipRequestItem } from './VipInbox';
+import { VipPromotions, type PromotionAdmin } from './VipPromotions';
 import { ImportDialog } from './ImportDialog';
 import s from './admin.module.css';
 
@@ -47,6 +48,8 @@ interface Props {
   feedback?: FeedbackAdmin;
   /** VIP requests (slip review) and members: adds the "คำขอ VIP" tab. */
   vip?: VipAdmin;
+  /** VIP promotions (free perks for everyone): shown at the top of the VIP tab. */
+  promotions?: PromotionAdmin;
   /** Public site, linked from the header and dashboard. */
   siteUrl?: string;
   /** Extra header content (local/dev tools). */
@@ -55,7 +58,7 @@ interface Props {
   initialView?: AdminView;
 }
 
-export function AdminApp({ registry, api, permissions: perm = FULL_PERMISSIONS, user, onSignOut, activity, feedback, vip, siteUrl, headerExtra, banner, initialView = 'dashboard' }: Props) {
+export function AdminApp({ registry, api, permissions: perm = FULL_PERMISSIONS, user, onSignOut, activity, feedback, vip, promotions, siteUrl, headerExtra, banner, initialView = 'dashboard' }: Props) {
   const toast = useToast();
   const categories = useMemo(() => registry.list().filter((c) => (c.kind ?? 'catalog') === 'catalog'), [registry]);
   const [view, setView] = useState<AdminView>(initialView);
@@ -190,6 +193,7 @@ export function AdminApp({ registry, api, permissions: perm = FULL_PERMISSIONS, 
         )}
 
         {view === 'feedback' && feedback && <FeedbackInbox api={feedback} items={inbox} error={inboxError} onChanged={reloadInbox} />}
+        {view === 'vip' && promotions && <VipPromotions api={promotions} />}
         {view === 'vip' && vip && <VipInbox api={vip} requests={vipRequests} error={vipError} onChanged={reloadVip} />}
 
         {view === 'activity' && activity && <ActivityTable load={activity} />}

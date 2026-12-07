@@ -3,7 +3,8 @@ import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
 import { CategoryRegistry, InMemoryFeedbackSender, InMemoryVipService, StaticRepository, type CategoryDefinition, type Entry } from '@core';
 import { appCategories } from '@core/categories/index';
 import { App } from './app/App';
@@ -704,6 +705,46 @@ describe('Star any tool', () => {
     const lock = await screen.findByRole('link', { name: /ติดดาว คำนวณ VAT.*\(VIP\)/ });
     expect(lock.getAttribute('href')).toBe('/vip?join=1');
     expect(screen.queryByRole('button', { name: /ติดดาว คำนวณ VAT/ })).toBeNull();
+  });
+
+  it('a promotion opens only its perks to everyone and can hide the payment QR', async () => {
+    localStorage.clear(); go('/calc-vat');
+    const data = createAppData();
+    (data.vip as InMemoryVipService).promo = { perks: ['favorites'], until: new Date(Date.now() + 86400000).toISOString(), hidePayment: true };
+    const { unmount } = render(<App data={data} />);
+    expect(await screen.findByRole('button', { name: /ติดดาว คำนวณ VAT/ })).toBeTruthy();
+    unmount(); go('/vip?join=1');
+    render(<App data={data} />);
+    expect(await screen.findByText(/โปรโมชั่น: ทุกคนใช้ได้ฟรี/)).toBeTruthy();
+    expect(screen.queryByRole('img', { name: /QR Code/ })).toBeNull();
+  });
+
+  it('/vip during a promotion: offer first, no email needed; sign-in is a small link', async () => {
+    localStorage.clear(); go('/vip');
+    const data = createAppData();
+    (data.vip as InMemoryVipService).promo = { perks: ['colors'], until: new Date(Date.now() + 86400000).toISOString(), hidePayment: true };
+    render(<App data={data} />);
+    expect(await screen.findByText(/ใช้ได้เลย ไม่ต้องสมัคร/)).toBeTruthy();
+    expect(screen.queryByLabelText(/อีเมล/)).toBeNull();
+    expect(screen.queryByRole('button', { name: 'สมัคร VIP' })).toBeNull();
+    await userEvent.click(screen.getByRole('button', { name: 'สมาชิก VIP เข้าสู่ระบบ' }));
+    expect(screen.getByLabelText(/อีเมล/)).toBeTruthy();
+  });
+
+  it('VIP claims a promotion gift once and the expiry moves forward', async () => {
+    localStorage.clear(); go('/vip');
+    const data = createAppData();
+    const vip = data.vip as InMemoryVipService;
+    const until = new Date(Date.now() + 10 * 86400000);
+    vip.members.set('v@x.co', until.toISOString());
+    await vip.sendLink('v@x.co', '/vip'); vip.openLink();
+    localStorage.setItem('aummondex.vip.auth', 'session');
+    vip.giftList = [{ id: 1, name: 'ปีใหม่', days: 7, until: new Date(Date.now() + 86400000).toISOString() }];
+    render(<App data={data} />);
+    await userEvent.click(await screen.findByRole('button', { name: 'รับของขวัญ +7 วัน' }));
+    expect(await screen.findByText(/รับแล้ว!/)).toBeTruthy();
+    expect(Date.parse(vip.members.get('v@x.co')!) - until.getTime()).toBe(7 * 86400000);
+    expect(screen.queryByRole('button', { name: /รับของขวัญ/ })).toBeNull();
   });
 
   it('VIP stars a tool and shows it under "รายการโปรดของคุณ" on the home page; unstar removes it', async () => {

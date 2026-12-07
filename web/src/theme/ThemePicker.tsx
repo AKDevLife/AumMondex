@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Button } from '../ui/Button';
 import { Modal } from '../ui/Modal';
 import { CUSTOM_PREFIX, THEMES, isFreeTheme, themeFromColor } from './themes';
-import { useVip, useVipItem } from '../app/vipState';
+import { PERK_OF_KIND, useVip, useVipItem } from '../app/vipState';
 import { previewClick } from '../app/sound';
 import { BG_THEMES } from './bgThemes';
 import type { PackKind } from '@core';
@@ -13,7 +13,7 @@ import s from './ThemePicker.module.css';
 
 /** Header "ตั้งค่า" → sheet with sound, light/dark mode and color theme. Applies instantly; remembered per device. */
 export function ThemePicker() {
-  const vip = useVip().active;
+  const vip = useVip().has('colors');
   const [theme, setTheme] = useTheme(vip);
   const [locked, setLocked] = useState(false);
   const custom = theme.startsWith(CUSTOM_PREFIX) ? theme.slice(CUSTOM_PREFIX.length) : '#2563eb';
@@ -97,8 +97,8 @@ const PACK_ROWS: { kind: PackKind; title: string }[] = [
 
 /** VIP looks & sounds. Non-VIP visitors see what is included and a link to /vip. */
 function VipSection({ onDark }: { onDark: () => void }) {
-  const { active, pack, choices, choose } = useVip();
-  if (!active) {
+  const { any, has, pack, choices, choose } = useVip();
+  if (!any || !(['themes', 'sounds', 'skins', 'bills', 'icons'] as const).some(has)) {
     return (
       <>
         <h3 className={s.groupTitle}>👑 ตกแต่ง VIP</h3>
@@ -110,9 +110,9 @@ function VipSection({ onDark }: { onDark: () => void }) {
   return (
     <>
       <h3 className={s.groupTitle}>👑 ตกแต่ง VIP {!pack && <span className={s.vipHint}>กำลังโหลดชุด VIP…</span>}</h3>
-      <Chooser title="ธีมพื้นหลัง" items={BG_THEMES.map((b) => ({ id: b.id, label: `${b.icon} ${b.label}` }))} selected={bg}
-        onPick={(id) => { choose('bg', id); if (BG_THEMES.find((b) => b.id === id)?.dark) onDark(); }} />
-      {PACK_ROWS.map((r) => <PackChooser key={r.kind} kind={r.kind} title={r.title} />)}
+      {has('themes') && <Chooser title="ธีมพื้นหลัง" items={BG_THEMES.map((b) => ({ id: b.id, label: `${b.icon} ${b.label}` }))} selected={bg}
+        onPick={(id) => { choose('bg', id); if (BG_THEMES.find((b) => b.id === id)?.dark) onDark(); }} />}
+      {PACK_ROWS.filter((r) => has(PERK_OF_KIND[r.kind])).map((r) => <PackChooser key={r.kind} kind={r.kind} title={r.title} />)}
     </>
   );
 }
