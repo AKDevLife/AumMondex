@@ -19,3 +19,21 @@
 .status p { margin: 0 0 var(--space-2); }
 .done { padding: var(--space-4); }
 .done p { margin: var(--space-2) 0 0; }
+.narrow { max-width: 28rem; margin-inline: auto; }
+.narrow .form { max-width: none; }
+.center { text-align: center; }
+.full { width: 100%; justify-content: center; }
+.crown { font-size: 2.5rem; line-height: 1; margin-bottom: var(--space-2); }
+.divider { display: flex; align-items: center; gap: var(--space-3); margin: var(--space-8) 0 0; color: var(--color-text-muted); font-size: var(--text-sm); }
+.divider::before, .divider::after { content: ''; flex: 1; border-top: 1px solid var(--color-border); }
+.divider + .status { margin-top: var(--space-3); }
+.badges { list-style: none; padding: 0; margin: var(--space-3) 0 0; display: flex; flex-wrap: wrap; gap: var(--space-2); font-size: var(--text-sm); }
+.badges li { border: 1px solid var(--color-border); border-radius: 999px; padding: 0.1rem 0.7rem; }
+.steps { list-style: none; padding: 0; margin: var(--space-6) 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-2); font-size: var(--text-sm); text-align: center; }
+.steps li { display: grid; justify-items: center; gap: var(--space-1); }
+.steps b { width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--color-primary); color: #fff; display: grid; place-items: center; }
+.perks { grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
+.perks li { align-items: flex-start; border: 1px solid var(--color-border); border-radius: 0.75rem; padding: var(--space-3); line-height: 1.5; }
+.perkIcon { font-size: 1.3rem; }
+.verify { background: var(--color-surface-2, rgba(0,0,0,.04)); border-radius: 0.5rem; padding: var(--space-2); }
+.trust { margin-top: var(--space-8); }
