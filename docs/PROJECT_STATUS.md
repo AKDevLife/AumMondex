@@ -70,7 +70,9 @@
 - หน้า `/privacy` (`web/src/features/legal/PrivacyPage.tsx`, lazy) — ผู้ควบคุมข้อมูล Kidsanan, ติดต่อ aklife.money@gmail.com; ลิงก์ที่ footer ทุกหน้า + ฟอร์ม feedback (PR #19)
 - Feedback retention 12 เดือน: migration `20261207000000_feedback_retention.sql` (PR #20) — db-backup run 47753607000 ก่อน apply; ตรวจแล้ว pg_cron 1.6.4, job active, anon เรียกไม่ได้, advisor ไม่มีคำเตือนใหม่
 - ถ้าเปลี่ยนการเก็บข้อมูล (เช่นเพิ่ม analytics/ฟิลด์ใหม่) ต้องแก้ `PrivacyPage.tsx` และวันที่ปรับปรุงด้วย
-- ค้าง: หน้าเงื่อนไขการใช้งาน/ข้อจำกัดความรับผิด
+- หน้า `/terms` เงื่อนไขการใช้งาน + ข้อจำกัดความรับผิด (`TermsPage.tsx`, lazy; PR #22) — footer มีลิงก์ privacy · terms; ตรวจบน production แล้ว (title + 9 หัวข้อ, `check:health` ALL OK)
+- ข้อความในหน้า legal ห้ามใช้ชื่อหมวดตรง ๆ (test "No hardcoded categories") — ใช้คำกลาง ๆ แทน
+- ไม่ใช่คำปรึกษาทางกฎหมาย: ถ้าใช้เชิงพาณิชย์ควรให้นักกฎหมายตรวจ privacy + terms
 
 ## ขั้นตอนบังคับ
 - แก้ฐานข้อมูล: อนุมัติ → ทดสอบใน `begin … rollback` + `rls_test.sql` → รัน workflow `db-backup` → apply → `npm run check:health`
