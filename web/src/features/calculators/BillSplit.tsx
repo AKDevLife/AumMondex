@@ -190,7 +190,7 @@ function Itemized() {
             <Checkbox label="ไม่ใส่ลายน้ำ AumMondex" checked={!watermark} onChange={(e) => setWatermark(!e.target.checked)} />
             <span className={s.vipHint}>เทมเพลต: {bill.item.label} — เปลี่ยนได้ใน ตั้งค่า → ตกแต่ง VIP</span>
           </div>
-        ) : <p className={s.vipHint}>👑 VIP: เลือกเทมเพลตรูป ไม่มีลายน้ำ และใส่ชื่อทริปหรือร้านได้ — <a href="/vip">ดู VIP</a></p>}
+        ) : <p className={s.vipHint}>👑 VIP: เลือกเทมเพลตรูป ไม่มีลายน้ำ และใส่ชื่อทริปหรือร้านได้ — <a href="/vip?join=1">ดู VIP</a></p>}
         {image && <img className={s.summaryImg} src={image} alt="ภาพสรุปหารบิล: ยอดของแต่ละคนและยอดรวม" />}
       </Modal>
     </div>

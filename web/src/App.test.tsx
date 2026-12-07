@@ -269,6 +269,21 @@ describe('Theme picker', () => {
     localStorage.clear();
   });
 
+  it('/vip shows only the sign-in form; "สมัคร VIP" opens perks, QR and the slip form', async () => {
+    localStorage.clear();
+    window.history.pushState(null, '', '/vip');
+    const u = userEvent.setup();
+    render(<App data={createAppData()} />);
+    expect(await screen.findByRole('button', { name: 'ส่งลิงก์เข้าสู่ระบบ' })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'ส่งสลิป' })).toBeNull();
+    await u.click(screen.getByRole('button', { name: 'สมัคร VIP' }));
+    expect(screen.getByText('สิทธิประโยชน์ VIP')).toBeTruthy();
+    expect(await screen.findByRole('img', { name: 'QR Code สำหรับชำระเงิน' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'ส่งสลิป' })).toBeTruthy();
+    await u.click(screen.getByRole('button', { name: /เข้าสู่ระบบ/ }));
+    expect(screen.getByRole('button', { name: 'ส่งลิงก์เข้าสู่ระบบ' })).toBeTruthy();
+  });
+
   it('VIP unlocks every color, the custom color and the gold header badge; signing in elsewhere locks again', async () => {
     localStorage.clear();
     window.history.pushState(null, '', '/vip');
