@@ -130,7 +130,7 @@ function RequestForm({ vip, onPrivacy }: { vip: VipService; onPrivacy: () => voi
           <Button type="submit" variant="primary" disabled={busy}>{busy ? 'กำลังส่ง…' : 'ส่งสลิป'}</Button>
           <p className={s.small}>
             เราเก็บอีเมลและรูปสลิปเพื่อตรวจสอบการชำระเงินเท่านั้น (ลบรูปสลิปหลังตรวจ 30 วัน) ·{' '}
-            <a href="/privacy" onClick={(e) => { e.preventDefault(); onPrivacy(); }}>นโยบายความเป็นส่วนตัว</a>
+            <a href="/privacy" onClick={(e) => { e.preventDefault(); onPrivacy(); }}>นโยบายความเป็นส่วนตัว</a> · การส่งสลิปถือว่ายอมรับ <a href="/terms">เงื่อนไข VIP</a> (รายเดือน ไม่ต่ออายุอัตโนมัติ ใช้ครั้งละ 1 เครื่อง)
           </p>
         </form>
       )}
