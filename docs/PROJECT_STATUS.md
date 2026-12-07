@@ -49,6 +49,12 @@
 | `supabase/tests/rls_test.sql` + feedback migration (rollback) | 53/55 — 2 ข้อ "last admin" ไม่ผ่านเพราะมี admin จริงอยู่แล้ว (ไม่ใช่บั๊ก) |
 | Supabase security advisor | 1 WARN: leaked-password protection (Pro) |
 
+## Dependency updates (2026-12-07)
+- Merged: #4 minor/patch (5 แพ็กเกจ), #1 upload-artifact v7, #3 checkout v7, #8 setup-node v7
+- Closed: #5 TypeScript 7.0.2 (build ล้มบน Vercel preview), #6 @types/node 26 (ไม่ตรง runtime Node 22)
+- `dependabot.yml` ignore semver-major ของ `typescript` และ `@types/node` (PR #7, #9) — อัปเกรด TS 7 ให้ทำเป็นงานแยก
+- ทดสอบ: #4/#6 typecheck ผ่าน + `npm test` 230 passed/7 skipped; `db-backup` run 47730378777 success ทุกขั้น (actions v7)
+
 ## ขั้นตอนบังคับ
 - แก้ฐานข้อมูล: อนุมัติ → ทดสอบใน `begin … rollback` + `rls_test.sql` → รัน workflow `db-backup` → apply → `npm run check:health`
 - ขึ้นเว็บจริง: ผ่าน `docs/TESTING.md` (อัตโนมัติ) → merge เข้า `main` (ต้องอนุมัติ) → `npm run check:health`
