@@ -57,6 +57,11 @@
   "cleanUrls": true,
   "redirects": [
     {
+      "source": "/(.*)",
+      "destination": "https://aummondex.pages.dev/$1",
+      "permanent": true
+    },
+    {
       "source": "/ideas-social",
       "destination": "/ideas-daily",
       "permanent": true

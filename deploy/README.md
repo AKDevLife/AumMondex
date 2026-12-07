@@ -35,3 +35,5 @@ Behaviour: unknown public paths → `index.html` (SPA mode, no top-level 404.htm
 
 Verify before switching: `SITE_URL=https://<project>.pages.dev ADMIN_URL=https://<admin>.pages.dev npm run check:health` and `npm run check:browser -- https://<project>.pages.dev/`.
 Switch: add Supabase Auth redirect URL for the new admin domain, update `SITE_URL` in `admin/src/supabase/AuthGate.tsx`, sitemap/health defaults, then remove the Vercel projects.
+
+Vercel now only 301-redirects every path to the matching pages.dev URL (first rule in each `vercel.json`; skipped by `cf-pages-config.mjs`). Delete the Vercel projects once old links have moved over.

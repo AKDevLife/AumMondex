@@ -32,7 +32,8 @@ const headers = cfg.headers.map(({ source, headers: hs }) => {
 // top-level 404.html, Pages serves index.html for unknown paths (SPA mode) while
 // real files (/calc-age → calc-age.html) still win.
 const redirects = [
-  ...(cfg.redirects ?? []).map((r) => `${path(r.source)} ${r.destination} ${r.permanent ? 301 : 302}`),
+  // Absolute destinations are Vercel → Cloudflare moves; never emit them here (would loop).
+  ...(cfg.redirects ?? []).filter((r) => !/^https?:/.test(r.destination)).map((r) => `${path(r.source)} ${r.destination} ${r.permanent ? 301 : 302}`),
   ...(cfg.rewrites ?? []).filter((r) => r.source !== '/(.*)')
     .map((r) => `${path(r.source)} ${r.destination.replace(/\.html$/, '')} 200`),
 ];
