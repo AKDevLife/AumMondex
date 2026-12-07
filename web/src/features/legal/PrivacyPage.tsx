@@ -2,7 +2,7 @@ import s from './PrivacyPage.module.css';
 
 const UPDATED = '7 ธันวาคม 2569';
 const CONTROLLER = 'Kidsanan (ผู้พัฒนาและดูแลเว็บไซต์ AumMondex)';
-const EMAIL = 'aumsolomon@gmail.com';
+const EMAIL = 'aklife.money@gmail.com';
 
 /** Static privacy notice (PDPA). Describes what the code actually does — update it when that changes. */
 export function PrivacyPage() {
