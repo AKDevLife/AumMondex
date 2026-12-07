@@ -20,6 +20,11 @@ import { useDocumentMeta } from './useDocumentMeta';
 import { useRoute } from './useRoute';
 import s from './App.module.css';
 
+const PAGE_META = {
+  privacy: { title: 'นโยบายความเป็นส่วนตัว', description: 'ข้อมูลที่ AumMondex เก็บ ใช้ และสิทธิของคุณตาม PDPA' },
+  terms: { title: 'เงื่อนไขการใช้งาน', description: 'เงื่อนไขการใช้งานและข้อจำกัดความรับผิดของ AumMondex' },
+} as const;
+const TermsPage = lazy(() => import('../features/legal/TermsPage').then((m) => ({ default: m.TermsPage })));
 const PrivacyPage = lazy(() => import('../features/legal/PrivacyPage').then((m) => ({ default: m.PrivacyPage })));
 
 /** Picks the view by category kind; no category-id branching. */
@@ -45,8 +50,8 @@ function Shell() {
   const [query, setQuery] = useState('');
   const current = route.categoryId ? registry.get(route.categoryId) : undefined;
   const parent = current?.parent ? registry.get(current.parent) : undefined;
-  useDocumentMeta(route.notFound ? 'ไม่พบหน้านี้' : route.page === 'privacy' ? 'นโยบายความเป็นส่วนตัว' : current?.label ?? null,
-    route.page === 'privacy' ? 'ข้อมูลที่ AumMondex เก็บ ใช้ และสิทธิของคุณตาม PDPA' : current?.description);
+  const page = route.page ? PAGE_META[route.page] : undefined;
+  useDocumentMeta(route.notFound ? 'ไม่พบหน้านี้' : page?.title ?? current?.label ?? null, page?.description ?? current?.description);
 
   const open = (id: string) => { setQuery(''); navigate(id); };
   const searching = query.trim() !== '';
@@ -85,6 +90,8 @@ function Shell() {
           <HomeView categories={cards} query={query} onOpen={open} onClearQuery={() => setQuery('')} />
         ) : route.page === 'privacy' ? (
           <Suspense fallback={<p className="sr-only" role="status">กำลังโหลด…</p>}><PrivacyPage /></Suspense>
+        ) : route.page === 'terms' ? (
+          <Suspense fallback={<p className="sr-only" role="status">กำลังโหลด…</p>}><TermsPage onPrivacy={() => navigate('privacy')} /></Suspense>
         ) : route.notFound ? (
           <section aria-labelledby="nf-title">
             <h1 id="nf-title" className="sr-only">ไม่พบหน้านี้</h1>
@@ -115,6 +122,8 @@ function Shell() {
       </main>
       <footer className={`container ${s.footer}`}>
         <a href="/privacy" onClick={(e) => { e.preventDefault(); navigate('privacy'); }}>นโยบายความเป็นส่วนตัว</a>
+        <span aria-hidden="true"> · </span>
+        <a href="/terms" onClick={(e) => { e.preventDefault(); navigate('terms'); }}>เงื่อนไขการใช้งาน</a>
       </footer>
     </>
   );
