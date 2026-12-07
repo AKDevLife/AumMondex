@@ -88,7 +88,8 @@
 - ชุดข้อมูล VIP (`supabase/vip-assets/packs/v1.json`: เพลง/เสียง/สกิน/เทมเพลต/ไอคอน) อยู่ใน bucket ส่วนตัว `vip-assets` — ดาวน์โหลดได้เฉพาะ session VIP ปัจจุบัน, ไม่อยู่ใน public build (ตรวจแล้ว); สี/ธีมพื้นหลัง/ลายน้ำ/นับคะแนน ตรวจฝั่ง client (ยอมรับ) · อัปโหลดชุด: Supabase dashboard → Storage → vip-assets → `packs/v1.json` (หรือ `npm run vip:upload-assets` พร้อม service-role key ทาง env — ห้าม commit)
 - ทดสอบเฟส 4: `npm test` 264 passed/7 skipped, `check:browser` ALL PASSED, public build clean
 - เฟส 5: `/privacy` เพิ่มข้อ 5 สมาชิก VIP (อีเมล, สลิป ลบ 30 วันหลังตรวจ, คำขอ/อีเมลเก็บไม่เกิน 5 ปีเป็นหลักฐานการชำระเงิน, session/อุปกรณ์, Realtime, ฐานทางกฎหมาย: สัญญา + กฎหมายภาษี) · `/terms` เพิ่มข้อ 2 VIP (39 บาท/เดือน, ไม่ต่ออายุอัตโนมัติ, 1 เครื่อง, คืนเงินเมื่อไม่ได้รับอนุมัติภายใน 30 วัน, ไม่คืนเงินหลังอนุมัติเว้นแต่ระบบผิดพลาด) · `/vip` แจ้งว่าการส่งสลิปถือว่ายอมรับเงื่อนไข
-- ค้าง: อัปโหลด `packs/v1.json` · ลบคำขอ/สมาชิก VIP ที่เกิน 5 ปีอัตโนมัติ (ต้องเพิ่ม migration — ยังไม่เร่งด่วน) · เฟส 5 แก้ `/privacy` (อีเมล, สลิป) · เปลี่ยน QR ทดสอบเป็น PromptPay จริง
+- อัปโหลด `packs/v1.json` (7,536 bytes) เข้า `vip-assets` แล้ว 2026-12-07 (`npm run vip:upload-assets`, service-role key ใช้ครั้งเดียวผ่าน env ไม่บันทึก) — ตรวจแล้ว anon/URL สาธารณะดาวน์โหลดไม่ได้ (400)
+- ค้าง: QR PromptPay จริง · ทดสอบ end-to-end ด้วยบัญชีจริง · ลบคำขอ/สมาชิก VIP ที่เกิน 5 ปีอัตโนมัติ (ต้องเพิ่ม migration — ยังไม่เร่งด่วน) · เฟส 5 แก้ `/privacy` (อีเมล, สลิป) · เปลี่ยน QR ทดสอบเป็น PromptPay จริง
 
 ## ขั้นตอนบังคับ
 - แก้ฐานข้อมูล: อนุมัติ → ทดสอบใน `begin … rollback` + `rls_test.sql` → รัน workflow `db-backup` → apply → `npm run check:health`
