@@ -48,6 +48,6 @@ export function renderBillImage(people: PersonShare[], total: number, accent = '
   ctx.fillStyle = accent; ctx.beginPath(); ctx.roundRect(P, y + 8, W - P * 2, 110, 28); ctx.fill();
   ctx.fillStyle = '#ffffff'; ctx.font = font(700, 40); ctx.fillText('รวมทั้งบิล', P + 32, y + 40);
   ctx.font = font(800, 48); right(`${fmt(total)} บาท`, W - P - 32, y + 36);
-  ctx.fillStyle = '#94a3b8'; ctx.font = font(400, 24); ctx.fillText('AumMondex · aum-mon-dex.vercel.app', P, H - P + 8);
+  ctx.fillStyle = '#94a3b8'; ctx.font = font(400, 24); ctx.fillText('AumMondex · aummondex.pages.dev', P, H - P + 8);
   return c.toDataURL('image/png');
 }

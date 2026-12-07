@@ -2,7 +2,7 @@
 
 เว็บช่วยตัดสินใจและเครื่องมือประจำวัน (ภาษาไทย) — ไอเดียกิจกรรม, กินอะไรดี, เครื่องคำนวณ 34 ตัว, สุขภาพและฟิตเนส, สุ่มตัวเลข — ขับเคลื่อนด้วย Category Registry (เพิ่มหมวดได้โดยไม่แก้ UI)
 
-- Public: https://aum-mon-dex.vercel.app · Admin: https://aum-mon-dex-admin.vercel.app
+- Public: https://aummondex.pages.dev · Admin: https://aummondex-admin.pages.dev
 - Stack: TypeScript · React 19 · Vite · Vitest · Playwright · Supabase (Postgres + RLS)
 
 ```bash

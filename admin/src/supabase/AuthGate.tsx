@@ -12,7 +12,7 @@ import { MfaGate, sessionAal } from './MfaGate';
 import { SupabaseAdminApi, permissionsFor, type Role } from './SupabaseAdminApi';
 
 const LOGO = new URL('../../../web/public/icons/icon.svg', import.meta.url).href;
-const SITE_URL = 'https://aum-mon-dex.vercel.app';
+const SITE_URL = 'https://aummondex.pages.dev';
 const ROLE_LABEL: Record<Role, string> = { viewer: 'ผู้ดู', editor: 'ผู้แก้ไข', admin: 'ผู้ดูแล' };
 
 function LoginForm({ db }: { db: SupabaseClient }) {
