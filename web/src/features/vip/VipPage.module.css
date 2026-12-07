@@ -10,8 +10,8 @@
 .warn { color: var(--color-warning-text); font-weight: 600; }
 .perks { list-style: none; padding: 0; margin: var(--space-4) 0 0; display: grid; gap: var(--space-2); }
 .perks li { display: flex; gap: var(--space-2); }
-.payCard { display: flex; gap: var(--space-4); align-items: center; flex-wrap: wrap; padding: var(--space-4); }
-.payCard p { margin: 0 0 var(--space-1); }
+.payCard { display: flex; flex-direction: column; gap: var(--space-3); align-items: center; text-align: center; padding: var(--space-4); }
+.payCard p { margin: 0 0 var(--space-2); }
 .qr { width: 11rem; height: 11rem; border-radius: 0.5rem; border: 1px solid var(--color-border); }
 .form { display: grid; gap: var(--space-3); max-width: 28rem; }
 .row { display: flex; gap: var(--space-2); flex-wrap: wrap; }
@@ -37,3 +37,5 @@
 .perkIcon { font-size: 1.3rem; }
 .verify { background: var(--color-surface-2, rgba(0,0,0,.04)); border-radius: 0.5rem; padding: var(--space-2); }
 .trust { margin-top: var(--space-8); }
+.file input[type='file'] { padding: var(--space-2) var(--space-2); min-height: 0; line-height: 1.5; cursor: pointer; }
+.file input[type='file']::file-selector-button { border: 0; border-radius: var(--radius-full); padding: var(--space-2) var(--space-4); margin-right: var(--space-3); background: var(--color-primary-soft); color: var(--color-primary-strong, var(--color-primary)); font: inherit; font-weight: 600; cursor: pointer; }

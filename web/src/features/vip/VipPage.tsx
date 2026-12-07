@@ -109,9 +109,8 @@ export function VipPage({ vip, onPrivacy }: { vip: VipService; onPrivacy: () => 
             </svg>
           )}
           <div>
-            <p>สแกนด้วยแอปธนาคาร ยอด <strong>{priceText}</strong> จะขึ้นให้อัตโนมัติ</p>
-            <p className={s.verify}>🔐 ชื่อบัญชีที่ต้องขึ้นในแอปธนาคาร: <strong>นาย กฤษนันท์ ประดู่ทอง</strong> — ถ้าไม่ตรง อย่าโอน</p>
-            <p className={s.muted}>ใช้มือถือเครื่องนี้โอน? กดบันทึก QR แล้วเลือก "สแกนจากรูป" ในแอปธนาคาร · เก็บสลิปไว้แนบในขั้นต่อไป</p>
+            <p>ยอด <strong>{priceText}</strong></p>
+            <p className={s.verify}>🔐 ชื่อบัญชี: <strong>นาย กฤษนันท์ ประดู่ทอง</strong></p>
             <Button size="sm" onClick={saveQr} disabled={!matrix}>บันทึกรูป QR</Button>
           </div>
         </Card>
@@ -178,7 +177,7 @@ function RequestForm({ vip, onPrivacy }: { vip: VipService; onPrivacy: () => voi
           <Input label="อีเมลที่จะผูกกับ VIP" type="email" autoComplete="email" inputMode="email" value={email}
             onChange={(e) => { setEmail(e.target.value); setError(null); }} placeholder="you@example.com"
             error={error?.field === 'email' ? error.text : undefined} />
-          <Input label="รูปสลิป (JPG, PNG, WEBP ไม่เกิน 5 MB)" type="file" accept={Object.keys(VIP_LIMITS.types).join(',')}
+          <Input className={s.file} label="รูปสลิป (JPG, PNG, WEBP ไม่เกิน 5 MB)" type="file" accept={Object.keys(VIP_LIMITS.types).join(',')}
             onChange={(e) => { setSlip(e.target.files?.[0] ?? null); setError(null); }} error={error?.field === 'slip' ? error.text : undefined} />
           {slip && <p className={s.small}>📎 {slip.name} ({Math.ceil(slip.size / 1024)} KB)</p>}
           {error?.field === 'form' && <p className={s.warn} role="alert">{error.text}</p>}
