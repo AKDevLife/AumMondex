@@ -83,7 +83,8 @@
 - Supabase Auth: เปิด sign-up, redirect `https://aummondex.pages.dev/vip` — อีเมลในตัว (ฟรี) ส่งได้ ~2 ฉบับ/ชม. และแก้ template ไม่ได้ จึงใช้ลิงก์แทนรหัส OTP; ตั้ง SMTP (เช่น Resend) เมื่อโควตาไม่พอ
 - ทดสอบ: `npm test` 241 passed/7 skipped · rls_test + VIP (rollback) 105/107 (2 ข้อ "last admin" เดิม) · production: `/vip` ราคา/QR/validation ไม่มี error, `check:health` ALL OK · ยังไม่ทดสอบ: ส่งสลิปจริง, ลิงก์อีเมล, การเตะเครื่องเดิม (ต้องใช้อีเมลจริงของผู้ใช้)
 - ข้อจำกัด: สี/CSS ปลดล็อกฝั่ง client ได้ (ยอมรับ, มีข้อห้ามใน `/terms`); ไฟล์ VIP ป้องกันด้วย bucket ส่วนตัว
-- ค้าง: เฟส 3 แท็บคำขอ VIP ใน Admin · เฟส 4 ฟีเจอร์ VIP + จำกัดสีฟรีเหลือน้ำเงิน/ดำ · เฟส 5 แก้ `/privacy` (อีเมล, สลิป) · เปลี่ยน QR ทดสอบเป็น PromptPay จริง
+- เฟส 3 (PR #32): Admin แท็บ "คำขอ VIP" — ดูสลิป (ดาวน์โหลดผ่าน session → blob URL, CSP admin `img-src blob:`), อนุมัติ +1 เดือน (ต้องมีสลิป)/ปฏิเสธ (ต้องมีเหตุผล) เฉพาะ admin, รายชื่อสมาชิก, ลบสลิปที่ตรวจแล้ว > 30 วันผ่าน Storage API เมื่อ admin เปิดแท็บ — `npm test` 246 passed/7 skipped, production CSP ตรวจแล้ว · ยังไม่ทดสอบ end-to-end กับบัญชีจริง
+- ค้าง: เฟส 4 ฟีเจอร์ VIP + จำกัดสีฟรีเหลือน้ำเงิน/ดำ · เฟส 5 แก้ `/privacy` (อีเมล, สลิป) · เปลี่ยน QR ทดสอบเป็น PromptPay จริง
 
 ## ขั้นตอนบังคับ
 - แก้ฐานข้อมูล: อนุมัติ → ทดสอบใน `begin … rollback` + `rls_test.sql` → รัน workflow `db-backup` → apply → `npm run check:health`
