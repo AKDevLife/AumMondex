@@ -4,6 +4,6 @@
   backdrop-filter: var(--glass-blur);
   transition: box-shadow var(--duration), border-color var(--duration);
 }
-.interactive:hover { box-shadow: var(--shadow-lg), var(--glass-outline), var(--glass-highlight); transform: translateY(-2px); }
+@media (hover: hover) { .interactive:hover { box-shadow: var(--shadow-lg), var(--glass-outline), var(--glass-highlight); transform: translateY(-2px); } }
 .interactive { transition: box-shadow var(--duration), transform var(--duration), border-color var(--duration); }
 .highlight { border-color: var(--color-accent); box-shadow: 0 0 0 3px var(--color-accent-soft), var(--shadow-md); }
