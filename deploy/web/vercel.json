@@ -57,6 +57,11 @@
   "cleanUrls": true,
   "redirects": [
     {
+      "source": "/health-water",
+      "destination": "/",
+      "permanent": true
+    },
+    {
       "source": "/health-calorie-burn",
       "destination": "/",
       "permanent": true

@@ -43,4 +43,5 @@ export const MOVED_TOOLS: Readonly<Record<string, string>> = {
   'health-heart-rate': '/',
   'fitness-moves': '/',
   'health': '/',
+  'health-water': '/',
 };

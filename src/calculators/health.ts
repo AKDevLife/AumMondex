@@ -37,24 +37,4 @@ export const bmi: CalculatorSpec = {
 
 
 
-export const water: CalculatorSpec = {
-  id: 'health-water', group: 'health', label: 'ปริมาณน้ำต่อวัน', icon: '💧',
-  description: 'ประมาณปริมาณน้ำดื่มต่อวันจากน้ำหนักตัว',
-  inputs: [{ key: 'weight', label: 'น้ำหนัก', type: 'number', unit: 'กก.' }],
-  compute(v) {
-    const p = parse(v, { weight: W });
-    if (!p.ok) return p;
-    const lo = p.v.weight * 30, hi = p.v.weight * 35;
-    return { ok: true, outputs: [
-      { label: 'ประมาณ', value: `${fmt(lo / 1000, 1)}–${fmt(hi / 1000, 1)} ลิตร/วัน`, primary: true },
-      { label: 'มิลลิลิตร', value: `${fmt(Math.round(lo), 0)}–${fmt(Math.round(hi), 0)} มล.` },
-    ] };
-  },
-  formula: 'น้ำ = น้ำหนัก (กก.) × 30–35 มล. (รวมน้ำจากอาหารและเครื่องดื่มทั้งหมด)',
-  assumptions: ['เป็นค่าประมาณทั่วไป ไม่ใช่ข้อกำหนดเฉพาะบุคคล — เพิ่มเมื่ออากาศร้อนหรือออกกำลังกาย', 'ผู้ที่เป็นโรคไต โรคหัวใจ หรือถูกจำกัดน้ำ ให้ปฏิบัติตามคำแนะนำของแพทย์ ไม่ใช้ค่านี้', 'อ้างอิง: แนวทาง 30–35 มล./กก./วัน สำหรับผู้ใหญ่สุขภาพดี (ESPEN guideline on hydration)'],
-  disclaimer: HEALTH_DISCLAIMER,
-};
-
-
-
-export const healthCalculators: readonly CalculatorSpec[] = [bmi, water];
+export const healthCalculators: readonly CalculatorSpec[] = [bmi];

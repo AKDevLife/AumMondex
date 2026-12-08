@@ -15,7 +15,7 @@ const loadAll = (): Entry[] => readdirSync(dataDir).filter((f) => f.endsWith('.j
 describe('app categories & sample data', () => {
   it('registers sections, sub-categories and tools with icons; hierarchy is consistent', () => {
     const r = createAppRegistry();
-    expect(r.roots().map((c) => c.id)).toEqual(['calculators', 'random', 'random-score', 'text-count', 'health-water', 'time-zone', 'text-password', 'text-qr', 'health-bmi']);
+    expect(r.roots().map((c) => c.id)).toEqual(['calculators', 'random', 'random-score', 'text-count', 'time-zone', 'text-password', 'text-qr', 'health-bmi']);
     expect(r.children('random').map((c) => c.id)).toEqual(['ideas-challenge', 'random-dice', 'random-coin', 'random-wheel', 'ideas-daily', 'random-list', 'random-number', 'food', 'fitness-activities']);
     expect(r.children('calculators').map((c) => c.id)).toEqual(['calc-finance', 'calc-average', 'calc-fuel', 'calc-age', 'calc-unit-price', 'calc-days-between', 'calc-percent', 'calc-unit-converter', 'calc-time-between', 'calc-split']);
     expect(r.list().filter((c) => c.kind === 'tool' && (c.parent === 'calculators' || c.parent?.startsWith('calc-')))).toHaveLength(15);

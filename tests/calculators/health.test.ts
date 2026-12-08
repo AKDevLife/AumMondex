@@ -18,17 +18,11 @@ describe('health calculators', () => {
     expect(errs(run('health-bmi', { height: '0', weight: '65' }))).toHaveProperty('height');
     expect(errs(run('health-bmi', { height: '170', weight: 'x' }))).toHaveProperty('weight');
   });
-  it('water 30–35 ml/kg', () => {
-    const r = run('health-water', { weight: '60' });
-    expect(primary(r)).toBe('1.8–2.1 ลิตร/วัน');
-    expect(out(r, 'มิลลิลิตร')).toBe('1,800–2,100 มล.');
-    expect(errs(run('health-water', { weight: '-1' }))).toHaveProperty('weight');
-  });
   it('ideal weight at BMI 22 is shown with BMI', () => {
     expect(out(run('health-bmi', { height: '180', weight: '70' }), 'น้ำหนักที่เหมาะสม (BMI 22)')).toBe('71.3 กก.');
   });
   it('every health tool shows a disclaimer and a reference', () => {
-    for (const id of ['health-bmi', 'health-water']) {
+    for (const id of ['health-bmi']) {
       const c = findCalculator(id)!;
       expect(c.disclaimer).toMatch(/ไม่ใช่การวินิจฉัยโรค/);
       expect((c.assumptions ?? []).join(' ')).toMatch(/อ้างอิง/);
@@ -51,6 +45,6 @@ describe('fitness data', () => {
   }
   it("health tools sit on the home page (section has too few items)", () => {
     expect(registry.has("health")).toBe(false);
-    expect(registry.roots().map((c) => c.id)).toEqual(expect.arrayContaining(["health-bmi", "health-water"]));
+    expect(registry.roots().map((c) => c.id)).toEqual(expect.arrayContaining(["health-bmi"]));
   });
 });
