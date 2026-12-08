@@ -1,5 +1,5 @@
 import { useMemo, useState, type FormEvent } from 'react';
-import { shareUrl, valuesFromUrl, type CalcInput, type CalculatorSpec } from '@core';
+import { isShown, shareUrl, valuesFromUrl, type CalcInput, type CalculatorSpec } from '@core';
 import { Button } from '../../ui/Button';
 import { Card } from '../../ui/Card';
 import { Input, Select, Textarea } from '../../ui/Field';
@@ -27,7 +27,7 @@ export function CalculatorView({ spec }: { spec: CalculatorSpec }) {
   const [touched, setTouched] = useState(() => Object.keys(valuesFromUrl(spec, window.location.search)).length > 0);
   const result = useMemo(() => spec.compute(values), [spec, values]);
   // Show errors only after the user tried to calculate or once every required field has something.
-  const filled = spec.inputs.every((i) => i.optional || i.type === 'select' || (values[i.key] ?? '').trim() !== '');
+  const filled = spec.inputs.every((i) => !isShown(i, values) || i.optional || i.type === 'select' || (values[i.key] ?? '').trim() !== '');
   const showErrors = touched || filled;
   const errors = !result.ok && showErrors ? result.errors : {};
   const submit = (e: FormEvent) => { e.preventDefault(); setTouched(true); };
@@ -40,7 +40,7 @@ export function CalculatorView({ spec }: { spec: CalculatorSpec }) {
     <div className={s.wrap}>
       <Card as="section" aria-label="กรอกข้อมูล">
         <form className={s.form} onSubmit={submit} noValidate>
-          {spec.inputs.map((i) => (
+          {spec.inputs.filter((i) => isShown(i, values)).map((i) => (
             <Field key={i.key} input={i} value={values[i.key] ?? ''} error={errors[i.key]} onChange={(v) => setValues((x) => ({ ...x, [i.key]: v }))} />
           ))}
           <div className={s.actions}>

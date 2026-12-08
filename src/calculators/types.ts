@@ -11,6 +11,8 @@ export interface CalcInput {
   default?: string;
   options?: readonly { value: string; label: string }[];
   optional?: boolean;
+  /** Show only when another input has one of these values (merged calculators). */
+  showIf?: { key: string; values: readonly string[] };
 }
 
 export interface CalcOutput { label: string; value: string; primary?: boolean }

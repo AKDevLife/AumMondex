@@ -1,3 +1,4 @@
+import { withModes } from './modes.js';
 import type { CalcOutput, CalculatorSpec } from './types.js';
 import { fail, fmt, parse } from './util.js';
 import { THAI_HOLIDAY_YEARS, THAI_HOLIDAYS } from './thaiHolidays.js';
@@ -147,4 +148,11 @@ export const dueDate: CalculatorSpec = {
   formula: 'ทุกวัน: วันเริ่ม + จำนวนวัน · วันทำการ: เลื่อนไปทีละวันโดยข้ามเสาร์–อาทิตย์และวันหยุดสถาบันการเงิน (ประกาศ ธปท. รวมวันชดเชย)',
 };
 
-export const datetimeCalculators = [age, daysBetween, countdown, timeBetween, dueDate];
+export const dateDays = withModes({ id: 'calc-days-between', group: 'datetime', label: 'นับวัน / วันครบกำหนด', icon: '📅',
+  description: 'นับจำนวนวันและวันทำการระหว่างวันที่ นับถอยหลังถึงวันสำคัญ หรือบวกวันหาวันครบกำหนด' }, 'ต้องการ', [
+  { value: 'between', label: 'จำนวนวันระหว่างวันที่', spec: daysBetween },
+  { value: 'countdown', label: 'นับถอยหลังถึงวันสำคัญ', spec: countdown },
+  { value: 'due', label: 'วันครบกำหนด (บวกวัน)', spec: dueDate },
+]);
+
+export const datetimeCalculators = [age, dateDays, timeBetween];

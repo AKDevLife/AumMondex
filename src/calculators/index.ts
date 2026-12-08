@@ -6,6 +6,7 @@ import type { CalcGroup, CalculatorSpec } from './types.js';
 import { unitCalculators } from './units.js';
 
 export * from './types.js';
+export { isShown, MODE_KEY, withModes } from './modes.js';
 export { shareUrl, valuesFromUrl } from './share.js';
 export { roundToTotal, splitItemized, type BillInput, type BillItem, type BillResult, type PersonShare } from './billSplit.js';
 import { incomeTax, unitPrice, withholding } from './thaiTax.js';

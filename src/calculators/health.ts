@@ -61,6 +61,7 @@ export const bmi: CalculatorSpec = {
       { label: 'BMI', value: fmt(b, 1), primary: true },
       { label: 'เกณฑ์', value: bmiClass(b) },
       { label: 'ช่วงน้ำหนักปกติ (BMI 18.5–22.9)', value: `${fmt(18.5 * m * m, 1)}–${fmt(22.9 * m * m, 1)} กก.` },
+      { label: 'น้ำหนักที่เหมาะสม (BMI 22)', value: `${fmt(22 * m * m, 1)} กก.` },
     ] };
   },
   formula: 'BMI = น้ำหนัก (กก.) ÷ ส่วนสูง (ม.)² · เกณฑ์เอเชีย (WHO Asia-Pacific 2000): <18.5 น้อย · 18.5–22.9 ปกติ · 23–24.9 เกิน · 25–29.9 อ้วน 1 · ≥30 อ้วน 2',
@@ -68,23 +69,10 @@ export const bmi: CalculatorSpec = {
   disclaimer: HEALTH_DISCLAIMER,
 };
 
-export const bmr: CalculatorSpec = {
-  id: 'health-bmr', group: 'health', label: 'BMR พลังงานพื้นฐาน', icon: '🔥',
-  description: 'พลังงานที่ร่างกายใช้ขณะพักต่อวันโดยประมาณ (สูตร Mifflin-St Jeor)',
-  inputs: bodyInputs,
-  compute(v) {
-    const p = parse(v, { age: AGE, height: H, weight: W });
-    if (!p.ok) return p;
-    return { ok: true, outputs: [{ label: 'BMR', value: `${kcal(bmrMifflin(p.v.weight, p.v.height, p.v.age, v.sex ?? "male"))}/วัน`, primary: true }] };
-  },
-  formula: 'Mifflin-St Jeor: BMR = 10×น้ำหนัก(กก.) + 6.25×ส่วนสูง(ซม.) − 5×อายุ + 5 (ชาย) หรือ − 161 (หญิง)',
-  assumptions: ['สำหรับผู้ใหญ่; คลาดเคลื่อนได้ประมาณ ±10% ต่อบุคคล', 'อ้างอิง: Mifflin MD et al., Am J Clin Nutr 1990;51:241–247'],
-  disclaimer: HEALTH_DISCLAIMER,
-};
 
 export const tdee: CalculatorSpec = {
-  id: 'health-tdee', group: 'health', label: 'TDEE พลังงานต่อวัน', icon: '🏃',
-  description: 'พลังงานที่ใช้ต่อวันโดยประมาณ จาก BMR × ระดับกิจกรรม',
+  id: 'health-tdee', group: 'health', label: 'TDEE / BMR พลังงานต่อวัน', icon: '🏃',
+  description: 'พลังงานพื้นฐาน (BMR) และพลังงานที่ใช้ต่อวัน (TDEE) ตามระดับกิจกรรม',
   inputs: [...bodyInputs, { key: 'activity', label: 'ระดับกิจกรรม', type: 'select', default: '1.2', options: ACTIVITY }],
   compute(v) {
     const p = parse(v, { age: AGE, height: H, weight: W });
@@ -117,25 +105,6 @@ export const water: CalculatorSpec = {
   disclaimer: HEALTH_DISCLAIMER,
 };
 
-export const idealWeight: CalculatorSpec = {
-  id: 'health-ideal-weight', group: 'health', label: 'น้ำหนักที่เหมาะสม', icon: '🎯',
-  description: 'ประมาณน้ำหนักที่เหมาะสมจากส่วนสูง (BMI 22 และสูตร Devine)',
-  inputs: [{ key: 'sex', label: 'เพศ (ตามที่สูตรใช้)', type: 'select', default: 'male', options: SEX }, { key: 'height', label: 'ส่วนสูง', type: 'number', unit: 'ซม.' }],
-  compute(v) {
-    const p = parse(v, { height: { min: 130, max: 250 } });
-    if (!p.ok) return p;
-    const m = p.v.height / 100, inch = p.v.height / 2.54;
-    const devine = (v.sex === 'female' ? 45.5 : 50) + 2.3 * Math.max(0, inch - 60);
-    return { ok: true, outputs: [
-      { label: 'ที่ BMI 22', value: `${fmt(22 * m * m, 1)} กก.`, primary: true },
-      { label: 'ช่วง BMI 18.5–22.9', value: `${fmt(18.5 * m * m, 1)}–${fmt(22.9 * m * m, 1)} กก.` },
-      { label: 'สูตร Devine', value: `${fmt(devine, 1)} กก.` },
-    ] };
-  },
-  formula: 'BMI 22: 22 × ส่วนสูง(ม.)² · Devine: 50 (ชาย) / 45.5 (หญิง) + 2.3 × (ส่วนสูงเป็นนิ้ว − 60)',
-  assumptions: ['เป็นค่าอ้างอิงคร่าวๆ ไม่คำนึงถึงมวลกล้ามเนื้อ โครงสร้างร่างกาย หรืออายุ', 'อ้างอิง: Devine BJ, Drug Intell Clin Pharm 1974;8:650–655; WHO Asia-Pacific BMI cut-offs'],
-  disclaimer: HEALTH_DISCLAIMER,
-};
 
 export const heartRate: CalculatorSpec = {
   id: 'health-heart-rate', group: 'health', label: 'โซนอัตราการเต้นหัวใจ', icon: '❤️',
@@ -251,5 +220,5 @@ export const workout: CalculatorSpec = {
   disclaimer: `${HEALTH_DISCLAIMER} · ${STOP}`,
 };
 
-export const healthCalculators: readonly CalculatorSpec[] = [bmi, bmr, tdee, water, idealWeight, heartRate, calorieBurn, steps];
+export const healthCalculators: readonly CalculatorSpec[] = [bmi, tdee, water, heartRate, calorieBurn, steps];
 export const fitnessTools: readonly CalculatorSpec[] = [workout];

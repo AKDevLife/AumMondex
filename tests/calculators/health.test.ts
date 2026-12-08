@@ -21,9 +21,9 @@ describe('health calculators', () => {
   it('BMR Mifflin-St Jeor (textbook values)', () => {
     expect(bmrMifflin(70, 175, 30, 'male')).toBeCloseTo(1648.75);
     expect(bmrMifflin(60, 165, 30, 'female')).toBeCloseTo(1320.25);
-    expect(primary(run('health-bmr', { sex: 'male', age: '30', height: '175', weight: '70' }))).toBe('1,649 kcal/วัน');
-    expect(errs(run('health-bmr', { sex: 'male', age: '30.5', height: '175', weight: '70' }))).toHaveProperty('age');
-    expect(errs(run('health-bmr', { sex: 'male', age: '10', height: '175', weight: '70' }))).toHaveProperty('age');
+    expect(out(run('health-tdee', { sex: 'male', age: '30', height: '175', weight: '70', activity: '1.2' }), 'BMR')).toBe('1,649 kcal/วัน');
+    expect(errs(run('health-tdee', { sex: 'male', age: '30.5', height: '175', weight: '70', activity: '1.2' }))).toHaveProperty('age');
+    expect(errs(run('health-tdee', { sex: 'male', age: '10', height: '175', weight: '70', activity: '1.2' }))).toHaveProperty('age');
   });
   it('TDEE = BMR × activity factor', () => {
     const r = run('health-tdee', { sex: 'male', age: '30', height: '175', weight: '70', activity: '1.55' });
@@ -36,11 +36,8 @@ describe('health calculators', () => {
     expect(out(r, 'มิลลิลิตร')).toBe('1,800–2,100 มล.');
     expect(errs(run('health-water', { weight: '-1' }))).toHaveProperty('weight');
   });
-  it('ideal weight (BMI 22, Devine)', () => {
-    const r = run('health-ideal-weight', { sex: 'male', height: '180' });
-    expect(primary(r)).toBe('71.3 กก.');
-    expect(out(r, 'สูตร Devine')).toBe('75 กก.');
-    expect(errs(run('health-ideal-weight', { sex: 'male', height: '100' }))).toHaveProperty('height');
+  it('ideal weight at BMI 22 is shown with BMI', () => {
+    expect(out(run('health-bmi', { height: '180', weight: '70' }), 'น้ำหนักที่เหมาะสม (BMI 22)')).toBe('71.3 กก.');
   });
   it('heart rate zones (Tanaka, Karvonen)', () => {
     const r = run('health-heart-rate', { age: '40', rest: '' });
@@ -60,7 +57,7 @@ describe('health calculators', () => {
     expect(errs(run('health-steps', { sex: 'male', height: '170', steps: '1.5' }))).toHaveProperty('steps');
   });
   it('every health tool shows a disclaimer and a reference', () => {
-    for (const id of ['health-bmi', 'health-bmr', 'health-tdee', 'health-water', 'health-ideal-weight', 'health-heart-rate', 'health-calorie-burn', 'health-steps', 'fitness-routine']) {
+    for (const id of ['health-bmi', 'health-tdee', 'health-water', 'health-heart-rate', 'health-calorie-burn', 'health-steps', 'fitness-routine']) {
       const c = findCalculator(id)!;
       expect(c.disclaimer).toMatch(/ไม่ใช่การวินิจฉัยโรค/);
       expect((c.assumptions ?? []).join(' ')).toMatch(/อ้างอิง/);
@@ -96,7 +93,7 @@ describe('fitness data', () => {
   }
   it('health section structure', () => {
     expect(registry.children('health').map((c) => c.id)).toEqual(['health-calc', 'fitness-activities', 'fitness-moves', 'fitness-routine']);
-    expect(registry.children('health-calc')).toHaveLength(8);
+    expect(registry.children('health-calc')).toHaveLength(6);
     expect(registry.children('calculators').map((c) => c.id)).not.toContain('calc-health');
   });
 });

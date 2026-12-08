@@ -1,3 +1,4 @@
+import { withModes } from './modes.js';
 import type { CalculatorSpec } from './types.js';
 import { baht, fail, fmt, parse, round } from './util.js';
 
@@ -121,5 +122,17 @@ export const roi: CalculatorSpec = {
   assumptions: ['ไม่รวมเงินปันผล ภาษี และค่าธรรมเนียม เว้นแต่รวมไว้ในมูลค่าปัจจุบันแล้ว'], disclaimer: FIN_NOTE,
 };
 
-export const financeCalculators = [simpleInterest, compoundInterest, monthlySavings, savingsGoal, loan, roi];
+export const interest = withModes({ id: 'calc-compound-interest', group: 'finance', label: 'ดอกเบี้ยเงินฝาก', icon: '📈',
+  description: 'ดอกเบี้ยแบบทบต้นหรือแบบธรรมดา จากเงินต้น อัตราต่อปี และระยะเวลา' }, 'วิธีคิดดอกเบี้ย', [
+  { value: 'compound', label: 'ทบต้น', spec: compoundInterest },
+  { value: 'simple', label: 'อย่างง่าย (ไม่ทบต้น)', spec: simpleInterest },
+]);
+
+export const savings = withModes({ id: 'calc-savings-goal', group: 'finance', label: 'วางแผนเงินออม', icon: '🎯',
+  description: 'ต้องออมเดือนละเท่าไรถึงเป้าหมาย หรือออมเดือนละเท่านี้จะได้เท่าไร' }, 'ต้องการรู้', [
+  { value: 'goal', label: 'ต้องออมเดือนละเท่าไร', spec: savingsGoal },
+  { value: 'monthly', label: 'ออมรายเดือนแล้วจะได้เท่าไร', spec: monthlySavings },
+]);
+
+export const financeCalculators = [interest, savings, loan, roi];
 void fail;

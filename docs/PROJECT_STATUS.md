@@ -101,6 +101,8 @@
 - ทุกปี: ตรวจอัตรา/ค่าลดหย่อนใน `src/calculators/thaiTax.ts` กับกรมสรรพากร
 - ทุกปี: อัปเดต `src/calculators/thaiHolidays.ts` เมื่อ ธปท. ประกาศวันหยุดปีถัดไป (มีข้อมูลถึง 2570)
 
+- รวมเครื่องมือซ้ำ (2026-12-08): วันที่ 3→1 (`calc-days-between` โหมด between/countdown/due), ดอกเบี้ย 2→1 (`calc-compound-interest`), เงินออม 2→1 (`calc-savings-goal`), ลบ BMR (อยู่ใน TDEE) และน้ำหนักที่เหมาะสม (อยู่ใน BMI) · เพิ่ม `CalcInput.showIf` + `withModes()` · test 278 ผ่าน, check:browser ผ่าน, check:qa fail เดิม 2 · `category_schemas` ใน DB ยังมีแถวเก่า 6 id (ไม่กระทบ — ลบได้เมื่ออนุมัติ)
+
 ## Known issues
 - โปรโมชั่น VIP (migration `20261208000000_vip_promotions`, apply 2026-12-08 หลัง db-backup): Admin แท็บ VIP → "โปรโมชั่น VIP" ตั้งช่วงวัน/เลือกสิทธิ์ 8 กลุ่ม/ซ่อน QR (editor+); ทุกคนอ่านผ่าน RPC `vip_promotion()`; VIP pack เปิดให้ anon อ่านเมื่อโปรโมชั่นมีสิทธิ์ sounds/skins/bills/icons; โปรโมชั่นปัจจุบัน "ทดลอง VIP ฟรี 1 เดือน" ถึง 7 ม.ค. 2570 (ทุกสิทธิ์ + ซ่อน QR) · rls_test: ข้อใหม่ 10 ข้อผ่าน (fail เดิม 3 ข้อ: 34, 35, 98 มีก่อนแล้ว)
 - ขึ้น production 2026-12-08 (merge 80de648): /vip ระหว่างโปรฯ แสดงข้อเสนอก่อน ไม่ต้องกรอกอีเมล — ตรวจด้วยเบราว์เซอร์บน aummondex.pages.dev ผ่าน · check:qa มี fail เดิม 2 ข้อ (`/vip?join=1` ไม่อยู่ใน sitemap) · check:health ข้อ supabase ต้องตั้ง env · rls_test ข้อ 98 แก้แล้ว (test นับไฟล์ pack จริงรวม) — เหลือ fail เดิม 34, 35

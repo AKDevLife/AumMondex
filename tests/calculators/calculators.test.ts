@@ -75,16 +75,16 @@ describe('finance (textbook values)', () => {
     expect(loanPayment(1200, 0, 12)).toBe(100);
   });
   it('simple & compound interest', () => {
-    expect(primary(run('calc-simple-interest', { p: '10000', r: '5', t: '2' }))).toBe('1,000.00 บาท');
+    expect(primary(run('calc-compound-interest', { calc: 'simple', p: '10000', r: '5', t: '2' }))).toBe('1,000.00 บาท');
     expect(primary(run('calc-compound-interest', { p: '10000', r: '5', t: '10', n: '1' }))).toBe('16,288.95 บาท');
     const m = run('calc-compound-interest', { p: '10000', r: '5', t: '10', n: '12' });
     expect(primary(m)).toBe('16,470.09 บาท');
     expect(out(m, 'อัตราผลตอบแทนที่แท้จริงต่อปี (EAR)')).toBe('5.116%');
-    expect(errs(run('calc-simple-interest', { p: '-1', r: '5', t: '1' }))).toHaveProperty('p');
+    expect(errs(run('calc-compound-interest', { calc: 'simple', p: '-1', r: '5', t: '1' }))).toHaveProperty('p');
   });
   it('savings, goal, loan, ROI', () => {
-    expect(primary(run('calc-monthly-savings', { pmt: '1000', r: '0', years: '1' }))).toBe('12,000.00 บาท');
-    expect(primary(run('calc-monthly-savings', { pmt: '1000', r: '12', years: '1' }))).toBe('12,682.50 บาท');
+    expect(primary(run('calc-savings-goal', { calc: 'monthly', pmt: '1000', r: '0', years: '1' }))).toBe('12,000.00 บาท');
+    expect(primary(run('calc-savings-goal', { calc: 'monthly', pmt: '1000', r: '12', years: '1' }))).toBe('12,682.50 บาท');
     expect(primary(run('calc-savings-goal', { goal: '12000', years: '1', r: '0' }))).toBe('1,000.00 บาท');
     expect(primary(run('calc-savings-goal', { goal: '1000', years: '1', r: '0', initial: '5000' }))).toBe('0.00 บาท');
     expect(primary(run('calc-loan', { p: '100000', r: '12', months: '12', type: 'amortized' }))).toBe('8,884.88 บาท');
@@ -116,9 +116,9 @@ describe('date & time', () => {
   });
   it('countdown relative to now', () => {
     const now = new Date(2026, 11, 2, 15, 0);
-    expect(primary(run('calc-countdown', { target: '2026-12-31' }, now))).toBe('29 วัน');
-    expect(primary(run('calc-countdown', { target: '2026-12-02' }, now))).toBe('วันนี้!');
-    expect(out(run('calc-countdown', { target: '2026-11-30' }, now), 'ผ่านมาแล้ว')).toBe('2 วัน');
+    expect(primary(run('calc-days-between', { calc: 'countdown', target: '2026-12-31' }, now))).toBe('29 วัน');
+    expect(primary(run('calc-days-between', { calc: 'countdown', target: '2026-12-02' }, now))).toBe('วันนี้!');
+    expect(out(run('calc-days-between', { calc: 'countdown', target: '2026-11-30' }, now), 'ผ่านมาแล้ว')).toBe('2 วัน');
   });
   it('time between crosses midnight; break validation', () => {
     expect(primary(run('calc-time-between', { start: '22:00', end: '06:30' }))).toBe('8 ชั่วโมง 30 นาที');
@@ -127,9 +127,9 @@ describe('date & time', () => {
     expect(errs(run('calc-time-between', { start: '25:00', end: '10:00' }))).toHaveProperty('start');
   });
   it('due date skips weekends in business mode', () => {
-    expect(primary(run('calc-due-date', { start: '2026-11-27', days: '1', mode: 'business' }))).toContain('จันทร์');
-    expect(primary(run('calc-due-date', { start: '2026-11-27', days: '1', mode: 'business' }))).toContain('30 พฤศจิกายน 2569');
-    expect(primary(run('calc-due-date', { start: '2026-12-04', days: '1', mode: 'calendar' }))).toContain('5 ธันวาคม 2569');
+    expect(primary(run('calc-days-between', { calc: 'due', start: '2026-11-27', days: '1', mode: 'business' }))).toContain('จันทร์');
+    expect(primary(run('calc-days-between', { calc: 'due', start: '2026-11-27', days: '1', mode: 'business' }))).toContain('30 พฤศจิกายน 2569');
+    expect(primary(run('calc-days-between', { calc: 'due', start: '2026-12-04', days: '1', mode: 'calendar' }))).toContain('5 ธันวาคม 2569');
   });
 });
 
@@ -156,7 +156,7 @@ describe('units', () => {
 describe('every calculator', () => {
   it('has unique id, formula, valid group; never throws on empty or garbage input', () => {
     expect(new Set(calculators.map((c) => c.id)).size).toBe(calculators.length);
-    expect(calculators.length).toBe(43); // 31 calculators (+ keypad = 32 tools) + 3 Thai text + 8 health + workout routine
+    expect(calculators.length).toBe(37); // 27 calculators (+ keypad = 28 tools) + 3 Thai text + 6 health + workout routine
     for (const c of calculators) {
       expect(c.formula.length).toBeGreaterThan(10);
       const empty = Object.fromEntries(c.inputs.map((i) => [i.key, '']));
@@ -178,7 +178,7 @@ describe('Thai holidays (BOT) in business-day calculators', () => {
     expect(r.outputs.some((o) => o.label === 'หมายเหตุ')).toBe(false);
   });
   it('due-date skips substitution day: Fri 29 May 2026 + 1 business day → Tue 2 Jun (Mon 1 Jun = ชดเชยวิสาขบูชา)', () => {
-    const r = run('calc-due-date', { start: '2026-05-29', days: '1', mode: 'business' });
+    const r = run('calc-days-between', { calc: 'due', start: '2026-05-29', days: '1', mode: 'business' });
     if (!r.ok) throw new Error();
     expect(r.outputs[0]!.value).toContain('อังคาร');
     expect(r.outputs[0]!.value).toContain('2 มิถุนายน 2569');
