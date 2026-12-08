@@ -14,6 +14,8 @@
 .ghost { background: transparent; color: var(--color-text-muted); }
 @media (hover: hover) { .ghost:hover:not(:disabled) { background: var(--color-primary-soft); color: var(--color-primary-strong); } }
 .accent { background: rgba(236, 253, 245, 0.85); color: var(--color-accent-text); border-color: var(--color-accent); backdrop-filter: var(--glass-blur); }
+.danger { background: var(--color-danger-soft); color: var(--color-danger); border-color: var(--color-danger); }
+@media (hover: hover) { .danger:hover:not(:disabled) { background: var(--color-danger); color: #fff; } }
 .sm { min-height: 32px; padding: 0 var(--space-3); font-size: var(--text-xs); }
 .lg { min-height: 48px; padding: 0 var(--space-6); font-size: var(--text-base); }
 .icon { padding: 0; width: 40px; }

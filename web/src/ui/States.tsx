@@ -20,3 +20,15 @@ export function LoadingState({ label = 'กำลังโหลดข้อม�
     </div>
   );
 }
+
+/** Error state: same layout as EmptyState but announced assertively; optional retry action. */
+export function ErrorState({ icon = '⚠️', title, children, action }: { icon?: ReactNode; title: string; children?: ReactNode; action?: ReactNode }) {
+  return (
+    <div className={`${s.state} ${s.error}`} role="alert">
+      <span className={s.emoji} aria-hidden="true">{icon}</span>
+      <p className={s.title}>{title}</p>
+      {children && <p>{children}</p>}
+      {action}
+    </div>
+  );
+}

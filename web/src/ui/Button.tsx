@@ -3,7 +3,7 @@ import { Icon, type IconName } from './Icon';
 import s from './Button.module.css';
 
 interface Props extends ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: 'primary' | 'secondary' | 'ghost' | 'accent';
+  variant?: 'primary' | 'secondary' | 'ghost' | 'accent' | 'danger';
   size?: 'sm' | 'md' | 'lg';
   icon?: IconName;
   iconOnly?: boolean;

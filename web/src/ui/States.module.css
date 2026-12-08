@@ -4,3 +4,4 @@
 .grid { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
 .skeleton { height: 220px; border-radius: var(--radius-lg); background: var(--color-skeleton); border: var(--glass-border); animation: pulse 1.2s infinite ease-in-out; }
 @keyframes pulse { 50% { opacity: 0.55; } }
+.error .title { color: var(--color-danger); }
