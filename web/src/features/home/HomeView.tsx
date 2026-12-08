@@ -48,16 +48,6 @@ function toolCount(registry: CategoryRegistry, id: string): number {
   return registry.children(id).reduce((n, c) => n + (c.kind === 'section' ? toolCount(registry, c.id) : 1), 0);
 }
 
-/** Short welcome on the home page: what this is, in one glance. */
-export function Hero() {
-  return (
-    <div className={s.hero}>
-      <p className={s.heroTitle}>วันนี้ให้ช่วยอะไรดี?</p>
-      <p className={s.heroSub}>เครื่องมือเล็ก ๆ สำหรับทุกวัน — กดแล้วใช้ได้ทันที ไม่ต้องสมัคร ไม่เก็บข้อมูลของคุณ</p>
-    </div>
-  );
-}
-
 /** "เครื่องมืออื่นใน…": sibling tools under the same section (keeps people exploring). */
 export function RelatedTools({ category, onOpen }: { category: CategoryDefinition; onOpen: (id: string) => void }) {
   const { registry } = useAppData();

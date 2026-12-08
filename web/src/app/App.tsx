@@ -2,7 +2,7 @@ import { lazy, Suspense, useState, type ComponentType } from 'react';
 import { searchCategories, type CategoryDefinition } from '@core';
 import { CatalogView, CategoryIntro } from '../features/catalog/CatalogView';
 import { FavoritesStrip } from '../features/home/FavoritesStrip';
-import { Hero, HomeView, RelatedTools } from '../features/home/HomeView';
+import { HomeView, RelatedTools } from '../features/home/HomeView';
 import { InstallCard } from '../features/home/InstallCard';
 import { PullToRefresh, UpdateBanner } from './AppRefresh';
 import { QuickLinks } from '../features/home/QuickLinks';
@@ -117,7 +117,6 @@ function Shell() {
           </section>
         ) : !current ? (
           <>
-            <Hero />
             <InstallCard />
             <QuickLinks onOpen={open} />
             <FavoritesStrip onOpenItem={(c, i) => navigate(c, i)} onOpen={open} />
