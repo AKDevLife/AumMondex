@@ -95,39 +95,6 @@ export const splitBill: CalculatorSpec = {
   formula: 'คนละ = ยอดรวม ÷ จำนวนคน (ปัดขึ้นเป็นสตางค์เพื่อให้เงินพอ)',
 };
 
-const DENOMS = [1000, 500, 100, 50, 20, 10, 5, 2, 1, 0.5, 0.25];
-/** Greedy breakdown into Thai banknotes/coins (satang-exact using integer math). */
-export function changeBreakdown(amount: number): { value: number; count: number }[] {
-  let s = Math.round(amount * 100);
-  const out: { value: number; count: number }[] = [];
-  for (const d of DENOMS) {
-    const ds = Math.round(d * 100);
-    const c = Math.floor(s / ds);
-    if (c) { out.push({ value: d, count: c }); s -= c * ds; }
-  }
-  return out;
-}
-
-export const change: CalculatorSpec = {
-  id: 'calc-change', group: 'everyday', label: 'คำนวณเงินทอน', icon: '💵',
-  description: 'เงินทอนพร้อมจำนวนธนบัตรและเหรียญ',
-  inputs: [{ key: 'price', label: 'ราคาสินค้า', type: 'number', unit: 'บาท' }, { key: 'paid', label: 'รับเงินมา', type: 'number', unit: 'บาท' }],
-  compute(v) {
-    const p = parse(v, { price: { min: 0 }, paid: { min: 0 } });
-    if (!p.ok) return p;
-    const diff = round(p.v.paid - p.v.price);
-    if (diff < 0) return fail({ paid: `เงินไม่พอ ขาดอีก ${baht(-diff)}` });
-    const parts = changeBreakdown(diff);
-    const leftover = round(diff - parts.reduce((s, x) => s + x.value * x.count, 0));
-    return { ok: true, outputs: [
-      { label: 'เงินทอน', value: baht(diff), primary: true },
-      ...parts.map((x) => ({ label: x.value >= 20 ? `แบงก์ ${fmt(x.value)}` : x.value >= 1 ? `เหรียญ ${fmt(x.value)} บาท` : `เหรียญ ${fmt(x.value * 100)} สตางค์`, value: `${x.count}` })),
-      ...(leftover > 0 ? [{ label: 'เศษที่ทอนเป็นเหรียญไม่ได้', value: baht(leftover) }] : []),
-    ] };
-  },
-  formula: 'เงินทอน = เงินที่รับ − ราคา แล้วแตกเป็นธนบัตร/เหรียญจากมูลค่าสูงไปต่ำ (1000, 500, 100, 50, 20, 10, 5, 2, 1 บาท, 50 และ 25 สตางค์)',
-};
-
 export const average: CalculatorSpec = {
   id: 'calc-average', group: 'everyday', label: 'คำนวณค่าเฉลี่ย', icon: '📊',
   description: 'ค่าเฉลี่ย มัธยฐาน ผลรวม ค่าต่ำสุดและสูงสุดของชุดตัวเลข',
@@ -191,4 +158,4 @@ export const statTools = withModes({ id: 'calc-average', group: 'everyday', labe
   { value: 'ratio', label: 'อัตราส่วน', spec: ratio },
 ]);
 
-export const everydayCalculators = [percentTools, splitBill, change, statTools];
+export const everydayCalculators = [percentTools, splitBill, statTools];

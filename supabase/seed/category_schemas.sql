@@ -6,7 +6,6 @@ insert into public.category_schemas (id, kind, fields, synced_at) values
 ('calc-basic', 'tool', '[]'::jsonb, now()),
 ('calc-percent', 'tool', '[]'::jsonb, now()),
 ('calc-split', 'tool', '[]'::jsonb, now()),
-('calc-change', 'tool', '[]'::jsonb, now()),
 ('calc-average', 'tool', '[]'::jsonb, now()),
 ('calc-unit-price', 'tool', '[]'::jsonb, now()),
 ('calc-fuel', 'tool', '[]'::jsonb, now()),

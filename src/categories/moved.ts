@@ -23,4 +23,5 @@ export const MOVED_TOOLS: Readonly<Record<string, string>> = {
   'calc-monthly-savings': '/calc-savings-goal?calc=monthly',
   'health-bmr': '/health-tdee',
   'health-ideal-weight': '/health-bmi',
+  'calc-change': '/calc-basic',
 };

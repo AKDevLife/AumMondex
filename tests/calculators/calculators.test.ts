@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { calculators, changeBreakdown, convertLinear, convertTemperature, evaluateExpression, findCalculator, fvAnnuity, loanPayment, parseDate, type CalcResult } from '../../src/index.js';
+import { calculators, convertLinear, convertTemperature, evaluateExpression, findCalculator, fvAnnuity, loanPayment, parseDate, type CalcResult } from '../../src/index.js';
 
 const run = (id: string, v: Record<string, string>, now?: Date) => findCalculator(id)!.compute(v, now);
 const out = (r: CalcResult, label: string) => { if (!r.ok) throw new Error(JSON.stringify(r.errors)); return r.outputs.find((o) => o.label === label)?.value; };
@@ -43,13 +43,6 @@ describe('everyday', () => {
     expect(out(r, 'เงินที่เก็บได้รวม')).toBe('1,000.02 บาท');
     expect(errs(run('calc-split', { total: '100', people: '0' }))).toHaveProperty('people');
     expect(errs(run('calc-split', { total: '100', people: '2.5' }))).toHaveProperty('people');
-  });
-  it('change + Thai denominations', () => {
-    expect(changeBreakdown(63)).toEqual([{ value: 50, count: 1 }, { value: 10, count: 1 }, { value: 2, count: 1 }, { value: 1, count: 1 }]);
-    expect(changeBreakdown(0.75)).toEqual([{ value: 0.5, count: 1 }, { value: 0.25, count: 1 }]);
-    expect(changeBreakdown(1885)).toEqual([{ value: 1000, count: 1 }, { value: 500, count: 1 }, { value: 100, count: 3 }, { value: 50, count: 1 }, { value: 20, count: 1 }, { value: 10, count: 1 }, { value: 5, count: 1 }]);
-    expect(primary(run('calc-change', { price: '37', paid: '100' }))).toBe('63.00 บาท');
-    expect(errs(run('calc-change', { price: '100', paid: '50' })).paid).toContain('ขาดอีก 50.00 บาท');
   });
   it('average / median', () => {
     const r = run('calc-average', { list: '4, 1\n3 2' });
@@ -156,7 +149,7 @@ describe('units', () => {
 describe('every calculator', () => {
   it('has unique id, formula, valid group; never throws on empty or garbage input', () => {
     expect(new Set(calculators.map((c) => c.id)).size).toBe(calculators.length);
-    expect(calculators.length).toBe(29); // 22 calculators (+ keypad = 23 tools) + 1 Thai text + 5 health + workout + workout routine
+    expect(calculators.length).toBe(28); // 21 calculators (+ keypad = 22 tools) + 1 Thai text + 5 health + workout + workout routine
     for (const c of calculators) {
       expect(c.formula.length).toBeGreaterThan(10);
       const empty = Object.fromEntries(c.inputs.map((i) => [i.key, '']));

@@ -105,6 +105,8 @@
 
 - รวมเครื่องมือซ้ำบางส่วน (2026-12-08): เปอร์เซ็นต์+ส่วนลด+VAT (`calc-percent`), ค่าเฉลี่ย+อัตราส่วน (`calc-average`), ภาษีเงินได้+หัก ณ ที่จ่าย (`calc-income-tax`), ระยะเวลา+ค่า OT (`calc-time-between`), แคลอรี+ก้าวเดิน (`health-calorie-burn`), ตัวแปลงไทย 3→1 (`text-baht`), จับเวลา/นับถอยหลัง/Pomodoro เป็นแท็บ (`time-stopwatch`), สุ่ม 5→1 เป็นแท็บ (`random-number`) · ลิงก์เก่า: `src/categories/moved.ts` (แอปแปลงเอง) + 301 ใน `deploy/web/vercel.json` (test ตรวจให้ตรงกัน) · test 280 ผ่าน, check:browser ผ่าน, check:qa fail เดิม 2
 
+- ลบเมนูคำนวณเงินทอน (`calc-change` → 301 ไป `/calc-basic`) 2026-12-08 · test 279 ผ่าน
+
 ## Known issues
 - โปรโมชั่น VIP (migration `20261208000000_vip_promotions`, apply 2026-12-08 หลัง db-backup): Admin แท็บ VIP → "โปรโมชั่น VIP" ตั้งช่วงวัน/เลือกสิทธิ์ 8 กลุ่ม/ซ่อน QR (editor+); ทุกคนอ่านผ่าน RPC `vip_promotion()`; VIP pack เปิดให้ anon อ่านเมื่อโปรโมชั่นมีสิทธิ์ sounds/skins/bills/icons; โปรโมชั่นปัจจุบัน "ทดลอง VIP ฟรี 1 เดือน" ถึง 7 ม.ค. 2570 (ทุกสิทธิ์ + ซ่อน QR) · rls_test: ข้อใหม่ 10 ข้อผ่าน (fail เดิม 3 ข้อ: 34, 35, 98 มีก่อนแล้ว)
 - ขึ้น production 2026-12-08 (merge 80de648): /vip ระหว่างโปรฯ แสดงข้อเสนอก่อน ไม่ต้องกรอกอีเมล — ตรวจด้วยเบราว์เซอร์บน aummondex.pages.dev ผ่าน · check:qa มี fail เดิม 2 ข้อ (`/vip?join=1` ไม่อยู่ใน sitemap) · check:health ข้อ supabase ต้องตั้ง env · rls_test ข้อ 98 แก้แล้ว (test นับไฟล์ pack จริงรวม) — เหลือ fail เดิม 34, 35

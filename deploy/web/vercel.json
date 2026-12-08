@@ -57,6 +57,11 @@
   "cleanUrls": true,
   "redirects": [
     {
+      "source": "/calc-change",
+      "destination": "/calc-basic",
+      "permanent": true
+    },
+    {
       "source": "/calc-discount",
       "destination": "/calc-percent?calc=discount",
       "permanent": true

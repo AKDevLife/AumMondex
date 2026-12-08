@@ -17,7 +17,6 @@ import { withModes } from './modes.js';
 export { bahtText, readThaiInteger, toArabicDigits, toThaiDigits, thaiTextCalculators } from './thaiText.js';
 export { PIT_BRACKETS, progressiveTax } from './thaiTax.js';
 export { evaluateExpression } from './expression.js';
-export { changeBreakdown } from './everyday.js';
 export { fvAnnuity, loanPayment } from './finance.js';
 export { parseDate, ymd } from './datetime.js';
 export { convertLinear, convertTemperature } from './units.js';
@@ -36,7 +35,7 @@ export const calculators: readonly CalculatorSpec[] = [...everydayCalculators, u
 export const findCalculator = (id: string): CalculatorSpec | undefined => calculators.find((c) => c.id === id) ?? calculators.find((c) => c.variants?.[id])?.variants?.[id];
 
 export const CALC_GROUPS: Record<Exclude<CalcGroup, 'health' | 'text'>, { label: string; icon: string; description: string }> = {
-  everyday: { label: 'คำนวณทั่วไป', icon: '🧮', description: 'เครื่องคิดเลข เปอร์เซ็นต์ ส่วนลด VAT หารบิล เงินทอน ราคาต่อหน่วย ค่าน้ำมัน' },
+  everyday: { label: 'คำนวณทั่วไป', icon: '🧮', description: 'เครื่องคิดเลข เปอร์เซ็นต์ ส่วนลด VAT หารบิล ราคาต่อหน่วย ค่าน้ำมัน' },
   finance: { label: 'การเงิน', icon: '💰', description: 'ดอกเบี้ย เงินออม ค่างวดผ่อน ผ่อน 0% หรือจ่ายสด ภาษี ค่า OT ผลตอบแทนการลงทุน' },
   datetime: { label: 'วันและเวลา', icon: '📅', description: 'อายุ จำนวนวัน นับถอยหลัง ระยะเวลา วันครบกำหนด' },
   units: { label: 'แปลงหน่วย', icon: '📐', description: 'ความยาว น้ำหนัก อุณหภูมิ ปริมาตร ความเร็ว พื้นที่ เวลา' },
