@@ -57,6 +57,11 @@
   "cleanUrls": true,
   "redirects": [
     {
+      "source": "/random",
+      "destination": "/random-number",
+      "permanent": true
+    },
+    {
       "source": "/calc-unit-length",
       "destination": "/calc-unit-converter?calc=length",
       "permanent": true
