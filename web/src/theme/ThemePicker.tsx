@@ -1,7 +1,7 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Button } from '../ui/Button';
 import { Modal } from '../ui/Modal';
-import { CUSTOM_PREFIX, THEMES, findTheme, isFreeTheme, themeFromColor } from './themes';
+import { CUSTOM_PREFIX, DEFAULT_THEME, THEMES, findTheme, isFreeTheme, themeFromColor } from './themes';
 import { PERK_OF_KIND, useVip, useVipItem } from '../app/vipState';
 import { previewClick } from '../app/sound';
 import { BG_PREFIX, BG_THEMES } from './bgThemes';
@@ -31,16 +31,16 @@ export function ThemePicker() {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <Button size="sm" icon="sliders" onClick={() => setOpen(true)} aria-haspopup="dialog" className={s.trigger}>
+      <Button size="sm" icon="sliders" onClick={() => setOpen(true)} aria-haspopup="dialog" className={s.trigger} title="ตั้งค่า: โหมดสี สีหลัก เสียง">
         ตั้งค่า
       </Button>
       <Modal sheet open={open} title="ตั้งค่า" onClose={() => setOpen(false)}
-        footer={<Button variant="primary" onClick={() => setOpen(false)}>เสร็จสิ้น</Button>}>
-        <h3 className={s.groupTitle}>เสียง</h3>
-        <div className={s.switches}>
-          <Switch label="เสียงกดปุ่ม" hint="เสียงคลิกเบา ๆ ทุกครั้งที่กด" icon="🔊" on={sound.click} onChange={sound.setClick} />
-          <Switch label="เพลงพื้นหลัง" hint="ดนตรีบรรยากาศเบา ๆ ระหว่างใช้งาน" icon="🎵" on={sound.ambient} onChange={sound.setAmbient} />
-        </div>
+        footer={<>
+          <Button variant="ghost" icon="reset" onClick={() => { setMode('auto'); setTheme(DEFAULT_THEME); sound.setClick(true); sound.setAmbient(false); setLocked(false); }}>ค่าเริ่มต้น</Button>
+          <Button variant="primary" onClick={() => setOpen(false)}>เสร็จสิ้น</Button>
+        </>}>
+        <p className={s.applied}>การเปลี่ยนแปลงมีผลทันทีทั้งเว็บ และจำไว้ในเครื่องนี้เท่านั้น</p>
+        <SettingsSection title="การแสดงผล">
         <h3 className={s.groupTitle}>โหมดสี</h3>
         <div className={s.modes} role="radiogroup" aria-label="โหมดสี">
           {MODES.map((m) => (
@@ -85,12 +85,27 @@ export function ThemePicker() {
             );
           })}
         </div>
-        <VipSection />
         {locked && (
           <p className={s.vipHint} role="status">
             สีนี้สำหรับสมาชิก VIP — <a href="/vip?join=1">ดูรายละเอียด VIP</a>
           </p>
         )}
+        <div className={s.livePreview} aria-label="ตัวอย่าง" role="img">
+          <span className={s.pvCard}><span className={s.pvIcon}>🧮</span><span><b>ตัวอย่างการ์ด</b><small>ข้อความรอง</small></span></span>
+          <span className={s.pvBtn}>ปุ่มหลัก</span>
+        </div>
+        </SettingsSection>
+        <SettingsSection title="หน้าตาเครื่องมือสุ่ม" hint="ลูกเต๋า · วงล้อ · เหรียญ">
+          <VipSection kinds={['dice', 'wheels', 'coins']} teaser="สกินลูกเต๋า/วงล้อ/เหรียญ" />
+        </SettingsSection>
+        <SettingsSection title="อื่น ๆ">
+        <h3 className={s.groupTitle}>เสียง</h3>
+        <div className={s.switches}>
+          <Switch label="เสียงกดปุ่ม" hint="เสียงคลิกเบา ๆ ทุกครั้งที่กด" icon="🔊" on={sound.click} onChange={sound.setClick} />
+          <Switch label="เพลงพื้นหลัง" hint="ดนตรีบรรยากาศเบา ๆ ระหว่างใช้งาน" icon="🎵" on={sound.ambient} onChange={sound.setAmbient} />
+        </div>
+          <VipSection kinds={['music', 'clicks', 'bills', 'icons']} teaser="เพลงหลายแนว · เสียงปุ่มหลายแบบ · เทมเพลตรูปบิล · ไอคอนแอป" />
+        </SettingsSection>
       </Modal>
     </>
   );
@@ -116,21 +131,27 @@ const PACK_ROWS: { kind: PackKind; title: string }[] = [
   { kind: 'icons', title: 'ไอคอนแอป' },
 ];
 
-/** VIP looks & sounds. Non-VIP visitors see what is included and a link to /vip. */
-function VipSection() {
+/** One settings group: heading + optional hint. */
+function SettingsSection({ title, hint, children }: { title: string; hint?: string; children: ReactNode }) {
+  return (
+    <section className={s.section} aria-label={title}>
+      <h2 className={s.sectionTitle}>{title}{hint && <span className={s.sectionHint}>{hint}</span>}</h2>
+      {children}
+    </section>
+  );
+}
+
+/** VIP looks & sounds for the given kinds. Non-VIP visitors see what is included and a link to /vip. */
+function VipSection({ kinds, teaser }: { kinds: readonly PackKind[]; teaser: string }) {
   const { any, has, pack } = useVip();
-  if (!any || !(['sounds', 'skins', 'bills', 'icons'] as const).some(has)) {
-    return (
-      <>
-        <h3 className={s.groupTitle}>👑 ตกแต่ง VIP</h3>
-        <p className={s.vipHint}>เพลงหลายแนว · เสียงปุ่มหลายแบบ · สกินลูกเต๋า/วงล้อ/เหรียญ · เทมเพลตรูปบิล · ไอคอนแอป — <a href="/vip?join=1">สมัคร VIP</a></p>
-      </>
-    );
+  const rows = PACK_ROWS.filter((r) => kinds.includes(r.kind) && has(PERK_OF_KIND[r.kind]));
+  if (!any || !rows.length) {
+    return <p className={s.vipNote}>👑 {teaser} สำหรับ VIP — <a href="/vip?join=1">ดู VIP</a></p>;
   }
   return (
     <>
-      <h3 className={s.groupTitle}>👑 ตกแต่ง VIP {!pack && <span className={s.vipHint}>กำลังโหลดชุด VIP…</span>}</h3>
-      {PACK_ROWS.filter((r) => has(PERK_OF_KIND[r.kind])).map((r) => <PackChooser key={r.kind} kind={r.kind} title={r.title} />)}
+      {!pack && <p className={s.vipHint}>กำลังโหลดชุด VIP…</p>}
+      {rows.map((r) => <PackChooser key={r.kind} kind={r.kind} title={r.title} />)}
     </>
   );
 }

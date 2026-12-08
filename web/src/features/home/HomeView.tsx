@@ -29,8 +29,9 @@ export function HomeView({ categories, query, onOpen, onClearQuery, title }: {
   // Sections with many tools get their own filter (e.g. 40 calculators).
   const showFilter = !!title && categories.length > 8;
   const q = showFilter && local.trim() ? local : query;
-  const shown = searchCategories(categories, q);
   const searching = !title && query.trim() !== '';
+  // Header search results arrive already matched (App also expands matching section names).
+  const shown = searching ? categories : searchCategories(categories, q);
   const meta = (c: CategoryDefinition) => {
     if (c.kind === 'section') return `${toolCount(registry, c.id)} เครื่องมือ`;
     if (searching && c.parent && registry.has(c.parent)) return `ใน${registry.get(c.parent).label}`;

@@ -858,3 +858,35 @@ describe('Score counter', () => {
     expect(screen.getByLabelText('คะแนน บี').textContent).toBe('0');
   });
 });
+
+describe('UI/UX refinement', () => {
+  it('settings: grouped sections and reset to default', async () => {
+    const u = userEvent.setup();
+    render(<App data={createAppData()} />);
+    await u.click(screen.getByRole('button', { name: 'ตั้งค่า' }));
+    const dlg = screen.getByRole('dialog', { name: 'ตั้งค่า' });
+    for (const n of ['การแสดงผล', 'หน้าตาเครื่องมือสุ่ม', 'อื่น ๆ']) expect(within(dlg).getByRole('region', { name: n })).toBeTruthy();
+    await u.click(within(dlg).getByRole('radio', { name: /มืด/ }));
+    expect(document.documentElement.dataset.mode).toBe('dark');
+    await u.click(within(dlg).getByRole('button', { name: 'ค่าเริ่มต้น' }));
+    expect(document.documentElement.dataset.mode).toBeUndefined();
+  });
+
+  it('search finds tools by their category name and shows where they live', async () => {
+    const u = userEvent.setup();
+    render(<App data={createAppData()} />);
+    await u.type(screen.getByRole('searchbox', { name: 'ค้นหาเครื่องมือ' }), 'เครื่องคำนวณ');
+    const kids = appCategories.filter((c) => c.parent === 'calculators');
+    expect(cardLinks().length).toBeGreaterThanOrEqual(kids.length);
+    expect(screen.getByText(/^พบ \d+ รายการ$/)).toBeTruthy();
+  });
+
+  it('tool pages show a breadcrumb back to home', async () => {
+    const u = userEvent.setup();
+    render(<App data={createAppData()} />);
+    await u.click(within(region('เลือกหมวดหมู่')).getByRole('link', { name: /เครื่องคำนวณ/ }));
+    await u.click(cardLinks('เครื่องคำนวณ')[0]!);
+    const nav = screen.getByRole('navigation', { name: 'breadcrumb' });
+    expect(within(nav).getAllByRole('link').map((a) => a.textContent)).toEqual(['หน้าแรก', 'เครื่องคำนวณ']);
+  });
+});
