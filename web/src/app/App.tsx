@@ -1,5 +1,6 @@
-import { lazy, Suspense, useState, type ComponentType } from 'react';
-import { searchCategories, type CategoryDefinition } from '@core';
+import { lazy, Suspense, useEffect, useRef, useState, type ComponentType } from 'react';
+import { searchCategories, type CategoryDefinition, type CategoryRegistry } from '@core';
+import { Breadcrumb } from '../ui/Breadcrumb';
 import { CatalogView, CategoryIntro } from '../features/catalog/CatalogView';
 import { FavoritesStrip } from '../features/home/FavoritesStrip';
 import { HomeView, RelatedTools } from '../features/home/HomeView';
@@ -39,6 +40,22 @@ const VipPage = lazyPage(() => import('../features/vip/VipPage'), 'VipPage');
 const TermsPage = lazyPage(() => import('../features/legal/TermsPage'), 'TermsPage');
 const PrivacyPage = lazyPage(() => import('../features/legal/PrivacyPage'), 'PrivacyPage');
 
+/** Search by tool name/description, plus every tool inside a section whose name matches (e.g. "คำนวณ"). */
+function searchAll(registry: CategoryRegistry, query: string): CategoryDefinition[] {
+  const hits = searchCategories(registry.list(), query);
+  const ids = new Set(hits.map((c) => c.id));
+  const byName = searchCategories(registry.list().filter((c) => c.kind === 'section'), query).filter((c) => c.label.includes(query.trim()));
+  for (const sec of byName) for (const c of registry.children(sec.id)) if (!ids.has(c.id)) { ids.add(c.id); hits.push(c); }
+  return hits;
+}
+
+/** Ancestors of a category, root first (for the breadcrumb). */
+function ancestors(registry: CategoryRegistry, c: CategoryDefinition): { id: string; label: string }[] {
+  const out: { id: string; label: string }[] = [];
+  for (let p = c.parent; p && registry.has(p); p = registry.get(p).parent) out.unshift({ id: p, label: registry.get(p).label });
+  return out;
+}
+
 /** Picks the view by category kind; no category-id branching. */
 function CategoryPage({ category, item, onItemChange, onOpen }: { category: CategoryDefinition; item: string | null; onItemChange: (id: string | null) => void; onOpen: (id: string) => void }) {
   if (category.kind === 'tool') {
@@ -62,14 +79,24 @@ function Shell() {
   const [query, setQuery] = useState('');
   const appIcon = useVipItem('icons');
   const current = route.categoryId ? registry.get(route.categoryId) : undefined;
-  const parent = current?.parent ? registry.get(current.parent) : undefined;
   const page = route.page ? PAGE_META[route.page] : undefined;
   useDocumentMeta(route.notFound ? 'ไม่พบหน้านี้' : page?.title ?? current?.label ?? null, page?.description ?? current?.description);
 
   const open = (id: string) => { setQuery(''); navigate(id); };
   const searching = query.trim() !== '';
   // Search covers every level (sections, sub-categories, tools); browsing shows one level at a time.
-  const cards = searching ? searchCategories(registry.list(), query) : null;
+  const cards = searching ? searchAll(registry, query) : null;
+  const searchRef = useRef<HTMLInputElement>(null);
+  // "/" focuses search from anywhere (not while typing in a field).
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const el = e.target as HTMLElement;
+      if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey || el.closest('input, textarea, select, [contenteditable="true"]')) return;
+      e.preventDefault(); searchRef.current?.focus();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
 
   return (
     <>
@@ -85,11 +112,16 @@ function Shell() {
           </a>
           <form role="search" className={s.search} onSubmit={(e) => {
             e.preventDefault();
-            const hits = searchCategories(registry.list(), query);
+            const hits = searchAll(registry, query);
             if (hits.length === 1) open(hits[0]!.id); // Enter on a single match opens it
           }}>
-            <Input type="search" label="ค้นหาหมวดหมู่" hideLabel placeholder="ค้นหาเครื่องมือ เช่น VAT, สุ่ม, BMI…" value={query}
-              onChange={(e) => setQuery(e.target.value)} />
+            <Input ref={searchRef} type="search" label="ค้นหาเครื่องมือ" hideLabel placeholder="ค้นหาเครื่องมือ เช่น VAT, สุ่ม, BMI…" value={query}
+              enterKeyHint="search" autoComplete="off" title="ค้นหา (กด / เพื่อเริ่มพิมพ์ · ↓ ไปที่ผลลัพธ์ · Esc ล้าง)"
+              onChange={(e) => setQuery(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Escape') setQuery('');
+                if (e.key === 'ArrowDown') { const a = document.querySelector<HTMLAnchorElement>('[data-results] a'); if (a) { e.preventDefault(); a.focus(); } }
+              }} />
           </form>
           <div className={s.actions}>
             {data.vip && <Button size="sm" variant="secondary" className={s.vipLink} onClick={() => navigate('vip')} aria-label="VIP">👑<span className={s.vipText}> VIP</span></Button>}
@@ -116,17 +148,15 @@ function Shell() {
           </section>
         ) : !current ? (
           <>
-            <InstallCard />
             <QuickLinks onOpen={open} />
             <FavoritesStrip onOpenItem={(c, i) => navigate(c, i)} onOpen={open} />
             <h2 className={s.sectionTitle}>ทุกหมวด</h2>
             <HomeView categories={registry.roots()} query="" onOpen={open} onClearQuery={() => setQuery('')} />
+            <div className={s.after}><InstallCard /></div>
           </>
         ) : (
           <>
-            <Button variant="ghost" size="sm" icon="chevron" className={s.back} onClick={() => navigate(parent?.id ?? '')}>
-              {parent ? parent.label : 'หมวดหมู่ทั้งหมด'}
-            </Button>
+            <Breadcrumb trail={ancestors(registry, current)} current={current.label} onNavigate={(id) => { setQuery(''); navigate(id); }} />
             {current.kind === 'section' ? (
               <HomeView title={current} categories={registry.children(current.id)} query="" onOpen={open} onClearQuery={() => setQuery('')} />
             ) : (

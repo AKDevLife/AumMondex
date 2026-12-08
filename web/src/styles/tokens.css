@@ -4,20 +4,17 @@
   /* 60 — surfaces */
   --color-bg: #f8fafc;
   /* Soft brand-tinted light behind the glass (keeps the page calm) */
-  --bg-gradient:
-    radial-gradient(55vw 45vh at 0% 0%, rgba(var(--primary-rgb), 0.10), transparent 70%),
-    radial-gradient(50vw 50vh at 100% 15%, rgba(16, 185, 129, 0.09), transparent 70%),
-    radial-gradient(60vw 45vh at 70% 100%, rgba(var(--primary-rgb), 0.07), transparent 70%);
+  --bg-gradient: none; /* Minimal Utility: flat background (VIP bg themes may set one) */
 
   /* Liquid Glass surfaces */
-  --color-surface: rgba(255, 255, 255, 0.68);
-  --color-surface-strong: rgba(255, 255, 255, 0.86);
+  --color-surface: #ffffff;
+  --color-surface-strong: #ffffff;
   --color-surface-solid: #ffffff;
-  --glass-dialog-bg: rgba(255, 255, 255, 0.78);
-  --glass-blur: blur(18px) saturate(160%);
-  --glass-border: 1px solid rgba(255, 255, 255, 0.85);
-  --glass-outline: 0 0 0 1px rgba(226, 232, 240, 0.7);
-  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --glass-dialog-bg: #ffffff;
+  --glass-blur: none;
+  --glass-border: 1px solid var(--color-border);
+  --glass-outline: 0 0 0 0 transparent;
+  --glass-highlight: 0 0 0 0 transparent;
 
   /* 30 — text & structure */
   --color-text: #1e293b;            /* headings / names (not pure black) */
@@ -33,7 +30,7 @@
   --color-primary-strong: var(--theme-strong, #1e40af);  /* blue text on light blue */
   --gradient-primary: linear-gradient(var(--color-primary), var(--color-primary));
   --color-primary-soft: var(--theme-soft, #eff6ff);
-  --header-bg: rgba(255, 255, 255, 0.62);
+  --header-bg: rgba(255, 255, 255, 0.96);
   color-scheme: light;
   --color-accent: #10b981;          /* Emerald: winners / best value / selected for compare */
   --gradient-accent: linear-gradient(#ecfdf5, #ecfdf5);
@@ -57,15 +54,15 @@
   --text-xl: 1.375rem; --text-2xl: 1.75rem; --text-display: 3rem;
   --leading: 1.6;
 
-  --radius-sm: 10px; --radius-md: 16px; --radius-lg: 22px; --radius-full: 999px;
+  --radius-sm: 8px; --radius-md: 12px; --radius-lg: 16px; --radius-full: 999px;
   --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-  --shadow-md: 0 8px 28px rgba(15, 23, 42, 0.08);
+  --shadow-md: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 12px rgba(15, 23, 42, 0.05);
   --shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.16);
-  --shadow-primary: 0 4px 12px rgba(var(--primary-rgb), 0.25);
+  --shadow-primary: none;
   --shadow-accent: none;
   --duration: 160ms;
   --container: 1200px;
-  --header-h: 80px; /* sticky header height (desktop) */
+  --header-h: 64px; /* sticky header height (desktop) */
 
   /* Minimal Utility foundation (docs/DESIGN_SYSTEM.md) — additive; existing tokens unchanged */
   --radius-control: 12px;          /* inputs, buttons in tool panels */
@@ -79,40 +76,26 @@
   /* Breakpoints (CSS vars can't be used in @media; documented values): sm 480 · md 768 · lg 1024 · xl 1280 */
 }
 
-/*
- * Touch devices: no backdrop blur. iOS/WebKit draws the text caret at a stale position inside
- * (or under) backdrop-filter layers once the on-screen keyboard opens and the page scrolls.
- * Surfaces become slightly more opaque instead, so contrast is unchanged.
- */
-@media (hover: none) and (pointer: coarse) {
-  :root { --glass-blur: none; --color-surface: rgba(255, 255, 255, 0.9); --glass-dialog-bg: rgba(255, 255, 255, 0.94); }
-}
-/* Frosted layer drawn by a ::before sibling (never an ancestor of a text field), safe on touch devices too. */
-:root { --glass-layer-blur: blur(16px) saturate(160%); }
+/* Kept for older rules that draw a ::before frost layer; flat UI = no blur. */
+:root { --glass-layer-blur: none; }
 
 /*
  * Dark mode: explicit choice (data-mode="dark"), or the device setting when the visitor chose "auto"
- * (no data-mode="light"). Brand colors still come from the color theme.
+ * (no data-mode="light"). One token set, applied by both selectors. Brand colors come from the color theme.
  */
 :root[data-mode="dark"] {
   color-scheme: dark;
   --color-bg: #0b1120;
-  --bg-gradient:
-    radial-gradient(55vw 45vh at 0% 0%, rgba(var(--primary-rgb), 0.20), transparent 70%),
-    radial-gradient(50vw 50vh at 100% 15%, rgba(16, 185, 129, 0.10), transparent 70%),
-    radial-gradient(60vw 45vh at 70% 100%, rgba(var(--primary-rgb), 0.12), transparent 70%);
-  --color-surface: rgba(30, 41, 59, 0.62);
-  --color-surface-strong: rgba(30, 41, 59, 0.86);
-  --color-surface-solid: #1e293b;
-  --glass-dialog-bg: rgba(15, 23, 42, 0.86);
-  --glass-border: 1px solid rgba(148, 163, 184, 0.16);
-  --glass-outline: 0 0 0 1px rgba(2, 6, 23, 0.5);
-  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  --header-bg: rgba(15, 23, 42, 0.7);
+  --color-surface: #111a2e;
+  --color-surface-strong: #16213a;
+  --color-surface-solid: #111a2e;
+  --glass-dialog-bg: #111a2e;
+  --glass-border: 1px solid var(--color-border);
+  --header-bg: rgba(11, 17, 32, 0.96);
   --color-text: #e2e8f0;
   --color-text-strong: #f8fafc;
   --color-text-muted: #94a3b8;
-  --color-border: #334155;
+  --color-border: #263248;
   --color-border-strong: #475569;
   --color-primary-soft: rgba(var(--primary-rgb), 0.22);
   --color-primary-strong: color-mix(in srgb, var(--color-primary) 35%, #ffffff);
@@ -122,34 +105,30 @@
   --color-warning-soft: rgba(245, 158, 11, 0.16);
   --color-warning-text: #fcd34d;
   --color-danger: #f87171;
+  --color-danger-hover: #ef4444;
   --color-danger-soft: rgba(248, 113, 113, 0.14);
   --color-overlay: rgba(2, 6, 23, 0.6);
   --color-row-diff: rgba(148, 163, 184, 0.08);
   --color-skeleton: #1e293b;
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
-  --shadow-md: 0 8px 28px rgba(0, 0, 0, 0.35);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.35);
   --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.5);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-mode="light"]) {
   color-scheme: dark;
   --color-bg: #0b1120;
-  --bg-gradient:
-    radial-gradient(55vw 45vh at 0% 0%, rgba(var(--primary-rgb), 0.20), transparent 70%),
-    radial-gradient(50vw 50vh at 100% 15%, rgba(16, 185, 129, 0.10), transparent 70%),
-    radial-gradient(60vw 45vh at 70% 100%, rgba(var(--primary-rgb), 0.12), transparent 70%);
-  --color-surface: rgba(30, 41, 59, 0.62);
-  --color-surface-strong: rgba(30, 41, 59, 0.86);
-  --color-surface-solid: #1e293b;
-  --glass-dialog-bg: rgba(15, 23, 42, 0.86);
-  --glass-border: 1px solid rgba(148, 163, 184, 0.16);
-  --glass-outline: 0 0 0 1px rgba(2, 6, 23, 0.5);
-  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  --header-bg: rgba(15, 23, 42, 0.7);
+  --color-surface: #111a2e;
+  --color-surface-strong: #16213a;
+  --color-surface-solid: #111a2e;
+  --glass-dialog-bg: #111a2e;
+  --glass-border: 1px solid var(--color-border);
+  --header-bg: rgba(11, 17, 32, 0.96);
   --color-text: #e2e8f0;
   --color-text-strong: #f8fafc;
   --color-text-muted: #94a3b8;
-  --color-border: #334155;
+  --color-border: #263248;
   --color-border-strong: #475569;
   --color-primary-soft: rgba(var(--primary-rgb), 0.22);
   --color-primary-strong: color-mix(in srgb, var(--color-primary) 35%, #ffffff);
@@ -159,18 +138,14 @@
   --color-warning-soft: rgba(245, 158, 11, 0.16);
   --color-warning-text: #fcd34d;
   --color-danger: #f87171;
+  --color-danger-hover: #ef4444;
   --color-danger-soft: rgba(248, 113, 113, 0.14);
   --color-overlay: rgba(2, 6, 23, 0.6);
   --color-row-diff: rgba(148, 163, 184, 0.08);
   --color-skeleton: #1e293b;
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
-  --shadow-md: 0 8px 28px rgba(0, 0, 0, 0.35);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.35);
   --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.5);
   }
-}
-@media (hover: none) and (pointer: coarse) {
-  :root[data-mode="dark"] { --color-surface: rgba(30, 41, 59, 0.92); --glass-dialog-bg: rgba(15, 23, 42, 0.95); }
-}
-@media (hover: none) and (pointer: coarse) and (prefers-color-scheme: dark) {
-  :root:not([data-mode="light"]) { --color-surface: rgba(30, 41, 59, 0.92); --glass-dialog-bg: rgba(15, 23, 42, 0.95); }
 }

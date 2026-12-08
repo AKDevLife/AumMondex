@@ -1,42 +1,62 @@
+import { useState, type KeyboardEvent } from 'react';
 import { searchCategories, type CategoryDefinition, type CategoryRegistry } from '@core';
 import { useAppData } from '../../app/DataContext';
 import { Button } from '../../ui/Button';
+import { Input } from '../../ui/Field';
 import { EmptyState } from '../../ui/States';
+import { ToolCard } from '../../ui/ToolCard';
 import s from './HomeView.module.css';
 
-/** Category picker: one card per registered category, filtered by the header search. */
+/** ↑/↓ (and ←/→) move focus between card links in a list — keyboard browsing without a mouse. */
+export function arrowNav(e: KeyboardEvent<HTMLElement>) {
+  if (!['ArrowDown', 'ArrowUp', 'ArrowRight', 'ArrowLeft'].includes(e.key)) return;
+  const links = [...e.currentTarget.querySelectorAll<HTMLAnchorElement>('a[href]')];
+  const i = links.indexOf(document.activeElement as HTMLAnchorElement);
+  if (i < 0) return;
+  e.preventDefault();
+  const next = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? Math.min(i + 1, links.length - 1) : Math.max(i - 1, 0);
+  links[next]!.focus();
+}
+
+/** Category picker: one card per registered category, filtered by the header search (or the in-section filter). */
 export function HomeView({ categories, query, onOpen, onClearQuery, title }: {
   categories: readonly CategoryDefinition[]; query: string; onOpen: (id: string) => void; onClearQuery: () => void;
   /** Section landing page: shows the section name as the visible heading. */
   title?: CategoryDefinition;
 }) {
   const { registry } = useAppData();
-  const shown = searchCategories(categories, query);
+  const [local, setLocal] = useState('');
+  // Sections with many tools get their own filter (e.g. 40 calculators).
+  const showFilter = !!title && categories.length > 8;
+  const q = showFilter && local.trim() ? local : query;
+  const shown = searchCategories(categories, q);
+  const searching = !title && query.trim() !== '';
+  const meta = (c: CategoryDefinition) => {
+    if (c.kind === 'section') return `${toolCount(registry, c.id)} เครื่องมือ`;
+    if (searching && c.parent && registry.has(c.parent)) return `ใน${registry.get(c.parent).label}`;
+    return undefined;
+  };
   return (
     <section aria-labelledby="home-title">
       {title
-        ? <>
+        ? <header className={s.head}>
             <h1 id="home-title" className={s.title}>{title.icon && <span aria-hidden="true">{title.icon}</span>}{title.label}</h1>
             {title.description && <p className={s.sectionLead}>{title.description}</p>}
-          </>
+            <p className={s.count}>{toolCount(registry, title.id)} เครื่องมือ</p>
+          </header>
         : <h1 id="home-title" className="sr-only">เลือกหมวดหมู่</h1>}
+      {showFilter && (
+        <Input type="search" label={`ค้นหาใน${title!.label}`} hideLabel placeholder={`ค้นหาใน${title!.label}…`} value={local}
+          onChange={(e) => setLocal(e.target.value)} className={s.filter} />
+      )}
+      {searching && shown.length > 0 && <p className={s.count} role="status">พบ {shown.length} รายการ</p>}
       {shown.length === 0 ? (
-        <EmptyState title={`ไม่พบหมวดหมู่ “${query.trim()}”`} action={<Button icon="reset" onClick={onClearQuery}>ดูทั้งหมด</Button>} />
+        <EmptyState title={`ไม่พบหมวดหมู่ “${q.trim()}”`} action={<Button icon="reset" onClick={() => { setLocal(''); onClearQuery(); }}>ดูทั้งหมด</Button>}>
+          ลองคำอื่น เช่น ชื่อเครื่องมือ หรือชื่อหมวด
+        </EmptyState>
       ) : (
-        <ul className={s.grid}>
-          {shown.map((c) => (
-            <li key={c.id}>
-              <a href={`/${c.id}`} className={s.card} onClick={(e) => { e.preventDefault(); onOpen(c.id); }}>
-                <span className={s.icon} aria-hidden="true" data-part="name">{c.icon ?? '📁'}</span>
-                <span className={s.text}>
-                  <span className={s.label} data-part="name">{c.label}</span>
-                  {c.description && <span className={s.desc}>{c.description}</span>}
-                  {c.kind === 'section' && <span className={s.meta}>{toolCount(registry, c.id)} เครื่องมือ</span>}
-                </span>
-                <span className={s.chev} aria-hidden="true">›</span>
-              </a>
-            </li>
-          ))}
+        <ul className={s.grid} onKeyDown={arrowNav} data-results={searching || undefined}>
+          {shown.map((c) => <li key={c.id}><ToolCard category={c} meta={meta(c)} onOpen={onOpen} /></li>)}
         </ul>
       )}
     </section>
@@ -44,7 +64,7 @@ export function HomeView({ categories, query, onOpen, onClearQuery, title }: {
 }
 
 /** Number of usable pages (tools/catalogs) under a section, at any depth. */
-function toolCount(registry: CategoryRegistry, id: string): number {
+export function toolCount(registry: CategoryRegistry, id: string): number {
   return registry.children(id).reduce((n, c) => n + (c.kind === 'section' ? toolCount(registry, c.id) : 1), 0);
 }
 
@@ -58,14 +78,8 @@ export function RelatedTools({ category, onOpen }: { category: CategoryDefinitio
   return (
     <nav aria-labelledby="related-title" className={s.related}>
       <h2 id="related-title" className={s.favTitle}>เครื่องมืออื่นใน{parent.label}</h2>
-      <ul className={s.favList}>
-        {items.map((c) => (
-          <li key={c.id}>
-            <a className={s.favChip} href={`/${c.id}`} onClick={(e) => { e.preventDefault(); onOpen(c.id); }}>
-              <span aria-hidden="true">{c.icon ?? '🧩'}</span>{c.label}
-            </a>
-          </li>
-        ))}
+      <ul className={`${s.row} ${s.scrollRow}`} onKeyDown={arrowNav}>
+        {items.map((c) => <li key={c.id}><ToolCard compact category={c} onOpen={onOpen} /></li>)}
       </ul>
     </nav>
   );

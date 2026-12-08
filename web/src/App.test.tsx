@@ -38,9 +38,9 @@ describe('Navigation: home → section → category (path routes)', () => {
     expect(document.title).toBe('เครื่องคำนวณ | AumMondex');
     await u.click(cardLinks('เครื่องคำนวณ')[0]!);
     expect(location.pathname).toBe(`/${kids[0]!.id}`);
-    await u.click(screen.getByRole('button', { name: 'เครื่องคำนวณ' })); // back to parent section
+    await u.click(within(screen.getByRole('navigation', { name: 'breadcrumb' })).getByRole('link', { name: 'เครื่องคำนวณ' })); // back to parent section
     expect(location.pathname).toBe('/calculators');
-    await u.click(screen.getByRole('button', { name: 'หมวดหมู่ทั้งหมด' }));
+    await u.click(within(screen.getByRole('navigation', { name: 'breadcrumb' })).getByRole('link', { name: 'หน้าแรก' }));
     expect(location.pathname).toBe('/');
   });
 
@@ -61,7 +61,7 @@ describe('Navigation: home → section → category (path routes)', () => {
   it('search covers every level, partial match; Enter opens a single match', async () => {
     const u = userEvent.setup();
     render(<App data={createAppData()} />);
-    const search = screen.getByRole('searchbox', { name: 'ค้นหาหมวดหมู่' });
+    const search = screen.getByRole('searchbox', { name: 'ค้นหาเครื่องมือ' });
     await u.type(search, 'ชาเลนจ์');
     expect(cardLinks().map(cardName)).toEqual(['🏁ชาเลนจ์', '🎲สุ่ม']);
     await u.clear(search); await u.type(search, 'xyz');
@@ -513,7 +513,7 @@ describe('Random tools, time zone, quick links', () => {
     render(<App data={createAppData()} />);
     const featured = appCategories.filter((c) => c.featured).sort((a, b) => a.featured! - b.featured!);
     const links = within(await screen.findByRole('region', { name: 'เครื่องมือยอดนิยม' })).getAllByRole('link');
-    expect(links.map((a) => a.textContent)).toEqual(featured.map(label));
+    expect(links.map(cardName)).toEqual(featured.map(label));
     await u.click(links[0]!);
     expect(location.pathname).toBe(`/${featured[0]!.id}`);
   });
