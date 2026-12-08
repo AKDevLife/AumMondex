@@ -85,14 +85,13 @@ export function VipPage({ vip, onPrivacy }: { vip: VipService; onPrivacy: () => 
         {promoFirst && promo && (
           <Card className={`${s.status} ${s.center}`} highlight>
             <p>🎉 <strong>ใช้ได้เลย ไม่ต้องสมัคร ไม่ต้องกรอกอีเมล</strong></p>
-            <p>ทุกคนใช้ฟีเจอร์ VIP ได้ฟรีถึง <strong>{fmtDate(promo.until)}</strong></p>
-            <p className={s.muted}>{promo.perks.map((k) => VIP_PERK_LABELS[k]).join(' · ')}</p>
+            <p>ใช้ฟีเจอร์ VIP ได้ฟรีถึง <strong>{fmtDate(promo.until)}</strong></p>
             <p className={s.muted}>ลองได้ที่ปุ่ม "ตั้งค่า" มุมขวาบน และในเครื่องมือต่าง ๆ</p>
             <a href="/" className={s.full}>เริ่มใช้งาน →</a>
           </Card>
         )}
         {status ? <><StatusCard status={status} onSignOut={() => void signOut()} /><Gifts vip={vip} onClaimed={() => void refresh()} /></>
-          : promoFirst ? <p className={s.center}><Button size="sm" variant="ghost" onClick={() => setShowLogin(true)}>สมาชิก VIP เข้าสู่ระบบ</Button></p>
+          : promoFirst ? null
           : <ActivateForm vip={vip} />}
         {!(promo?.hidePayment && !status) && <>
         <div className={s.divider}><span>{status?.active ? 'ต่ออายุ' : 'ยังไม่เป็นสมาชิก?'}</span></div>
@@ -101,7 +100,7 @@ export function VipPage({ vip, onPrivacy }: { vip: VipService; onPrivacy: () => 
           <Button variant="primary" className={s.full} onClick={() => go(true)}>{status?.vipUntil ? 'ต่ออายุ VIP' : 'สมัคร VIP'}</Button>
         </Card>
         </>}
-        <TrustNote />
+        {!promoFirst && <TrustNote />}
       </article>
     );
   }
