@@ -42,3 +42,12 @@ describe('VIP promotion', () => {
     expect(promoActive(null)).toBe(false);
   });
 });
+
+describe('emoji support', () => {
+  // Emoji from the "Symbols and Pictographs Extended-A" block (U+1FA70–U+1FAFF, Emoji 12+) show as empty boxes
+  // on older Windows/browsers: keep icons to widely supported emoji.
+  it('pack and app sources use no Extended-A emoji', () => {
+    const files = ['supabase/vip-assets/packs/v1.json', 'src/services/vipPack.ts', 'src/categories/randomNumber.ts', 'src/categories/fitness.ts'];
+    for (const f of files) expect(readFileSync(f, 'utf8'), f).not.toMatch(/[\u{1FA70}-\u{1FAFF}]/u);
+  });
+});
