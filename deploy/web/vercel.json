@@ -222,26 +222,6 @@
       "permanent": true
     },
     {
-      "source": "/random-dice",
-      "destination": "/random-number?tab=dice",
-      "permanent": true
-    },
-    {
-      "source": "/random-coin",
-      "destination": "/random-number?tab=coin",
-      "permanent": true
-    },
-    {
-      "source": "/random-wheel",
-      "destination": "/random-number?tab=wheel",
-      "permanent": true
-    },
-    {
-      "source": "/random-list",
-      "destination": "/random-number?tab=list",
-      "permanent": true
-    },
-    {
       "source": "/calc-countdown",
       "destination": "/calc-days-between?calc=countdown",
       "permanent": true

@@ -27,5 +27,9 @@ insert into public.category_schemas (id, kind, fields, synced_at) values
 ('text-qr', 'tool', '[]'::jsonb, now()),
 ('text-count', 'tool', '[]'::jsonb, now()),
 ('random-number', 'tool', '[]'::jsonb, now()),
+('random-list', 'tool', '[]'::jsonb, now()),
+('random-wheel', 'tool', '[]'::jsonb, now()),
+('random-dice', 'tool', '[]'::jsonb, now()),
+('random-coin', 'tool', '[]'::jsonb, now()),
 ('random-score', 'tool', '[]'::jsonb, now())
 on conflict (id) do update set kind = excluded.kind, fields = excluded.fields, synced_at = excluded.synced_at;

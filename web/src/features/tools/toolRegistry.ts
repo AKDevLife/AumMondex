@@ -4,19 +4,15 @@ import { findCalculator } from '@core';
 /** Each tool module is its own chunk, downloaded only when that tool is opened (rendered inside <Suspense>). */
 const from = <M,>(load: () => Promise<M>, name: keyof M) => lazy(async () => ({ default: (await load())[name] as ComponentType }));
 const time = () => import('./TimeTools'), rand = () => import('./RandomTools'), text = () => import('./TextTools');
-const Tabbed = lazy(async () => ({ default: (await import('./Tabbed')).Tabbed }));
-const tabbed = (label: string, tabs: { id: string; label: string; C: ComponentType }[]): ComponentType => () => createElement(Tabbed, { label, tabs });
 const CalculatorView = lazy(async () => ({ default: (await import('../calculators/CalculatorView')).CalculatorView }));
 
 /** Extension point: tool categories (kind: 'tool') resolve their UI by `toolId`. */
 const tools: Readonly<Record<string, ComponentType>> = {
-  randomizer: tabbed('ประเภทการสุ่ม', [
-    { id: 'number', label: '#️⃣ ตัวเลข', C: from(() => import('./NumberRandomizer'), 'NumberRandomizer') },
-    { id: 'list', label: '👥 รายชื่อ / ทีม', C: from(rand, 'ListPicker') },
-    { id: 'wheel', label: '🎡 วงล้อ', C: from(rand, 'Wheel') },
-    { id: 'dice', label: '🎲 ลูกเต๋า', C: from(rand, 'Dice') },
-    { id: 'coin', label: '💰 เหรียญ', C: from(rand, 'CoinFlip') },
-  ]),
+  'number-randomizer': from(() => import('./NumberRandomizer'), 'NumberRandomizer'),
+  'list-picker': from(rand, 'ListPicker'),
+  wheel: from(rand, 'Wheel'),
+  dice: from(rand, 'Dice'),
+  coin: from(rand, 'CoinFlip'),
   'timezone-converter': from(time, 'TimeZoneConverter'),
   'score-counter': from(() => import('./ScoreCounter'), 'ScoreCounter'),
   'password-generator': from(text, 'PasswordGenerator'),

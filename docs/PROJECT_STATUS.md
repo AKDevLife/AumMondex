@@ -125,6 +125,8 @@
 
 - หมวดใหม่ "สุ่ม" (`random`, อยู่ใน `KEEP_SECTIONS` จึงไม่ถูกแยกแม้มี 5 เมนู): เครื่องมือสุ่ม, ชาเลนจ์, สุ่มกิจกรรมทั่วไป (ideas-daily), สุ่มเมนูอาหาร (food), สุ่มออกกำลังกาย (fitness-activities) 2026-12-08
 
+- แยกเครื่องมือสุ่มกลับเป็น 5 เมนูในหมวดสุ่ม (random-number, random-list, random-wheel, random-dice, random-coin; ลบ Tabbed) 2026-12-08
+
 ## Known issues
 - โปรโมชั่น VIP (migration `20261208000000_vip_promotions`, apply 2026-12-08 หลัง db-backup): Admin แท็บ VIP → "โปรโมชั่น VIP" ตั้งช่วงวัน/เลือกสิทธิ์ 8 กลุ่ม/ซ่อน QR (editor+); ทุกคนอ่านผ่าน RPC `vip_promotion()`; VIP pack เปิดให้ anon อ่านเมื่อโปรโมชั่นมีสิทธิ์ sounds/skins/bills/icons; โปรโมชั่นปัจจุบัน "ทดลอง VIP ฟรี 1 เดือน" ถึง 7 ม.ค. 2570 (ทุกสิทธิ์ + ซ่อน QR) · rls_test: ข้อใหม่ 10 ข้อผ่าน (fail เดิม 3 ข้อ: 34, 35, 98 มีก่อนแล้ว)
 - ขึ้น production 2026-12-08 (merge 80de648): /vip ระหว่างโปรฯ แสดงข้อเสนอก่อน ไม่ต้องกรอกอีเมล — ตรวจด้วยเบราว์เซอร์บน aummondex.pages.dev ผ่าน · check:qa มี fail เดิม 2 ข้อ (`/vip?join=1` ไม่อยู่ใน sitemap) · check:health ข้อ supabase ต้องตั้ง env · rls_test ข้อ 98 แก้แล้ว (test นับไฟล์ pack จริงรวม) — เหลือ fail เดิม 34, 35

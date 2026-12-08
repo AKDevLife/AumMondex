@@ -52,6 +52,6 @@ export const ideasChallenge = ideaCategory({
 });
 
 /** "สุ่ม" section: every random picker (catalogs + the random tool). Kept even if small (see KEEP_SECTIONS). */
-export const randomSection = section('random', 'สุ่ม', '🎲', 'สุ่มเมนูอาหาร กิจกรรม ชาเลนจ์ ออกกำลังกาย ตัวเลข ชื่อ วงล้อ ลูกเต๋า และเหรียญ', 1);
+export const randomSection = section('random', 'สุ่ม', '🎲', 'สุ่มเมนูอาหาร กิจกรรม ชาเลนจ์ ออกกำลังกาย ตัวเลข รายชื่อ/ทีม วงล้อ ลูกเต๋า และเหรียญ', 1);
 
 export const ideaCategories = [randomSection, ideasDaily, ideasChallenge];

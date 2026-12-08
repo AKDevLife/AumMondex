@@ -63,7 +63,7 @@ describe('Navigation: home → section → category (path routes)', () => {
     render(<App data={createAppData()} />);
     const search = screen.getByRole('searchbox', { name: 'ค้นหาหมวดหมู่' });
     await u.type(search, 'ชาเลนจ์');
-    expect(cardLinks().map(cardName)).toEqual(['🎲สุ่ม', '🏁ชาเลนจ์']);
+    expect(cardLinks().map(cardName)).toEqual(['🏁ชาเลนจ์', '🎲สุ่ม']);
     await u.clear(search); await u.type(search, 'xyz');
     expect(screen.getByText('ไม่พบหมวดหมู่ “xyz”')).toBeTruthy();
     await u.clear(search); await u.type(search, 'สุ่มตัว{Enter}');
@@ -487,13 +487,15 @@ describe('Random tools, time zone, quick links', () => {
     go('/random-list');
     const u = userEvent.setup();
     render(<App data={createAppData()} />);
-    await u.click(await within(screen.getByRole('tabpanel')).findByRole('button', { name: 'สุ่ม' })); // not the section back button
+    const pick = async () => u.click((await screen.findAllByRole('button', { name: 'สุ่ม' })).at(-1)!); // the first is the section back button
+    await screen.findByRole('textbox');
+    await pick();
     expect(screen.getByText(/อย่างน้อย 2 รายการ/)).toBeTruthy();
     await u.type(screen.getByRole('textbox'), 'a{Enter}b{Enter}c{Enter}d{Enter}e');
-    await u.click(within(screen.getByRole('tabpanel')).getByRole('button', { name: 'สุ่ม' }));
+    await pick();
     expect(['a', 'b', 'c', 'd', 'e']).toContain(within(screen.getByRole('list', { name: 'ผลการสุ่ม' })).getByRole('listitem').textContent);
     await u.click(screen.getByRole('button', { name: 'แบ่งทีม' }));
-    await u.click(within(screen.getByRole('tabpanel')).getByRole('button', { name: 'สุ่ม' }));
+    await pick();
     const sizes = [1, 2].map((i) => within(screen.getByRole('region', { name: `ทีม ${i}` })).getAllByRole('listitem').length);
     expect(sizes.sort()).toEqual([2, 3]);
     expect(localStorage.length).toBe(0);
