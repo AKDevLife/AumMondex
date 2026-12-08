@@ -92,8 +92,7 @@ describe('fitness data', () => {
     });
   }
   it('health section structure', () => {
-    expect(registry.children('health').map((c) => c.id)).toEqual(['health-calc', 'fitness-activities', 'fitness-moves', 'fitness-routine']);
-    expect(registry.children('health-calc')).toHaveLength(5);
+    expect(registry.children('health').map((c) => c.id)).toEqual(['health-bmi', 'health-tdee', 'health-water', 'health-heart-rate', 'health-calorie-burn', 'fitness-activities', 'fitness-moves', 'fitness-routine']);
     expect(registry.children('calculators').map((c) => c.id)).not.toContain('calc-health');
   });
 });

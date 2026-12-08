@@ -23,7 +23,7 @@ const cardLinks = (name = 'เลือกหมวดหมู่') => within(r
 const cardName = (a: HTMLElement) => [...a.querySelectorAll('[data-part="name"]')].map((x) => x.textContent).join('');
 const count = () => screen.getByText(/รายการ/, { selector: 'p' }).textContent;
 const filters = () => screen.getByRole('complementary', { name: 'ตัวกรอง' });
-const roots = appCategories.filter((c) => !c.parent);
+const roots = appCategories.filter((c) => !c.parent).sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
 const label = (c: CategoryDefinition) => `${c.icon}${c.label}`;
 
 describe('Navigation: home → section → category (path routes)', () => {
@@ -407,7 +407,7 @@ describe('Calculators', () => {
     const u = userEvent.setup();
     go('/calculators');
     render(<App data={createAppData()} />);
-    expect(cardLinks('เครื่องคำนวณ').map(cardName)).toEqual(['🧮คำนวณทั่วไป', '💰การเงิน', '📅วันและเวลา', '📐แปลงหน่วย']);
+    expect(cardLinks('เครื่องคำนวณ').map(cardName)).toEqual(['🧮คำนวณทั่วไป', '💰การเงิน', '🎂คำนวณอายุ', '📅นับวัน / วันครบกำหนด', '🕒ระยะเวลาและค่า OT', '📐แปลงหน่วย']);
     await u.click(within(region('เครื่องคำนวณ')).getByRole('link', { name: /การเงิน/ }));
     expect(cardLinks('การเงิน')).toHaveLength(6);
     await u.click(within(region('การเงิน')).getByRole('link', { name: /ค่างวดผ่อนชำระ/ }));
@@ -454,10 +454,8 @@ describe('Health & Fitness', () => {
     const u = userEvent.setup();
     go('/health');
     render(<App data={createAppData()} />);
-    expect(cardLinks('สุขภาพและกิจกรรม').map(cardName)).toEqual(['📊คำนวณสุขภาพ', '🤸สุ่มกิจกรรมออกกำลังกาย', '💪สุ่มท่าออกกำลังกาย', '🏋️สร้าง Workout Routine']);
-    await u.click(within(region('สุขภาพและกิจกรรม')).getByRole('link', { name: /คำนวณสุขภาพ/ }));
-    expect(cardLinks('คำนวณสุขภาพ')).toHaveLength(5);
-    await u.click(within(region('คำนวณสุขภาพ')).getByRole('link', { name: /^BMI/ }));
+    expect(cardLinks('สุขภาพและกิจกรรม')).toHaveLength(8);
+    await u.click(within(region('สุขภาพและกิจกรรม')).getByRole('link', { name: /BMI ดัชนีมวลกาย/ }));
     await u.type(screen.getByLabelText('ส่วนสูง (ซม.)'), '170');
     await u.type(screen.getByLabelText('น้ำหนัก (กก.)'), '65');
     expect(within(screen.getByRole('region', { name: 'ผลลัพธ์' })).getByText('22.5')).toBeTruthy();

@@ -57,6 +57,31 @@
   "cleanUrls": true,
   "redirects": [
     {
+      "source": "/calc-datetime",
+      "destination": "/calculators",
+      "permanent": true
+    },
+    {
+      "source": "/calc-units",
+      "destination": "/calculators",
+      "permanent": true
+    },
+    {
+      "source": "/health-calc",
+      "destination": "/health",
+      "permanent": true
+    },
+    {
+      "source": "/time-tools",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/text-tools",
+      "destination": "/",
+      "permanent": true
+    },
+    {
       "source": "/ideas",
       "destination": "/ideas-daily",
       "permanent": true

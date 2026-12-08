@@ -33,4 +33,9 @@ export const MOVED_TOOLS: Readonly<Record<string, string>> = {
   'calc-unit-time': '/calc-unit-converter?calc=time',
   random: '/random-number',
   ideas: '/ideas-daily',
+  'calc-datetime': '/calculators',
+  'calc-units': '/calculators',
+  'health-calc': '/health',
+  'time-tools': '/',
+  'text-tools': '/',
 };

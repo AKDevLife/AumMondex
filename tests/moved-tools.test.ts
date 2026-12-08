@@ -9,7 +9,8 @@ describe('merged tools keep old links', () => {
   it('every old id is gone, points to a registered tool, and has the same 301 on the host', () => {
     for (const [old, to] of Object.entries(MOVED_TOOLS)) {
       expect(registry.has(old)).toBe(false);
-      expect(registry.has(to.slice(1).split('?')[0]!)).toBe(true);
+      const target = to.slice(1).split('?')[0]!;
+      expect(target === '' || registry.has(target)).toBe(true); // '' = home
       const i = vercel.redirects.findIndex((r) => r.source === `/${old}`);
       expect(vercel.redirects[i]).toEqual({ source: `/${old}`, destination: to, permanent: true });
       expect(i).toBeLessThan(vercel.redirects.findIndex((r) => r.source === '/(.*)')); // before the catch-all
