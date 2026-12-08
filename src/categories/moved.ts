@@ -32,4 +32,5 @@ export const MOVED_TOOLS: Readonly<Record<string, string>> = {
   'calc-unit-area': '/calc-unit-converter?calc=area',
   'calc-unit-time': '/calc-unit-converter?calc=time',
   random: '/random-number',
+  ideas: '/ideas-daily',
 };

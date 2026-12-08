@@ -57,6 +57,11 @@
   "cleanUrls": true,
   "redirects": [
     {
+      "source": "/ideas",
+      "destination": "/ideas-daily",
+      "permanent": true
+    },
+    {
       "source": "/random",
       "destination": "/random-number",
       "permanent": true

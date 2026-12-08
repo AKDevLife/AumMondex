@@ -31,16 +31,15 @@ describe('Navigation: home → section → category (path routes)', () => {
     const u = userEvent.setup();
     render(<App data={createAppData()} />);
     expect(cardLinks().map(cardName)).toEqual(roots.map(label));
-    await u.click(within(region('เลือกหมวดหมู่')).getByRole('link', { name: /ไอเดียและกิจกรรม/ }));
-    expect(location.pathname).toBe('/ideas');
-    const kids = appCategories.filter((c) => c.parent === 'ideas');
-    expect(cardLinks('ไอเดียและกิจกรรม').map(cardName)).toEqual(kids.map(label));
-    expect(document.title).toBe('ไอเดียและกิจกรรม | AumMondex');
-    await u.click(cardLinks('ไอเดียและกิจกรรม')[0]!);
+    await u.click(within(region('เลือกหมวดหมู่')).getByRole('link', { name: /สุขภาพและกิจกรรม/ }));
+    expect(location.pathname).toBe('/health');
+    const kids = appCategories.filter((c) => c.parent === 'health');
+    expect(cardLinks('สุขภาพและกิจกรรม').map(cardName)).toEqual(kids.map(label));
+    expect(document.title).toBe('สุขภาพและกิจกรรม | AumMondex');
+    await u.click(cardLinks('สุขภาพและกิจกรรม')[0]!);
     expect(location.pathname).toBe(`/${kids[0]!.id}`);
-    expect(await screen.findAllByRole('article')).not.toHaveLength(0);
-    await u.click(screen.getByRole('button', { name: 'ไอเดียและกิจกรรม' })); // back to parent section
-    expect(location.pathname).toBe('/ideas');
+    await u.click(screen.getByRole('button', { name: 'สุขภาพและกิจกรรม' })); // back to parent section
+    expect(location.pathname).toBe('/health');
     await u.click(screen.getByRole('button', { name: 'หมวดหมู่ทั้งหมด' }));
     expect(location.pathname).toBe('/');
   });

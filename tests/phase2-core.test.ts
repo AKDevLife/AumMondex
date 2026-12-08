@@ -15,11 +15,10 @@ const loadAll = (): Entry[] => readdirSync(dataDir).filter((f) => f.endsWith('.j
 describe('app categories & sample data', () => {
   it('registers sections, sub-categories and tools with icons; hierarchy is consistent', () => {
     const r = createAppRegistry();
-    expect(r.roots().map((c) => c.id)).toEqual(['ideas', 'food', 'calculators', 'health', 'time-tools', 'text-tools', 'random-number', 'random-score']);
+    expect(r.roots().map((c) => c.id)).toEqual(['ideas-daily', 'ideas-challenge', 'food', 'calculators', 'health', 'time-tools', 'text-tools', 'random-number', 'random-score']);
     expect(r.children('calculators').map((c) => c.id)).toEqual(['calc-everyday', 'calc-finance', 'calc-datetime', 'calc-units']);
     expect(r.children('calc-everyday')[0]!.id).toBe('calc-basic');
     expect(r.list().filter((c) => c.kind === 'tool' && c.parent?.startsWith('calc-'))).toHaveLength(16);
-    expect(r.children('ideas').map((c) => c.id)).toEqual(['ideas-daily', 'ideas-challenge']);
     expect(r.list().every((c) => c.icon && c.description)).toBe(true);
   });
   it('rejects a child whose parent is missing or not a section', async () => {
