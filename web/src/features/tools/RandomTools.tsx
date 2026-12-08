@@ -14,8 +14,8 @@ const int = (x: string) => (x.trim() === '' ? NaN : Number(x));
 const inRange = (n: number, lo: number, hi: number) => Number.isInteger(n) && n >= lo && n <= hi;
 
 /** Shared layout: settings card + result card with Copy/Clear. Nothing is stored. */
-function Layout({ label, form, result, meta, copyText, onClear, empty }: {
-  label: string; form: ReactNode; result: ReactNode | null; meta?: string; copyText?: string; onClear: () => void; empty: string;
+function Layout({ label, form, result, meta, copyText, onClear, empty, emptyIcon = '🎲' }: {
+  label: string; form: ReactNode; result: ReactNode | null; meta?: string; copyText?: string; onClear: () => void; empty: string; emptyIcon?: ReactNode;
 }) {
   const toast = useToast();
   const copy = async () => {
@@ -32,7 +32,7 @@ function Layout({ label, form, result, meta, copyText, onClear, empty }: {
             <Button size="sm" variant="ghost" icon="trash" onClick={onClear} disabled={!result}>ล้าง</Button>
           </div>
         </div>
-        <div aria-live="polite">{result ?? <EmptyState icon="🎲" title={empty} />}</div>
+        <div aria-live="polite">{result ?? <EmptyState icon={emptyIcon} title={empty} />}</div>
       </Card>
     </div>
   );
@@ -96,11 +96,18 @@ export function CoinFlip() {
   const [count, setCount] = useState('1');
   const [res, setRes] = useState<{ v: Coin[]; roll: number } | null>(null);
   const n = int(count), ok = inRange(n, 1, MAX_COINS);
+  const [landed, setLanded] = useState(0); // roll whose flip animation has finished (tally hidden until then)
   const submit = (e: FormEvent) => { e.preventDefault(); if (ok) setRes((r) => ({ v: flipCoins(n, rng), roll: (r?.roll ?? 0) + 1 })); };
+  useEffect(() => {
+    if (!res) return;
+    const still = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const id = window.setTimeout(() => setLanded(res.roll), still ? 0 : 1000 + res.v.length * 60);
+    return () => window.clearTimeout(id);
+  }, [res]);
   const heads = res?.v.filter((c) => c === 'heads').length ?? 0;
   return (
-    <Layout label="ตั้งค่าการโยนเหรียญ" empty="ยังไม่ได้โยน" onClear={() => setRes(null)}
-      meta={res ? `หัว ${heads} · ก้อย ${res.v.length - heads}` : undefined}
+    <Layout label="ตั้งค่าการโยนเหรียญ" empty="ยังไม่ได้โยน" emptyIcon={<span className={s.coinIdle}><span className={`${s.coinFace} ${s.heads}`}>หัว</span></span>} onClear={() => setRes(null)}
+      meta={res ? (landed === res.roll ? `หัว ${heads} · ก้อย ${res.v.length - heads}` : 'กำลังโยน…') : undefined}
       form={
         <form className={s.form} onSubmit={submit} noValidate>
           <Input label="จำนวนเหรียญ" type="number" inputMode="numeric" min={1} max={MAX_COINS} value={count} onChange={(e) => setCount(e.target.value)} error={ok ? undefined : `1–${MAX_COINS}`} />
@@ -108,8 +115,19 @@ export function CoinFlip() {
         </form>
       }
       result={res && (
-        <ol className={[s.items, res.v.length === 1 ? s.big : ''].join(' ')} aria-label="ผลการโยน">
-          {res.v.map((c, i) => <li key={`${res.roll}-${i}`} className={s.item} style={coinStyle}>{coin.id === 'default' ? COIN_LABEL[c] : c === 'heads' ? coin.heads : coin.tails}</li>)}
+        <ol className={s.coins} aria-label="ผลการโยน">
+          {res.v.map((c, i) => {
+            const face = (f: Coin) => (coin.id === 'default' ? COIN_LABEL[f] : f === 'heads' ? coin.heads : coin.tails);
+            // 3D flip: spins several turns and lands showing the result (tails = back face, +180°)
+            return (
+              <li key={`${res.roll}-${i}`} className={s.coinSlot} aria-label={face(c)}>
+                <span className={s.coin} style={{ '--turns': `${(4 + (i % 3)) * 360 + (c === 'tails' ? 180 : 0)}deg`, animationDelay: `${i * 60}ms` } as CSSProperties} aria-hidden="true">
+                  <span className={`${s.coinFace} ${s.heads}`} style={coinStyle}>{face('heads')}</span>
+                  <span className={`${s.coinFace} ${s.tails}`} style={coinStyle}>{face('tails')}</span>
+                </span>
+              </li>
+            );
+          })}
         </ol>
       )} />
   );

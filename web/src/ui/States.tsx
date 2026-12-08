@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import s from './States.module.css';
 
-export function EmptyState({ icon = '🔍', title, children, action }: { icon?: string; title: string; children?: ReactNode; action?: ReactNode }) {
+export function EmptyState({ icon = '🔍', title, children, action }: { icon?: ReactNode; title: string; children?: ReactNode; action?: ReactNode }) {
   return (
     <div className={s.state} role="status">
       <span className={s.emoji} aria-hidden="true">{icon}</span>

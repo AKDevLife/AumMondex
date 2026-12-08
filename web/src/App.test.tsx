@@ -480,7 +480,7 @@ describe('Random tools, time zone, quick links', () => {
     const u = userEvent.setup();
     render(<App data={createAppData()} />);
     await u.click(await screen.findByRole('button', { name: 'โยนเหรียญ' }));
-    expect(['หัว', 'ก้อย']).toContain(within(screen.getByRole('list', { name: 'ผลการโยน' })).getByRole('listitem').textContent);
+    expect(['หัว', 'ก้อย']).toContain(within(screen.getByRole('list', { name: 'ผลการโยน' })).getByRole('listitem').getAttribute('aria-label'));
   });
 
   it('list picker: validates, picks, splits teams', async () => {

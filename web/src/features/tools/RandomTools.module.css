@@ -49,3 +49,24 @@
 }
 @keyframes dieLand { 0% { transform: scale(1.15) rotate(-8deg); } 100% { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .rolling, .landed { animation: none; } }
+
+/* Coin flip: round gold coin, two faces, 3D spin that lands on the result */
+.coins { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-4); list-style: none; margin: 0; padding: var(--space-4) 0; perspective: 800px; }
+.coinSlot { width: 96px; height: 96px; }
+.coins:has(> :only-child) .coinSlot { width: 150px; height: 150px; }
+.coin { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; transform: rotateY(var(--turns)); animation: coinFlip 1s cubic-bezier(0.2, 0.7, 0.3, 1) both; }
+.coinFace {
+  position: absolute; inset: 0; display: grid; place-items: center; border-radius: 50%; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  font-weight: 800; font-size: var(--text-lg); color: #7a4e00; text-align: center; padding: 10%; overflow-wrap: anywhere;
+  background: radial-gradient(circle at 35% 30%, #fff6c8 0%, #ffd54a 35%, #e0a400 75%, #b07800 100%);
+  border: 4px solid #c98f00; box-shadow: inset 0 0 0 5px rgb(255 255 255 / .35), inset 0 -6px 10px rgb(120 70 0 / .35), 0 8px 16px rgb(15 23 42 / .2);
+}
+.coins:has(> :only-child) .coinFace { font-size: var(--text-2xl); border-width: 6px; }
+.tails { transform: rotateY(180deg); background: radial-gradient(circle at 65% 30%, #fff1b8 0%, #f5c242 35%, #cf9300 75%, #9c6a00 100%); }
+@keyframes coinFlip {
+  0% { transform: translateY(0) rotateY(0deg) scale(1); }
+  45% { transform: translateY(-70px) rotateY(calc(var(--turns) * 0.55)) scale(1.1); }
+  100% { transform: translateY(0) rotateY(var(--turns)) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) { .coin { animation: none; } }
+.coinIdle { position: relative; display: inline-block; width: 72px; height: 72px; font-size: var(--text-base); vertical-align: middle; }
