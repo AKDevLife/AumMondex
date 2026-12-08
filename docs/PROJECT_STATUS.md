@@ -121,7 +121,7 @@
 
 - ลบเครื่องคิดเลข (`calc-basic`, BasicCalculator, expression parser) → หมวดคำนวณทั่วไปเหลือ 5 จึงถูกแยกออก; `/calc-basic`, `/calc-change`, `/calc-everyday` → 301 `/calculators` 2026-12-08
 
-- ลบเมนู 2026-12-08: ตัวแปลงภาษาไทย (text-baht), จับเวลา/นับถอยหลัง/Pomodoro (time-stopwatch), TDEE/BMR, Workout Routine, โซนหัวใจ, สุ่มท่าออกกำลังกาย (fitness-moves; ลบ data/fitness-moves.json) → หมวดสุขภาพเหลือ 4 จึงแยกออกหน้าแรก; ลิงก์เก่า 301 → `/` · ฐานข้อมูลยังมี entries `fitness-moves` 26 แถว + แถว category_schemas (ไม่แสดงในแอป — ลบได้เมื่ออนุมัติ)
+- ลบเมนู 2026-12-08: ตัวแปลงภาษาไทย (text-baht), จับเวลา/นับถอยหลัง/Pomodoro (time-stopwatch), TDEE/BMR, Workout Routine, โซนหัวใจ, สุ่มท่าออกกำลังกาย (fitness-moves; ลบ data/fitness-moves.json) → หมวดสุขภาพเหลือ 4 จึงแยกออกหน้าแรก; ลิงก์เก่า 301 → `/` · ลบจากฐานข้อมูลแล้ว (หลัง db-backup run 48094437326): entries fitness-moves 26 แถว + category_schemas 4 แถว (fitness-moves, fitness-routine, health-heart-rate, health-tdee)
 
 ## Known issues
 - โปรโมชั่น VIP (migration `20261208000000_vip_promotions`, apply 2026-12-08 หลัง db-backup): Admin แท็บ VIP → "โปรโมชั่น VIP" ตั้งช่วงวัน/เลือกสิทธิ์ 8 กลุ่ม/ซ่อน QR (editor+); ทุกคนอ่านผ่าน RPC `vip_promotion()`; VIP pack เปิดให้ anon อ่านเมื่อโปรโมชั่นมีสิทธิ์ sounds/skins/bills/icons; โปรโมชั่นปัจจุบัน "ทดลอง VIP ฟรี 1 เดือน" ถึง 7 ม.ค. 2570 (ทุกสิทธิ์ + ซ่อน QR) · rls_test: ข้อใหม่ 10 ข้อผ่าน (fail เดิม 3 ข้อ: 34, 35, 98 มีก่อนแล้ว)
