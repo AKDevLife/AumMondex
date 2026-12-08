@@ -16,6 +16,8 @@ function withFeatured(c: CategoryDefinition): CategoryDefinition {
 }
 /** A section with at most this many items is dropped; its items move up one level (to its parent or the home page). */
 export const MIN_SECTION_ITEMS = 6;
+/** Sections kept whatever their size (asked for explicitly). */
+export const KEEP_SECTIONS: ReadonlySet<string> = new Set(['random']);
 
 /** Flatten small sections, deepest first, keeping each moved item where its section used to be in the order. */
 export function flattenSmallSections(all: readonly CategoryDefinition[], min = MIN_SECTION_ITEMS): CategoryDefinition[] {
@@ -24,7 +26,7 @@ export function flattenSmallSections(all: readonly CategoryDefinition[], min = M
   const sections = list.filter((c) => c.kind === 'section').sort((a, b) => depth(b) - depth(a));
   for (const sec of sections) {
     const kids = list.filter((c) => c.parent === sec.id);
-    if (kids.length >= min) continue;
+    if (kids.length >= min || KEEP_SECTIONS.has(sec.id)) continue;
     list = list.filter((c) => c !== sec).map((c) => {
       if (c.parent !== sec.id) return c;
       const { parent: _drop, ...rest } = c;

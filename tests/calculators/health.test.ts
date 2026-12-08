@@ -60,6 +60,6 @@ describe('fitness data', () => {
   }
   it("health tools sit on the home page (section has too few items)", () => {
     expect(registry.has("health")).toBe(false);
-    expect(registry.roots().map((c) => c.id)).toEqual(expect.arrayContaining(["health-bmi", "health-water", "health-calorie-burn", "fitness-activities"]));
+    expect(registry.roots().map((c) => c.id)).toEqual(expect.arrayContaining(["health-bmi", "health-water", "health-calorie-burn"]));
   });
 });

@@ -63,7 +63,7 @@ describe('Navigation: home → section → category (path routes)', () => {
     render(<App data={createAppData()} />);
     const search = screen.getByRole('searchbox', { name: 'ค้นหาหมวดหมู่' });
     await u.type(search, 'ชาเลนจ์');
-    expect(cardLinks().map(cardName)).toEqual(['🏁ชาเลนจ์']);
+    expect(cardLinks().map(cardName)).toEqual(['🎲สุ่ม', '🏁ชาเลนจ์']);
     await u.clear(search); await u.type(search, 'xyz');
     expect(screen.getByText('ไม่พบหมวดหมู่ “xyz”')).toBeTruthy();
     await u.clear(search); await u.type(search, 'สุ่มตัว{Enter}');
@@ -90,7 +90,7 @@ describe('Navigation: home → section → category (path routes)', () => {
 
   it('hides draft entries', async () => {
     go('/food');
-    const reg = new CategoryRegistry([appCategories.find((c) => c.id === 'food')!]);
+    const reg = new CategoryRegistry(appCategories.filter((c) => c.id === 'random' || c.id === 'food'));
     const e = (id: string, status: Entry['status']): Entry => ({ id, categoryId: 'food', status, fields: { name: id }, createdAt: '', updatedAt: '' });
     render(<App data={{ registry: reg, repository: new StaticRepository(reg, [e('pub', 'published'), e('drf', 'draft')]) }} />);
     expect(await screen.findByRole('article', { name: 'pub' })).toBeTruthy();
@@ -392,7 +392,7 @@ describe('No hardcoded categories/data in UI', () => {
     });
     const src = walk(join(import.meta.dirname)).map((p) => readFileSync(p, 'utf8')).join('\n');
     const data = createAppData();
-    const forbidden = [...appCategories.map((c) => `'${c.id}'`), ...appCategories.filter((c) => c.kind !== 'tool').map((c) => c.label)];
+    const forbidden = [...appCategories.map((c) => `'${c.id}'`), ...appCategories.filter((c) => c.kind !== 'tool' && c.label.length > 4).map((c) => c.label)]; // very short labels ("สุ่ม") are ordinary words
     return data.repository.list().then((entries) => {
       for (const e of entries) forbidden.push(String(e.fields.name));
       const hits = forbidden.filter((w) => src.includes(w));
@@ -487,13 +487,13 @@ describe('Random tools, time zone, quick links', () => {
     go('/random-list');
     const u = userEvent.setup();
     render(<App data={createAppData()} />);
-    await u.click(await screen.findByRole('button', { name: 'สุ่ม' }));
+    await u.click(await within(screen.getByRole('tabpanel')).findByRole('button', { name: 'สุ่ม' })); // not the section back button
     expect(screen.getByText(/อย่างน้อย 2 รายการ/)).toBeTruthy();
     await u.type(screen.getByRole('textbox'), 'a{Enter}b{Enter}c{Enter}d{Enter}e');
-    await u.click(screen.getByRole('button', { name: 'สุ่ม' }));
+    await u.click(within(screen.getByRole('tabpanel')).getByRole('button', { name: 'สุ่ม' }));
     expect(['a', 'b', 'c', 'd', 'e']).toContain(within(screen.getByRole('list', { name: 'ผลการสุ่ม' })).getByRole('listitem').textContent);
     await u.click(screen.getByRole('button', { name: 'แบ่งทีม' }));
-    await u.click(screen.getByRole('button', { name: 'สุ่ม' }));
+    await u.click(within(screen.getByRole('tabpanel')).getByRole('button', { name: 'สุ่ม' }));
     const sizes = [1, 2].map((i) => within(screen.getByRole('region', { name: `ทีม ${i}` })).getAllByRole('listitem').length);
     expect(sizes.sort()).toEqual([2, 3]);
     expect(localStorage.length).toBe(0);

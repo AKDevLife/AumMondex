@@ -8,7 +8,7 @@ export const MINUTES = { options: ['5', '10', '15', '30', '45'], labels: { '5': 
 
 function fitnessCategory(o: { id: string; label: string; icon: string; order: number; description: string; topics: Record<string, string> }): CategoryDefinition {
   return {
-    id: o.id, label: o.label, icon: o.icon, order: o.order, parent: 'health', description: o.description,
+    id: o.id, label: o.label, icon: o.icon, order: o.order, parent: 'random', description: o.description,
     fields: [
       { key: 'name', label: 'กิจกรรม', type: 'string', required: true, max: 120 },
       { key: 'summary', label: 'คำอธิบาย', type: 'text', required: true, max: 500 },
@@ -40,7 +40,7 @@ function fitnessCategory(o: { id: string; label: string; icon: string; order: nu
 }
 
 export const fitnessActivities = fitnessCategory({
-  id: 'fitness-activities', label: 'สุ่มกิจกรรมออกกำลังกาย', icon: '🤸', order: 2,
+  id: 'fitness-activities', label: 'สุ่มออกกำลังกาย', icon: '🤸', order: 2,
   description: 'กิจกรรมออกกำลังกาย Walking Challenge, Daily Exercise Challenge และ Stretching Routine',
   topics: { exercise: 'กิจกรรมออกกำลังกาย', walking: 'Walking Challenge', challenge: 'Daily Exercise Challenge', stretch: 'ยืดเหยียด' },
 });

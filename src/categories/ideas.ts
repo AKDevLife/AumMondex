@@ -1,3 +1,4 @@
+import { section } from './helpers.js';
 import type { CategoryDefinition } from '../domain/types.js';
 
 /** Shared option sets for all idea/activity categories (spec 1.3). */
@@ -7,7 +8,7 @@ export const PEOPLE = { options: ['1', '2', '3-5', '6+'], labels: { '1': '1 ค�
 
 function ideaCategory(o: { id: string; label: string; icon: string; order: number; description: string; topics: Record<string, string> }): CategoryDefinition {
   return {
-    id: o.id, label: o.label, icon: o.icon, order: o.order, description: o.description,
+    id: o.id, label: o.label, icon: o.icon, order: o.order, parent: 'random', description: o.description,
     fields: [
       { key: 'name', label: 'กิจกรรม', type: 'string', required: true, max: 120 },
       { key: 'summary', label: 'รายละเอียด', type: 'text', required: true, max: 500 },
@@ -36,7 +37,7 @@ function ideaCategory(o: { id: string; label: string; icon: string; order: numbe
 }
 
 export const ideasDaily = ideaCategory({
-  id: 'ideas-daily', label: 'สุ่มกิจกรรม', icon: '☀️', order: 0,
+  id: 'ideas-daily', label: 'สุ่มกิจกรรมทั่วไป', icon: '☀️', order: 0,
   description: 'สุ่มกิจกรรมทำได้ทุกวัน — คนเดียว กับเพื่อน คู่รัก ครอบครัว งานอดิเรก และไอเดียสร้างสรรค์',
   topics: {
     today: 'วันนี้ทำอะไรดี', free: 'ยามว่าง', holiday: 'วันหยุด', home: 'อยู่บ้าน', outside: 'ออกไปข้างนอก',
@@ -50,4 +51,7 @@ export const ideasChallenge = ideaCategory({
   topics: { daily: 'Daily Challenge', week: '7-Day Challenge', self: 'ท้าทายตัวเอง', think: 'ฝึกความคิดสร้างสรรค์' },
 });
 
-export const ideaCategories = [ideasDaily, ideasChallenge];
+/** "สุ่ม" section: every random picker (catalogs + the random tool). Kept even if small (see KEEP_SECTIONS). */
+export const randomSection = section('random', 'สุ่ม', '🎲', 'สุ่มเมนูอาหาร กิจกรรม ชาเลนจ์ ออกกำลังกาย ตัวเลข ชื่อ วงล้อ ลูกเต๋า และเหรียญ', 1);
+
+export const ideaCategories = [randomSection, ideasDaily, ideasChallenge];

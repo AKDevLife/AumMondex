@@ -1,7 +1,7 @@
 import type { CategoryDefinition } from '../domain/types.js';
 
 export const food: CategoryDefinition = {
-  id: 'food', label: 'กินอะไรดี', icon: '🍜', order: 2,
+  id: 'food', label: 'สุ่มเมนูอาหาร', icon: '🍜', order: 2, parent: 'random',
   description: 'คิดไม่ออกว่าจะกินอะไร กรองตามมื้อ ความเผ็ด และงบ แล้วให้ระบบช่วยเลือก',
   fields: [
     { key: 'name', label: 'เมนู', type: 'string', required: true, max: 120 },
