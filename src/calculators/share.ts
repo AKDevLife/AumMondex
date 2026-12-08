@@ -1,3 +1,4 @@
+import { isShown } from './modes.js';
 import type { CalculatorSpec } from './types.js';
 
 /**
@@ -16,7 +17,7 @@ export function valuesFromUrl(spec: CalculatorSpec, search: string): Record<stri
 }
 export function shareUrl(spec: CalculatorSpec, values: Record<string, string>, base: string): string {
   const q = new URLSearchParams();
-  for (const i of spec.inputs) { const v = (values[i.key] ?? '').trim(); if (v) q.set(i.key, v); }
+  for (const i of spec.inputs) { if (!isShown(i, values)) continue; const v = (values[i.key] ?? '').trim(); if (v) q.set(i.key, v); }
   const s = q.toString();
   return s ? `${base}?${s}` : base;
 }

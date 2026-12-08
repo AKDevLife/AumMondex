@@ -57,6 +57,36 @@
   "cleanUrls": true,
   "redirects": [
     {
+      "source": "/calc-countdown",
+      "destination": "/calc-days-between?calc=countdown",
+      "permanent": true
+    },
+    {
+      "source": "/calc-due-date",
+      "destination": "/calc-days-between?calc=due",
+      "permanent": true
+    },
+    {
+      "source": "/calc-simple-interest",
+      "destination": "/calc-compound-interest?calc=simple",
+      "permanent": true
+    },
+    {
+      "source": "/calc-monthly-savings",
+      "destination": "/calc-savings-goal?calc=monthly",
+      "permanent": true
+    },
+    {
+      "source": "/health-bmr",
+      "destination": "/health-tdee",
+      "permanent": true
+    },
+    {
+      "source": "/health-ideal-weight",
+      "destination": "/health-bmi",
+      "permanent": true
+    },
+    {
       "source": "/(.*)",
       "destination": "https://aummondex.pages.dev/$1",
       "permanent": true

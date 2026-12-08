@@ -1,5 +1,5 @@
 import { useMemo, useState, type FormEvent } from 'react';
-import { isShown, shareUrl, valuesFromUrl, type CalcInput, type CalculatorSpec } from '@core';
+import { isShown, MODE_KEY, shareUrl, valuesFromUrl, type CalcInput, type CalculatorSpec } from '@core';
 import { Button } from '../../ui/Button';
 import { Card } from '../../ui/Card';
 import { Input, Select, Textarea } from '../../ui/Field';
@@ -24,7 +24,7 @@ function Field({ input, value, error, onChange }: { input: CalcInput; value: str
 /** Generic calculator UI driven by a CalculatorSpec. Results update live once inputs are valid. */
 export function CalculatorView({ spec }: { spec: CalculatorSpec }) {
   const [values, setValues] = useState<Record<string, string>>(() => ({ ...defaults(spec), ...valuesFromUrl(spec, window.location.search) }));
-  const [touched, setTouched] = useState(() => Object.keys(valuesFromUrl(spec, window.location.search)).length > 0);
+  const [touched, setTouched] = useState(() => Object.keys(valuesFromUrl(spec, window.location.search)).some((k) => k !== MODE_KEY));
   const result = useMemo(() => spec.compute(values), [spec, values]);
   // Show errors only after the user tried to calculate or once every required field has something.
   const filled = spec.inputs.every((i) => !isShown(i, values) || i.optional || i.type === 'select' || (values[i.key] ?? '').trim() !== '');
