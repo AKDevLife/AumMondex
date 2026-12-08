@@ -33,7 +33,7 @@ describe('Navigation: home → section → category (path routes)', () => {
     expect(cardLinks().map(cardName)).toEqual(roots.map(label));
     await u.click(within(region('เลือกหมวดหมู่')).getByRole('link', { name: /สุขภาพและกิจกรรม/ }));
     expect(location.pathname).toBe('/health');
-    const kids = appCategories.filter((c) => c.parent === 'health');
+    const kids = appCategories.filter((c) => c.parent === 'health').sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
     expect(cardLinks('สุขภาพและกิจกรรม').map(cardName)).toEqual(kids.map(label));
     expect(document.title).toBe('สุขภาพและกิจกรรม | AumMondex');
     await u.click(cardLinks('สุขภาพและกิจกรรม')[0]!);
@@ -407,7 +407,7 @@ describe('Calculators', () => {
     const u = userEvent.setup();
     go('/calculators');
     render(<App data={createAppData()} />);
-    expect(cardLinks('เครื่องคำนวณ').map(cardName)).toEqual(['🧮คำนวณทั่วไป', '💰การเงิน', '🎂คำนวณอายุ', '📅นับวัน / วันครบกำหนด', '🕒ระยะเวลาและค่า OT', '📐แปลงหน่วย']);
+    expect(cardLinks('เครื่องคำนวณ').map(cardName)).toEqual(['🧮คำนวณทั่วไป', '💰การเงิน', '🎂คำนวณอายุ', '📅นับวัน / วันครบกำหนด', '📐แปลงหน่วย', '🕒ระยะเวลาและค่า OT']);
     await u.click(within(region('เครื่องคำนวณ')).getByRole('link', { name: /การเงิน/ }));
     expect(cardLinks('การเงิน')).toHaveLength(6);
     await u.click(within(region('การเงิน')).getByRole('link', { name: /ค่างวดผ่อนชำระ/ }));

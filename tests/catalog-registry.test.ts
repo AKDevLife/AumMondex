@@ -14,8 +14,8 @@ describe('catalog registry (Admin)', () => {
 
   it('uses the same definitions as the app (schema, fields, validation)', () => {
     for (const id of catalogIds(catalog)) {
-      const { featured: _f, ...appDef } = app.get(id);
-      const { featured: _g, ...catDef } = catalog.get(id);
+      const { featured: _f, order: _o, ...appDef } = app.get(id); // order = app display only
+      const { featured: _g, order: _p, ...catDef } = catalog.get(id);
       expect(catDef).toEqual(appDef);
     }
   });

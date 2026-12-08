@@ -34,6 +34,27 @@ export function flattenSmallSections(all: readonly CategoryDefinition[], min = M
   return list;
 }
 
+/**
+ * Display order at every level: sections first (most items inside first), then single menus A→Z (Thai collation).
+ * Rewrites `order`, so the order fields in the definitions only matter as a tiebreak.
+ */
+export function sortMenus(all: readonly CategoryDefinition[]): CategoryDefinition[] {
+  const size = (id: string): number => all.filter((c) => c.parent === id).reduce((n, c) => n + (c.kind === 'section' ? size(c.id) : 1), 0);
+  const th = new Intl.Collator('th');
+  const rank = new Map<string, number>();
+  for (const parent of new Set(all.map((c) => c.parent))) {
+    all.filter((c) => c.parent === parent)
+      .sort((a, b) => {
+        const sa = a.kind === 'section', sb = b.kind === 'section';
+        if (sa !== sb) return sa ? -1 : 1;
+        if (sa) return size(b.id) - size(a.id) || (a.order ?? 0) - (b.order ?? 0);
+        return th.compare(a.label, b.label);
+      })
+      .forEach((c, i) => rank.set(c.id, i + 1));
+  }
+  return all.map((c) => ({ ...c, order: rank.get(c.id)! }));
+}
+
 /** App categories (sections before their children). Add a category here — no UI change needed. */
-export const appCategories: readonly CategoryDefinition[] = flattenSmallSections([...ideaCategories, food, ...calculatorCategories, ...healthCategories, ...timeCategories, ...textCategories, ...randomCategories]).map(withFeatured);
+export const appCategories: readonly CategoryDefinition[] = sortMenus(flattenSmallSections([...ideaCategories, food, ...calculatorCategories, ...healthCategories, ...timeCategories, ...textCategories, ...randomCategories])).map(withFeatured);
 export const createAppRegistry = () => new CategoryRegistry(appCategories);

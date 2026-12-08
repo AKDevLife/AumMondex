@@ -106,7 +106,7 @@ describe('Local admin', () => {
 describe('Local admin — races', () => {
   it('a slow response for the previous category never overwrites the current one', async () => {
     const ctx = fakeApi();
-    const first = ctx.registry.list().find((c) => (c.kind ?? 'catalog') === 'catalog')!.id;
+    const first = 'ideas-daily';
     await ctx.repo.create({ id: 'b1', categoryId: 'food', fields: { name: 'แบดช้า' } }).then(() => ctx.repo.delete('b1'));
     const slow = { id: 'slow-1', categoryId: first, fields: { name: 'แบดช้า', summary: 'x', topic: [ctx.registry.get(first).fields.find((f) => f.key === 'topic')!.options![0]!], budget: 'free', duration: 'lt15', people: ['1'] } };
     await ctx.repo.create(slow as never);
