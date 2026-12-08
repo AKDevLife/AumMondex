@@ -33,7 +33,7 @@ export const FREE_PACK: VipPack = {
   clicks: [{ id: 'default', label: 'ติ๊กเบา ๆ (ฟรี)', icon: '🔊', wave: 'triangle', from: 880, to: 520, dur: 0.07, gain: 0.07 }],
   dice: [{ id: 'default', label: 'มาตรฐาน', bg: '#ffffff', pip: '#111111', one: '#d32f2f', border: '#d4d4d8' }],
   wheels: [{ id: 'default', label: 'มาตรฐาน', colors: ['#ef4444', '#f59e0b', '#10b981', '#3b82f6', '#8b5cf6', '#ec4899', '#14b8a6', '#f97316'], stroke: '#ffffff' }],
-  coins: [{ id: 'default', label: 'มาตรฐาน', heads: '🪙 หัว', tails: '🪙 ก้อย', bg: '', fg: '' }],
+  coins: [{ id: 'default', label: 'มาตรฐาน', heads: '💰 หัว', tails: '💰 ก้อย', bg: '', fg: '' }],
   bills: [{ id: 'default', label: 'มาตรฐาน', bg: '#f8fafc', card: '#ffffff', accent: '#2563eb', text: '#0f172a', muted: '#64748b' }],
   icons: [{ id: 'default', label: 'มาตรฐาน', from: '', to: '' }],
 };

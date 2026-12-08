@@ -51,4 +51,4 @@ export const fitnessMoves = fitnessCategory({
 });
 
 /** Top-level health section (parent of the fitness catalogs and health tools). */
-export const healthSection = section('health', 'สุขภาพและกิจกรรม', '🩺', 'เครื่องมือประเมินสุขภาพเบื้องต้นและไอเดียออกกำลังกาย — ข้อมูลเพื่อการศึกษา ไม่ใช่คำแนะนำทางการแพทย์', 4);
+export const healthSection = section('health', 'สุขภาพและกิจกรรม', '❤️', 'เครื่องมือประเมินสุขภาพเบื้องต้นและไอเดียออกกำลังกาย — ข้อมูลเพื่อการศึกษา ไม่ใช่คำแนะนำทางการแพทย์', 4);

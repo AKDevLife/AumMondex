@@ -224,7 +224,7 @@
   {
    "id": "pop",
    "label": "ป๊อป",
-   "icon": "🫧",
+   "icon": "🎈",
    "wave": "sine",
    "from": 600,
    "to": 1200,
@@ -234,7 +234,7 @@
   {
    "id": "wood",
    "label": "ไม้",
-   "icon": "🪵",
+   "icon": "🌳",
    "wave": "triangle",
    "from": 420,
    "to": 260,
@@ -244,7 +244,7 @@
   {
    "id": "coin",
    "label": "เหรียญ",
-   "icon": "🪙",
+   "icon": "💰",
    "wave": "square",
    "from": 988,
    "to": 1319,
