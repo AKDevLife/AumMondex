@@ -57,6 +57,76 @@
   "cleanUrls": true,
   "redirects": [
     {
+      "source": "/calc-discount",
+      "destination": "/calc-percent?calc=discount",
+      "permanent": true
+    },
+    {
+      "source": "/calc-vat",
+      "destination": "/calc-percent?calc=vat",
+      "permanent": true
+    },
+    {
+      "source": "/calc-ratio",
+      "destination": "/calc-average?calc=ratio",
+      "permanent": true
+    },
+    {
+      "source": "/calc-withholding",
+      "destination": "/calc-income-tax?calc=wht",
+      "permanent": true
+    },
+    {
+      "source": "/calc-work-hours",
+      "destination": "/calc-time-between?calc=pay",
+      "permanent": true
+    },
+    {
+      "source": "/health-steps",
+      "destination": "/health-calorie-burn?calc=steps",
+      "permanent": true
+    },
+    {
+      "source": "/text-year",
+      "destination": "/text-baht?calc=year",
+      "permanent": true
+    },
+    {
+      "source": "/text-thai-digits",
+      "destination": "/text-baht?calc=digits",
+      "permanent": true
+    },
+    {
+      "source": "/time-countdown",
+      "destination": "/time-stopwatch?tab=countdown",
+      "permanent": true
+    },
+    {
+      "source": "/time-focus",
+      "destination": "/time-stopwatch?tab=focus",
+      "permanent": true
+    },
+    {
+      "source": "/random-dice",
+      "destination": "/random-number?tab=dice",
+      "permanent": true
+    },
+    {
+      "source": "/random-coin",
+      "destination": "/random-number?tab=coin",
+      "permanent": true
+    },
+    {
+      "source": "/random-wheel",
+      "destination": "/random-number?tab=wheel",
+      "permanent": true
+    },
+    {
+      "source": "/random-list",
+      "destination": "/random-number?tab=list",
+      "permanent": true
+    },
+    {
       "source": "/calc-countdown",
       "destination": "/calc-days-between?calc=countdown",
       "permanent": true

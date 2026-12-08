@@ -83,8 +83,8 @@ describe('finance (textbook values)', () => {
     expect(errs(run('calc-compound-interest', { calc: 'simple', p: '-1', r: '5', t: '1' }))).toHaveProperty('p');
   });
   it('savings, goal, loan, ROI', () => {
-    expect(primary(run('calc-savings-goal', { calc: 'monthly', pmt: '1000', r: '0', years: '1' }))).toBe('12,000.00 บาท');
-    expect(primary(run('calc-savings-goal', { calc: 'monthly', pmt: '1000', r: '12', years: '1' }))).toBe('12,682.50 บาท');
+    expect(primary(run('calc-monthly-savings', { pmt: '1000', r: '0', years: '1' }))).toBe('12,000.00 บาท');
+    expect(primary(run('calc-monthly-savings', { pmt: '1000', r: '12', years: '1' }))).toBe('12,682.50 บาท');
     expect(primary(run('calc-savings-goal', { goal: '12000', years: '1', r: '0' }))).toBe('1,000.00 บาท');
     expect(primary(run('calc-savings-goal', { goal: '1000', years: '1', r: '0', initial: '5000' }))).toBe('0.00 บาท');
     expect(primary(run('calc-loan', { p: '100000', r: '12', months: '12', type: 'amortized' }))).toBe('8,884.88 บาท');
@@ -156,7 +156,7 @@ describe('units', () => {
 describe('every calculator', () => {
   it('has unique id, formula, valid group; never throws on empty or garbage input', () => {
     expect(new Set(calculators.map((c) => c.id)).size).toBe(calculators.length);
-    expect(calculators.length).toBe(37); // 27 calculators (+ keypad = 28 tools) + 3 Thai text + 6 health + workout routine
+    expect(calculators.length).toBe(29); // 22 calculators (+ keypad = 23 tools) + 1 Thai text + 5 health + workout + workout routine
     for (const c of calculators) {
       expect(c.formula.length).toBeGreaterThan(10);
       const empty = Object.fromEntries(c.inputs.map((i) => [i.key, '']));

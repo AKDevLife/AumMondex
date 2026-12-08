@@ -1,3 +1,4 @@
+import { withModes } from './modes.js';
 import type { CalculatorSpec } from './types.js';
 import { baht, fail, fmt, parse, round } from './util.js';
 
@@ -99,6 +100,12 @@ export const withholding: CalculatorSpec = {
   assumptions: ['คิดหัก ณ ที่จ่ายจากยอดก่อน VAT', 'อัตราเป็นกรณีทั่วไปตามคำสั่งกรมสรรพากรที่ ท.ป.4/2528 — ตรวจสอบประเภทเงินได้จริงอีกครั้ง'],
   disclaimer: TAX_NOTE,
 };
+
+export const taxTools = withModes({ id: 'calc-income-tax', group: 'finance', label: 'ภาษีเงินได้ / หัก ณ ที่จ่าย', icon: '🧾',
+  description: 'ประมาณภาษีเงินได้บุคคลธรรมดาทั้งปี หรือคิดภาษีหัก ณ ที่จ่ายของแต่ละรายการ' }, 'ต้องการคำนวณ', [
+  { value: 'income', label: 'ภาษีเงินได้ทั้งปี', spec: incomeTax },
+  { value: 'wht', label: 'ภาษีหัก ณ ที่จ่าย', spec: withholding },
+]);
 
 export const unitPrice: CalculatorSpec = {
   id: 'calc-unit-price', group: 'everyday', label: 'เทียบราคาต่อหน่วย', icon: '⚖️',

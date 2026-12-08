@@ -8,7 +8,7 @@ export * from './fitness.js';
 /** Health section → calculators group (generated from specs) + fitness catalogs + routine tool. */
 export const healthCategories: CategoryDefinition[] = [
   healthSection,
-  section('health-calc', 'คำนวณสุขภาพ', '📊', 'BMI และน้ำหนักที่เหมาะสม, TDEE/BMR, น้ำต่อวัน, โซนหัวใจ, แคลอรี และก้าวเดิน', 1, 'health'),
+  section('health-calc', 'คำนวณสุขภาพ', '📊', 'BMI และน้ำหนักที่เหมาะสม, TDEE/BMR, น้ำต่อวัน, โซนหัวใจ, แคลอรีและก้าวเดิน', 1, 'health'),
   ...healthCalculators.map((c, i) => tool(c.id, c.label, c.icon, c.description, i + 1, 'health-calc', `calc:${c.id}`)),
   fitnessActivities,
   fitnessMoves,

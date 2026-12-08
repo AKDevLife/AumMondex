@@ -1,3 +1,4 @@
+import { withModes } from './modes.js';
 import type { CalculatorSpec } from './types.js';
 import { baht, fail, fmt, num, parse, round } from './util.js';
 
@@ -177,4 +178,17 @@ export const ratio: CalculatorSpec = {
   formula: 'อย่างต่ำ: หาร A และ B ด้วย ห.ร.ม. · A : B = C : X → X = B × C ÷ A',
 };
 
-export const everydayCalculators = [percent, discount, vat, splitBill, change, average, ratio];
+export const percentTools = withModes({ id: 'calc-percent', group: 'everyday', label: 'เปอร์เซ็นต์ ส่วนลด VAT', icon: '%',
+  description: 'คิดเปอร์เซ็นต์ ราคาหลังหักส่วนลด (ลดซ้อนได้) และ VAT 7% ในเมนูเดียว' }, 'ต้องการคำนวณ', [
+  { value: 'percent', label: 'เปอร์เซ็นต์', spec: percent },
+  { value: 'discount', label: 'ส่วนลด', spec: discount },
+  { value: 'vat', label: 'VAT', spec: vat },
+]);
+
+export const statTools = withModes({ id: 'calc-average', group: 'everyday', label: 'ค่าเฉลี่ย / อัตราส่วน', icon: '📊',
+  description: 'ค่าเฉลี่ย มัธยฐาน ผลรวม หรือทำอัตราส่วนให้อย่างต่ำและเทียบบัญญัติไตรยางศ์' }, 'ต้องการคำนวณ', [
+  { value: 'average', label: 'ค่าเฉลี่ย', spec: average },
+  { value: 'ratio', label: 'อัตราส่วน', spec: ratio },
+]);
+
+export const everydayCalculators = [percentTools, splitBill, change, statTools];

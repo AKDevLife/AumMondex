@@ -1,3 +1,4 @@
+import { withModes } from './modes.js';
 import type { CalcResult, CalculatorSpec } from './types.js';
 import { fail, fmt, parse, round } from './util.js';
 
@@ -220,5 +221,11 @@ export const workout: CalculatorSpec = {
   disclaimer: `${HEALTH_DISCLAIMER} · ${STOP}`,
 };
 
-export const healthCalculators: readonly CalculatorSpec[] = [bmi, tdee, water, heartRate, calorieBurn, steps];
+export const energy = withModes({ id: 'health-calorie-burn', group: 'health', label: 'แคลอรีที่เผาผลาญ / ก้าวเดิน', icon: '⚡',
+  description: 'พลังงานที่ใช้จากกิจกรรม หรือแปลงจำนวนก้าวเป็นระยะทางและแคลอรี' }, 'คำนวณจาก', [
+  { value: 'activity', label: 'กิจกรรม', spec: calorieBurn },
+  { value: 'steps', label: 'จำนวนก้าว', spec: steps },
+]);
+
+export const healthCalculators: readonly CalculatorSpec[] = [bmi, tdee, water, heartRate, energy];
 export const fitnessTools: readonly CalculatorSpec[] = [workout];

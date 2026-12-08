@@ -1,0 +1,4 @@
+.wrap { display: flex; flex-direction: column; gap: var(--space-5); }
+.tabs { display: flex; gap: 4px; padding: 4px; border-radius: var(--radius-full); background: var(--color-surface); border: var(--glass-border); box-shadow: var(--glass-outline); align-self: flex-start; max-width: 100%; overflow-x: auto; }
+.tab { min-height: 40px; padding: 0 var(--space-4); border: 0; border-radius: var(--radius-full); background: transparent; color: var(--color-text-muted); font-weight: 600; font-size: var(--text-sm); cursor: pointer; white-space: nowrap; }
+.tab[aria-selected="true"] { background: var(--color-primary); color: #fff; box-shadow: var(--shadow-primary); }

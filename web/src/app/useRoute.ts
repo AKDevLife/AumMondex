@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { CategoryRegistry } from '@core';
+import { MOVED_TOOLS } from '@core/categories/moved';
 
 /** Static (non-category) pages, served at `/<id>`. */
 export const STATIC_PAGES = ['privacy', 'terms', 'vip'] as const;
@@ -15,6 +16,15 @@ function migrateHash() {
   }
 }
 
+/** A tool merged into another menu → its new URL (mode/tab preset; the link's own query wins). */
+function migrateMoved() {
+  const to = MOVED_TOOLS[decodeURIComponent(window.location.pathname.replace(/^\/+|\/+$/g, ''))];
+  if (!to) return;
+  const [path, preset] = to.split('?') as [string, string | undefined];
+  const q = new URLSearchParams(preset); new URLSearchParams(window.location.search).forEach((v, k) => q.set(k, v));
+  history.replaceState(null, '', `${path}${q.size ? `?${q}` : ''}`);
+}
+
 function parse(registry: CategoryRegistry): Route {
   const id = decodeURIComponent(window.location.pathname.replace(/^\/+|\/+$/g, ''));
   const item = new URLSearchParams(window.location.search).get('item');
@@ -25,9 +35,9 @@ function parse(registry: CategoryRegistry): Route {
 
 /** Path routes: `/` = home, `/<categoryId>` = section/category, `?item=<entryId>` opens an entry. */
 export function useRoute(registry: CategoryRegistry) {
-  const [route, setRoute] = useState<Route>(() => { migrateHash(); return parse(registry); });
+  const [route, setRoute] = useState<Route>(() => { migrateHash(); migrateMoved(); return parse(registry); });
   useEffect(() => {
-    const on = () => setRoute(parse(registry));
+    const on = () => { migrateMoved(); setRoute(parse(registry)); };
     window.addEventListener('popstate', on);
     return () => window.removeEventListener('popstate', on);
   }, [registry]);

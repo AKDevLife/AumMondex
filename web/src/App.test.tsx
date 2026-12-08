@@ -410,7 +410,7 @@ describe('Calculators', () => {
     render(<App data={createAppData()} />);
     expect(cardLinks('เครื่องคำนวณ').map(cardName)).toEqual(['🧮คำนวณทั่วไป', '💰การเงิน', '📅วันและเวลา', '📐แปลงหน่วย']);
     await u.click(within(region('เครื่องคำนวณ')).getByRole('link', { name: /การเงิน/ }));
-    expect(cardLinks('การเงิน')).toHaveLength(8);
+    expect(cardLinks('การเงิน')).toHaveLength(6);
     await u.click(within(region('การเงิน')).getByRole('link', { name: /ค่างวดผ่อนชำระ/ }));
     expect(location.pathname).toBe('/calc-loan');
     expect(await screen.findByText(/ไม่ใช่คำแนะนำการลงทุนหรือสินเชื่อ/)).toBeTruthy(); // disclaimer
@@ -457,7 +457,7 @@ describe('Health & Fitness', () => {
     render(<App data={createAppData()} />);
     expect(cardLinks('สุขภาพและกิจกรรม').map(cardName)).toEqual(['📊คำนวณสุขภาพ', '🤸สุ่มกิจกรรมออกกำลังกาย', '💪สุ่มท่าออกกำลังกาย', '🏋️สร้าง Workout Routine']);
     await u.click(within(region('สุขภาพและกิจกรรม')).getByRole('link', { name: /คำนวณสุขภาพ/ }));
-    expect(cardLinks('คำนวณสุขภาพ')).toHaveLength(6);
+    expect(cardLinks('คำนวณสุขภาพ')).toHaveLength(5);
     await u.click(within(region('คำนวณสุขภาพ')).getByRole('link', { name: /^BMI/ }));
     await u.type(screen.getByLabelText('ส่วนสูง (ซม.)'), '170');
     await u.type(screen.getByLabelText('น้ำหนัก (กก.)'), '65');
@@ -706,9 +706,9 @@ describe('Star any tool', () => {
   it('free users see a locked star that links to VIP', async () => {
     localStorage.clear(); go('/calc-vat');
     render(<App data={createAppData()} />);
-    const lock = await screen.findByRole('link', { name: /ติดดาว คำนวณ VAT.*\(VIP\)/ });
+    const lock = await screen.findByRole('link', { name: /ติดดาว เปอร์เซ็นต์ ส่วนลด VAT.*\(VIP\)/ });
     expect(lock.getAttribute('href')).toBe('/vip?join=1');
-    expect(screen.queryByRole('button', { name: /ติดดาว คำนวณ VAT/ })).toBeNull();
+    expect(screen.queryByRole('button', { name: /ติดดาว เปอร์เซ็นต์ ส่วนลด VAT/ })).toBeNull();
   });
 
   it('a promotion opens only its perks to everyone and can hide the payment QR', async () => {
@@ -716,7 +716,7 @@ describe('Star any tool', () => {
     const data = createAppData();
     (data.vip as InMemoryVipService).promo = { perks: ['favorites'], until: new Date(Date.now() + 86400000).toISOString(), hidePayment: true };
     const { unmount } = render(<App data={data} />);
-    expect(await screen.findByRole('button', { name: /ติดดาว คำนวณ VAT/ })).toBeTruthy();
+    expect(await screen.findByRole('button', { name: /ติดดาว เปอร์เซ็นต์ ส่วนลด VAT/ })).toBeTruthy();
     unmount(); go('/vip?join=1');
     render(<App data={data} />);
     expect(await screen.findByText(/โปรโมชั่น: ทุกคนใช้ได้ฟรี/)).toBeTruthy();
@@ -760,16 +760,16 @@ describe('Star any tool', () => {
     localStorage.setItem('aummondex.vip.auth', 'session');
     const u = userEvent.setup();
     render(<App data={data} />);
-    const star = await screen.findByRole('button', { name: /ติดดาว คำนวณ VAT/ });
+    const star = await screen.findByRole('button', { name: /ติดดาว เปอร์เซ็นต์ ส่วนลด VAT/ });
     expect(star.getAttribute('aria-pressed')).toBe('false');
     await u.click(star);
-    expect(screen.getByRole('button', { name: /เอา คำนวณ VAT 7% ออกจากรายการโปรด/ }).getAttribute('aria-pressed')).toBe('true');
-    expect(JSON.parse(localStorage.getItem('aummondex.favtools')!)).toEqual(['calc-vat']);
+    expect(screen.getByRole('button', { name: /เอา เปอร์เซ็นต์ ส่วนลด VAT ออกจากรายการโปรด/ }).getAttribute('aria-pressed')).toBe('true');
+    expect(JSON.parse(localStorage.getItem('aummondex.favtools')!)).toEqual(['calc-percent']);
     cleanup(); go('/');
     render(<App data={data} />);
     const strip = await screen.findByRole('region', { name: 'รายการโปรดของคุณ' });
-    await u.click(within(strip).getByRole('link', { name: /คำนวณ VAT 7%/ }));
-    expect(location.pathname).toBe('/calc-vat');
+    await u.click(within(strip).getByRole('link', { name: /เปอร์เซ็นต์ ส่วนลด VAT/ }));
+    expect(location.pathname).toBe('/calc-percent');
     await u.click(await screen.findByRole('button', { name: /ออกจากรายการโปรด/ }));
     cleanup(); go('/');
     render(<App data={data} />);
@@ -853,7 +853,7 @@ describe('Feedback (header icon)', () => {
     expect(await screen.findByText('ได้รับแล้ว ขอบคุณมาก!')).toBeTruthy();
     expect(screen.getByText(/ส่งได้อีก 9 ครั้ง/)).toBeTruthy();
     expect((data.feedback as unknown as { items: unknown[] }).items).toEqual([
-      { kind: 'new_tool', message: 'อยากได้เครื่องมือแปลงสกุลเงิน', contact: '', page: '/calc-vat' },
+      { kind: 'new_tool', message: 'อยากได้เครื่องมือแปลงสกุลเงิน', contact: '', page: '/calc-percent' },
     ]);
   });
 

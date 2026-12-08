@@ -35,4 +35,6 @@ export interface CalculatorSpec {
   customTool?: string;
   /** One-line notice shown with results (finance/health). */
   disclaimer?: string;
+  /** Merged calculators: the original specs by their old ids (see `withModes`). */
+  variants?: Readonly<Record<string, CalculatorSpec>>;
 }

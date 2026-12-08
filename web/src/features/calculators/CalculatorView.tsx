@@ -32,8 +32,9 @@ export function CalculatorView({ spec }: { spec: CalculatorSpec }) {
   const errors = !result.ok && showErrors ? result.errors : {};
   const submit = (e: FormEvent) => { e.preventDefault(); setTouched(true); };
   const clear = () => {
-    setValues(defaults(spec)); setTouched(false);
-    if (window.location.search) history.replaceState(null, '', window.location.pathname); // a shared link's values are gone too
+    const mode = values[MODE_KEY]; // clearing keeps the chosen mode of a merged calculator
+    setValues({ ...defaults(spec), ...(mode ? { [MODE_KEY]: mode } : {}) }); setTouched(false);
+    if (window.location.search) history.replaceState(null, '', `${window.location.pathname}${mode ? `?${MODE_KEY}=${encodeURIComponent(mode)}` : ''}`); // a shared link's values are gone too
   };
 
   return (

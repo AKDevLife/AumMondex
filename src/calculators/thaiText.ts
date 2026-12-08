@@ -1,3 +1,4 @@
+import { withModes } from './modes.js';
 import type { CalculatorSpec } from './types.js';
 import { fail, num, round } from './util.js';
 
@@ -94,4 +95,11 @@ export const thaiDigitsCalc: CalculatorSpec = {
   formula: 'แทนที่ทีละตัว: 0↔๐ 1↔๑ 2↔๒ 3↔๓ 4↔๔ 5↔๕ 6↔๖ 7↔๗ 8↔๘ 9↔๙',
 };
 
-export const thaiTextCalculators = [bahtTextCalc, yearCalc, thaiDigitsCalc];
+export const thaiConverter = withModes({ id: 'text-baht', group: 'text', label: 'ตัวแปลงภาษาไทย', icon: '🇹🇭',
+  description: 'ตัวเลขเป็นคำอ่านบาท ปี พ.ศ. ↔ ค.ศ. และเลขไทย ↔ เลขอารบิก' }, 'แปลง', [
+  { value: 'baht', label: 'ตัวเลขเป็นคำอ่านบาท', spec: bahtTextCalc },
+  { value: 'year', label: 'ปี พ.ศ. ↔ ค.ศ.', spec: yearCalc },
+  { value: 'digits', label: 'เลขไทย ↔ เลขอารบิก', spec: thaiDigitsCalc },
+]);
+
+export const thaiTextCalculators = [thaiConverter];
