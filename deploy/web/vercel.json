@@ -57,6 +57,41 @@
   "cleanUrls": true,
   "redirects": [
     {
+      "source": "/text-baht",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/time-stopwatch",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/health-tdee",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/fitness-routine",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/health-heart-rate",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/fitness-moves",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/health",
+      "destination": "/",
+      "permanent": true
+    },
+    {
       "source": "/calc-everyday",
       "destination": "/calculators",
       "permanent": true
@@ -78,7 +113,7 @@
     },
     {
       "source": "/health-calc",
-      "destination": "/health",
+      "destination": "/",
       "permanent": true
     },
     {
@@ -173,22 +208,22 @@
     },
     {
       "source": "/text-year",
-      "destination": "/text-baht?calc=year",
+      "destination": "/",
       "permanent": true
     },
     {
       "source": "/text-thai-digits",
-      "destination": "/text-baht?calc=digits",
+      "destination": "/",
       "permanent": true
     },
     {
       "source": "/time-countdown",
-      "destination": "/time-stopwatch?tab=countdown",
+      "destination": "/",
       "permanent": true
     },
     {
       "source": "/time-focus",
-      "destination": "/time-stopwatch?tab=focus",
+      "destination": "/",
       "permanent": true
     },
     {
@@ -233,7 +268,7 @@
     },
     {
       "source": "/health-bmr",
-      "destination": "/health-tdee",
+      "destination": "/",
       "permanent": true
     },
     {

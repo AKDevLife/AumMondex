@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { bmiClass, bmrMifflin, buildRoutine, findCalculator, type CalcResult } from '../../src/index.js';
+import { bmiClass, findCalculator, type CalcResult } from '../../src/index.js';
 import { createAppRegistry } from '../../src/categories/index.js';
 
 const run = (id: string, v: Record<string, string>) => findCalculator(id)!.compute(v);
@@ -18,18 +18,6 @@ describe('health calculators', () => {
     expect(errs(run('health-bmi', { height: '0', weight: '65' }))).toHaveProperty('height');
     expect(errs(run('health-bmi', { height: '170', weight: 'x' }))).toHaveProperty('weight');
   });
-  it('BMR Mifflin-St Jeor (textbook values)', () => {
-    expect(bmrMifflin(70, 175, 30, 'male')).toBeCloseTo(1648.75);
-    expect(bmrMifflin(60, 165, 30, 'female')).toBeCloseTo(1320.25);
-    expect(out(run('health-tdee', { sex: 'male', age: '30', height: '175', weight: '70', activity: '1.2' }), 'BMR')).toBe('1,649 kcal/วัน');
-    expect(errs(run('health-tdee', { sex: 'male', age: '30.5', height: '175', weight: '70', activity: '1.2' }))).toHaveProperty('age');
-    expect(errs(run('health-tdee', { sex: 'male', age: '10', height: '175', weight: '70', activity: '1.2' }))).toHaveProperty('age');
-  });
-  it('TDEE = BMR × activity factor', () => {
-    const r = run('health-tdee', { sex: 'male', age: '30', height: '175', weight: '70', activity: '1.55' });
-    expect(primary(r)).toBe('2,556 kcal/วัน');
-    expect(errs(run('health-tdee', { sex: 'male', age: '30', height: '175', weight: '70', activity: '9' }))).toHaveProperty('activity');
-  });
   it('water 30–35 ml/kg', () => {
     const r = run('health-water', { weight: '60' });
     expect(primary(r)).toBe('1.8–2.1 ลิตร/วัน');
@@ -38,14 +26,6 @@ describe('health calculators', () => {
   });
   it('ideal weight at BMI 22 is shown with BMI', () => {
     expect(out(run('health-bmi', { height: '180', weight: '70' }), 'น้ำหนักที่เหมาะสม (BMI 22)')).toBe('71.3 กก.');
-  });
-  it('heart rate zones (Tanaka, Karvonen)', () => {
-    const r = run('health-heart-rate', { age: '40', rest: '' });
-    expect(primary(r)).toBe('180 ครั้ง/นาที');
-    expect(out(r, 'โซน 2 เบา/เผาผลาญไขมัน (60–70%)')).toBe('108–126 ครั้ง/นาที');
-    const k = run('health-heart-rate', { age: '40', rest: '60' });
-    expect(out(k, 'โซน 2 เบา/เผาผลาญไขมัน (60–70%)')).toBe('132–144 ครั้ง/นาที');
-    expect(errs(run('health-heart-rate', { age: '0' }))).toHaveProperty('age');
   });
   it('calorie burn = MET × kg × h', () => {
     expect(primary(run('health-calorie-burn', { activity: 'run10', weight: '70', minutes: '30' }))).toBe('343 kcal');
@@ -57,7 +37,7 @@ describe('health calculators', () => {
     expect(errs(run('health-steps', { sex: 'male', height: '170', steps: '1.5' }))).toHaveProperty('steps');
   });
   it('every health tool shows a disclaimer and a reference', () => {
-    for (const id of ['health-bmi', 'health-tdee', 'health-water', 'health-heart-rate', 'health-calorie-burn', 'health-steps', 'fitness-routine']) {
+    for (const id of ['health-bmi', 'health-water', 'health-calorie-burn', 'health-steps']) {
       const c = findCalculator(id)!;
       expect(c.disclaimer).toMatch(/ไม่ใช่การวินิจฉัยโรค/);
       expect((c.assumptions ?? []).join(' ')).toMatch(/อ้างอิง/);
@@ -65,22 +45,9 @@ describe('health calculators', () => {
   });
 });
 
-describe('workout routine', () => {
-  it('respects level/equipment and fills the time', () => {
-    for (const lvl of [1, 2, 3] as const) for (const eq of [false, true]) for (const m of [5, 10, 15, 30, 45]) {
-      const r = buildRoutine(lvl, eq, m);
-      expect(r.moves.length).toBeGreaterThan(0);
-      expect(r.moves.every((x) => x.level <= lvl && (eq || !x.equip))).toBe(true);
-      expect(r.warm + r.cool + r.rounds * r.moves.length).toBeLessThanOrEqual(m);
-    }
-    expect(errs(run('fitness-routine', { level: '4', equip: 'none', minutes: '15' }))).toHaveProperty('level');
-    expect(errs(run('fitness-routine', { level: '1', equip: 'none', minutes: '7' }))).toHaveProperty('minutes');
-  });
-});
-
 describe('fitness data', () => {
   const registry = createAppRegistry();
-  for (const id of ['fitness-activities', 'fitness-moves']) {
+  for (const id of ['fitness-activities']) {
     it(`${id}.json passes registry validation and has a caution`, () => {
       const { entries } = JSON.parse(readFileSync(`data/${id}.json`, 'utf8'));
       expect(entries.length).toBeGreaterThan(10);
@@ -91,8 +58,8 @@ describe('fitness data', () => {
       }
     });
   }
-  it('health section structure', () => {
-    expect(registry.children('health').map((c) => c.id)).toEqual(['health-calorie-burn', 'health-heart-rate', 'health-water', 'fitness-routine', 'fitness-activities', 'fitness-moves', 'health-bmi', 'health-tdee']);
-    expect(registry.children('calculators').map((c) => c.id)).not.toContain('calc-health');
+  it("health tools sit on the home page (section has too few items)", () => {
+    expect(registry.has("health")).toBe(false);
+    expect(registry.roots().map((c) => c.id)).toEqual(expect.arrayContaining(["health-bmi", "health-water", "health-calorie-burn", "fitness-activities"]));
   });
 });

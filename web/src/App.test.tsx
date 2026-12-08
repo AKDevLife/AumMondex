@@ -31,15 +31,15 @@ describe('Navigation: home → section → category (path routes)', () => {
     const u = userEvent.setup();
     render(<App data={createAppData()} />);
     expect(cardLinks().map(cardName)).toEqual(roots.map(label));
-    await u.click(within(region('เลือกหมวดหมู่')).getByRole('link', { name: /สุขภาพและกิจกรรม/ }));
-    expect(location.pathname).toBe('/health');
-    const kids = appCategories.filter((c) => c.parent === 'health').sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
-    expect(cardLinks('สุขภาพและกิจกรรม').map(cardName)).toEqual(kids.map(label));
-    expect(document.title).toBe('สุขภาพและกิจกรรม | AumMondex');
-    await u.click(cardLinks('สุขภาพและกิจกรรม')[0]!);
+    await u.click(within(region('เลือกหมวดหมู่')).getByRole('link', { name: /เครื่องคำนวณ/ }));
+    expect(location.pathname).toBe('/calculators');
+    const kids = appCategories.filter((c) => c.parent === 'calculators').sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+    expect(cardLinks('เครื่องคำนวณ').map(cardName)).toEqual(kids.map(label));
+    expect(document.title).toBe('เครื่องคำนวณ | AumMondex');
+    await u.click(cardLinks('เครื่องคำนวณ')[0]!);
     expect(location.pathname).toBe(`/${kids[0]!.id}`);
-    await u.click(screen.getByRole('button', { name: 'สุขภาพและกิจกรรม' })); // back to parent section
-    expect(location.pathname).toBe('/health');
+    await u.click(screen.getByRole('button', { name: 'เครื่องคำนวณ' })); // back to parent section
+    expect(location.pathname).toBe('/calculators');
     await u.click(screen.getByRole('button', { name: 'หมวดหมู่ทั้งหมด' }));
     expect(location.pathname).toBe('/');
   });
@@ -436,13 +436,11 @@ describe('Calculators', () => {
 });
 
 describe('Health & Fitness', () => {
-  it('section → health calc → BMI with disclaimer', async () => {
+  it('BMI with disclaimer', async () => {
     const u = userEvent.setup();
-    go('/health');
+    go('/health-bmi');
     render(<App data={createAppData()} />);
-    expect(cardLinks('สุขภาพและกิจกรรม')).toHaveLength(8);
-    await u.click(within(region('สุขภาพและกิจกรรม')).getByRole('link', { name: /BMI ดัชนีมวลกาย/ }));
-    await u.type(screen.getByLabelText('ส่วนสูง (ซม.)'), '170');
+    await u.type(await screen.findByLabelText('ส่วนสูง (ซม.)'), '170');
     await u.type(screen.getByLabelText('น้ำหนัก (กก.)'), '65');
     expect(within(screen.getByRole('region', { name: 'ผลลัพธ์' })).getByText('22.5')).toBeTruthy();
     expect(screen.getByText(/ไม่ใช่การวินิจฉัยโรค/)).toBeTruthy();
@@ -462,48 +460,6 @@ describe('Error states', () => {
   });
 });
 
-
-describe('Time & Focus tools', () => {
-  it('countdown validates, runs to zero, and resets', async () => {
-    go('/time-countdown');
-    const u = userEvent.setup();
-    render(<App data={createAppData()} />);
-    const min = await screen.findByLabelText('นาที');
-    await u.clear(min); await u.type(min, '0');
-    await u.click(screen.getByRole('button', { name: 'เริ่ม' }));
-    expect(screen.getByRole('alert').textContent).toMatch('มากกว่า 0');
-    await u.clear(screen.getByLabelText('วินาที')); await u.type(screen.getByLabelText('วินาที'), '1');
-    await u.click(screen.getByRole('button', { name: 'เริ่ม' }));
-    expect(screen.getByRole('button', { name: 'หยุดชั่วคราว' })).toBeTruthy();
-    expect(await screen.findByText('หมดเวลาแล้ว', {}, { timeout: 3000 })).toBeTruthy();
-    await u.click(screen.getByRole('button', { name: 'รีเซ็ต' }));
-    expect(screen.getByLabelText('วินาที')).toBeTruthy();
-    expect(localStorage.length).toBe(0);
-  });
-
-  it('stopwatch records laps in memory only', async () => {
-    go('/time-stopwatch');
-    const u = userEvent.setup();
-    render(<App data={createAppData()} />);
-    await u.click(await screen.findByRole('button', { name: 'เริ่ม' }));
-    await u.click(screen.getByRole('button', { name: 'รอบ (Lap)' }));
-    await u.click(screen.getByRole('button', { name: 'หยุด' }));
-    expect(within(screen.getByRole('region', { name: 'รอบ (1)' })).getAllByRole('listitem')).toHaveLength(1);
-    await u.click(screen.getByRole('button', { name: 'รีเซ็ต' }));
-    expect(screen.queryByRole('region', { name: /รอบ/ })).toBeNull();
-    expect(screen.getByRole('timer').textContent).toBe('00:00.00');
-  });
-
-  it('pomodoro shows default focus time and can skip to a break', async () => {
-    go('/time-focus');
-    const u = userEvent.setup();
-    render(<App data={createAppData()} />);
-    expect((await screen.findByRole('timer')).textContent).toBe('25:00');
-    await u.click(screen.getByRole('button', { name: 'ข้ามช่วงนี้' }));
-    expect(screen.getByRole('timer').textContent).toBe('05:00');
-    expect(screen.getByText(/^พักสั้น ·/)).toBeTruthy();
-  });
-});
 
 describe('Random tools, time zone, quick links', () => {
   it('dice: roll shows N values with sum; clear resets', async () => {

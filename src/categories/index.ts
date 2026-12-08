@@ -9,7 +9,7 @@ import { textCategories } from './text.js';
 import { timeCategories } from './time.js';
 
 /** Home quick links (popular tools), in display order. Ids only — no usage tracking. */
-export const FEATURED = ['random-number', 'calc-percent', 'time-stopwatch', 'health-bmi', 'calc-split', 'text-qr', 'calc-days-between'] as const;
+export const FEATURED = ['random-number', 'calc-percent', 'health-bmi', 'calc-split', 'text-qr', 'calc-days-between'] as const;
 function withFeatured(c: CategoryDefinition): CategoryDefinition {
   const i = (FEATURED as readonly string[]).indexOf(c.id);
   return i < 0 ? c : { ...c, featured: i + 1 };

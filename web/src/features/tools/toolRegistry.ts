@@ -17,11 +17,6 @@ const tools: Readonly<Record<string, ComponentType>> = {
     { id: 'dice', label: '🎲 ลูกเต๋า', C: from(rand, 'Dice') },
     { id: 'coin', label: '💰 เหรียญ', C: from(rand, 'CoinFlip') },
   ]),
-  'timers': tabbed('ประเภทตัวจับเวลา', [
-    { id: 'stopwatch', label: '⏱️ จับเวลา', C: from(time, 'Stopwatch') },
-    { id: 'countdown', label: '⏳ นับถอยหลัง', C: from(time, 'Countdown') },
-    { id: 'focus', label: '🍅 Pomodoro', C: from(time, 'FocusTimer') },
-  ]),
   'timezone-converter': from(time, 'TimeZoneConverter'),
   'score-counter': from(() => import('./ScoreCounter'), 'ScoreCounter'),
   'password-generator': from(text, 'PasswordGenerator'),
