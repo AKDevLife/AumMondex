@@ -2,7 +2,6 @@
 
 สูตรทั้งหมดอยู่ใน `src/calculators/` (pure functions) และทดสอบใน `tests/calculators/`. ไฟล์นี้สร้างจาก spec (`node -e ...` ใน PROJECT_STATUS).
 
-- **เครื่องคิดเลข** (`calc-basic`): parser แบบ recursive-descent (ไม่ใช้ eval) รองรับ + − × ÷ วงเล็บ ลบหน้าเลข และ % (= ÷100); ปัดเศษทศนิยมลอยตัวเหลือ 12 หลักนัยสำคัญ
 
 ## คำนวณทั่วไป
 

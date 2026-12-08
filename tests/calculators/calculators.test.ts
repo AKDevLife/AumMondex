@@ -1,17 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { calculators, convertLinear, convertTemperature, evaluateExpression, findCalculator, fvAnnuity, loanPayment, parseDate, type CalcResult } from '../../src/index.js';
+import { calculators, convertLinear, convertTemperature, findCalculator, fvAnnuity, loanPayment, parseDate, type CalcResult } from '../../src/index.js';
 
 const run = (id: string, v: Record<string, string>, now?: Date) => findCalculator(id)!.compute(v, now);
 const out = (r: CalcResult, label: string) => { if (!r.ok) throw new Error(JSON.stringify(r.errors)); return r.outputs.find((o) => o.label === label)?.value; };
 const primary = (r: CalcResult) => { if (!r.ok) throw new Error(JSON.stringify(r.errors)); return r.outputs.find((o) => o.primary)!.value; };
 const errs = (r: CalcResult) => (r.ok ? {} : r.errors);
-
-describe('expression evaluator (basic calculator)', () => {
-  it.each([['1+2×3', 7], ['(1+2)*3', 9], ['0.1+0.2', 0.3], ['10÷4', 2.5], ['-3+5', 2], ['50%×200', 100], ['2*-3', -6], ['1,000+1', 1001], ['2−−3', 5], ['((2))', 2]])('%s = %d', (e, v) => {
-    expect(evaluateExpression(e)).toEqual({ ok: true, value: v });
-  });
-  it.each(['1/0', '1+', '(1', '', 'abc', '2)', '1..2'])('rejects %s', (e) => expect(evaluateExpression(e).ok).toBe(false));
-});
 
 describe('everyday', () => {
   it('percent: of / is / change + invalid', () => {
@@ -149,7 +142,7 @@ describe('units', () => {
 describe('every calculator', () => {
   it('has unique id, formula, valid group; never throws on empty or garbage input', () => {
     expect(new Set(calculators.map((c) => c.id)).size).toBe(calculators.length);
-    expect(calculators.length).toBe(22); // 15 calculators (+ keypad = 16 tools) + 1 Thai text + 5 health + workout + workout routine
+    expect(calculators.length).toBe(22); // 15 calculators + 1 Thai text + 5 health + workout + workout routine
     for (const c of calculators) {
       expect(c.formula.length).toBeGreaterThan(10);
       const empty = Object.fromEntries(c.inputs.map((i) => [i.key, '']));

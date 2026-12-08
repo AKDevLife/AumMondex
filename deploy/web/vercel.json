@@ -57,6 +57,16 @@
   "cleanUrls": true,
   "redirects": [
     {
+      "source": "/calc-everyday",
+      "destination": "/calculators",
+      "permanent": true
+    },
+    {
+      "source": "/calc-basic",
+      "destination": "/calculators",
+      "permanent": true
+    },
+    {
       "source": "/calc-datetime",
       "destination": "/calculators",
       "permanent": true
@@ -128,7 +138,7 @@
     },
     {
       "source": "/calc-change",
-      "destination": "/calc-basic",
+      "destination": "/calculators",
       "permanent": true
     },
     {

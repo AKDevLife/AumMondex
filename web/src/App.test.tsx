@@ -407,7 +407,7 @@ describe('Calculators', () => {
     const u = userEvent.setup();
     go('/calculators');
     render(<App data={createAppData()} />);
-    expect(cardLinks('เครื่องคำนวณ').map(cardName)).toEqual(['🧮คำนวณทั่วไป', '💰การเงิน', '🎂คำนวณอายุ', '📅นับวัน / วันครบกำหนด', '📐แปลงหน่วย', '🕒ระยะเวลาและค่า OT']);
+    expect(cardLinks('เครื่องคำนวณ').map(cardName)).toEqual(['💰การเงิน', '📊ค่าเฉลี่ย / อัตราส่วน', '⛽ค่าน้ำมันเดินทาง', '🎂คำนวณอายุ', '⚖️เทียบราคาต่อหน่วย', '📅นับวัน / วันครบกำหนด', '%เปอร์เซ็นต์ ส่วนลด VAT', '📐แปลงหน่วย', '🕒ระยะเวลาและค่า OT', '🧮หารบิล']);
     await u.click(within(region('เครื่องคำนวณ')).getByRole('link', { name: /การเงิน/ }));
     expect(cardLinks('การเงิน')).toHaveLength(6);
     await u.click(within(region('การเงิน')).getByRole('link', { name: /ค่างวดผ่อนชำระ/ }));
@@ -433,20 +433,6 @@ describe('Calculators', () => {
     expect(screen.getByText('สูตรและข้อจำกัด')).toBeTruthy();
   });
 
-  it('basic keypad calculator (buttons + keyboard, safe evaluation)', async () => {
-    const u = userEvent.setup();
-    go('/calc-basic');
-    render(<App data={createAppData()} />);
-    await screen.findByRole('button', { name: 'เท่ากับ' }); // tool chunk loaded
-    for (const k of ['1', '2', '+', '3', '×', '2']) await u.click(screen.getByRole('button', { name: k }));
-    expect(screen.getByLabelText('นิพจน์').textContent).toBe('12+3×2');
-    await u.click(screen.getByRole('button', { name: 'เท่ากับ' }));
-    expect(screen.getByLabelText('นิพจน์').textContent).toBe('18');
-    await u.keyboard('/0{Enter}');
-    expect(screen.getByText('หารด้วยศูนย์ไม่ได้')).toBeTruthy();
-    await u.keyboard('{Escape}');
-    expect(screen.getByLabelText('นิพจน์').textContent).toBe('0');
-  });
 });
 
 describe('Health & Fitness', () => {
