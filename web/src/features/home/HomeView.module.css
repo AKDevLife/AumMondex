@@ -19,7 +19,7 @@
 .row { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); list-style: none; margin: 0; padding: 0; }
 .row > li > a { width: auto; height: 100%; }
 @media (max-width: 767px) {
-  .scrollRow { display: flex; overflow-x: auto; scroll-snap-type: x proximity; margin: 0 calc(-1 * var(--space-4)); padding: var(--space-1) var(--space-4) var(--space-2);
+  .scrollRow { display: flex; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--space-4); margin: 0 calc(-1 * var(--space-4)); padding: var(--space-1) var(--space-4) var(--space-2);
     scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
   .scrollRow::-webkit-scrollbar { display: none; }
   .scrollRow > li { flex: 0 0 auto; scroll-snap-align: start; }

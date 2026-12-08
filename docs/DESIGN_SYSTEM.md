@@ -40,7 +40,7 @@ Dark mode: token ชื่อเดียวกัน override ที่ `:root[
 | lg | 1024 | tool layout input | result สองคอลัมน์ |
 | xl | 1280 | ไม่ขยายเกิน `--container` |
 
-ค่าเดิม (420/600/639/900/960/1000/1100) จะทยอยย้ายมาชุดนี้เมื่อแก้ไฟล์นั้น ๆ (ไม่แก้ทีเดียว)
+ทุกไฟล์ใช้ชุดนี้แล้ว (479/767 = max-width คู่กัน) · ตรวจด้วย `npm run check:responsive`
 ทดสอบที่ 375 · 390 · 430 · 768 · 1024 · 1440 — ไม่มี horizontal overflow
 
 ## Components
@@ -48,14 +48,17 @@ Dark mode: token ชื่อเดียวกัน override ที่ `:root[
 |---|---|---|
 | Button `primary` / `secondary` / `ghost` / `danger` / `accent` · size sm/md/lg · `icon`/`iconOnly` (ต้องมี label) | `ui/Button.tsx` | มี · `danger` เพิ่ม Phase 1 |
 | Input / Select / Textarea / Checkbox (label บังคับ, error/hint) | `ui/Field.tsx` | มี |
-| Card | `ui/Card.tsx` | มี (Phase 2 ปรับเป็น solid) |
+| Card | `ui/Card.tsx` | มี (solid) |
 | Modal (dialog/sheet) | `ui/Modal.tsx` | มี |
 | ConfirmDialog — ยืนยันการลบ/รีเซ็ต | `ui/ConfirmDialog.tsx` | เพิ่ม Phase 1 |
 | EmptyState / LoadingState / ErrorState | `ui/States.tsx` | `ErrorState` เพิ่ม Phase 1 |
 | Toast | `ui/Toast.tsx` | มี |
-| AppHeader, SearchBar, Breadcrumb, ToolCard, CategoryCard | — | Phase 2 (แยกจาก `App.tsx`/`HomeView`) |
-| ToolHeader, ResultCard (+Copy) | — | Phase 3 |
-| SettingsSection, SegmentedControl/ThemeSelector | — | Phase 4 (แยกจาก `ThemePicker`) |
+| Breadcrumb | `ui/Breadcrumb.tsx` | มี |
+| ToolCard (= CategoryCard, `compact` สำหรับแถวเลื่อน) | `ui/ToolCard.tsx` | มี |
+| Header + Search | `app/App.tsx` | อยู่ใน App (ใช้จุดเดียว ไม่แยก) |
+| ToolHeader | `CategoryIntro` ใน `catalog/CatalogView.tsx` | ใช้ร่วมทุกเครื่องมือ |
+| Result + Copy | `CalculatorView` / `RandomTools.Layout` | layout กลางต่อประเภท |
+| SettingsSection, ThemeSelector | `theme/ThemePicker.tsx` | มี (ใช้ภายใน) |
 
 ### กฎการใช้
 - 1 Primary button ต่อพื้นที่การกระทำ · Danger ใช้กับลบ/รีเซ็ตเท่านั้นและผ่าน `ConfirmDialog` เมื่อข้อมูลหาย
