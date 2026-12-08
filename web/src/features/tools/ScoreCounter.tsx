@@ -3,6 +3,7 @@ import { useVip } from '../../app/vipState';
 import { playFanfare } from '../../app/sound';
 import { Button } from '../../ui/Button';
 import { Card } from '../../ui/Card';
+import { ConfirmDialog } from '../../ui/ConfirmDialog';
 import { Input } from '../../ui/Field';
 import { EmptyState } from '../../ui/States';
 import { useToast } from '../../ui/Toast';
@@ -37,6 +38,7 @@ export function ScoreCounter() {
   };
   const bump = (key: number, d: number) => setPlayers((ps) => ps.map((p) => (p.key === key ? { ...p, score: p.score + d } : p)));
   const remove = (key: number) => setPlayers((ps) => ps.filter((p) => p.key !== key));
+  const [confirmReset, setConfirmReset] = useState(false);
   const resetScores = () => setPlayers((ps) => ps.map((p) => ({ ...p, score: 0 })));
   const top = players.length > 1 ? Math.max(...players.map((p) => p.score)) : NaN;
   const leaders = players.filter((p) => p.score === top);
@@ -74,7 +76,7 @@ export function ScoreCounter() {
           <h2 id="sc-title" className={s.title}>คะแนน</h2>
           <div className={s.headActions}>
             {vip && typeof document !== 'undefined' && document.fullscreenEnabled && <Button size="sm" variant="ghost" onClick={toggleFull}>{full ? 'ออกจากเต็มจอ' : '⛶ เต็มจอ'}</Button>}
-            <Button size="sm" variant="ghost" icon="reset" onClick={resetScores} disabled={!players.some((p) => p.score !== 0)}>รีเซ็ตคะแนน</Button>
+            <Button size="sm" variant="danger" icon="reset" onClick={() => setConfirmReset(true)} disabled={!players.some((p) => p.score !== 0)}>รีเซ็ตคะแนน</Button>
           </div>
         </div>
         {!vip && <p className={s.vipHint}>👑 VIP: สีประจำผู้เล่น เสียงตอนขึ้นนำ และโหมดเต็มจอ — <a href="/vip?join=1">ดู VIP</a></p>}
@@ -101,6 +103,9 @@ export function ScoreCounter() {
         )}
       </Card>
       </section>
+      <ConfirmDialog open={confirmReset} title="รีเซ็ตคะแนนทั้งหมด?" confirmLabel="รีเซ็ต" onConfirm={resetScores} onCancel={() => setConfirmReset(false)}>
+        คะแนนของผู้เล่นทุกคนจะกลับเป็น 0 (รายชื่อผู้เล่นยังอยู่)
+      </ConfirmDialog>
     </div>
   );
 }

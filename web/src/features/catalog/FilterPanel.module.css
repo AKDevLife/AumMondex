@@ -14,7 +14,7 @@
 }
 @media (hover: hover) { .chip:hover { border-color: var(--color-primary); color: var(--color-primary); } }
 .chip[aria-pressed="true"] { background: var(--color-primary); border-color: var(--color-primary); color: #fff; font-weight: 600; box-shadow: var(--shadow-primary); }
-@media (max-width: 899px) { .chip { min-height: 44px; } }
+@media (max-width: 1023px) { .chip { min-height: 44px; } }
 
 /* Dual range slider */
 .slider { position: relative; height: 28px; }
@@ -36,7 +36,7 @@
 
 /* Desktop sidebar */
 .sidebar { display: none; min-width: 0; }
-@media (min-width: 900px) {
+@media (min-width: 1024px) {
   .sidebar { display: block; position: sticky; top: calc(var(--header-h) + var(--space-4)); max-height: calc(100vh - var(--header-h) - var(--space-8)); overflow: auto; }
 }
 .head { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-4); }
@@ -44,6 +44,6 @@
 
 /* Mobile trigger + sheet footer */
 .mobileBar { display: block; }
-@media (min-width: 900px) { .mobileBar { display: none; } }
+@media (min-width: 1024px) { .mobileBar { display: none; } }
 .sheetFoot { display: flex; align-items: center; gap: var(--space-2); width: 100%; }
 .apply { flex: 1; }

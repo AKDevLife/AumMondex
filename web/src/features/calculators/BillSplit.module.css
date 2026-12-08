@@ -3,7 +3,7 @@
 .mode { min-height: 40px; padding: 0 var(--space-4); border: 0; border-radius: var(--radius-full); background: transparent; color: var(--color-text-muted); font-weight: 600; font-size: var(--text-sm); cursor: pointer; white-space: nowrap; }
 .mode[aria-selected="true"] { background: var(--color-primary); color: #fff; box-shadow: var(--shadow-primary); }
 .grid { display: grid; gap: var(--space-5); grid-template-columns: minmax(0, 1fr); align-items: start; }
-@media (min-width: 960px) { .grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); } .result { position: sticky; top: calc(var(--header-h) + var(--space-4)); } }
+@media (min-width: 1024px) { .grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); } .result { position: sticky; top: calc(var(--header-h) + var(--space-4)); } }
 .steps { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
 .stepTitle { display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-base); font-weight: 700; margin-bottom: var(--space-3); }
 .stepNo { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--color-primary); color: #fff; font-size: var(--text-sm); }
@@ -35,7 +35,7 @@
 .totals { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-2); }
 .total { padding: var(--space-3); border-radius: var(--radius-md); background: var(--color-primary-soft); }
 .totalHead { display: flex; align-items: center; gap: var(--space-2); }
-.totalHead strong { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.totalHead strong { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .amount { font-size: var(--text-lg); font-weight: 800; color: var(--color-primary-strong); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .breakdown { margin-top: 4px; padding-left: 36px; font-size: var(--text-xs); color: var(--color-text-muted); }
 .sum { margin: var(--space-4) 0 0; display: flex; flex-direction: column; gap: 4px; font-size: var(--text-sm); }
@@ -43,7 +43,7 @@
 .sum dt { color: var(--color-text-muted); }
 .sum dd { margin: 0; font-variant-numeric: tabular-nums; }
 .grand { padding-top: var(--space-2); margin-top: var(--space-1); border-top: 1px solid var(--color-border); font-weight: 800; font-size: var(--text-base); }
-@media (max-width: 480px) { .itemTop { grid-template-columns: minmax(0, 1fr) 92px 32px; } }
+@media (max-width: 479px) { .itemTop { grid-template-columns: minmax(0, 1fr) 92px 32px; } }
 .summaryImg { display: block; width: 100%; height: auto; border-radius: var(--radius-md); box-shadow: var(--shadow-sm, 0 1px 3px rgb(0 0 0 / .1)); }
 .summaryActions { display: flex; gap: var(--space-2); flex-wrap: wrap; justify-content: flex-end; width: 100%; }
 .vipOpts { display: grid; gap: var(--space-2); margin-bottom: var(--space-3); }

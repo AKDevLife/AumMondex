@@ -850,6 +850,11 @@ describe('Score counter', () => {
     await u.click(screen.getByRole('button', { name: 'เพิ่มคะแนน บี' }));
     expect(screen.getByLabelText('คะแนน บี').textContent).toBe('24');
     await u.click(screen.getByRole('button', { name: 'รีเซ็ตคะแนน' }));
+    await u.click(screen.getByRole('button', { name: 'ยกเลิก' })); // confirmation guards accidental reset
+    expect(screen.getByLabelText('คะแนน บี').textContent).toBe('24');
+    await u.click(screen.getByRole('button', { name: 'รีเซ็ตคะแนน' }));
+    await u.click(screen.getByRole('button', { name: 'รีเซ็ต' }));
     expect(screen.getByLabelText('คะแนน เอ').textContent).toBe('0');
+    expect(screen.getByLabelText('คะแนน บี').textContent).toBe('0');
   });
 });

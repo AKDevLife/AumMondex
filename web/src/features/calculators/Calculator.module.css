@@ -1,5 +1,5 @@
 .wrap { display: grid; gap: var(--space-5); grid-template-columns: minmax(0, 1fr); align-items: start; }
-@media (min-width: 900px) { .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-6); } }
+@media (min-width: 1024px) { .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-6); } }
 .form { display: flex; flex-direction: column; gap: var(--space-4); }
 .actions { display: flex; gap: var(--space-2); flex-wrap: wrap; }
 .actions > * { flex: 1 1 auto; }
@@ -23,3 +23,5 @@
 .resultHead { margin-bottom: var(--space-3); display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); flex-wrap: wrap; }
 .resultHead .resultTitle { margin-bottom: 0; }
 .resultActions { display: flex; gap: var(--space-2); }
+.errorBox { color: var(--color-danger); font-size: var(--text-sm); padding: var(--space-4); border-radius: var(--radius-md); border: 1px solid var(--color-danger); background: var(--color-danger-soft); margin-top: var(--space-3); }
+.primary dd { font-size: clamp(1.5rem, 6vw, 2.25rem); }

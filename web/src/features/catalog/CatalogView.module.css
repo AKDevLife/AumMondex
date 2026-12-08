@@ -1,16 +1,16 @@
 .intro { display: flex; flex-direction: column; gap: var(--space-2); margin-bottom: var(--space-6); }
 .heading { display: flex; align-items: center; gap: var(--space-3); font-size: var(--text-2xl); font-weight: 700; line-height: 1.3; }
 .layout { display: grid; gap: var(--space-5); grid-template-columns: minmax(0, 1fr); align-items: start; }
-@media (min-width: 900px) { .layout { grid-template-columns: 280px minmax(0, 1fr); gap: var(--space-6); } }
+@media (min-width: 1024px) { .layout { grid-template-columns: 280px minmax(0, 1fr); gap: var(--space-6); } }
 .results { min-width: 0; display: flex; flex-direction: column; gap: var(--space-4); }
 .toolbar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); flex-wrap: wrap; }
 .count { font-size: var(--text-sm); color: var(--color-text-muted); }
 .count strong { color: var(--color-text); }
 .toolbarActions { display: flex; gap: var(--space-2); }
-@media (max-width: 599px) { .toolbar { flex-direction: column; align-items: stretch; } .toolbarActions > * { flex: 1; } }
+@media (max-width: 767px) { .toolbar { flex-direction: column; align-items: stretch; } .toolbarActions > * { flex: 1; } }
 .grid { display: grid; gap: var(--space-4); grid-template-columns: minmax(0, 1fr); list-style: none; margin: 0; padding: 0; }
-@media (min-width: 600px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 1100px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 768px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .withBar { padding-bottom: 120px; }
 .picked { display: flex; flex-direction: column; gap: var(--space-4); }
 .pickedTitle { font-size: var(--text-xl); font-weight: 700; color: var(--color-primary-strong); }
@@ -34,6 +34,6 @@
 .starOn > span:first-child { color: #f59e0b; animation: pop 260ms ease-out; }
 :root[data-mode="dark"] .starOn { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
 @media (prefers-color-scheme: dark) { :root:not([data-mode="light"]) .starOn { background: rgba(245, 158, 11, 0.18); color: #fcd34d; } }
-@media (max-width: 480px) { .starText { display: none; } .star { padding: 0 var(--space-3); } }
+@media (max-width: 479px) { .starText { display: none; } .star { padding: 0 var(--space-3); } }
 @keyframes pop { 50% { transform: scale(1.35); } }
 .starLocked { opacity: 0.55; filter: grayscale(1); text-decoration: none; }

@@ -68,7 +68,9 @@ export function CalculatorView({ spec }: { spec: CalculatorSpec }) {
               </div>
             ))}
           </dl>
-        ) : <p className={s.placeholder}>กรอกข้อมูลแล้วผลลัพธ์จะขึ้นที่นี่ทันที</p>}
+        ) : !result.ok && showErrors
+          ? <p className={s.errorBox}>⚠️ ตรวจสอบข้อมูลที่ไฮไลต์ในช่องกรอก แล้วผลลัพธ์จะขึ้นทันที</p>
+          : <p className={s.placeholder}>กรอกข้อมูลแล้วผลลัพธ์จะขึ้นที่นี่ทันที</p>}
         {spec.disclaimer && <p className={s.disclaimer}>{spec.disclaimer}</p>}
         <details className={s.formula}>
           <summary>สูตรและข้อจำกัด</summary>

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { calculators, splitItemized } from '@core';
 import { Button } from '../../ui/Button';
 import { Card } from '../../ui/Card';
+import { ConfirmDialog } from '../../ui/ConfirmDialog';
 import { Checkbox, Input } from '../../ui/Field';
 import { useToast } from '../../ui/Toast';
 import { CalculatorView } from './CalculatorView';
@@ -55,6 +56,7 @@ function Itemized() {
   const addRow = () => setRows((rs) => [...rs, { key: nextKey.current++, name: '', qty: '1', price: '', sharedBy: [] }]);
   const patch = (key: number, p: Partial<Row>) => setRows((rs) => rs.map((r) => (r.key === key ? { ...r, ...p } : r)));
   const toggleWho = (r: Row, i: number) => patch(r.key, { sharedBy: r.sharedBy.includes(i) ? r.sharedBy.filter((k) => k !== i) : [...r.sharedBy, i].sort((a, b) => a - b) });
+  const [confirmReset, setConfirmReset] = useState(false);
   const reset = () => { setPeople([]); setRows([]); setName(''); };
 
   const filled = rows.filter((r) => r.price.trim() !== '');
@@ -157,7 +159,7 @@ function Itemized() {
           <h2 id="bs-result" className={s.stepTitle}><span className={s.stepNo}>3</span>แต่ละคนจ่าย</h2>
           <div className={s.actions}>
             <Button size="sm" icon="share" onClick={openSummary} disabled={!result?.ok}>ดูสรุป / บันทึกรูป</Button>
-            <Button size="sm" variant="ghost" icon="reset" onClick={reset} disabled={!people.length && !rows.length}>เริ่มใหม่</Button>
+            <Button size="sm" variant="ghost" icon="reset" onClick={() => setConfirmReset(true)} disabled={!people.length && !rows.length}>เริ่มใหม่</Button>
           </div>
         </div>
         {!result ? <p className={s.placeholder}>{people.length ? 'ใส่ราคาอย่างน้อย 1 รายการ แล้วยอดของแต่ละคนจะขึ้นที่นี่ทันที' : 'เริ่มจากเพิ่มชื่อคนในขั้นที่ 1'}</p>
@@ -193,6 +195,9 @@ function Itemized() {
         ) : <p className={s.vipHint}>👑 VIP: เลือกเทมเพลตรูป ไม่มีลายน้ำ และใส่ชื่อทริปหรือร้านได้ — <a href="/vip?join=1">ดู VIP</a></p>}
         {image && <img className={s.summaryImg} src={image} alt="ภาพสรุปหารบิล: ยอดของแต่ละคนและยอดรวม" />}
       </Modal>
+      <ConfirmDialog open={confirmReset} title="เริ่มใหม่ทั้งหมด?" confirmLabel="ล้างข้อมูล" onConfirm={reset} onCancel={() => setConfirmReset(false)}>
+        รายชื่อและรายการทั้งหมดจะถูกล้าง
+      </ConfirmDialog>
     </div>
   );
 }
