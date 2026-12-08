@@ -18,8 +18,8 @@ import { ToastProvider } from '../ui/Toast';
 import { DataProvider, useAppData, type AppData } from './DataContext';
 import { useDocumentMeta } from './useDocumentMeta';
 import { useRoute } from './useRoute';
-import { VipProvider, useVip } from './vipState';
-import { VipEffects } from './VipEffects';
+import { VipProvider, useVip, useVipItem } from './vipState';
+import { VipEffects, logoSrc } from './VipEffects';
 import s from './App.module.css';
 
 const PAGE_META = {
@@ -61,6 +61,7 @@ function Shell() {
   const { route, navigate, setItem } = useRoute(registry);
   const [query, setQuery] = useState('');
   const vipActive = useVip().has('icons');
+  const appIcon = useVipItem('icons');
   const current = route.categoryId ? registry.get(route.categoryId) : undefined;
   const parent = current?.parent ? registry.get(current.parent) : undefined;
   const page = route.page ? PAGE_META[route.page] : undefined;
@@ -80,7 +81,7 @@ function Shell() {
       <header className={s.header}>
         <div className={`container ${s.headerInner}`}>
           <a href="/" className={s.brand} aria-label="AumMondex หน้าแรก" onClick={(e) => { e.preventDefault(); setQuery(''); navigate(''); }}>
-            <img className={s.logo} src="/icons/icon.svg" alt="" width={36} height={36} />
+            <img className={s.logo} src={logoSrc(appIcon.vip ? appIcon.item : null)} alt="" width={36} height={36} />
             <span className={s.name}>AumMondex</span>
           </a>
           <form role="search" className={s.search} onSubmit={(e) => {
