@@ -1,3 +1,4 @@
+import { withModes } from './modes.js';
 import type { CalculatorSpec } from './types.js';
 import { fail, fmt, num } from './util.js';
 
@@ -73,4 +74,12 @@ export const temperature: CalculatorSpec = {
   formula: '°F = °C × 9/5 + 32 · °C = (°F − 32) × 5/9 · K = °C + 273.15',
 };
 
-export const unitCalculators = [converter('length'), converter('weight'), temperature, converter('volume'), converter('speed'), converter('area'), converter('time')];
+const QUANTITIES = ['length', 'weight', 'temperature', 'volume', 'speed', 'area', 'time'] as const;
+export const unitConverter = withModes({ id: 'calc-unit-converter', group: 'units', label: 'แปลงหน่วย', icon: '📐',
+  description: 'แปลงหน่วยความยาว น้ำหนัก อุณหภูมิ ปริมาตร ความเร็ว พื้นที่ และเวลา ในเมนูเดียว' }, 'ประเภท',
+  QUANTITIES.map((q) => {
+    const spec = q === 'temperature' ? temperature : converter(q);
+    return { value: q, label: spec.label.replace('แปลงหน่วย', ''), spec };
+  }));
+
+export const unitCalculators = [unitConverter];

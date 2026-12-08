@@ -57,6 +57,41 @@
   "cleanUrls": true,
   "redirects": [
     {
+      "source": "/calc-unit-length",
+      "destination": "/calc-unit-converter?calc=length",
+      "permanent": true
+    },
+    {
+      "source": "/calc-unit-weight",
+      "destination": "/calc-unit-converter?calc=weight",
+      "permanent": true
+    },
+    {
+      "source": "/calc-unit-temperature",
+      "destination": "/calc-unit-converter?calc=temperature",
+      "permanent": true
+    },
+    {
+      "source": "/calc-unit-volume",
+      "destination": "/calc-unit-converter?calc=volume",
+      "permanent": true
+    },
+    {
+      "source": "/calc-unit-speed",
+      "destination": "/calc-unit-converter?calc=speed",
+      "permanent": true
+    },
+    {
+      "source": "/calc-unit-area",
+      "destination": "/calc-unit-converter?calc=area",
+      "permanent": true
+    },
+    {
+      "source": "/calc-unit-time",
+      "destination": "/calc-unit-converter?calc=time",
+      "permanent": true
+    },
+    {
       "source": "/calc-change",
       "destination": "/calc-basic",
       "permanent": true

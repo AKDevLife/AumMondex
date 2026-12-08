@@ -24,4 +24,11 @@ export const MOVED_TOOLS: Readonly<Record<string, string>> = {
   'health-bmr': '/health-tdee',
   'health-ideal-weight': '/health-bmi',
   'calc-change': '/calc-basic',
+  'calc-unit-length': '/calc-unit-converter?calc=length',
+  'calc-unit-weight': '/calc-unit-converter?calc=weight',
+  'calc-unit-temperature': '/calc-unit-converter?calc=temperature',
+  'calc-unit-volume': '/calc-unit-converter?calc=volume',
+  'calc-unit-speed': '/calc-unit-converter?calc=speed',
+  'calc-unit-area': '/calc-unit-converter?calc=area',
+  'calc-unit-time': '/calc-unit-converter?calc=time',
 };

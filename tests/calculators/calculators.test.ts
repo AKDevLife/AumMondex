@@ -149,7 +149,7 @@ describe('units', () => {
 describe('every calculator', () => {
   it('has unique id, formula, valid group; never throws on empty or garbage input', () => {
     expect(new Set(calculators.map((c) => c.id)).size).toBe(calculators.length);
-    expect(calculators.length).toBe(28); // 21 calculators (+ keypad = 22 tools) + 1 Thai text + 5 health + workout + workout routine
+    expect(calculators.length).toBe(22); // 15 calculators (+ keypad = 16 tools) + 1 Thai text + 5 health + workout + workout routine
     for (const c of calculators) {
       expect(c.formula.length).toBeGreaterThan(10);
       const empty = Object.fromEntries(c.inputs.map((i) => [i.key, '']));
