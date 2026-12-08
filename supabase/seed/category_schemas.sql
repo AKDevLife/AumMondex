@@ -20,7 +20,6 @@ insert into public.category_schemas (id, kind, fields, synced_at) values
 ('calc-unit-converter', 'tool', '[]'::jsonb, now()),
 ('health-bmi', 'tool', '[]'::jsonb, now()),
 ('health-water', 'tool', '[]'::jsonb, now()),
-('health-calorie-burn', 'tool', '[]'::jsonb, now()),
 ('fitness-activities', 'catalog', '[{"key":"name","type":"string","required":true,"max":120},{"key":"summary","type":"text","required":true,"max":500},{"key":"steps","type":"text","required":true,"max":1000},{"key":"caution","type":"text","required":true,"max":500},{"key":"equipment","type":"tags"},{"key":"topic","type":"tags","required":true,"options":["exercise","walking","challenge","stretch"]},{"key":"level","type":"enum","required":true,"options":["beginner","intermediate","advanced"]},{"key":"gear","type":"enum","required":true,"options":["none","equipment"]},{"key":"place","type":"tags","required":true,"options":["home","outside"]},{"key":"duration","type":"enum","required":true,"options":["5","10","15","30","45"]}]'::jsonb, now()),
 ('time-zone', 'tool', '[]'::jsonb, now()),
 ('text-password', 'tool', '[]'::jsonb, now()),

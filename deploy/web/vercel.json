@@ -57,6 +57,11 @@
   "cleanUrls": true,
   "redirects": [
     {
+      "source": "/health-calorie-burn",
+      "destination": "/",
+      "permanent": true
+    },
+    {
       "source": "/text-baht",
       "destination": "/",
       "permanent": true
@@ -198,7 +203,7 @@
     },
     {
       "source": "/health-steps",
-      "destination": "/health-calorie-burn?calc=steps",
+      "destination": "/",
       "permanent": true
     },
     {
