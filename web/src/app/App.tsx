@@ -18,7 +18,7 @@ import { ToastProvider } from '../ui/Toast';
 import { DataProvider, useAppData, type AppData } from './DataContext';
 import { useDocumentMeta } from './useDocumentMeta';
 import { useRoute } from './useRoute';
-import { VipProvider, useVip, useVipItem } from './vipState';
+import { VipProvider, useVipItem } from './vipState';
 import { VipEffects, logoSrc } from './VipEffects';
 import s from './App.module.css';
 
@@ -60,7 +60,6 @@ function Shell() {
   const { registry } = data;
   const { route, navigate, setItem } = useRoute(registry);
   const [query, setQuery] = useState('');
-  const vipActive = useVip().has('icons');
   const appIcon = useVipItem('icons');
   const current = route.categoryId ? registry.get(route.categoryId) : undefined;
   const parent = current?.parent ? registry.get(current.parent) : undefined;
@@ -93,7 +92,7 @@ function Shell() {
               onChange={(e) => setQuery(e.target.value)} />
           </form>
           <div className={s.actions}>
-            {data.vip && <Button size="sm" variant="ghost" className={`${s.vipLink} ${vipActive ? s.vipOn : ''}`} onClick={() => navigate('vip')} aria-label="VIP">👑<span className={s.vipText}> VIP</span></Button>}
+            {data.vip && <Button size="sm" variant="secondary" className={s.vipLink} onClick={() => navigate('vip')} aria-label="VIP">👑<span className={s.vipText}> VIP</span></Button>}
             {data.feedback && <FeedbackButton sender={data.feedback} />}
             <ThemePicker />
           </div>

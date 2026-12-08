@@ -284,7 +284,7 @@ describe('Theme picker', () => {
     expect(screen.getByRole('button', { name: 'ส่งลิงก์เข้าสู่ระบบ' })).toBeTruthy();
   });
 
-  it('VIP unlocks every color, the custom color and the gold header badge; signing in elsewhere locks again', async () => {
+  it('VIP unlocks every color and the custom color; signing in elsewhere locks again', async () => {
     localStorage.clear();
     window.history.pushState(null, '', '/vip');
     const data = createAppData();
@@ -299,7 +299,6 @@ describe('Theme picker', () => {
     await u.click(within(dlg).getByRole('radio', { name: 'ม่วง' }));
     expect(document.documentElement.dataset.theme).toBe('violet');
     expect((within(dlg).getByLabelText('เลือกสีเอง (VIP)') as HTMLInputElement).disabled).toBe(false);
-    expect(screen.getByRole('button', { name: 'VIP' }).className).toMatch(/vipOn/);
     vip.signInElsewhere();
     await waitFor(() => expect(document.documentElement.dataset.theme).toBe('blue'));
     expect(await screen.findByText(/อีเมลนี้เข้าสู่ระบบบนเครื่องอื่นแล้ว/)).toBeTruthy();
