@@ -35,6 +35,12 @@ async function png(svg: string, size: number): Promise<string> {
   return c.toDataURL('image/png');
 }
 
+/** Header logo for the chosen VIP app icon (the original file when none). */
+export function logoSrc(icon: AppIcon | null): string {
+  if (!icon || icon.id === 'default' || !icon.from) return ORIGINAL.favicon;
+  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(recolorIcon(ICON_SVG, icon))}`;
+}
+
 export function recolorIcon(svg: string, icon: AppIcon): string {
   let k = 0;
   const stops = [icon.from, icon.from, icon.to];
