@@ -723,7 +723,7 @@ describe('Star any tool', () => {
     expect(screen.queryByRole('img', { name: /QR Code/ })).toBeNull();
   });
 
-  it('/vip during a promotion: offer first, no email needed; sign-in is a small link', async () => {
+  it('/vip during a promotion: offer only, no email, sign-in or footer', async () => {
     localStorage.clear(); go('/vip');
     const data = createAppData();
     (data.vip as InMemoryVipService).promo = { perks: ['colors'], until: new Date(Date.now() + 86400000).toISOString(), hidePayment: true };
@@ -731,8 +731,8 @@ describe('Star any tool', () => {
     expect(await screen.findByText(/ใช้ได้เลย ไม่ต้องสมัคร/)).toBeTruthy();
     expect(screen.queryByLabelText(/อีเมล/)).toBeNull();
     expect(screen.queryByRole('button', { name: 'สมัคร VIP' })).toBeNull();
-    await userEvent.click(screen.getByRole('button', { name: 'สมาชิก VIP เข้าสู่ระบบ' }));
-    expect(screen.getByLabelText(/อีเมล/)).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'สมาชิก VIP เข้าสู่ระบบ' })).toBeNull();
+    expect(screen.queryByText(/ดูแลโดย/)).toBeNull();
   });
 
   it('VIP claims a promotion gift once and the expiry moves forward', async () => {
