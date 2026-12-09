@@ -6,7 +6,7 @@
 - [ ] `npm run build` — รวม `check-public-build` (admin ไม่หลุดใน public build)
 - [ ] `npm run check:licenses` และ `npm audit`
 - [ ] `npx vite preview --port 4173` แล้ว:
-  - [ ] `npm run check:browser` — regression 3 viewports
+  - [ ] `npm run check:browser` — regression 3 viewports (รวมย้อนกลับแล้วคืนตำแหน่งเลื่อน)
   - [ ] `npm run check:responsive` — 375/390/430/768/1024/1440: ไม่ล้นแนวนอน, ไม่มี console error
   - [ ] `npm run check:qa` — ทุก URL ใน sitemap × desktop/mobile: h1, ไม่มี console error, ไม่ล้นแนวนอน, ไม่มี third-party request, ลิงก์ไม่เสีย
 - [ ] `npm run check:admin-prod` — Admin e2e (build + preview; ต้องมี env `SUPABASE_IT_*` — ย้ายไปส่วน "ต้องมี env")

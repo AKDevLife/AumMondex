@@ -79,6 +79,20 @@ for (const [name, opts] of viewports) {
   await page.keyboard.press('Tab');
   const focused = await page.evaluate(() => ({ text: document.activeElement?.textContent, outline: getComputedStyle(document.activeElement).outlineStyle }));
   if (!focused.text?.includes('ข้ามไปยังเนื้อหา') || focused.outline === 'none') fail(`keyboard focus: ${JSON.stringify(focused)}`);
+  // Back restores the scroll position; opening a page starts at the top (useRoute + history.state.scroll)
+  const size = page.viewportSize();
+  await page.setViewportSize({ width: size.width, height: 420 }); // short viewport so the list scrolls on every device
+  await page.goto(`${url}calculators`);
+  await page.waitForSelector('main ul a');
+  const y0 = await page.evaluate(() => { window.scrollTo(0, 300); return window.scrollY; });
+  await page.evaluate(() => document.querySelectorAll('main ul a')[4].click()); // DOM click: no auto-scroll into view
+  await page.waitForFunction(() => location.pathname !== '/calculators');
+  const yOpen = await page.evaluate(() => window.scrollY);
+  await page.goBack();
+  await page.waitForFunction((y) => location.pathname === '/calculators' && Math.abs(window.scrollY - y) <= 2, y0, { timeout: 3000 }).catch(() => {});
+  const yBack = await page.evaluate(() => window.scrollY);
+  if (y0 < 300 || yOpen !== 0 || Math.abs(yBack - y0) > 2) fail(`scroll restore: before ${y0}, opened ${yOpen}, after back ${yBack}`);
+  await page.setViewportSize(size);
   if (errors.length) fail(`console errors: ${errors.join(' | ')}`);
   console.log(failed ? '' : '  ✓ ok');
   await ctx.close();
