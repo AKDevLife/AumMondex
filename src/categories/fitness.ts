@@ -44,11 +44,6 @@ export const fitnessActivities = fitnessCategory({
   description: 'เดิน ออกกำลังกายรายวัน และยืดเหยียด',
   topics: { exercise: 'กิจกรรมออกกำลังกาย', walking: 'Walking Challenge', challenge: 'Daily Exercise Challenge', stretch: 'ยืดเหยียด' },
 });
-export const fitnessMoves = fitnessCategory({
-  id: 'fitness-moves', label: 'สุ่มท่าออกกำลังกาย', icon: '💪', order: 3,
-  description: 'ท่าออกกำลังกายพร้อมวิธีทำและข้อควรระวัง แยกตามระดับและอุปกรณ์',
-  topics: { lower: 'ขา/ก้น', upper: 'แขน/อก/หลัง', core: 'แกนกลาง', cardio: 'คาร์ดิโอ', mobility: 'ยืดเหยียด/การเคลื่อนไหว' },
-});
 
 /** Top-level health section (parent of the fitness catalogs and health tools). */
 export const healthSection = section('health', 'สุขภาพและกิจกรรม', '❤️', 'เครื่องมือประเมินสุขภาพเบื้องต้นและไอเดียออกกำลังกาย — ข้อมูลเพื่อการศึกษา ไม่ใช่คำแนะนำทางการแพทย์', 4);

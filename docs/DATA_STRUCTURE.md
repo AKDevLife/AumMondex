@@ -24,7 +24,7 @@
 |---|---|
 | `ideas-*` | name, summary, steps, equipment, topic, budget, duration, people |
 | `food` | name, cuisine, meal, spice, budget, diet, vegetarian, description |
-| `fitness-activities`, `fitness-moves` | name, summary, steps, caution, equipment, topic, level, gear, place, duration |
+| `fitness-activities` | name, summary, steps, caution, equipment, topic, level, gear, place, duration |
 
 ## Supabase (`supabase/migrations`)
 | ตาราง | หน้าที่ |
