@@ -30,7 +30,7 @@
 ## ระบบที่ใช้งานจริง
 - Public: https://aummondex.pages.dev · Admin: https://aummondex-admin.pages.dev — Cloudflare Pages (แผนฟรี) deploy อัตโนมัติจาก `main`; Vercel (`aum-mon-dex*.vercel.app`) เหลือแค่ redirect 308
 - Database: Supabase `prilbkomcgeyiimwhtdm` (ชื่อ AumMondex-Dev) = **production** — แผนฟรีมีได้ 2 project
-- ข้อมูล: 759 รายการ published (ไม่มี draft) — อาหาร 400 · ไอเดียประจำวัน 268 · ไอเดียชาเลนจ์ 35 · กิจกรรมออกกำลังกาย 30 · ท่าออกกำลังกาย 26 (ตรงกับ `data/*.json` ตรวจแล้ว 2026-12-07)
+- ข้อมูล: 733 รายการ published (ไม่มี draft) — อาหาร 400 · ไอเดียประจำวัน 268 · ไอเดียชาเลนจ์ 35 · กิจกรรมออกกำลังกาย 30 (ตรวจ 2026-12-09; ลดจาก 759 เพราะลบท่าออกกำลังกาย 26 รายการโดยตั้งใจ 2026-12-08 — ดูบันทึก "ลบเมนู 2026-12-08" และ audit_log)
 - Bundle: JS หลัก 370 kB (gzip 111 kB) จากเดิม 818 kB (gzip 212 kB) — เครื่องมือ/ข้อมูล/ตัวอ่าน Supabase โหลดเมื่อใช้
 - Admin bundle (2026-12-07, PR #25): แยก vendor chunk ใน `vite.admin.prod.config.ts` — app 170 kB · react 218 kB · supabase 217 kB (gzip 45/68/56 kB) จากเดิมไฟล์เดียว 607 kB; ไม่มี chunk > 500 kB → PR #27 ตัดโค้ดเครื่องคำนวณออก: app chunk 80 kB (gzip 23 kB) — Admin ใช้ `createCatalogRegistry()` (`src/categories/catalog.ts`, test ให้ตรงกับหมวด catalog ของแอป) + build ตั้ง `src/calculators` เป็น side-effect free
 - เครื่องมือ: เครื่องคำนวณ 40 ตัว (ทั่วไป/การเงิน/วันเวลา/แปลงหน่วย/สุขภาพ) + workout routine + เครื่องมือสุ่ม 5 ตัว (ตัวเลข/ลูกเต๋า/เหรียญ/รายชื่อ-แบ่งทีม/วงล้อ) + เวลาและโฟกัส 4 ตัว (นับถอยหลัง/จับเวลา/Pomodoro/แปลงเขตเวลา) + ข้อความและรหัส 6 ตัว (รหัสผ่าน/QR/นับคำ/คำอ่านบาท/ปี พ.ศ.–ค.ศ./เลขไทย) · PWA ใช้งานออฟไลน์ได้ (หมวดข้อมูล: เฉพาะที่เคยเปิดออนไลน์)
@@ -51,7 +51,6 @@
 | `npm run check:licenses` / `npm audit` | OK / 0 vulnerabilities |
 | `npm run check:browser` | ALL PASSED (desktop/tablet/mobile) |
 | `npm run check:browser -- https://aum-mon-dex.vercel.app/` (production, 2026-12-07) | ALL PASSED (desktop/tablet/mobile) |
-| `npm run check:health` (production, 2026-12-07) | ALL OK 9/9 (รวม Supabase: 759 published, 0 drafts visible to anon) |
 | `supabase/tests/rls_test.sql` + retention migration (rollback, 2026-12-07) | 62/64 — 2 ข้อ "last admin" ไม่ผ่านเพราะมี admin จริงอยู่แล้ว (ไม่ใช่บั๊ก); retention 9/9 |
 | Supabase security advisor | 1 WARN: leaked-password protection (Pro) |
 
