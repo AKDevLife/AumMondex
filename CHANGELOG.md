@@ -68,3 +68,7 @@
 ## 2026-12-09 — เทส scroll restore ถาวร
 - `web/src/app/useRoute.test.tsx` (3 เทส): จำตำแหน่งตอนเปลี่ยนหน้า · หน้าใหม่เริ่มบนสุด · Back คืนตำแหน่ง · `setItem` ไม่ลบตำแหน่งที่จำไว้ · popstate ไม่มีค่าไม่เลื่อน
 - `check:browser`: ทดสอบจริงบน desktop/tablet/mobile (เลื่อน 300 → เปิดเครื่องมือ = 0 → Back = 300) · ยืนยันแล้วว่าตรวจจับได้ (ปิด restore ชั่วคราว → FAILED 3 อุปกรณ์)
+
+## 2026-12-09 — เทส a11y ถาวร
+- `npm run check:a11y` (`scripts/a11y-check.mjs`, ไม่เพิ่ม dependency): ทุกหน้าใน sitemap + หน้าแอป + 404 (42 หน้า) × 390/1440 — ชื่อปุ่ม/ลิงก์, label ช่องกรอก, ปุ่ม ≥ 32×32px, alt รูป, id ไม่ซ้ำ, h1 หน้าละ 1, ไม่มี console error
+- ยืนยันว่าตรวจจับได้: ลบ aria-label ปุ่ม ← และ `flex-shrink` ปุ่ม ♡ ชั่วคราว → FAILED (ปุ่มไม่มีชื่อ / ปุ่ม 28–31px)

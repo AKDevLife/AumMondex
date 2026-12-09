@@ -14,8 +14,8 @@
 | `check:licenses` / `npm audit` | OK / 0 vulnerabilities |
 | `check:health` (production) | 7/8 — ข้อ Supabase ข้ามเพราะเครื่องนี้ไม่มี env `VITE_SUPABASE_*` (ไม่ใช่ regression); production มี `viewport-fit=cover` และ `/settings` ตอบ 200 แล้ว |
 
-## ตรวจเพิ่ม (สคริปต์ Playwright ชั่วคราว)
-- Accessibility 22 หน้า × 390/1440: ปุ่ม/ลิงก์/ช่องกรอกมีชื่อครบ, h1 หน้าละ 1, ไม่มี id ซ้ำ, ไม่มีรูปไร้ alt — พบปุ่ม ♡ ในการ์ดอาหารบน desktop ถูกบีบเหลือ 32px → แก้ (`flex-shrink: 0`)
+## ตรวจเพิ่ม
+- Accessibility (ถาวรแล้ว: `npm run check:a11y`, 42 หน้า × 390/1440): ปุ่ม/ลิงก์/ช่องกรอกมีชื่อครบ, h1 หน้าละ 1, ไม่มี id ซ้ำ, ไม่มีรูปไร้ alt — พบปุ่ม ♡ ในการ์ดอาหารบน desktop ถูกบีบเหลือ 32px → แก้ (`flex-shrink: 0`)
 - Keyboard (desktop): Tab → ข้ามไปเนื้อหา → โลโก้ → เมนู → ค้นหา → VIP → ความคิดเห็น; `/` โฟกัสค้นหา, ↓ ไปผลลัพธ์, Enter เปิดเครื่องมือ
 - ย้อนกลับคืนตำแหน่งเลื่อน (500 → เปิดเครื่องมือ → Back → 500)
 - Dark mode: หน้าแรก/ตั้งค่า/เครื่องคำนวณ (390) และลูกเต๋า (1440) สีสอดคล้องกันทุกส่วน

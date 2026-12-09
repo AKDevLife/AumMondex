@@ -18,6 +18,7 @@
     "db:sync-categories": "npm run build && node scripts/db-sync-categories.mjs",
     "check:qa": "node scripts/qa-crawl.mjs",
     "check:responsive": "node scripts/responsive-check.mjs",
+    "check:a11y": "node scripts/a11y-check.mjs",
     "check:licenses": "node scripts/check-licenses.mjs",
     "db:backup": "node scripts/db-backup.mjs",
     "check:admin-prod": "npm run build:admin && node scripts/admin-prod-e2e.mjs",
