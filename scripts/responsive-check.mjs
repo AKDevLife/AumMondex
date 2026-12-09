@@ -5,7 +5,7 @@ import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const base = (process.argv.find((a) => a.startsWith('http')) ?? 'http://localhost:4173').replace(/\/$/, '');
 const shots = process.argv.find((a) => a.startsWith('--shots='))?.slice(8);
-const WIDTHS = [375, 390, 430, 768, 1024, 1440];
+const WIDTHS = [375, 390, 430, 768, 820, 1024, 1440];
 const PAGES = ['', 'calculators', 'random', 'random-score', 'calc-split', 'calc-percent', 'random-wheel', 'random-dice', 'food', 'text-qr', 'categories', 'favorites', 'more', 'settings', 'privacy'];
 let failed = 0;
 const browser = await chromium.launch();
@@ -29,7 +29,7 @@ for (const w of WIDTHS) {
     if (r.navVisible !== (w < 768)) { failed++; console.log(`  ✗ ${w} /${p}: bottom nav visible=${r.navVisible}`); }
     if (r.covered) { failed++; console.log(`  ✗ ${w} /${p}: bottom nav covers the end of the page`); }
     if (r.sw > r.cw) { failed++; console.log(`  ✗ ${w} /${p}: horizontal overflow ${r.sw} > ${r.cw}`); }
-    if (r.h > 120) { failed++; console.log(`  ✗ ${w} /${p}: header ${r.h}px`); }
+    if (r.h > (w >= 768 ? 72 : 120)) { failed++; console.log(`  ✗ ${w} /${p}: header ${r.h}px (tablet/desktop must be one row)`); }
     if (shots && ['', 'random-score', 'calc-split', 'calculators', 'more', 'favorites'].includes(p)) await page.screenshot({ path: `${shots}/${w}-${p || 'home'}.png` });
   }
   if (errors.length) { failed++; console.log(`  ✗ ${w}: console errors: ${errors.join(' | ')}`); }

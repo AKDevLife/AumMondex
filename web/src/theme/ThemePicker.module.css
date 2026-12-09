@@ -69,3 +69,8 @@
 .resetRow { display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; padding-top: var(--space-4); border-top: 1px solid var(--color-border); }
 .resetHint { font-size: var(--text-xs); color: var(--color-text-muted); }
 .panel { min-width: 0; }
+/* Tablet: icon-only header button (label stays for screen readers) so the header fits on one row */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .trigger { width: var(--control-h-sm); padding: 0; }
+  .triggerText { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}

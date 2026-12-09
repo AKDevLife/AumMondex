@@ -20,7 +20,7 @@ export function ThemePicker({ onOpenPage }: { onOpenPage?: () => void } = {}) {
   return (
     <>
       <Button size="sm" icon="sliders" onClick={() => (onOpenPage ? onOpenPage() : setOpen(true))} aria-haspopup={onOpenPage ? undefined : 'dialog'}
-        className={s.trigger} title="ตั้งค่า: โหมดสี สีหลัก เสียง">ตั้งค่า</Button>
+        className={s.trigger} title="ตั้งค่า: โหมดสี สีหลัก เสียง"><span className={s.triggerText}>ตั้งค่า</span></Button>
       <Modal sheet open={open} title="ตั้งค่า" onClose={() => setOpen(false)}
         footer={<Button variant="primary" onClick={() => setOpen(false)}>เสร็จสิ้น</Button>}>
         <SettingsPanel />
