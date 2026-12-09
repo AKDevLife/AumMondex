@@ -18,9 +18,9 @@ export function CategoriesPage({ onOpen }: { onOpen: (id: string) => void }) {
   return (
     <section aria-labelledby="page-title">
       <h1 id="page-title" className={s.title}>หมวดหมู่ทั้งหมด</h1>
-      <ul className={h.grid} onKeyDown={arrowNav}>
+      <ul className={`${h.grid} ${h.tiles}`} onKeyDown={arrowNav}>
         {registry.roots().map((c) => (
-          <li key={c.id}><ToolCard category={c} meta={c.kind === 'section' ? `${toolCount(registry, c.id)} เครื่องมือ` : undefined} onOpen={onOpen} /></li>
+          <li key={c.id}><ToolCard tile category={c} meta={c.kind === 'section' ? `${toolCount(registry, c.id)} เครื่องมือ` : undefined} onOpen={onOpen} /></li>
         ))}
       </ul>
     </section>

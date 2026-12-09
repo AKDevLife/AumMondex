@@ -19,10 +19,12 @@ export function arrowNav(e: KeyboardEvent<HTMLElement>) {
 }
 
 /** Category picker: one card per registered category, filtered by the header search (or the in-section filter). */
-export function HomeView({ categories, query, onOpen, onClearQuery, title }: {
+export function HomeView({ categories, query, onOpen, onClearQuery, title, tiles }: {
   categories: readonly CategoryDefinition[]; query: string; onOpen: (id: string) => void; onClearQuery: () => void;
   /** Section landing page: shows the section name as the visible heading. */
   title?: CategoryDefinition;
+  /** App-style icon tiles on mobile (home grid). */
+  tiles?: boolean;
 }) {
   const { registry } = useAppData();
   const [local, setLocal] = useState('');
@@ -41,9 +43,12 @@ export function HomeView({ categories, query, onOpen, onClearQuery, title }: {
     <section aria-labelledby="home-title">
       {title
         ? <header className={s.head}>
-            <h1 id="home-title" className={s.title}>{title.icon && <span aria-hidden="true">{title.icon}</span>}{title.label}</h1>
-            {title.description && <p className={s.sectionLead}>{title.description}</p>}
-            <p className={s.count}>{toolCount(registry, title.id)} เครื่องมือ</p>
+            {title.icon && <span className={s.headIcon} aria-hidden="true">{title.icon}</span>}
+            <div className={s.headText}>
+              <h1 id="home-title" className={s.title}>{title.label}</h1>
+              {title.description && <p className={s.sectionLead}>{title.description}</p>}
+              <p className={s.chip}>{toolCount(registry, title.id)} เครื่องมือ</p>
+            </div>
           </header>
         : <h1 id="home-title" className="sr-only">เลือกหมวดหมู่</h1>}
       {showFilter && (
@@ -56,8 +61,8 @@ export function HomeView({ categories, query, onOpen, onClearQuery, title }: {
           ลองคำอื่น เช่น ชื่อเครื่องมือ หรือชื่อหมวด
         </EmptyState>
       ) : (
-        <ul className={s.grid} onKeyDown={arrowNav} data-results={searching || undefined}>
-          {shown.map((c) => <li key={c.id}><ToolCard category={c} meta={meta(c)} onOpen={onOpen} /></li>)}
+        <ul className={tiles ? `${s.grid} ${s.tiles}` : s.grid} onKeyDown={arrowNav} data-results={searching || undefined}>
+          {shown.map((c) => <li key={c.id}><ToolCard tile={tiles} category={c} meta={meta(c)} onOpen={onOpen} /></li>)}
         </ul>
       )}
     </section>

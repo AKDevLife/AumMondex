@@ -5,3 +5,4 @@
 @media (hover: hover) { .link:hover { text-decoration: underline; } }
 .sep { color: var(--color-text-muted); }
 .current { color: var(--color-text-muted); overflow-wrap: anywhere; }
+@media (max-width: 767px) { .nav { display: none; } } /* mobile uses the app top bar ← */

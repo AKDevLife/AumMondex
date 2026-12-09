@@ -2,6 +2,8 @@ import { lazy, Suspense, useEffect, useRef, useState, type ComponentType } from 
 import { searchCategories, type CategoryDefinition, type CategoryRegistry } from '@core';
 import { Breadcrumb } from '../ui/Breadcrumb';
 import { BottomNav, DesktopNav, activeTab } from './Nav';
+import { useMediaQuery } from '../features/catalog/hooks';
+import { Icon } from '../ui/Icon';
 import { CatalogView, CategoryIntro } from '../features/catalog/CatalogView';
 import { FavoritesStrip } from '../features/home/FavoritesStrip';
 import { HomeView, RelatedTools } from '../features/home/HomeView';
@@ -110,20 +112,16 @@ function Shell() {
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
-  return (
-    <>
-      <a href="#main" className={s.skip}>ข้ามไปยังเนื้อหา</a>
-      <PullToRefresh />
-      <UpdateBanner />
-      <InAppBanner />
-      <header className={s.header}>
-        <div className={`container ${s.headerInner}`}>
-          <a href="/" className={s.brand} aria-label="AumMondex หน้าแรก" onClick={(e) => { e.preventDefault(); setQuery(''); navigate(''); }}>
-            <img className={s.logo} src={logoSrc(appIcon.vip ? appIcon.item : null)} alt="" width={36} height={36} />
-            <span className={s.name}>AumMondex</span>
-          </a>
-          <DesktopNav active={tab} onNavigate={go} />
-          <form role="search" className={s.search} onSubmit={(e) => {
+  // Mobile: compact app header — home shows logo/VIP/settings with search in the page; other pages show ← title 🔍.
+  const mobile = useMediaQuery('(max-width: 767px)');
+  const isHome = !current && !route.page && !route.notFound;
+  const topBar = mobile && !isHome && !searching;
+  const backTo = current ? (current.parent && registry.has(current.parent) ? current.parent : '')
+    : route.page === 'privacy' || route.page === 'terms' || route.page === 'vip' ? 'more' : '';
+  const title = route.notFound ? 'ไม่พบหน้านี้' : page?.title ?? current?.label ?? '';
+  const focusSearch = () => { go(''); setTimeout(() => searchRef.current?.focus(), 0); };
+  const searchForm = (
+    <form role="search" className={s.search} onSubmit={(e) => {
             e.preventDefault();
             const hits = searchAll(registry, query);
             if (hits.length === 1) open(hits[0]!.id); // Enter on a single match opens it
@@ -135,16 +133,40 @@ function Shell() {
                 if (e.key === 'Escape') setQuery('');
                 if (e.key === 'ArrowDown') { const a = document.querySelector<HTMLAnchorElement>('[data-results] a'); if (a) { e.preventDefault(); a.focus(); } }
               }} />
-          </form>
+          </form>);
+
+  return (
+    <>
+      <a href="#main" className={s.skip}>ข้ามไปยังเนื้อหา</a>
+      <PullToRefresh />
+      <UpdateBanner />
+      <InAppBanner />
+      <header className={s.header}>
+        {topBar ? (
+        <div className={`container ${s.topBar}`}>
+          <button type="button" className={s.iconBtn} onClick={() => go(backTo)} aria-label="ย้อนกลับ"><Icon name="chevron" size={22} /></button>
+          <span className={s.topTitle}>{title}</span>
+          <button type="button" className={s.iconBtn} onClick={focusSearch} aria-label="ค้นหาเครื่องมือ (ไปหน้าแรก)"><Icon name="search" size={20} /></button>
+        </div>
+        ) : (
+        <div className={`container ${s.headerInner}`}>
+          <a href="/" className={s.brand} aria-label="AumMondex หน้าแรก" onClick={(e) => { e.preventDefault(); setQuery(''); navigate(''); }}>
+            <img className={s.logo} src={logoSrc(appIcon.vip ? appIcon.item : null)} alt="" width={36} height={36} />
+            <span className={s.name}>AumMondex</span>
+          </a>
+          <DesktopNav active={tab} onNavigate={go} />
+          {!mobile && searchForm}
           <div className={s.actions}>
             {data.vip && <Button size="sm" variant="secondary" className={s.vipLink} onClick={() => navigate('vip')} aria-label="VIP">👑<span className={s.vipText}> VIP</span></Button>}
-            {data.feedback && <FeedbackButton sender={data.feedback} />}
+            {data.feedback && !mobile && <FeedbackButton sender={data.feedback} />}
             <ThemePicker />
           </div>
         </div>
+        )}
       </header>
       <main id="main" className={`container ${s.main}`} tabIndex={-1}>
         <ErrorBoundary key={`${route.categoryId}|${route.notFound ? '404' : route.page ?? ''}`} onHome={() => navigate('')}>
+        {mobile && (isHome || searching) && <div className={s.pageSearch}>{searchForm}</div>}
         {cards ? (
           <HomeView categories={cards} query={query} onOpen={open} onClearQuery={() => setQuery('')} />
         ) : route.page === 'privacy' ? (
@@ -167,10 +189,10 @@ function Shell() {
           </section>
         ) : !current ? (
           <>
-            <QuickLinks onOpen={open} />
+            <QuickLinks onOpen={open} onAll={() => go('categories')} />
             <FavoritesStrip onOpenItem={(c, i) => navigate(c, i)} onOpen={open} />
-            <h2 className={s.sectionTitle}>ทุกหมวด</h2>
-            <HomeView categories={registry.roots()} query="" onOpen={open} onClearQuery={() => setQuery('')} />
+            <h2 className={s.sectionTitle}>หมวดหมู่ทั้งหมด</h2>
+            <HomeView tiles categories={registry.roots()} query="" onOpen={open} onClearQuery={() => setQuery('')} />
             <div className={s.after}><InstallCard /></div>
           </>
         ) : (

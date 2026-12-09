@@ -512,7 +512,7 @@ describe('Random tools, time zone, quick links', () => {
     const u = userEvent.setup();
     render(<App data={createAppData()} />);
     const featured = appCategories.filter((c) => c.featured).sort((a, b) => a.featured! - b.featured!);
-    const links = within(await screen.findByRole('region', { name: 'เครื่องมือยอดนิยม' })).getAllByRole('link');
+    const links = within(within(await screen.findByRole('region', { name: 'เครื่องมือยอดนิยม' })).getByRole('list')).getAllByRole('link');
     expect(links.map(cardName)).toEqual(featured.map(label));
     await u.click(links[0]!);
     expect(location.pathname).toBe(`/${featured[0]!.id}`);
@@ -936,5 +936,35 @@ describe('App shell navigation', () => {
     await u.click(document.body);
     await new Promise((r) => setTimeout(r, 0));
     expect(document.documentElement.dataset.typing).toBeUndefined();
+  });
+});
+
+describe('Mobile app header (< 768px)', () => {
+  beforeEach(() => {
+    window.matchMedia = ((q: string) => ({ matches: q.includes('max-width: 767px'), media: q, addEventListener() {}, removeEventListener() {} })) as unknown as typeof window.matchMedia;
+  });
+  afterEach(() => { delete (window as { matchMedia?: unknown }).matchMedia; });
+
+  it('home: search lives in the page (not the sticky header); category grid; ดูทั้งหมด → /categories', async () => {
+    const u = userEvent.setup(); go('/');
+    render(<App data={createAppData()} />);
+    const header = screen.getAllByRole('banner')[0]!;
+    expect(within(header).queryByRole('searchbox')).toBeNull();
+    expect(within(screen.getByRole('main')).getByRole('searchbox', { name: 'ค้นหาเครื่องมือ' })).toBeTruthy();
+    await u.click(screen.getByRole('link', { name: 'ดูทั้งหมด ›' }));
+    expect(location.pathname).toBe('/categories');
+  });
+
+  it('inner pages: ← goes up one level, 🔍 returns home and focuses search', async () => {
+    const u = userEvent.setup(); go('/calc-split');
+    render(<App data={createAppData()} />);
+    const header = screen.getAllByRole('banner')[0]!;
+    expect(within(header).getByText('หารบิล')).toBeTruthy();
+    await u.click(within(header).getByRole('button', { name: 'ย้อนกลับ' }));
+    expect(location.pathname).toBe('/calculators');
+    await u.click(within(screen.getAllByRole('banner')[0]!).getByRole('button', { name: /ค้นหาเครื่องมือ/ }));
+    expect(location.pathname).toBe('/');
+    await new Promise((r) => setTimeout(r, 0));
+    expect(document.activeElement).toBe(screen.getByRole('searchbox', { name: 'ค้นหาเครื่องมือ' }));
   });
 });

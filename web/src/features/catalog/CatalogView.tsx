@@ -71,7 +71,7 @@ function CatalogBody({ category, entries, item, onItemChange }: { category: Cate
   const [favOnly, setFavOnly] = useState(false);
   const pool = useMemo(() => (favOnly ? entries.filter((e) => fav.ids.has(e.id)) : entries), [favOnly, entries, fav.ids]);
   const { state, setFilter, reset, replace, results, activeCount } = useFilteredEntries(category, pool);
-  const isMobile = useMediaQuery('(max-width: 899px)');
+  const isMobile = useMediaQuery('(max-width: 1023px)');
   const compare = useCompareSelection();
   const canCompare = category.display.compareFields.length > 0;
   const [localDetail, setLocalDetail] = useState<string | null>(null);
