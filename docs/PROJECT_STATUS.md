@@ -1,10 +1,11 @@
 # AumMondex — Project Status
 
-อัปเดตล่าสุด: 2026-12-08 · ประวัติรายละเอียดของแต่ละ Phase ดูได้จาก `git log` (เอกสารนี้เก็บเฉพาะสถานะปัจจุบัน)
+อัปเดตล่าสุด: 2026-12-09 · ประวัติรายละเอียดของแต่ละ Phase ดูได้จาก `git log` (เอกสารนี้เก็บเฉพาะสถานะปัจจุบัน)
 
 ## สถานะ
 | งาน | สถานะ |
 |---|---|
+| App-like Web App Phase 1–6: Bottom Navigation มือถือ (หน้าแรก/หมวดหมู่/รายการโปรด/เพิ่มเติม) · เมนูใน header บน desktop · `/categories` `/favorites` `/more` `/settings` · แถบบน ← ชื่อ ☆ 🔍 · ค้นหาในหน้าแรก · grid ไอคอนหมวด · คืนตำแหน่งเลื่อนเมื่อย้อนกลับ · safe area — ดู `docs/APP_LIKE_PLAN.md`, `docs/FINAL_QA_REPORT.md` | ✅ |
 | UI/UX Refinement (Minimal Utility) Phase 1–5: design system · พื้นเรียบไม่มี glass · ค้นหาด้วยคีย์บอร์ด/ชื่อหมวด · ToolCard/Breadcrumb · ยืนยันก่อนรีเซ็ต · Settings 3 กลุ่ม+ค่าเริ่มต้น · `check:responsive` — ดู `CHANGELOG.md`, `docs/FINAL_QA_REPORT.md` | ✅ |
 | เปิดในแอปโซเชียล (Instagram/Facebook/Messenger/Threads/LINE/TikTok/X): แถบ "เปิดใน Safari/Chrome เพื่อแชร์และติดตั้งได้เต็มที่" + คัดลอกลิงก์ · ปุ่มติดตั้งพาไปเบราว์เซอร์จริง (LINE/Android เปิดอัตโนมัติ · iOS ลอง Safari แล้วแสดงวิธีทำ) | ✅ |
 | ส่งความคิดเห็น: ปุ่มไอคอน 💬 ข้างตั้งค่า → ฟอร์ม (หัวข้อ/รายละเอียด/ติดต่อกลับ, แนบหน้าอัตโนมัติ) → Admin แท็บ "ความคิดเห็น" + การ์ดบน Dashboard (สถานะ ใหม่/กำลังทำ/เสร็จ/ไม่ดำเนินการ + โน้ตภายใน) · จำกัด 10 ครั้ง/IP/วัน (เวลาไทย) + เพดานรวม 500/วัน ที่ฐานข้อมูล · ไม่เก็บ IP (เก็บ SHA-256 ผสม pepper+วันที่) · migration `20261203000100_feedback` | ✅ |
@@ -39,11 +40,11 @@
 - Operations: health-check ตรวจ title ต่อหน้า · SPA fallback (ไม่ใช่ 404 ของ Vercel) · sw.js no-cache · og:image
 - Operations: backup เข้ารหัสรายวัน 02:17 (`db-backup`) · health-check ทุก 30 นาที (`health-check`) — ล้มเหลว → GitHub ส่งอีเมล
 
-## ผลทดสอบล่าสุด (2026-12-08)
+## ผลทดสอบล่าสุด (2026-12-09)
 | ตรวจ | ผล |
 |---|---|
-| `npm test` | 252 passed (7 integration skipped — ต้องมี env `SUPABASE_IT_*`) |
-| `npm run check:responsive` | ALL PASSED (6 widths × 10 pages) |
+| `npm test` | 262 passed (7 integration skipped — ต้องมี env `SUPABASE_IT_*`) |
+| `npm run check:responsive` | ALL PASSED (6 widths × 15 pages) |
 | `npm run typecheck` / `build` | ผ่าน |
 | `npm run check:qa` | ALL PASSED (68 page loads) |
 | `npm run check:licenses` / `npm audit` | OK / 0 vulnerabilities |

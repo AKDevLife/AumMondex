@@ -1,26 +1,36 @@
-# Final QA Report — UI/UX Refinement (2026-12-08)
+# Final QA Report — App-like Web App (2026-12-09)
 
-## ผลทดสอบ
+แผน: `docs/APP_LIKE_PLAN.md` · ประวัติ: `CHANGELOG.md` · รอบก่อนหน้า (Minimal Utility, 2026-12-08) ดู git history ของไฟล์นี้
+
+## ผลทดสอบอัตโนมัติ
 | ตรวจ | ผล |
 |---|---|
 | `npm run typecheck` | ผ่าน |
-| `npm test` | 252 passed · 7 skipped (integration ต้องมี env) — เพิ่ม 6 เทส (ConfirmDialog/ErrorState, settings reset, ค้นหาด้วยชื่อหมวด, breadcrumb, ยืนยันรีเซ็ตคะแนน) |
-| `npm run build` + `check-public-build` | ผ่าน · JS หลัก 414.5 kB (gzip 124.5) เทียบ `main` 410.0 kB (gzip 123.1) = +4.5 kB |
-| `npm run check:browser` | ALL PASSED (desktop/tablet/mobile) |
-| `npm run check:qa` | ALL PASSED (34 routes × desktop/mobile = 68 page loads) |
-| `npm run check:responsive` (ใหม่) | ALL PASSED — 375/390/430/768/1024/1440 × 10 หน้า: ไม่มี horizontal overflow, ไม่มี console error, header ≤ 120px |
+| `npm test` | 262 passed · 7 skipped (integration ต้องมี env) — เพิ่ม 10 เทสในรอบนี้ (bottom nav/active state, VIP lock รายการโปรด, ชื่อ route ไม่ชน registry, ซ่อน nav ตอนพิมพ์, header มือถือ/← /🔍, ☆ บนแถบบน, /settings, ⚙ มือถือ → /settings) |
+| `npm run build` + `check-public-build` | ผ่าน · JS หลัก 419.8 kB (gzip 126.3) เทียบก่อน Phase 2 414.5 kB (+5.3 kB) · หน้าใหม่แยก chunk `AppPages` 3.9 kB |
+| `npm run check:responsive` | ALL PASSED — 375/390/430/768/1024/1440 × 15 หน้า: ไม่ล้นแนวนอน, ไม่มี console error, header ≤ 120px, bottom nav แสดงเฉพาะ < 768 และไม่บังท้ายหน้า |
+| `npm run check:qa` | ALL PASSED (34 routes × desktop/mobile, กดปุ่มหลักทุกหน้า) |
+| `npm run check:browser` | ALL PASSED |
 | `check:licenses` / `npm audit` | OK / 0 vulnerabilities |
+| `check:health` (production) | 7/8 — ข้อ Supabase ข้ามเพราะเครื่องนี้ไม่มี env `VITE_SUPABASE_*` (ไม่ใช่ regression); production มี `viewport-fit=cover` และ `/settings` ตอบ 200 แล้ว |
 
-## ตรวจด้วยตา (screenshot)
-- หน้าแรก 390px, นับคะแนน 375px, หารบิล 1440px: layout สะอาด ไม่ล้น, breadcrumb ครบ, การ์ดขนาดพอดี
+## ตรวจเพิ่ม (สคริปต์ Playwright ชั่วคราว)
+- Accessibility 22 หน้า × 390/1440: ปุ่ม/ลิงก์/ช่องกรอกมีชื่อครบ, h1 หน้าละ 1, ไม่มี id ซ้ำ, ไม่มีรูปไร้ alt — พบปุ่ม ♡ ในการ์ดอาหารบน desktop ถูกบีบเหลือ 32px → แก้ (`flex-shrink: 0`)
+- Keyboard (desktop): Tab → ข้ามไปเนื้อหา → โลโก้ → เมนู → ค้นหา → VIP → ความคิดเห็น; `/` โฟกัสค้นหา, ↓ ไปผลลัพธ์, Enter เปิดเครื่องมือ
+- ย้อนกลับคืนตำแหน่งเลื่อน (500 → เปิดเครื่องมือ → Back → 500)
+- Dark mode: หน้าแรก/ตั้งค่า/เครื่องคำนวณ (390) และลูกเต๋า (1440) สีสอดคล้องกันทุกส่วน
+- สิทธิ์ VIP: ไม่ใช่ VIP → รายการโปรดล็อก, ☆ เป็นลิงก์ VIP, สีที่ล็อกกดแล้วไม่เปลี่ยน; โปรโมชั่น favorites → แท็บโปรดใช้ได้
 
-## ปัญหาที่พบและแก้
-- `check:qa` ล้มบน `main` อยู่แล้ว (ลิงก์ `/vip?join=1` ไม่อยู่ใน sitemap) → crawler รู้จักหน้า static `privacy/terms/vip`
-- แถวการ์ดเลื่อนแนวนอนบนมือถือ snap ชิดขอบจอ → เพิ่ม `scroll-padding-inline`
-- ผลค้นหาถูกกรองซ้ำใน HomeView ทำให้ค้นด้วยชื่อหมวดไม่ได้ผล → ใช้ผลจาก App ตรง ๆ
+## ไฟล์ที่แก้ (Phase 2–6)
+- ใหม่: `web/src/app/Nav.tsx` (+css), `web/src/features/more/AppPages.tsx` (+css)
+- Shell/route: `app/App.tsx`, `app/App.module.css`, `app/useRoute.ts`, `web/index.html`
+- UI กลาง: `ui/ToolCard.*`, `ui/Breadcrumb.module.css`, `ui/Icon.tsx`, `ui/Toast.module.css`, `styles/tokens.css`, `styles/base.css`
+- Feature: `home/HomeView.*`, `home/QuickLinks.tsx`, `home/FavoritesStrip.tsx`, `catalog/CatalogView.*`, `catalog/CompareToolbar.module.css`, `catalog/SpecCard.*`, `tools/RandomTools.*`, `tools/NumberRandomizer.*`, `tools/ScoreCounter.module.css`, `feedback/FeedbackButton.tsx`, `theme/ThemePicker.*`, `app/AppRefresh.module.css`
+- QA: `scripts/responsive-check.mjs`, `scripts/qa-crawl.mjs`, `web/src/App.test.tsx`
+- ไม่แตะ: `src/` business logic/registry/repository, `admin/`, `supabase/`, ระบบ VIP
 
 ## ปัญหาที่ยังเหลือ
-- คำอธิบายหมวดบางรายการยาว 76–88 ตัวอักษร (การ์ดยอดนิยมบนมือถือสูง 4–5 บรรทัด) → ควรย่อ `description` ใน registry; แก้ข้อมูลหมวดต้อง sync DB (`db:sync-categories`, ต้องอนุมัติ) จึงยังไม่แก้
-- ตัวกรองในหมวดแสดงเมื่อมีเครื่องมือ > 8 รายการในระดับเดียว — ตอนนี้ยังไม่มีหมวดไหนถึง (เครื่องคำนวณแบ่งกลุ่มย่อยแล้ว)
-- ธีมลูกเต๋า/วงล้อ/เหรียญเป็นของ VIP เดิม — จัดกลุ่มใน Settings แล้ว ไม่ได้สร้างธีมฟรีเพิ่ม
-- Dark mode tokens ยังต้องเขียน 2 selector (ข้อจำกัด CSS) แต่ค่าเหมือนกันทุกตัว
+- Tablet 768–1023: header ขึ้น 2 แถว (ลิงก์เมนู + ค้นหา) — ใช้ได้ ไม่ล้น แต่ยังไม่กะทัดรัดเท่ามือถือ/desktop
+- แถบบนมือถือ: ชื่อหน้าซ้ำกับ h1 ในหน้า (ตั้งใจ — แถบบนเป็นตัวบอกตำแหน่งเมื่อเลื่อนลง)
+- `check:health` ข้อ Supabase ต้องรันในเครื่องที่มี `.env`
+- เทส scroll restore อยู่ในสคริปต์ชั่วคราว ยังไม่ได้เป็นเทสถาวร

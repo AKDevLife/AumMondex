@@ -38,7 +38,7 @@ export const DefaultSpecCard = memo(function DefaultSpecCard({ category, entry, 
           {subtitle && <p className={s.subtitle}>{subtitle}</p>}
         </div>
         <Button size="sm" variant="ghost" icon="heart" iconOnly iconFilled={isFavorite} aria-pressed={isFavorite}
-          className={isFavorite ? s.favOn : undefined} onClick={() => onToggleFavorite(entry.id)}>
+          className={[s.favBtn, isFavorite && s.favOn].filter(Boolean).join(' ')} onClick={() => onToggleFavorite(entry.id)}>
           {isFavorite ? `นำ ${title} ออกจากรายการโปรด` : `บันทึก ${title} เป็นรายการโปรด`}
         </Button>
       </header>
