@@ -70,3 +70,6 @@
 }
 @media (prefers-reduced-motion: reduce) { .coin { animation: none; } }
 .coinIdle { position: relative; display: inline-block; width: 72px; height: 72px; font-size: var(--text-base); vertical-align: middle; }
+
+/* Result card stands out once there is a result */
+.done.done { border-color: var(--color-primary); box-shadow: 0 0 0 1px var(--color-primary), var(--shadow-md); }

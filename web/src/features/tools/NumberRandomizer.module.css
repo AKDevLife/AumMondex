@@ -16,3 +16,5 @@
 .single .list { grid-template-columns: minmax(0, 1fr); }
 .single .num { min-height: 160px; font-size: var(--text-display); }
 @keyframes pop { from { opacity: 0; transform: scale(0.92); } }
+
+.done.done { border-color: var(--color-primary); box-shadow: 0 0 0 1px var(--color-primary), var(--shadow-md); }

@@ -24,7 +24,7 @@ function Layout({ label, form, result, meta, copyText, onClear, empty, emptyIcon
   return (
     <div className={s.wrap}>
       <Card as="section" aria-label={label}>{form}</Card>
-      <Card as="section" aria-labelledby="rt-result">
+      <Card as="section" aria-labelledby="rt-result" className={result ? s.done : undefined}>
         <div className={s.head}>
           <div><h2 id="rt-result" className={s.title}>ผลลัพธ์</h2>{result && meta && <p className={s.meta}>{meta}</p>}</div>
           <div className={s.actions}>

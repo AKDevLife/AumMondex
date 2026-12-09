@@ -968,3 +968,18 @@ describe('Mobile app header (< 768px)', () => {
     expect(document.activeElement).toBe(screen.getByRole('searchbox', { name: 'ค้นหาเครื่องมือ' }));
   });
 });
+
+describe('Mobile tool page (< 768px)', () => {
+  beforeEach(() => {
+    window.matchMedia = ((q: string) => ({ matches: q.includes('max-width: 767px'), media: q, addEventListener() {}, removeEventListener() {} })) as unknown as typeof window.matchMedia;
+  });
+  afterEach(() => { delete (window as { matchMedia?: unknown }).matchMedia; });
+
+  it('☆ moves to the top bar (one star only), still VIP-gated', async () => {
+    localStorage.clear(); go('/calc-split');
+    render(<App data={createAppData()} />);
+    const stars = await screen.findAllByRole('link', { name: /ติดดาว หารบิล \(VIP\)/ });
+    expect(stars).toHaveLength(1);
+    expect(screen.getAllByRole('banner')[0]!.contains(stars[0]!)).toBe(true);
+  });
+});

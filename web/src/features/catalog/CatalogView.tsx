@@ -18,31 +18,34 @@ import s from './CatalogView.module.css';
 let rng: ReturnType<typeof cryptoRng> | null = null;
 const secureRng = () => (rng ??= cryptoRng())();
 
+/** Tool header: icon tile · name · short description · ☆ (on mobile the ☆ lives in the app top bar instead). */
 export function CategoryIntro({ category }: { category: CategoryDefinition }) {
+  const mobile = useMediaQuery('(max-width: 767px)');
   return (
     <div className={s.intro}>
-      <div className={s.headRow}>
-        <h1 id="cat-title" className={s.heading}>{category.icon && <span aria-hidden="true">{category.icon}</span>}{category.label}</h1>
-        <StarButton category={category} />
+      {category.icon && <span className={s.introIcon} aria-hidden="true">{category.icon}</span>}
+      <div className={s.introText}>
+        <h1 id="cat-title" className={s.heading}>{category.label}</h1>
+        {category.description && <p className={s.lead}>{category.description}</p>}
       </div>
-      {category.description && <p className={s.lead}>{category.description}</p>}
+      {!mobile && <StarButton category={category} />}
     </div>
   );
 }
 
 /** ☆/★ — pin this tool to "รายการโปรดของคุณ" on the home page (stored on this device only). VIP only. */
-function StarButton({ category }: { category: CategoryDefinition }) {
+export function StarButton({ category, compact }: { category: CategoryDefinition; compact?: boolean }) {
   const { ids, toggle } = useFavoriteTools();
   const vip = useVip().has('favorites');
   const toast = useToast();
   const on = ids.includes(category.id);
   if (!vip) return (
-    <a href="/vip?join=1" className={`${s.star} ${s.starLocked}`} aria-label={`ติดดาว ${category.label} (VIP)`} title="ติดดาวเครื่องมือไว้ที่หน้าแรก — สำหรับสมาชิก VIP">
+    <a href="/vip?join=1" className={[s.star, s.starLocked, compact && s.starCompact].filter(Boolean).join(' ')} aria-label={`ติดดาว ${category.label} (VIP)`} title="ติดดาวเครื่องมือไว้ที่หน้าแรก — สำหรับสมาชิก VIP">
       <span aria-hidden="true">☆</span><span className={s.starText}>ติดดาว</span>
     </a>
   );
   return (
-    <button type="button" className={[s.star, on && s.starOn].filter(Boolean).join(' ')} aria-pressed={on}
+    <button type="button" className={[s.star, on && s.starOn, compact && s.starCompact].filter(Boolean).join(' ')} aria-pressed={on}
       aria-label={on ? `เอา ${category.label} ออกจากรายการโปรด` : `ติดดาว ${category.label} ไว้ที่หน้าแรก`}
       onClick={() => toast(toggle(category.id) ? 'ติดดาวแล้ว — ดูได้ที่หน้าแรก' : 'เอาออกจากรายการโปรดแล้ว')}>
       <span aria-hidden="true">{on ? '★' : '☆'}</span><span className={s.starText}>{on ? 'ติดดาวแล้ว' : 'ติดดาว'}</span>

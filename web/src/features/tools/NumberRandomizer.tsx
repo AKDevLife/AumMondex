@@ -50,7 +50,7 @@ export function NumberRandomizer() {
         </form>
       </Card>
 
-      <Card as="section" aria-labelledby="rn-result" className={result?.numbers.length === 1 ? s.single : undefined}>
+      <Card as="section" aria-labelledby="rn-result" className={[result?.numbers.length === 1 && s.single, result && s.done].filter(Boolean).join(' ') || undefined}>
         <div className={s.resultHead}>
           <div>
             <h2 id="rn-result" className={s.resultTitle}>ผลลัพธ์</h2>

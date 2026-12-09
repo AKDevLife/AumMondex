@@ -4,7 +4,7 @@ import { Breadcrumb } from '../ui/Breadcrumb';
 import { BottomNav, DesktopNav, activeTab } from './Nav';
 import { useMediaQuery } from '../features/catalog/hooks';
 import { Icon } from '../ui/Icon';
-import { CatalogView, CategoryIntro } from '../features/catalog/CatalogView';
+import { CatalogView, CategoryIntro, StarButton } from '../features/catalog/CatalogView';
 import { FavoritesStrip } from '../features/home/FavoritesStrip';
 import { HomeView, RelatedTools } from '../features/home/HomeView';
 import { InstallCard } from '../features/home/InstallCard';
@@ -146,6 +146,7 @@ function Shell() {
         <div className={`container ${s.topBar}`}>
           <button type="button" className={s.iconBtn} onClick={() => go(backTo)} aria-label="ย้อนกลับ"><Icon name="chevron" size={22} /></button>
           <span className={s.topTitle}>{title}</span>
+          {current && current.kind !== 'section' && <StarButton compact category={current} />}
           <button type="button" className={s.iconBtn} onClick={focusSearch} aria-label="ค้นหาเครื่องมือ (ไปหน้าแรก)"><Icon name="search" size={20} /></button>
         </div>
         ) : (

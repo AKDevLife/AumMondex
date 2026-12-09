@@ -1,5 +1,5 @@
 .wrap { display: grid; gap: var(--space-5); grid-template-columns: minmax(0, 1fr); align-items: start; }
-@media (min-width: 1024px) { .wrap { grid-template-columns: 320px minmax(0, 1fr); gap: var(--space-6); } }
+@media (min-width: 1024px) { .wrap { grid-template-columns: 360px minmax(0, 1fr); gap: var(--space-6); } }
 .addRow { display: flex; gap: var(--space-2); align-items: flex-start; }
 .addRow > :first-child { flex: 1; min-width: 0; }
 .steps { display: flex; align-items: center; gap: var(--space-2); margin-top: var(--space-4); }
