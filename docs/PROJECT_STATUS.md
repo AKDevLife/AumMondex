@@ -57,7 +57,9 @@
 | `supabase/tests/rls_test.sql` + retention migration (rollback, 2026-12-07) | 62/64 — 2 ข้อ "last admin" ไม่ผ่านเพราะมี admin จริงอยู่แล้ว (ไม่ใช่บั๊ก); retention 9/9 |
 | Supabase security advisor | 1 WARN: leaked-password protection (Pro) |
 
-ยังไม่ได้ทดสอบ: Safari/WebKit บน iPhone จริง · โหมดออฟไลน์ของ PWA · การจ่ายเงิน VIP จริง · Admin e2e (`check:admin-prod`, ต้องมี env)
+PWA ออฟไลน์ (production, 2026-12-09): shell/เครื่องมือทั้งหมด/หมวดที่เคยเปิดใช้ได้ · หมวดที่ไม่เคยเปิดแสดง error อังกฤษ (O-1 Low ใน `FINAL_AUDIT_REPORT.md`, ยังไม่แก้)
+
+ยังไม่ได้ทดสอบ: Safari/WebKit บน iPhone จริง · การจ่ายเงิน VIP จริง · Admin e2e (`check:admin-prod`, ต้องมี env)
 
 ## Dependency updates (2026-12-07)
 - Merged: #4 minor/patch (5 แพ็กเกจ), #1 upload-artifact v7, #3 checkout v7, #8 setup-node v7
