@@ -4,7 +4,7 @@ import { shareLink, useFavoriteTools, useFavorites } from '../../app/personal';
 import { Button } from '../../ui/Button';
 import { Card } from '../../ui/Card';
 import { Modal } from '../../ui/Modal';
-import { EmptyState, LoadingState } from '../../ui/States';
+import { EmptyState, ErrorState, LoadingState } from '../../ui/States';
 import { useToast } from '../../ui/Toast';
 import { useVip } from '../../app/vipState';
 import { CompareTable } from './CompareTable';
@@ -62,7 +62,13 @@ export function CatalogView({ category, item = null, onItemChange }: Props) {
     <section aria-labelledby="cat-title">
       <CategoryIntro category={category} />
       {load.status === 'loading' && <LoadingState />}
-      {load.status === 'error' && <EmptyState icon="⚠️" title="โหลดข้อมูลไม่สำเร็จ" action={<Button icon="reset" onClick={load.retry}>ลองใหม่</Button>}>{load.error}</EmptyState>}
+      {load.status === 'error' && (load.offline
+        ? <EmptyState icon="📶" title="ออฟไลน์อยู่" action={<Button icon="reset" onClick={load.retry}>ลองใหม่</Button>}>
+            หมวดนี้ยังไม่เคยเปิดตอนออนไลน์ จึงยังไม่มีข้อมูลในเครื่อง — เชื่อมต่ออินเทอร์เน็ตแล้วจะโหลดให้อัตโนมัติ (เครื่องมืออื่นยังใช้ได้ตามปกติ)
+          </EmptyState>
+        : <ErrorState title="โหลดข้อมูลไม่สำเร็จ" action={<Button icon="reset" onClick={load.retry}>ลองใหม่</Button>}>
+            ลองใหม่อีกครั้ง หรือกลับมาภายหลัง
+          </ErrorState>)}
       {load.status === 'ready' && <CatalogBody category={category} entries={load.entries} item={item} onItemChange={onItemChange} />}
     </section>
   );

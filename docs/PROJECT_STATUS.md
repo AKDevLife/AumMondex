@@ -46,7 +46,7 @@
 | ตรวจ | ผล |
 |---|---|
 | `npm run typecheck` / `build` | ผ่าน |
-| `npm test` | 268 passed (7 integration skipped — ต้องมี env `SUPABASE_IT_*`) |
+| `npm test` | 269 passed (7 integration skipped — ต้องมี env `SUPABASE_IT_*`) |
 | `npm run check:responsive` | ALL PASSED (7 widths 375–1440 × 15 pages; bottom nav เฉพาะ < 768 ไม่บังเนื้อหา; header tablet/desktop แถวเดียว) |
 | `npm run check:a11y` | ALL PASSED (42 pages × mobile/desktop) |
 | `npm run check:qa` | ALL PASSED (68 page loads) — local และ production |
@@ -57,7 +57,7 @@
 | `supabase/tests/rls_test.sql` + retention migration (rollback, 2026-12-07) | 62/64 — 2 ข้อ "last admin" ไม่ผ่านเพราะมี admin จริงอยู่แล้ว (ไม่ใช่บั๊ก); retention 9/9 |
 | Supabase security advisor | 1 WARN: leaked-password protection (Pro) |
 
-PWA ออฟไลน์ (production, 2026-12-09): shell/เครื่องมือทั้งหมด/หมวดที่เคยเปิดใช้ได้ · หมวดที่ไม่เคยเปิดแสดง error อังกฤษ (O-1 Low ใน `FINAL_AUDIT_REPORT.md`, ยังไม่แก้)
+PWA ออฟไลน์ (production, 2026-12-09): shell/เครื่องมือทั้งหมด/หมวดที่เคยเปิดใช้ได้ · หมวดที่ไม่เคยเปิดแสดง "ออฟไลน์อยู่" และโหลดเองเมื่อกลับมาออนไลน์ (O-1 แก้แล้ว)
 
 ยังไม่ได้ทดสอบ: Safari/WebKit บน iPhone จริง · การจ่ายเงิน VIP จริง · Admin e2e (`check:admin-prod`, ต้องมี env)
 

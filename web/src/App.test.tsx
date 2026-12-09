@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -456,6 +456,29 @@ describe('Error states', () => {
     expect(await screen.findByText('โหลดข้อมูลไม่สำเร็จ')).toBeTruthy();
     await userEvent.setup().click(screen.getByRole('button', { name: 'ลองใหม่' }));
     expect(await screen.findAllByRole('article')).not.toHaveLength(0);
+    expect(screen.queryByText('network down')).toBeNull(); // raw error text is never shown
+  });
+
+  it('offline + category never opened online: Thai offline message (no raw TypeError); reloads itself when back online', async () => {
+    let calls = 0;
+    const data = createAppData();
+    const repository = { ...data.repository, list: async (...a: Parameters<typeof data.repository.list>) => { calls++; if (calls === 1) throw new TypeError('Failed to fetch'); return data.repository.list(...a); } } as typeof data.repository;
+    const online = Object.getOwnPropertyDescriptor(Navigator.prototype, 'onLine');
+    Object.defineProperty(navigator, 'onLine', { configurable: true, get: () => false });
+    try {
+      go('/food');
+      render(<App data={{ registry: data.registry, repository }} />);
+      expect(await screen.findByText('ออฟไลน์อยู่')).toBeTruthy();
+      expect(screen.getByText(/ยังไม่เคยเปิดตอนออนไลน์/)).toBeTruthy();
+      expect(screen.queryByText(/TypeError|Failed to fetch/)).toBeNull();
+      Object.defineProperty(navigator, 'onLine', { configurable: true, get: () => true });
+      act(() => { window.dispatchEvent(new Event('online')); });
+      expect(await screen.findAllByRole('article')).not.toHaveLength(0);
+      expect(calls).toBe(2);
+    } finally {
+      delete (navigator as { onLine?: boolean }).onLine;
+      if (online) Object.defineProperty(Navigator.prototype, 'onLine', online);
+    }
   });
 });
 

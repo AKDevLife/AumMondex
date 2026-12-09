@@ -2,7 +2,10 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { applyFilters, sortEntries, type CategoryDefinition, type Entry, type FilterState, type FilterValue } from '@core';
 import { useAppData } from '../../app/DataContext';
 
-type Load = { status: 'loading' } | { status: 'error'; error: string } | { status: 'ready'; entries: Entry[] };
+type Load = { status: 'loading' } | { status: 'error'; error: string; offline: boolean } | { status: 'ready'; entries: Entry[] };
+
+/** Network failures of the browser fetch API: Chrome "Failed to fetch", Firefox "NetworkError…", Safari "Load failed". */
+const isNetworkError = (e: unknown) => e instanceof TypeError && /fetch|network|load failed/i.test(e.message);
 
 /** Loads published entries of a category via the injected repository. */
 export function useCategoryEntries(categoryId: string): Load & { retry: () => void } {
@@ -14,9 +17,21 @@ export function useCategoryEntries(categoryId: string): Load & { retry: () => vo
     setState({ status: 'loading' });
     repository.list({ categoryId, status: 'published' })
       .then((entries) => alive && setState({ status: 'ready', entries }))
-      .catch((e: unknown) => alive && setState({ status: 'error', error: e instanceof Error ? e.message : String(e) }));
+      .catch((e: unknown) => alive && setState({
+        status: 'error', error: e instanceof Error ? e.message : String(e),
+        // Offline and this category was never opened online → nothing in the offline data cache (by design).
+        offline: (typeof navigator !== 'undefined' && navigator.onLine === false) || isNetworkError(e),
+      }));
     return () => { alive = false; };
   }, [repository, categoryId, attempt]);
+  // Back online after a failed load → try again automatically.
+  const failed = state.status === 'error';
+  useEffect(() => {
+    if (!failed) return;
+    const on = () => setAttempt((n) => n + 1);
+    window.addEventListener('online', on);
+    return () => window.removeEventListener('online', on);
+  }, [failed]);
   return { ...state, retry: () => setAttempt((n) => n + 1) };
 }
 
