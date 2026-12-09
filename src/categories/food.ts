@@ -2,7 +2,7 @@ import type { CategoryDefinition } from '../domain/types.js';
 
 export const food: CategoryDefinition = {
   id: 'food', label: 'สุ่มเมนูอาหาร', icon: '🍜', order: 2, parent: 'random',
-  description: 'คิดไม่ออกว่าจะกินอะไร กรองตามมื้อ ความเผ็ด และงบ แล้วให้ระบบช่วยเลือก',
+  description: 'กินอะไรดี กรองตามมื้อ ความเผ็ด และงบ',
   fields: [
     { key: 'name', label: 'เมนู', type: 'string', required: true, max: 120 },
     { key: 'cuisine', label: 'ประเภทอาหาร', type: 'enum', options: ['thai', 'japanese', 'korean', 'chinese', 'western', 'isan'],

@@ -112,8 +112,8 @@ describe('searchCategories', () => {
     const { appCategories } = await import('../src/categories/index.js');
     const ids = (q: string) => searchCategories(appCategories, q).map((c) => c.id);
     expect(ids('')).toEqual(appCategories.map((c) => c.id));
-    expect(ids('ชาเลนจ์')).toEqual(['random', 'ideas-challenge']);
-    expect(ids('คู่รัก')).toContain('ideas-daily');
+    expect(ids('ชาเลนจ์')).toEqual(['ideas-challenge']);
+    expect(ids('ทุกวัน')).toContain('ideas-daily');
     expect(ids('FOOD')).toEqual(['food']);
     expect(ids('กิน อะไร')).toEqual(['food']);
     expect(ids('zzz')).toEqual([]);

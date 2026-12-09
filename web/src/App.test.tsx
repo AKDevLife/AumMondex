@@ -63,7 +63,7 @@ describe('Navigation: home → section → category (path routes)', () => {
     render(<App data={createAppData()} />);
     const search = screen.getByRole('searchbox', { name: 'ค้นหาเครื่องมือ' });
     await u.type(search, 'ชาเลนจ์');
-    expect(cardLinks().map(cardName)).toEqual(['🏁ชาเลนจ์', '🎲สุ่ม']);
+    expect(cardLinks().map(cardName)).toEqual(['🏁ชาเลนจ์']);
     await u.clear(search); await u.type(search, 'xyz');
     expect(screen.getByText('ไม่พบหมวดหมู่ “xyz”')).toBeTruthy();
     await u.clear(search); await u.type(search, 'สุ่มตัว{Enter}');

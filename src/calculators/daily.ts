@@ -4,7 +4,7 @@ import { baht, fail, fmt, parse, round } from './util.js';
 
 export const fuelCost: CalculatorSpec = {
   id: 'calc-fuel', group: 'everyday', label: 'ค่าน้ำมันเดินทาง', icon: '⛽',
-  description: 'ค่าน้ำมันของการเดินทาง จากระยะทาง อัตราสิ้นเปลือง และราคาน้ำมัน หารต่อคนได้',
+  description: 'ค่าน้ำมันตามระยะทาง หารต่อคนได้',
   inputs: [
     { key: 'km', label: 'ระยะทาง', type: 'number', unit: 'กม.' },
     { key: 'trip', label: 'เที่ยว', type: 'select', default: 'one', options: [{ value: 'one', label: 'เที่ยวเดียว' }, { value: 'round', label: 'ไป-กลับ (×2)' }] },
@@ -31,7 +31,7 @@ export const fuelCost: CalculatorSpec = {
 
 export const installmentVsCash: CalculatorSpec = {
   id: 'calc-installment', group: 'finance', label: 'ผ่อน 0% หรือจ่ายสด', icon: '💳',
-  description: 'เทียบผ่อน 0% กับจ่ายเงินสดที่ได้ส่วนลด — คิดผลตอบแทนของเงินที่ยังไม่ต้องจ่ายด้วย',
+  description: 'ผ่อน 0% หรือจ่ายสดรับส่วนลด แบบไหนคุ้ม',
   inputs: [
     { key: 'price', label: 'ราคาเต็ม', type: 'number', unit: 'บาท' },
     { key: 'months', label: 'ผ่อนกี่เดือน', type: 'number', unit: 'เดือน', default: '10' },

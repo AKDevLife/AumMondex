@@ -17,7 +17,7 @@ export function bmiClass(bmi: number): string {
 
 export const bmi: CalculatorSpec = {
   id: 'health-bmi', group: 'health', label: 'BMI ดัชนีมวลกาย', icon: '⚖️',
-  description: 'คำนวณ BMI และช่วงน้ำหนักตามเกณฑ์อ้างอิงสำหรับส่วนสูงของคุณ',
+  description: 'BMI และช่วงน้ำหนักที่เหมาะกับส่วนสูง',
   inputs: [{ key: 'height', label: 'ส่วนสูง', type: 'number', unit: 'ซม.' }, { key: 'weight', label: 'น้ำหนัก', type: 'number', unit: 'กก.' }],
   compute(v) {
     const p = parse(v, { height: H, weight: W });

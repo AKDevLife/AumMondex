@@ -38,7 +38,7 @@ function ideaCategory(o: { id: string; label: string; icon: string; order: numbe
 
 export const ideasDaily = ideaCategory({
   id: 'ideas-daily', label: 'สุ่มกิจกรรมทั่วไป', icon: '☀️', order: 0,
-  description: 'สุ่มกิจกรรมทำได้ทุกวัน — คนเดียว กับเพื่อน คู่รัก ครอบครัว งานอดิเรก และไอเดียสร้างสรรค์',
+  description: 'สุ่มกิจกรรมทำได้ทุกวัน คนเดียวหรือกับคนอื่น',
   topics: {
     today: 'วันนี้ทำอะไรดี', free: 'ยามว่าง', holiday: 'วันหยุด', home: 'อยู่บ้าน', outside: 'ออกไปข้างนอก',
     friends: 'กับเพื่อน', couple: 'คู่รัก', family: 'ครอบครัว', group: 'กลุ่ม', icebreaker: 'ละลายพฤติกรรม',
@@ -47,11 +47,11 @@ export const ideasDaily = ideaCategory({
 });
 export const ideasChallenge = ideaCategory({
   id: 'ideas-challenge', label: 'ชาเลนจ์', icon: '🏁', order: 1,
-  description: 'Daily Challenge, 7-Day Challenge และกิจกรรมท้าทายตัวเอง',
+  description: 'ชาเลนจ์รายวันและ 7 วัน ท้าทายตัวเอง',
   topics: { daily: 'Daily Challenge', week: '7-Day Challenge', self: 'ท้าทายตัวเอง', think: 'ฝึกความคิดสร้างสรรค์' },
 });
 
 /** "สุ่ม" section: every random picker (catalogs + the random tool). Kept even if small (see KEEP_SECTIONS). */
-export const randomSection = section('random', 'สุ่ม', '🎲', 'สุ่มเมนูอาหาร กิจกรรม ชาเลนจ์ ออกกำลังกาย ตัวเลข รายชื่อ/ทีม วงล้อ ลูกเต๋า และเหรียญ', 1);
+export const randomSection = section('random', 'สุ่ม', '🎲', 'สุ่มอาหาร กิจกรรม ตัวเลข รายชื่อ วงล้อ ลูกเต๋า', 1);
 
 export const ideaCategories = [randomSection, ideasDaily, ideasChallenge];

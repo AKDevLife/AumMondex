@@ -1,8 +1,8 @@
-.wrap { display: grid; gap: var(--space-5); grid-template-columns: minmax(0, 1fr); align-items: start; }
+.wrap { display: grid; gap: var(--space-4); grid-template-columns: minmax(0, 1fr); align-items: start; }
 @media (min-width: 1024px) { .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-6); } }
-.form { display: flex; flex-direction: column; gap: var(--space-4); }
+.form { display: flex; flex-direction: column; gap: var(--space-3); }
 .actions { display: flex; gap: var(--space-2); flex-wrap: wrap; }
-.actions > * { flex: 1 1 auto; }
+.actions > * { flex: 1 1 auto; min-height: 40px; }
 .resultCard { display: flex; flex-direction: column; gap: var(--space-3); }
 .resultTitle { font-size: var(--text-base); font-weight: 700; }
 .placeholder { color: var(--color-text-muted); font-size: var(--text-sm); padding: var(--space-4); border-radius: var(--radius-md); border: 1px dashed var(--color-border); text-align: center; margin-top: var(--space-3); }
@@ -25,3 +25,8 @@
 .resultActions { display: flex; gap: var(--space-2); }
 .errorBox { color: var(--color-danger); font-size: var(--text-sm); padding: var(--space-4); border-radius: var(--radius-md); border: 1px solid var(--color-danger); background: var(--color-danger-soft); margin-top: var(--space-3); }
 .primary dd { font-size: clamp(1.5rem, 6vw, 2.25rem); }
+/* Result stands out once there is a successful result */
+.resultCard.done { border-color: var(--color-primary); box-shadow: 0 0 0 1px var(--color-primary), var(--shadow-md); }
+.done .primary { padding: var(--space-5) var(--space-4); }
+.done .primary dd { font-size: clamp(2.25rem, 11vw, 3rem); }
+@media (max-width: 767px) { .wrap > section { padding: var(--space-4); } }

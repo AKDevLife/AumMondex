@@ -21,7 +21,7 @@ export { num, fmt, round } from './util.js';
 export { bmiClass, healthCalculators, HEALTH_DISCLAIMER } from './health.js';
 
 const timeTools = withModes({ id: 'calc-time-between', group: 'datetime', label: 'ระยะเวลาและค่า OT', icon: '🕒',
-  description: 'ชั่วโมงและนาทีระหว่างสองเวลา หรือคิดชั่วโมงทำงาน OT และค่าแรงจากเวลาเข้า-ออก' }, 'ต้องการคำนวณ', [
+  description: 'ระยะเวลา ชั่วโมงทำงาน OT และค่าแรง' }, 'ต้องการคำนวณ', [
   { value: 'duration', label: 'ระยะเวลาระหว่างเวลา', spec: timeBetween },
   { value: 'pay', label: 'ชั่วโมงทำงานและค่า OT', spec: workPay },
 ]);
@@ -33,7 +33,7 @@ export const findCalculator = (id: string): CalculatorSpec | undefined => calcul
 
 export const CALC_GROUPS: Record<Exclude<CalcGroup, 'health' | 'text'>, { label: string; icon: string; description: string }> = {
   everyday: { label: 'คำนวณทั่วไป', icon: '🧮', description: 'เปอร์เซ็นต์ ส่วนลด VAT หารบิล ราคาต่อหน่วย ค่าน้ำมัน' },
-  finance: { label: 'การเงิน', icon: '💰', description: 'ดอกเบี้ย เงินออม ค่างวดผ่อน ผ่อน 0% หรือจ่ายสด ภาษี ค่า OT ผลตอบแทนการลงทุน' },
+  finance: { label: 'การเงิน', icon: '💰', description: 'ดอกเบี้ย เงินออม ค่างวด ภาษี ผลตอบแทน' },
   datetime: { label: 'วันและเวลา', icon: '📅', description: 'อายุ จำนวนวัน นับถอยหลัง ระยะเวลา วันครบกำหนด' },
   units: { label: 'แปลงหน่วย', icon: '📐', description: 'ความยาว น้ำหนัก อุณหภูมิ ปริมาตร ความเร็ว พื้นที่ เวลา' },
 };

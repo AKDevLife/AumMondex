@@ -102,14 +102,14 @@ export const withholding: CalculatorSpec = {
 };
 
 export const taxTools = withModes({ id: 'calc-income-tax', group: 'finance', label: 'ภาษีเงินได้ / หัก ณ ที่จ่าย', icon: '🧾',
-  description: 'ประมาณภาษีเงินได้บุคคลธรรมดาทั้งปี หรือคิดภาษีหัก ณ ที่จ่ายของแต่ละรายการ' }, 'ต้องการคำนวณ', [
+  description: 'ภาษีเงินได้ทั้งปี และภาษีหัก ณ ที่จ่าย' }, 'ต้องการคำนวณ', [
   { value: 'income', label: 'ภาษีเงินได้ทั้งปี', spec: incomeTax },
   { value: 'wht', label: 'ภาษีหัก ณ ที่จ่าย', spec: withholding },
 ]);
 
 export const unitPrice: CalculatorSpec = {
   id: 'calc-unit-price', group: 'everyday', label: 'เทียบราคาต่อหน่วย', icon: '⚖️',
-  description: 'สินค้าขนาดไหนคุ้มกว่า — เทียบราคาต่อกรัม/มล./ชิ้น ได้ 2–3 ตัวเลือก',
+  description: 'ขนาดไหนคุ้มกว่า เทียบราคาต่อหน่วย',
   inputs: [
     { key: 'pa', label: 'ราคา A', type: 'number', unit: 'บาท' }, { key: 'qa', label: 'ปริมาณ A', type: 'number', placeholder: 'เช่น 500' },
     { key: 'pb', label: 'ราคา B', type: 'number', unit: 'บาท' }, { key: 'qb', label: 'ปริมาณ B', type: 'number' },

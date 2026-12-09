@@ -50,7 +50,7 @@ export function CalculatorView({ spec }: { spec: CalculatorSpec }) {
           </div>
         </form>
       </Card>
-      <Card as="section" aria-labelledby={`${spec.id}-result`} className={s.resultCard}>
+      <Card as="section" aria-labelledby={`${spec.id}-result`} className={result.ok && (filled || touched) ? `${s.resultCard} ${s.done}` : s.resultCard}>
         <div className={s.resultHead}>
           <h2 id={`${spec.id}-result`} className={s.resultTitle}>ผลลัพธ์</h2>
           {result.ok && (filled || touched) && (

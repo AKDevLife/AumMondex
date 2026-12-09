@@ -88,7 +88,7 @@ export const savingsGoal: CalculatorSpec = {
 
 export const loan: CalculatorSpec = {
   id: 'calc-loan', group: 'finance', label: 'ค่างวดผ่อนชำระ', icon: '🏦',
-  description: 'ค่างวดรายเดือนแบบลดต้นลดดอก หรือแบบดอกเบี้ยคงที่ (Flat rate)',
+  description: 'ค่างวดรายเดือน ลดต้นลดดอก หรือ Flat rate',
   inputs: [
     { key: 'p', label: 'ยอดกู้', type: 'number', unit: 'บาท' }, { key: 'r', label: 'อัตราดอกเบี้ยต่อปี', type: 'number', unit: '%' },
     { key: 'months', label: 'จำนวนงวด', type: 'number', unit: 'เดือน' },
@@ -108,7 +108,7 @@ export const loan: CalculatorSpec = {
 
 export const roi: CalculatorSpec = {
   id: 'calc-roi', group: 'finance', label: 'ผลตอบแทนการลงทุน', icon: '💹',
-  description: 'ผลตอบแทนรวม (ROI) และผลตอบแทนเฉลี่ยต่อปี (CAGR)',
+  description: 'ผลตอบแทนรวม (ROI) และต่อปี (CAGR)',
   inputs: [{ key: 'start', label: 'เงินลงทุนเริ่มต้น', type: 'number', unit: 'บาท' }, { key: 'end', label: 'มูลค่าปัจจุบัน', type: 'number', unit: 'บาท' }, { key: 'years', label: 'ระยะเวลาที่ลงทุน', type: 'number', unit: 'ปี', optional: true }],
   compute(v) {
     const x = parse(v, { start: { gt: 0 }, end: { min: 0 }, years: { min: 0, max: 100, optional: true } });
@@ -123,13 +123,13 @@ export const roi: CalculatorSpec = {
 };
 
 export const interest = withModes({ id: 'calc-compound-interest', group: 'finance', label: 'ดอกเบี้ยเงินฝาก', icon: '📈',
-  description: 'ดอกเบี้ยแบบทบต้นหรือแบบธรรมดา จากเงินต้น อัตราต่อปี และระยะเวลา' }, 'วิธีคิดดอกเบี้ย', [
+  description: 'ดอกเบี้ยทบต้นหรือแบบธรรมดา' }, 'วิธีคิดดอกเบี้ย', [
   { value: 'compound', label: 'ทบต้น', spec: compoundInterest },
   { value: 'simple', label: 'อย่างง่าย (ไม่ทบต้น)', spec: simpleInterest },
 ]);
 
 export const savings = withModes({ id: 'calc-savings-goal', group: 'finance', label: 'วางแผนเงินออม', icon: '🎯',
-  description: 'ต้องออมเดือนละเท่าไรถึงเป้าหมาย หรือออมเดือนละเท่านี้จะได้เท่าไร' }, 'ต้องการรู้', [
+  description: 'ออมเดือนละเท่าไรถึงเป้าหมาย' }, 'ต้องการรู้', [
   { value: 'goal', label: 'ต้องออมเดือนละเท่าไร', spec: savingsGoal },
   { value: 'monthly', label: 'ออมรายเดือนแล้วจะได้เท่าไร', spec: monthlySavings },
 ]);

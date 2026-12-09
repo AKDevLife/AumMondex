@@ -5,7 +5,7 @@ import { section, tool } from './helpers.js';
 /** Calculators section → 4 group sections → one tool category per calculator spec (generated). */
 export { section, tool };
 export const calculatorCategories: CategoryDefinition[] = [
-  section('calculators', 'เครื่องคำนวณ', '🧮', 'เครื่องคำนวณที่ใช้ในชีวิตประจำวัน การเงิน วันเวลา และแปลงหน่วย', 3),
+  section('calculators', 'เครื่องคำนวณ', '🧮', 'การเงิน วันเวลา แปลงหน่วย และอื่น ๆ', 3),
   ...Object.entries(CALC_GROUPS).map(([g, m], i) => section(`calc-${g}`, m.label, m.icon, m.description, i + 1, 'calculators')),
   ...calculators.filter((c) => c.group !== 'health' && c.group !== 'text').map((c, i) => tool(c.id, c.label, c.icon, c.description, i + 1, `calc-${c.group}`, c.customTool ?? `calc:${c.id}`)),
 ];

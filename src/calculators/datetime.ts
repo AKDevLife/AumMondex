@@ -43,7 +43,7 @@ const dateIn = (key: string, label: string, def?: string) => ({ key, label, type
 
 export const age: CalculatorSpec = {
   id: 'calc-age', group: 'datetime', label: 'คำนวณอายุ', icon: '🎂',
-  description: 'อายุเป็นปี เดือน วัน และจำนวนวันจนถึงวันเกิดครั้งถัดไป',
+  description: 'อายุเป็นปี เดือน วัน และวันเกิดถัดไป',
   inputs: [dateIn('birth', 'วันเกิด'), dateIn('asof', 'ณ วันที่', '@today')],
   compute(v) {
     const b = parseDate(v.birth), a = parseDate(v.asof);
@@ -149,7 +149,7 @@ export const dueDate: CalculatorSpec = {
 };
 
 export const dateDays = withModes({ id: 'calc-days-between', group: 'datetime', label: 'นับวัน / วันครบกำหนด', icon: '📅',
-  description: 'นับจำนวนวันและวันทำการระหว่างวันที่ นับถอยหลังถึงวันสำคัญ หรือบวกวันหาวันครบกำหนด' }, 'ต้องการ', [
+  description: 'นับวัน วันทำการ และหาวันครบกำหนด' }, 'ต้องการ', [
   { value: 'between', label: 'จำนวนวันระหว่างวันที่', spec: daysBetween },
   { value: 'countdown', label: 'นับถอยหลังถึงวันสำคัญ', spec: countdown },
   { value: 'due', label: 'วันครบกำหนด (บวกวัน)', spec: dueDate },

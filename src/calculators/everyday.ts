@@ -76,7 +76,7 @@ export const vat: CalculatorSpec = {
 
 export const splitBill: CalculatorSpec = {
   id: 'calc-split', group: 'everyday', label: 'หารบิล', icon: '🧮',
-  description: 'หารบิลเท่ากันทุกคน หรือแยกตามรายการว่าแต่ละคนสั่งอะไร',
+  description: 'หารเท่ากัน หรือแยกตามรายการที่สั่ง',
   customTool: 'bill-split',
   inputs: [
     { key: 'total', label: 'ยอดรวม', type: 'number', unit: 'บาท' },
@@ -146,14 +146,14 @@ export const ratio: CalculatorSpec = {
 };
 
 export const percentTools = withModes({ id: 'calc-percent', group: 'everyday', label: 'เปอร์เซ็นต์ ส่วนลด VAT', icon: '%',
-  description: 'คิดเปอร์เซ็นต์ ราคาหลังหักส่วนลด (ลดซ้อนได้) และ VAT 7% ในเมนูเดียว' }, 'ต้องการคำนวณ', [
+  description: 'เปอร์เซ็นต์ ส่วนลด และ VAT 7%' }, 'ต้องการคำนวณ', [
   { value: 'percent', label: 'เปอร์เซ็นต์', spec: percent },
   { value: 'discount', label: 'ส่วนลด', spec: discount },
   { value: 'vat', label: 'VAT', spec: vat },
 ]);
 
 export const statTools = withModes({ id: 'calc-average', group: 'everyday', label: 'ค่าเฉลี่ย / อัตราส่วน', icon: '📊',
-  description: 'ค่าเฉลี่ย มัธยฐาน ผลรวม หรือทำอัตราส่วนให้อย่างต่ำและเทียบบัญญัติไตรยางศ์' }, 'ต้องการคำนวณ', [
+  description: 'ค่าเฉลี่ย มัธยฐาน อัตราส่วน บัญญัติไตรยางศ์' }, 'ต้องการคำนวณ', [
   { value: 'average', label: 'ค่าเฉลี่ย', spec: average },
   { value: 'ratio', label: 'อัตราส่วน', spec: ratio },
 ]);

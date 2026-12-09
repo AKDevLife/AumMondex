@@ -76,7 +76,7 @@ export const temperature: CalculatorSpec = {
 
 const QUANTITIES = ['length', 'weight', 'temperature', 'volume', 'speed', 'area', 'time'] as const;
 export const unitConverter = withModes({ id: 'calc-unit-converter', group: 'units', label: 'แปลงหน่วย', icon: '📐',
-  description: 'แปลงหน่วยความยาว น้ำหนัก อุณหภูมิ ปริมาตร ความเร็ว พื้นที่ และเวลา ในเมนูเดียว' }, 'ประเภท',
+  description: 'ความยาว น้ำหนัก อุณหภูมิ ปริมาตร และอื่น ๆ' }, 'ประเภท',
   QUANTITIES.map((q) => {
     const spec = q === 'temperature' ? temperature : converter(q);
     return { value: q, label: spec.label.replace('แปลงหน่วย', ''), spec };

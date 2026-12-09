@@ -41,7 +41,7 @@ function fitnessCategory(o: { id: string; label: string; icon: string; order: nu
 
 export const fitnessActivities = fitnessCategory({
   id: 'fitness-activities', label: 'สุ่มออกกำลังกาย', icon: '🤸', order: 2,
-  description: 'กิจกรรมออกกำลังกาย Walking Challenge, Daily Exercise Challenge และ Stretching Routine',
+  description: 'เดิน ออกกำลังกายรายวัน และยืดเหยียด',
   topics: { exercise: 'กิจกรรมออกกำลังกาย', walking: 'Walking Challenge', challenge: 'Daily Exercise Challenge', stretch: 'ยืดเหยียด' },
 });
 export const fitnessMoves = fitnessCategory({
