@@ -12,7 +12,7 @@
 | `npm run check:qa` | ALL PASSED (34 routes × desktop/mobile, กดปุ่มหลักทุกหน้า) |
 | `npm run check:browser` | ALL PASSED |
 | `check:licenses` / `npm audit` | OK / 0 vulnerabilities |
-| `check:health` (production) | 7/8 — ข้อ Supabase ข้ามเพราะเครื่องนี้ไม่มี env `VITE_SUPABASE_*` (ไม่ใช่ regression); production มี `viewport-fit=cover` และ `/settings` ตอบ 200 แล้ว |
+| `check:health` (production, 2026-12-09) | ALL OK 9/9 — รวม Supabase: 733 published, 0 drafts visible to anon (ใช้ publishable key สาธารณะผ่าน env ชั่วคราว ไม่เขียนไฟล์) |
 
 ## ตรวจเพิ่ม
 - Accessibility (ถาวรแล้ว: `npm run check:a11y`, 42 หน้า × 390/1440): ปุ่ม/ลิงก์/ช่องกรอกมีชื่อครบ, h1 หน้าละ 1, ไม่มี id ซ้ำ, ไม่มีรูปไร้ alt — พบปุ่ม ♡ ในการ์ดอาหารบน desktop ถูกบีบเหลือ 32px → แก้ (`flex-shrink: 0`)
@@ -32,5 +32,5 @@
 ## ปัญหาที่ยังเหลือ
 - ~~Tablet header 2 แถว~~ แก้แล้ว (แถวเดียวทุกความกว้าง ≥768)
 - แถบบนมือถือ: ชื่อหน้าซ้ำกับ h1 ในหน้า (ตั้งใจ — แถบบนเป็นตัวบอกตำแหน่งเมื่อเลื่อนลง)
-- `check:health` ข้อ Supabase ต้องรันในเครื่องที่มี `.env`
+- จำนวนข้อมูล published บน production = 733 แต่ `PROJECT_STATUS.md` บันทึก 759 (2026-12-07) — ยังเกินเกณฑ์แจ้งเตือน 700; ควรตรวจว่าลด/ซ่อนรายการโดยตั้งใจหรือไม่ (นอกขอบเขตงาน UI)
 - ~~เทส scroll restore ชั่วคราว~~ เป็นเทสถาวรแล้ว: `web/src/app/useRoute.test.tsx` (npm test) + `check:browser` (3 อุปกรณ์จริง)

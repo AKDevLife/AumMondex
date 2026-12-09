@@ -44,7 +44,8 @@
 | ตรวจ | ผล |
 |---|---|
 | `npm test` | 262 passed (7 integration skipped — ต้องมี env `SUPABASE_IT_*`) |
-| `npm run check:responsive` | ALL PASSED (6 widths × 15 pages) |
+| `npm run check:responsive` | ALL PASSED (7 widths × 15 pages) |
+| `npm run check:health` (production, 2026-12-09) | ALL OK 9/9 (Supabase: 733 published, 0 drafts visible to anon) |
 | `npm run typecheck` / `build` | ผ่าน |
 | `npm run check:qa` | ALL PASSED (68 page loads) |
 | `npm run check:licenses` / `npm audit` | OK / 0 vulnerabilities |
