@@ -5,10 +5,11 @@
 ## สถานะ
 | งาน | สถานะ |
 |---|---|
+| **Final Audit ก่อนเปิดใช้งานจริง (2026-12-09)** บน production: Critical 0 · High 0 · Medium 1 (แก้แล้ว) · Low 8 (แก้ 6, ตั้งใจไว้ 2) → **พร้อมเปิดใช้งาน** — ดู `docs/FINAL_AUDIT_REPORT.md` · แก้แล้ว: หารบิลแยกรายการมีช่องค่าบริการ %/VAT % · URL Supabase ไม่มี `//` · หน้า 404 เป็น noindex · `check:qa` ตรวจ production ได้ · ปุ่มดาวใช้ token · ตัวอักษร bottom nav 12px · ปิด Vercel auto-deploy · เทสถาวรใหม่: `check:a11y`, scroll restore (`useRoute.test.tsx` + `check:browser`) | ✅ |
 | App-like Web App Phase 1–6: Bottom Navigation มือถือ (หน้าแรก/หมวดหมู่/รายการโปรด/เพิ่มเติม) · เมนูใน header บน desktop · `/categories` `/favorites` `/more` `/settings` · แถบบน ← ชื่อ ☆ 🔍 · ค้นหาในหน้าแรก · grid ไอคอนหมวด · คืนตำแหน่งเลื่อนเมื่อย้อนกลับ · safe area — ดู `docs/APP_LIKE_PLAN.md`, `docs/FINAL_QA_REPORT.md` | ✅ |
 | UI/UX Refinement (Minimal Utility) Phase 1–5: design system · พื้นเรียบไม่มี glass · ค้นหาด้วยคีย์บอร์ด/ชื่อหมวด · ToolCard/Breadcrumb · ยืนยันก่อนรีเซ็ต · Settings 3 กลุ่ม+ค่าเริ่มต้น · `check:responsive` — ดู `CHANGELOG.md`, `docs/FINAL_QA_REPORT.md` | ✅ |
 | เปิดในแอปโซเชียล (Instagram/Facebook/Messenger/Threads/LINE/TikTok/X): แถบ "เปิดใน Safari/Chrome เพื่อแชร์และติดตั้งได้เต็มที่" + คัดลอกลิงก์ · ปุ่มติดตั้งพาไปเบราว์เซอร์จริง (LINE/Android เปิดอัตโนมัติ · iOS ลอง Safari แล้วแสดงวิธีทำ) | ✅ |
-| ส่งความคิดเห็น: ปุ่มไอคอน 💬 ข้างตั้งค่า → ฟอร์ม (หัวข้อ/รายละเอียด/ติดต่อกลับ, แนบหน้าอัตโนมัติ) → Admin แท็บ "ความคิดเห็น" + การ์ดบน Dashboard (สถานะ ใหม่/กำลังทำ/เสร็จ/ไม่ดำเนินการ + โน้ตภายใน) · จำกัด 10 ครั้ง/IP/วัน (เวลาไทย) + เพดานรวม 500/วัน ที่ฐานข้อมูล · ไม่เก็บ IP (เก็บ SHA-256 ผสม pepper+วันที่) · migration `20261203000100_feedback` | ✅ |
+| ส่งความคิดเห็น: ปุ่มไอคอน 💬 ข้างตั้งค่า (desktop) / แท็บ "เพิ่มเติม" (มือถือ) → ฟอร์ม (หัวข้อ/รายละเอียด/ติดต่อกลับ, แนบหน้าอัตโนมัติ) → Admin แท็บ "ความคิดเห็น" + การ์ดบน Dashboard (สถานะ ใหม่/กำลังทำ/เสร็จ/ไม่ดำเนินการ + โน้ตภายใน) · จำกัด 10 ครั้ง/IP/วัน (เวลาไทย) + เพดานรวม 500/วัน ที่ฐานข้อมูล · ไม่เก็บ IP (เก็บ SHA-256 ผสม pepper+วันที่) · migration `20261203000100_feedback` | ✅ |
 | ติดดาวทุกเครื่องมือ → แสดงในรายการโปรดหน้าแรก · หารค่าใช้จ่ายแบบแยกตามรายการ (ใส่ชื่อคนก่อน → รายการ → เลือกคนหาร · ค่าบริการ/VAT · ปัดเศษให้ตรงยอด) + โหมดหารเท่ากัน · เสียงกดปุ่ม (Web Audio ไม่มีไฟล์) · ปุ่ม "ตั้งค่า" (เสียงกดปุ่ม/เพลงพื้นหลัง/โหมดสี/สีหลัก — เก็บในเครื่อง) | ✅ |
 | Core (registry, repository, services), Public UI, Admin (Supabase) | ✅ |
 | Expansion Phase 0–7: Audit · Ideas · Calculators · Health · Data/License · UI/UX · QA · Docs | ✅ |
@@ -28,31 +29,35 @@
 ทิศทางปัจจุบัน: Everyday Utility Platform — ดู `docs/PRODUCT_DIRECTION.md`
 
 ## ระบบที่ใช้งานจริง
-- Public: https://aummondex.pages.dev · Admin: https://aummondex-admin.pages.dev — Cloudflare Pages (แผนฟรี) deploy อัตโนมัติจาก `main`; Vercel (`aum-mon-dex*.vercel.app`) เหลือแค่ redirect 308
+- Public: https://aummondex.pages.dev · Admin: https://aummondex-admin.pages.dev — Cloudflare Pages (แผนฟรี) deploy อัตโนมัติจาก `main`; Vercel (`aum-mon-dex*.vercel.app`) เหลือแค่ redirect 308 — ปิด git auto-deploy แล้ว (2026-12-09, `deploy/README.md`)
+- VIP: โปรโมชั่นเปิดสิทธิ์ให้ทุกคนถึง 2027-01-06 (bills, colors, favorites, icons, score, skins, sounds, themes · ซ่อนการชำระเงิน) — ระหว่างนี้ฟีเจอร์ VIP ปลดล็อกบน production; การล็อกเมื่อไม่มีโปรฯ ตรวจแล้วใน Final Audit
 - Database: Supabase `prilbkomcgeyiimwhtdm` (ชื่อ AumMondex-Dev) = **production** — แผนฟรีมีได้ 2 project
 - ข้อมูล: 733 รายการ published (ไม่มี draft) — อาหาร 400 · ไอเดียประจำวัน 268 · ไอเดียชาเลนจ์ 35 · กิจกรรมออกกำลังกาย 30 (ตรวจ 2026-12-09; ลดจาก 759 เพราะลบท่าออกกำลังกาย 26 รายการโดยตั้งใจ 2026-12-08 — ดูบันทึก "ลบเมนู 2026-12-08" และ audit_log)
-- Bundle: JS หลัก 370 kB (gzip 111 kB) จากเดิม 818 kB (gzip 212 kB) — เครื่องมือ/ข้อมูล/ตัวอ่าน Supabase โหลดเมื่อใช้
+- Bundle: JS หลัก 420 kB (gzip 126 kB, 2026-12-09 — รวม App Shell/Bottom Nav) · หน้าแอป `/categories` `/favorites` `/more` `/settings` แยก chunk 4 kB · เครื่องมือ/ข้อมูล/ตัวอ่าน Supabase โหลดเมื่อใช้ · หน้าแรกบนมือถือ: LCP 428 ms · CLS 0 · โหลดรวม 196 kB
 - Admin bundle (2026-12-07, PR #25): แยก vendor chunk ใน `vite.admin.prod.config.ts` — app 170 kB · react 218 kB · supabase 217 kB (gzip 45/68/56 kB) จากเดิมไฟล์เดียว 607 kB; ไม่มี chunk > 500 kB → PR #27 ตัดโค้ดเครื่องคำนวณออก: app chunk 80 kB (gzip 23 kB) — Admin ใช้ `createCatalogRegistry()` (`src/categories/catalog.ts`, test ให้ตรงกับหมวด catalog ของแอป) + build ตั้ง `src/calculators` เป็น side-effect free
-- เครื่องมือ: เครื่องคำนวณ 40 ตัว (ทั่วไป/การเงิน/วันเวลา/แปลงหน่วย/สุขภาพ) + workout routine + เครื่องมือสุ่ม 5 ตัว (ตัวเลข/ลูกเต๋า/เหรียญ/รายชื่อ-แบ่งทีม/วงล้อ) + เวลาและโฟกัส 4 ตัว (นับถอยหลัง/จับเวลา/Pomodoro/แปลงเขตเวลา) + ข้อความและรหัส 6 ตัว (รหัสผ่าน/QR/นับคำ/คำอ่านบาท/ปี พ.ศ.–ค.ศ./เลขไทย) · PWA ใช้งานออฟไลน์ได้ (หมวดข้อมูล: เฉพาะที่เคยเปิดออนไลน์)
+- เครื่องมือ (30 หน้า, 2026-12-09): เครื่องคำนวณ 15 หน้า (ทั่วไป 9 + การเงิน 6 — หลายหน้ามีหลายโหมด เช่น เปอร์เซ็นต์/ส่วนลด/VAT, แปลงหน่วย 7 ชนิด) · BMI · สุ่ม 5 ตัว (ตัวเลข/ลูกเต๋า/เหรียญ/รายชื่อ-แบ่งทีม/วงล้อ) + ข้อมูลสุ่ม 4 หมวด (อาหาร/ไอเดียประจำวัน/ชาเลนจ์/ออกกำลังกาย) · นับคะแนน · แปลงเขตเวลา · ข้อความ 3 ตัว (รหัสผ่าน/QR/นับคำ) · PWA ใช้งานออฟไลน์ได้ (หมวดข้อมูล: เฉพาะที่เคยเปิดออนไลน์)
 - Feedback: anon เรียกได้เฉพาะ RPC `submit_feedback` (อ่าน/เขียนตารางตรงไม่ได้) · IP จาก `cf-connecting-ip` (ตรวจแล้วปลอม X-Forwarded-For ไม่ได้) · viewer อ่าน, editor เปลี่ยนสถานะ/โน้ต, admin ลบ · แก้ไข/ลบบันทึก audit log · เก็บ 12 เดือน: pg_cron `feedback-retention` 03:23 น. ลบ feedback + สำเนาใน audit_log (เหลือแถวสรุป `retention_purge`)
-- ความปลอดภัย: RLS + validation trigger + audit log · MFA (TOTP) บังคับที่ RLS · ปิด sign-up · รหัสผ่าน ≥10 · CSP/HSTS · ไม่มี third-party request
+- ความปลอดภัย: RLS + validation trigger + audit log · MFA (TOTP) บังคับที่ RLS · ปิด sign-up · รหัสผ่าน ≥10 · CSP/HSTS preload · X-Frame-Options DENY · Referrer-Policy no-referrer · ไม่มี third-party request (เรียกเฉพาะ Supabase ของโปรเจกต์ตาม CSP `connect-src`)
 - Operations: health-check แจ้งเตือนเมื่อข้อมูล published < 700 (`MIN_ENTRIES` ใน workflow — ปรับเมื่อข้อมูลเปลี่ยนมาก) · Dependabot (`.github/dependabot.yml`) เปิด PR อัปเดตรายสัปดาห์ (ห้าม auto-merge)
 - Operations: health-check ตรวจ title ต่อหน้า · SPA fallback (ไม่ใช่ 404 ของ Vercel) · sw.js no-cache · og:image
 - Operations: backup เข้ารหัสรายวัน 02:17 (`db-backup`) · health-check ทุก 30 นาที (`health-check`) — ล้มเหลว → GitHub ส่งอีเมล
 
-## ผลทดสอบล่าสุด (2026-12-09)
+## ผลทดสอบล่าสุด (2026-12-09, หลังแก้ตาม Final Audit)
 | ตรวจ | ผล |
 |---|---|
-| `npm test` | 262 passed (7 integration skipped — ต้องมี env `SUPABASE_IT_*`) |
-| `npm run check:responsive` | ALL PASSED (7 widths × 15 pages) |
-| `npm run check:health` (production, 2026-12-09) | ALL OK 9/9 (Supabase: 733 published, 0 drafts visible to anon) |
 | `npm run typecheck` / `build` | ผ่าน |
-| `npm run check:qa` | ALL PASSED (68 page loads) |
+| `npm test` | 268 passed (7 integration skipped — ต้องมี env `SUPABASE_IT_*`) |
+| `npm run check:responsive` | ALL PASSED (7 widths 375–1440 × 15 pages; bottom nav เฉพาะ < 768 ไม่บังเนื้อหา; header tablet/desktop แถวเดียว) |
+| `npm run check:a11y` | ALL PASSED (42 pages × mobile/desktop) |
+| `npm run check:qa` | ALL PASSED (68 page loads) — local และ production |
+| `npm run check:browser` | ALL PASSED (desktop/tablet/mobile, รวม scroll restore) — local และ production |
+| `npm run check:health` (production) | ALL OK 9/9 (Supabase: 733 published, 0 drafts visible to anon) |
 | `npm run check:licenses` / `npm audit` | OK / 0 vulnerabilities |
-| `npm run check:browser` | ALL PASSED (desktop/tablet/mobile) |
-| `npm run check:browser -- https://aum-mon-dex.vercel.app/` (production, 2026-12-07) | ALL PASSED (desktop/tablet/mobile) |
+| Final Audit (production, Playwright) | deep link + reload 13 เส้นทาง · nav/routing · เครื่องมือทุกประเภทให้ค่าถูก · ค้นหา/รายการโปรด · ตั้งค่า/VIP (มีและไม่มีโปรฯ) · ไม่มี console error/warning |
 | `supabase/tests/rls_test.sql` + retention migration (rollback, 2026-12-07) | 62/64 — 2 ข้อ "last admin" ไม่ผ่านเพราะมี admin จริงอยู่แล้ว (ไม่ใช่บั๊ก); retention 9/9 |
 | Supabase security advisor | 1 WARN: leaked-password protection (Pro) |
+
+ยังไม่ได้ทดสอบ: Safari/WebKit บน iPhone จริง · โหมดออฟไลน์ของ PWA · การจ่ายเงิน VIP จริง · Admin e2e (`check:admin-prod`, ต้องมี env)
 
 ## Dependency updates (2026-12-07)
 - Merged: #4 minor/patch (5 แพ็กเกจ), #1 upload-artifact v7, #3 checkout v7, #8 setup-node v7
