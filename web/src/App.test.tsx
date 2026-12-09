@@ -865,7 +865,7 @@ describe('UI/UX refinement', () => {
     render(<App data={createAppData()} />);
     await u.click(screen.getByRole('button', { name: 'ตั้งค่า' }));
     const dlg = screen.getByRole('dialog', { name: 'ตั้งค่า' });
-    for (const n of ['การแสดงผล', 'หน้าตาเครื่องมือสุ่ม', 'อื่น ๆ']) expect(within(dlg).getByRole('region', { name: n })).toBeTruthy();
+    for (const n of ['การแสดงผล', 'หน้าตาเครื่องมือ', 'ทั่วไป', 'VIP']) expect(within(dlg).getByRole('region', { name: n })).toBeTruthy();
     await u.click(within(dlg).getByRole('radio', { name: /มืด/ }));
     expect(document.documentElement.dataset.mode).toBe('dark');
     await u.click(within(dlg).getByRole('button', { name: 'ค่าเริ่มต้น' }));
@@ -925,7 +925,7 @@ describe('App shell navigation', () => {
   });
 
   it('app page paths never collide with registry ids', () => {
-    for (const p of ['categories', 'favorites', 'more', 'privacy', 'terms', 'vip']) expect(appCategories.some((c) => c.id === p)).toBe(false);
+    for (const p of ['categories', 'favorites', 'more', 'settings', 'privacy', 'terms', 'vip']) expect(appCategories.some((c) => c.id === p)).toBe(false);
   });
 
   it('typing hides the bottom nav (data-typing on <html>)', async () => {
@@ -981,5 +981,34 @@ describe('Mobile tool page (< 768px)', () => {
     const stars = await screen.findAllByRole('link', { name: /ติดดาว หารบิล \(VIP\)/ });
     expect(stars).toHaveLength(1);
     expect(screen.getAllByRole('banner')[0]!.contains(stars[0]!)).toBe(true);
+  });
+});
+
+describe('Settings page', () => {
+  it('/settings shows the full panel; changes apply instantly; VIP options stay locked', async () => {
+    const u = userEvent.setup(); localStorage.clear(); go('/settings');
+    render(<App data={createAppData()} />);
+    expect(await screen.findByRole('heading', { level: 1, name: 'ตั้งค่า' })).toBeTruthy();
+    const main = screen.getByRole('main');
+    await u.click(within(main).getByRole('radio', { name: /มืด/ }));
+    expect(document.documentElement.dataset.mode).toBe('dark');
+    await u.click(within(main).getByRole('radio', { name: 'ม่วง (VIP)' }));
+    expect(document.documentElement.dataset.theme ?? 'blue').toBe('blue');
+    expect(within(main).getByText(/ยังไม่ได้เป็น VIP/)).toBeTruthy();
+    await u.click(within(main).getByRole('button', { name: 'ค่าเริ่มต้น' }));
+    expect(document.documentElement.dataset.mode).toBeUndefined();
+  });
+
+  it('mobile: header ⚙ and More → ตั้งค่า go to /settings', async () => {
+    window.matchMedia = ((q: string) => ({ matches: q.includes('max-width: 767px'), media: q, addEventListener() {}, removeEventListener() {} })) as unknown as typeof window.matchMedia;
+    try {
+      const u = userEvent.setup(); go('/');
+      render(<App data={createAppData()} />);
+      await u.click(screen.getByRole('button', { name: 'ตั้งค่า' }));
+      expect(location.pathname).toBe('/settings');
+      go('/more'); cleanup(); render(<App data={createAppData()} />);
+      await u.click(await screen.findByRole('link', { name: /ตั้งค่า/ }));
+      expect(location.pathname).toBe('/settings');
+    } finally { delete (window as { matchMedia?: unknown }).matchMedia; }
   });
 });

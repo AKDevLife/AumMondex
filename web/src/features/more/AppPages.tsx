@@ -1,7 +1,7 @@
 import type { MouseEvent } from 'react';
 import { useAppData } from '../../app/DataContext';
 import { useVip } from '../../app/vipState';
-import { ThemePicker } from '../../theme/ThemePicker';
+import { SettingsPanel } from '../../theme/ThemePicker';
 import { Button } from '../../ui/Button';
 import { EmptyState } from '../../ui/States';
 import { ToolCard } from '../../ui/ToolCard';
@@ -54,7 +54,7 @@ export function MorePage({ onNavigate }: { onNavigate: (id: string) => void }) {
     <section aria-labelledby="page-title">
       <h1 id="page-title" className={s.title}>เพิ่มเติม</h1>
       <div className={s.group}>
-        <ThemePicker row />
+        <a className="listRow" href="/settings" onClick={go('settings')}><span aria-hidden="true">⚙️</span><span>ตั้งค่า<small>โหมดสี สีหลัก เสียง หน้าตาเครื่องมือ</small></span></a>
         {data.vip && <a className="listRow" href="/vip" onClick={go('vip')}><span aria-hidden="true">👑</span><span>VIP<small>สี ธีม เสียง และลูกเล่นพิเศษ</small></span></a>}
         {data.feedback && <FeedbackButton sender={data.feedback} row />}
       </div>
@@ -65,6 +65,16 @@ export function MorePage({ onNavigate }: { onNavigate: (id: string) => void }) {
         <a className="listRow" href="/privacy" onClick={go('privacy')}><span aria-hidden="true">🔐</span><span>นโยบายความเป็นส่วนตัว</span></a>
         <a className="listRow" href="/terms" onClick={go('terms')}><span aria-hidden="true">📄</span><span>เงื่อนไขการใช้งาน</span></a>
       </div>
+    </section>
+  );
+}
+
+/** `/settings`: the same panel as the desktop sheet, as a full page (mobile "เพิ่มเติม" → ตั้งค่า). */
+export function SettingsPage() {
+  return (
+    <section aria-labelledby="page-title" className={s.narrow}>
+      <h1 id="page-title" className={s.title}>ตั้งค่า</h1>
+      <SettingsPanel />
     </section>
   );
 }

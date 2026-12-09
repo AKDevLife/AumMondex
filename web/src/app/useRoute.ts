@@ -3,7 +3,7 @@ import type { CategoryRegistry } from '@core';
 import { MOVED_TOOLS } from '@core/categories/moved';
 
 /** Static (non-category) pages, served at `/<id>`. */
-export const STATIC_PAGES = ['privacy', 'terms', 'vip', 'categories', 'favorites', 'more'] as const;
+export const STATIC_PAGES = ['privacy', 'terms', 'vip', 'categories', 'favorites', 'more', 'settings'] as const;
 export type StaticPage = (typeof STATIC_PAGES)[number];
 
 export interface Route { categoryId: string; item: string | null; notFound?: boolean; page?: StaticPage }

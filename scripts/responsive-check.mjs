@@ -6,7 +6,7 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 const base = (process.argv.find((a) => a.startsWith('http')) ?? 'http://localhost:4173').replace(/\/$/, '');
 const shots = process.argv.find((a) => a.startsWith('--shots='))?.slice(8);
 const WIDTHS = [375, 390, 430, 768, 1024, 1440];
-const PAGES = ['', 'calculators', 'random', 'random-score', 'calc-split', 'calc-percent', 'random-wheel', 'random-dice', 'food', 'text-qr', 'categories', 'favorites', 'more', 'privacy'];
+const PAGES = ['', 'calculators', 'random', 'random-score', 'calc-split', 'calc-percent', 'random-wheel', 'random-dice', 'food', 'text-qr', 'categories', 'favorites', 'more', 'settings', 'privacy'];
 let failed = 0;
 const browser = await chromium.launch();
 for (const w of WIDTHS) {

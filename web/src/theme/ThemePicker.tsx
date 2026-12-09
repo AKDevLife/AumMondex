@@ -11,10 +11,27 @@ import { MODES, useColorMode } from './useColorMode';
 import { useTheme } from './useTheme';
 import s from './ThemePicker.module.css';
 
-/** Header "ตั้งค่า" → sheet with sound, light/dark mode and color theme. Applies instantly; remembered per device. */
-/** `row`: full-width list row (the mobile "เพิ่มเติม" page) instead of the compact header button. */
-export function ThemePicker({ row }: { row?: boolean } = {}) {
-  const { has, choose } = useVip();
+/**
+ * Header "ตั้งค่า": opens the settings sheet (desktop), or — when `onOpenPage` is given (mobile) — goes to the
+ * full-page `/settings`. Both show the same `SettingsPanel`; changes apply instantly and are remembered per device.
+ */
+export function ThemePicker({ onOpenPage }: { onOpenPage?: () => void } = {}) {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Button size="sm" icon="sliders" onClick={() => (onOpenPage ? onOpenPage() : setOpen(true))} aria-haspopup={onOpenPage ? undefined : 'dialog'}
+        className={s.trigger} title="ตั้งค่า: โหมดสี สีหลัก เสียง">ตั้งค่า</Button>
+      <Modal sheet open={open} title="ตั้งค่า" onClose={() => setOpen(false)}
+        footer={<Button variant="primary" onClick={() => setOpen(false)}>เสร็จสิ้น</Button>}>
+        <SettingsPanel />
+      </Modal>
+    </>
+  );
+}
+
+/** All settings, grouped: การแสดงผล · หน้าตาเครื่องมือ · ทั่วไป · VIP. Uses the existing stores only (theme, mode, sound, VIP choices). */
+export function SettingsPanel() {
+  const { has, choose, any, active, promo } = useVip();
   const vip = has('colors'), bgVip = has('themes');
   const [theme, setThemeRaw] = useTheme(vip, bgVip);
   const [locked, setLocked] = useState(false);
@@ -29,17 +46,9 @@ export function ThemePicker({ row }: { row?: boolean } = {}) {
   };
   const [mode, setMode] = useColorMode();
   const sound = useSound();
-  const [open, setOpen] = useState(false);
+  const reset = () => { setMode('auto'); setTheme(DEFAULT_THEME); sound.setClick(true); sound.setAmbient(false); setLocked(false); };
   return (
-    <>
-      {row
-        ? <button type="button" className="listRow" onClick={() => setOpen(true)} aria-haspopup="dialog"><span aria-hidden="true">⚙️</span><span>ตั้งค่า<small>โหมดสี สีหลัก เสียง ธีมเครื่องมือสุ่ม</small></span></button>
-        : <Button size="sm" icon="sliders" onClick={() => setOpen(true)} aria-haspopup="dialog" className={s.trigger} title="ตั้งค่า: โหมดสี สีหลัก เสียง">ตั้งค่า</Button>}
-      <Modal sheet open={open} title="ตั้งค่า" onClose={() => setOpen(false)}
-        footer={<>
-          <Button variant="ghost" icon="reset" onClick={() => { setMode('auto'); setTheme(DEFAULT_THEME); sound.setClick(true); sound.setAmbient(false); setLocked(false); }}>ค่าเริ่มต้น</Button>
-          <Button variant="primary" onClick={() => setOpen(false)}>เสร็จสิ้น</Button>
-        </>}>
+    <div className={s.panel}>
         <p className={s.applied}>การเปลี่ยนแปลงมีผลทันทีทั้งเว็บ และจำไว้ในเครื่องนี้เท่านั้น</p>
         <SettingsSection title="การแสดงผล">
         <h3 className={s.groupTitle}>โหมดสี</h3>
@@ -96,19 +105,29 @@ export function ThemePicker({ row }: { row?: boolean } = {}) {
           <span className={s.pvBtn}>ปุ่มหลัก</span>
         </div>
         </SettingsSection>
-        <SettingsSection title="หน้าตาเครื่องมือสุ่ม" hint="ลูกเต๋า · วงล้อ · เหรียญ">
-          <VipSection kinds={['dice', 'wheels', 'coins']} teaser="สกินลูกเต๋า/วงล้อ/เหรียญ" />
+        <SettingsSection title="หน้าตาเครื่องมือ" hint="ลูกเต๋า · วงล้อ · เหรียญ · รูปสรุปบิล">
+          <VipSection kinds={['dice', 'wheels', 'coins', 'bills']} teaser="สกินลูกเต๋า วงล้อ เหรียญ และเทมเพลตรูปบิล" />
         </SettingsSection>
-        <SettingsSection title="อื่น ๆ">
+        <SettingsSection title="ทั่วไป">
         <h3 className={s.groupTitle}>เสียง</h3>
         <div className={s.switches}>
           <Switch label="เสียงกดปุ่ม" hint="เสียงคลิกเบา ๆ ทุกครั้งที่กด" icon="🔊" on={sound.click} onChange={sound.setClick} />
           <Switch label="เพลงพื้นหลัง" hint="ดนตรีบรรยากาศเบา ๆ ระหว่างใช้งาน" icon="🎵" on={sound.ambient} onChange={sound.setAmbient} />
         </div>
-          <VipSection kinds={['music', 'clicks', 'bills', 'icons']} teaser="เพลงหลายแนว · เสียงปุ่มหลายแบบ · เทมเพลตรูปบิล · ไอคอนแอป" />
+          <VipSection kinds={['music', 'clicks']} teaser="เพลงหลายแนวและเสียงปุ่มหลายแบบ" />
         </SettingsSection>
-      </Modal>
-    </>
+        <SettingsSection title="VIP">
+          <p className={s.vipStatus} data-on={any || undefined}>
+            {active ? '👑 คุณเป็นสมาชิก VIP บนเครื่องนี้' : promo?.perks.length ? '🎁 โปรโมชั่น: บางสิทธิ์ VIP เปิดให้ทุกคนใช้ชั่วคราว' : '🔒 ยังไม่ได้เป็น VIP — ตัวเลือกที่มี 🔒 ต้องใช้ VIP'}
+            {' '}<a href="/vip?join=1">{active ? 'จัดการ VIP' : 'ดูรายละเอียด VIP'}</a>
+          </p>
+          <VipSection kinds={['icons']} teaser="ไอคอนแอปแบบพิเศษ" />
+        </SettingsSection>
+        <div className={s.resetRow}>
+          <Button variant="ghost" icon="reset" onClick={reset}>ค่าเริ่มต้น</Button>
+          <span className={s.resetHint}>โหมดตามเครื่อง · สีน้ำเงิน · เสียงกดปุ่มเปิด · เพลงปิด</span>
+        </div>
+    </div>
   );
 }
 
@@ -147,7 +166,7 @@ function VipSection({ kinds, teaser }: { kinds: readonly PackKind[]; teaser: str
   const { any, has, pack } = useVip();
   const rows = PACK_ROWS.filter((r) => kinds.includes(r.kind) && has(PERK_OF_KIND[r.kind]));
   if (!any || !rows.length) {
-    return <p className={s.vipNote}>👑 {teaser} สำหรับ VIP — <a href="/vip?join=1">ดู VIP</a></p>;
+    return <p className={s.vipNote}><span className={s.lockBadge}>🔒 VIP</span> {teaser} — <a href="/vip?join=1">ดู VIP</a></p>;
   }
   return (
     <>

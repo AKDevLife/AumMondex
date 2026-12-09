@@ -31,6 +31,7 @@ const PAGE_META = {
   terms: { title: 'เงื่อนไขการใช้งาน', description: 'เงื่อนไขการใช้งานและข้อจำกัดความรับผิดของ AumMondex' },
   categories: { title: 'หมวดหมู่ทั้งหมด', description: 'เครื่องมือทุกหมวดของ AumMondex' },
   favorites: { title: 'รายการโปรด', description: 'เครื่องมือและรายการที่คุณติดดาวไว้' },
+  settings: { title: 'ตั้งค่า', description: 'โหมดสี สีหลัก เสียง และหน้าตาเครื่องมือ — เก็บในเครื่องนี้เท่านั้น' },
   more: { title: 'เพิ่มเติม', description: 'ตั้งค่า VIP ส่งความคิดเห็น และข้อมูลเกี่ยวกับ AumMondex' },
   vip: { title: 'VIP', description: 'ปลดล็อกสี ธีม เสียง และลูกเล่นพิเศษของ AumMondex แบบรายเดือน' },
 } as const;
@@ -47,6 +48,7 @@ const AppPages = () => import('../features/more/AppPages');
 const CategoriesPage = lazyPage(AppPages, 'CategoriesPage');
 const FavoritesPage = lazyPage(AppPages, 'FavoritesPage');
 const MorePage = lazyPage(AppPages, 'MorePage');
+const SettingsPage = lazyPage(AppPages, 'SettingsPage');
 const TermsPage = lazyPage(() => import('../features/legal/TermsPage'), 'TermsPage');
 const PrivacyPage = lazyPage(() => import('../features/legal/PrivacyPage'), 'PrivacyPage');
 
@@ -117,7 +119,7 @@ function Shell() {
   const isHome = !current && !route.page && !route.notFound;
   const topBar = mobile && !isHome && !searching;
   const backTo = current ? (current.parent && registry.has(current.parent) ? current.parent : '')
-    : route.page === 'privacy' || route.page === 'terms' || route.page === 'vip' ? 'more' : '';
+    : route.page === 'privacy' || route.page === 'terms' || route.page === 'vip' || route.page === 'settings' ? 'more' : '';
   const title = route.notFound ? 'ไม่พบหน้านี้' : page?.title ?? current?.label ?? '';
   const focusSearch = () => { go(''); setTimeout(() => searchRef.current?.focus(), 0); };
   const searchForm = (
@@ -160,7 +162,7 @@ function Shell() {
           <div className={s.actions}>
             {data.vip && <Button size="sm" variant="secondary" className={s.vipLink} onClick={() => navigate('vip')} aria-label="VIP">👑<span className={s.vipText}> VIP</span></Button>}
             {data.feedback && !mobile && <FeedbackButton sender={data.feedback} />}
-            <ThemePicker />
+            <ThemePicker onOpenPage={mobile ? () => go('settings') : undefined} />
           </div>
         </div>
         )}
@@ -179,6 +181,8 @@ function Shell() {
           <Suspense fallback={<p className="sr-only" role="status">กำลังโหลด…</p>}><CategoriesPage onOpen={open} /></Suspense>
         ) : route.page === 'favorites' ? (
           <Suspense fallback={<p className="sr-only" role="status">กำลังโหลด…</p>}><FavoritesPage onOpen={open} onOpenItem={(c, i) => navigate(c, i)} onNavigate={go} /></Suspense>
+        ) : route.page === 'settings' ? (
+          <Suspense fallback={<p className="sr-only" role="status">กำลังโหลด…</p>}><SettingsPage /></Suspense>
         ) : route.page === 'more' ? (
           <Suspense fallback={<p className="sr-only" role="status">กำลังโหลด…</p>}><MorePage onNavigate={go} /></Suspense>
         ) : route.page === 'terms' ? (
