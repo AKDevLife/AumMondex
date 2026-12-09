@@ -72,3 +72,7 @@
 ## 2026-12-09 — เทส a11y ถาวร
 - `npm run check:a11y` (`scripts/a11y-check.mjs`, ไม่เพิ่ม dependency): ทุกหน้าใน sitemap + หน้าแอป + 404 (42 หน้า) × 390/1440 — ชื่อปุ่ม/ลิงก์, label ช่องกรอก, ปุ่ม ≥ 32×32px, alt รูป, id ไม่ซ้ำ, h1 หน้าละ 1, ไม่มี console error
 - ยืนยันว่าตรวจจับได้: ลบ aria-label ปุ่ม ← และ `flex-shrink` ปุ่ม ♡ ชั่วคราว → FAILED (ปุ่มไม่มีชื่อ / ปุ่ม 28–31px)
+
+## 2026-12-09 — แก้ตาม Final Audit (M-1, L-3–L-8)
+- หารบิลแยกรายการ: ช่องค่าบริการ % และ VAT % (ไม่บังคับ) ใช้สูตรเดิม `splitItemized` · สรุปแยกค่าอาหาร/ค่าบริการ/VAT
+- URL Supabase ไม่มี `//` ซ้อน · หน้า 404 เป็น noindex · `check:qa` ตรวจ production ได้ (อนุญาต host จาก CSP) · ปุ่มดาวใช้ token · ตัวอักษร bottom nav 12px · ปิด Vercel auto-deploy (redirect เดิมยังทำงาน)

@@ -30,6 +30,19 @@
 | 10 | Design System Consistency | ✅ | ทุกหน้าใช้ token กลาง (สี/ระยะ/radius/เงา), การ์ด `ToolCard` เดียว, ปุ่ม 4 ระดับ, dark mode สอดคล้อง (ตรวจภาพหน้าแรก/ตั้งค่า/เครื่องคำนวณ/ลูกเต๋า) · ข้อยกเว้นเล็กน้อยดู L-6 |
 | — | Business Logic | ✅ | สูตรคำนวณให้ค่าถูกต้องตามตัวอย่างข้างบน · ข้อมูล 733 รายการตรงกับ `data/*.json` · `check:health` production 9/9 (RLS ซ่อน draft จาก anon) · security headers ครบ (CSP, HSTS preload, X-Frame-Options DENY, Referrer-Policy no-referrer, Permissions-Policy) |
 
+## สถานะการแก้ไข (2026-12-09 หลัง audit)
+| ข้อ | สถานะ | การแก้ |
+|---|---|---|
+| M-1 ค่าบริการ/VAT หารบิลแยกรายการ | ✅ แก้แล้ว | ช่อง "ค่าบริการ (%)" และ "VAT (%)" (ไม่บังคับ, ตรวจ 0–100) ส่งเข้า `splitItemized` เดิม (ไม่เปลี่ยนสูตร) · สรุปแสดงค่าอาหาร/ค่าบริการ/VAT · รายคนแสดงส่วนของตัวเอง · ข้อความคัดลอกระบุว่ารวมอะไร · เทส 1000/2 +10% +7% = 588.50 คน, รวม 1,177.00 |
+| L-1 แถวใหม่ยังไม่เลือกคนหาร | ⏸ ไม่ได้รับคำสั่งแก้ | — |
+| L-2 เศษสตางค์ 0.01 ไม่อธิบาย | ⏸ ไม่ได้รับคำสั่งแก้ | — |
+| L-3 URL Supabase `//` | ✅ แก้แล้ว | ตัด `/` ท้าย `VITE_SUPABASE_URL` ใน `createAppData.ts` และใน `fetchVipPromotion` + เทส |
+| L-4 soft 404 | ✅ แก้แล้ว | หน้า 404 ของแอปใส่ `<meta name="robots" content="noindex">` (เอาออกเมื่อไปหน้าอื่น) + เทส |
+| L-5 `check:qa` กับ production | ✅ แก้แล้ว | อนุญาตเฉพาะ host ใน CSP `connect-src` ของเว็บเอง (Supabase ของโปรเจกต์) — ไม่ hardcode |
+| L-6 สีปุ่มดาว hardcode | ✅ แก้แล้ว | ใช้ `--color-warning*` (ลบ dark override แยก) + เงาปุ่มสุ่มใช้ `--primary-rgb` |
+| L-7 ตัวอักษร bottom nav 11px | ✅ แก้แล้ว | 12px (`--text-xs`) |
+| L-8 Vercel rate limit | ✅ แก้แล้ว | ปิด git auto-deploy ใน `deploy/{web,admin}/vercel.json` — deployment redirect ปัจจุบันยังทำงาน (มีผลตั้งแต่ push ถัดไป) |
+
 ## ปัญหาที่พบ
 
 ### Medium

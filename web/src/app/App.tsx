@@ -94,7 +94,7 @@ function Shell() {
   const appIcon = useVipItem('icons');
   const current = route.categoryId ? registry.get(route.categoryId) : undefined;
   const page = route.page ? PAGE_META[route.page] : undefined;
-  useDocumentMeta(route.notFound ? 'ไม่พบหน้านี้' : page?.title ?? current?.label ?? null, page?.description ?? current?.description);
+  useDocumentMeta(route.notFound ? 'ไม่พบหน้านี้' : page?.title ?? current?.label ?? null, page?.description ?? current?.description, !!route.notFound);
 
   const open = (id: string) => { setQuery(''); navigate(id); };
   const go = open;

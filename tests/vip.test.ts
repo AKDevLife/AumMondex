@@ -74,3 +74,14 @@ describe('sessionIdOf', () => {
     expect(sessionIdOf(`x.${b64u({ sub: 'u' })}.s`)).toBeNull();
   });
 });
+
+describe('fetchVipPromotion URL', () => {
+  it('never produces a double slash when the configured URL ends with "/"', async () => {
+    const { fetchVipPromotion } = await import('../src/services/vip.js');
+    const seen: string[] = [];
+    const f = (async (u: string) => { seen.push(u); return new Response('null', { status: 200 }); }) as unknown as typeof fetch;
+    await fetchVipPromotion('https://x.supabase.co/', 'k', f);
+    await fetchVipPromotion('https://x.supabase.co', 'k', f);
+    expect(seen).toEqual(['https://x.supabase.co/rest/v1/rpc/vip_promotion', 'https://x.supabase.co/rest/v1/rpc/vip_promotion']);
+  });
+});

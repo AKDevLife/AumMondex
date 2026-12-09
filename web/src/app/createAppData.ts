@@ -15,11 +15,12 @@ export type DataSource = 'static' | 'supabase';
 export function createAppData(source: DataSource = 'static', env: Record<string, string | undefined> = {}): AppData {
   const registry = createAppRegistry();
   if (source === 'supabase') {
-    const url = env.VITE_SUPABASE_URL, key = env.VITE_SUPABASE_PUBLISHABLE_KEY;
+    // Trailing slashes in the configured URL would produce `…supabase.co//rest/v1/…`; normalize once here.
+    const url = env.VITE_SUPABASE_URL?.replace(/\/+$/, ''), key = env.VITE_SUPABASE_PUBLISHABLE_KEY;
     if (!url || !key) throw new Error('VITE_SUPABASE_URL / VITE_SUPABASE_PUBLISHABLE_KEY are required for the supabase data source');
     const client = async () => {
       const { PostgrestClient } = await import('@supabase/postgrest-js');
-      return new PostgrestClient(`${url.replace(/\/$/, '')}/rest/v1`, { headers: { apikey: key } });
+      return new PostgrestClient(`${url}/rest/v1`, { headers: { apikey: key } });
     };
     return {
       registry,

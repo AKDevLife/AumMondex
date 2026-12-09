@@ -15,6 +15,10 @@ type Mode = 'equal' | 'items';
 interface Row { key: number; name: string; qty: string; price: string; sharedBy: number[] }
 const baht = (n: number) => `${n.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} บาท`;
 const num = (x: string) => (x.trim() === '' ? NaN : Number(x.replace(/,/g, '')));
+/** Optional percentage (service charge / VAT): blank = 0; out of 0–100 or not a number = error. */
+const pct = (x: string) => (x.trim() === '' ? 0 : num(x));
+const pctError = (x: string) => { const v = pct(x); return Number.isFinite(v) && v >= 0 && v <= 100 ? undefined : 'ใส่ 0–100'; };
+const fmtPct = (n: number) => `${n.toLocaleString('th-TH', { maximumFractionDigits: 2 })}%`;
 
 /** "หารบิล": equal split (generic calculator) or itemized — who had what. Nothing is stored. */
 export function BillSplit() {
@@ -57,16 +61,21 @@ function Itemized() {
   const patch = (key: number, p: Partial<Row>) => setRows((rs) => rs.map((r) => (r.key === key ? { ...r, ...p } : r)));
   const toggleWho = (r: Row, i: number) => patch(r.key, { sharedBy: r.sharedBy.includes(i) ? r.sharedBy.filter((k) => k !== i) : [...r.sharedBy, i].sort((a, b) => a - b) });
   const [confirmReset, setConfirmReset] = useState(false);
-  const reset = () => { setPeople([]); setRows([]); setName(''); };
+  const [service, setService] = useState('');
+  const [vat, setVat] = useState('');
+  const reset = () => { setPeople([]); setRows([]); setName(''); setService(''); setVat(''); };
 
   const filled = rows.filter((r) => r.price.trim() !== '');
   const result = useMemo(() => (people.length && filled.length
-    ? splitItemized({ people, items: filled.map((r) => ({ name: (num(r.qty) > 1 ? `${r.name} ×${num(r.qty)}` : r.name), price: num(r.price), sharedBy: r.sharedBy })) })
-    : null), [people, filled]);
+    ? splitItemized({ people, items: filled.map((r) => ({ name: (num(r.qty) > 1 ? `${r.name} ×${num(r.qty)}` : r.name), price: num(r.price), sharedBy: r.sharedBy })), servicePct: pct(service), vatPct: pct(vat) })
+    : null), [people, filled, service, vat]);
+  const servicePct = pct(service), vatPct = pct(vat);
+  const charges = result?.ok && (result.service > 0 || result.vat > 0);
 
   const copy = async () => {
     if (!result?.ok) return;
-    const text = [`หารบิล รวม ${baht(result.total)}`, ...result.people.map((p) => `• ${p.name}: ${baht(p.total)}`)].join('\n');
+    const extra = [result.service > 0 && `ค่าบริการ ${fmtPct(servicePct)}`, result.vat > 0 && `VAT ${fmtPct(vatPct)}`].filter(Boolean).join(' + ');
+    const text = [`หารบิล รวม ${baht(result.total)}${extra ? ` (รวม${extra})` : ''}`, ...result.people.map((p) => `• ${p.name}: ${baht(p.total)}`)].join('\n');
     try { await navigator.clipboard.writeText(text); toast('คัดลอกสรุปแล้ว — วางในแชทได้เลย'); } catch { toast('คัดลอกไม่สำเร็จ', 'error'); }
   };
   const [image, setImage] = useState<string | null>(null);
@@ -150,6 +159,13 @@ function Itemized() {
               ))}
             </ul>
             <Button icon="plus" block onClick={addRow}>เพิ่มรายการ</Button>
+            <fieldset className={s.charges}>
+              <legend className={s.chargesTitle}>ค่าบริการและ VAT <span className={s.chargesHint}>(ไม่บังคับ — คิดเพิ่มตามสัดส่วนของแต่ละคน)</span></legend>
+              <div className={s.chargesRow}>
+                <Input label="ค่าบริการ (%)" type="text" inputMode="decimal" placeholder="เช่น 10" value={service} onChange={(e) => setService(e.target.value)} error={pctError(service)} />
+                <Input label="VAT (%)" type="text" inputMode="decimal" placeholder="เช่น 7" value={vat} onChange={(e) => setVat(e.target.value)} error={pctError(vat)} />
+              </div>
+            </fieldset>
           </>
         </Card>
       </div>
@@ -169,12 +185,18 @@ function Itemized() {
                 {result.people.map((p) => (
                   <li key={p.name} className={s.total}>
                     <div className={s.totalHead}><span className={s.avatar} aria-hidden="true">{p.name.slice(0, 1)}</span><strong>{p.name}</strong><span className={s.amount}>{baht(p.total)}</span></div>
-                    {p.items.length > 0 && <p className={s.breakdown}>{p.items.map((x) => `${x.name} ${x.amount.toLocaleString('th-TH', { maximumFractionDigits: 2 })}`).join(' · ')}</p>}
+                    {p.items.length > 0 && <p className={s.breakdown}>{p.items.map((x) => `${x.name} ${x.amount.toLocaleString('th-TH', { maximumFractionDigits: 2 })}`).join(' · ')}
+                      {charges && ` · ค่าบริการ ${p.service.toLocaleString('th-TH', { maximumFractionDigits: 2 })} · VAT ${p.vat.toLocaleString('th-TH', { maximumFractionDigits: 2 })}`}</p>}
                   </li>
                 ))}
               </ul>
               <dl className={s.sum}>
-                                <div className={s.grand}><dt>รวมทั้งบิล</dt><dd>{baht(result.total)}</dd></div>
+                {charges && <>
+                  <div><dt>ค่าอาหาร/สินค้า</dt><dd>{baht(result.food)}</dd></div>
+                  {result.service > 0 && <div><dt>ค่าบริการ {fmtPct(servicePct)}</dt><dd>{baht(result.service)}</dd></div>}
+                  {result.vat > 0 && <div><dt>VAT {fmtPct(vatPct)}</dt><dd>{baht(result.vat)}</dd></div>}
+                </>}
+                <div className={s.grand}><dt>รวมทั้งบิล</dt><dd>{baht(result.total)}</dd></div>
               </dl>
             </>
           )}

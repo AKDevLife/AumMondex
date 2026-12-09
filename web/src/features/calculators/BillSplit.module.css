@@ -49,3 +49,9 @@
 .vipOpts { display: grid; gap: var(--space-2); margin-bottom: var(--space-3); }
 .vipHint { font-size: var(--text-xs); color: var(--color-text-muted); margin: 0 0 var(--space-2); }
 .vipHint a { color: var(--color-primary); }
+
+/* Optional service charge / VAT (itemized mode) */
+.charges { border: 0; padding: 0; margin: var(--space-4) 0 0; min-width: 0; }
+.chargesTitle { padding: 0; font-size: var(--text-sm); font-weight: 600; margin-bottom: var(--space-2); }
+.chargesHint { font-weight: 400; font-size: var(--text-xs); color: var(--color-text-muted); }
+.chargesRow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }

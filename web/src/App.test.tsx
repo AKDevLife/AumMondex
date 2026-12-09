@@ -747,6 +747,31 @@ describe('Bill split (itemized)', () => {
     expect(localStorage.length).toBe(0);
   });
 
+  it('optional service charge and VAT are added per person (existing formula), shown in the summary', async () => {
+    go('/calc-split');
+    const u = userEvent.setup();
+    render(<App data={createAppData()} />);
+    const name = await screen.findByRole('textbox', { name: 'ชื่อ' });
+    for (const n of ['เอ', 'บี']) { await u.type(name, n); await u.keyboard('{Enter}'); }
+    await u.click(screen.getByRole('button', { name: 'เพิ่มรายการ' }));
+    await u.type(screen.getByRole('textbox', { name: 'ราคารายการที่ 1' }), '1000');
+    await u.click(within(screen.getByRole('group', { name: 'ใครหารรายการที่ 1' })).getByRole('button', { name: 'ทุกคน' }));
+    const result = screen.getByRole('region', { name: /แต่ละคนจ่าย/ });
+    const grand = () => within(result).getByText('รวมทั้งบิล').nextElementSibling!.textContent;
+    expect(grand()).toBe('1,000.00 บาท');
+    await u.type(screen.getByRole('textbox', { name: 'ค่าบริการ (%)' }), '10');
+    await u.type(screen.getByRole('textbox', { name: 'VAT (%)' }), '7');
+    // 1000 × 1.10 × 1.07 = 1177 → 588.50 each
+    expect(grand()).toBe('1,177.00 บาท');
+    expect(within(result).getByText('เอ').parentElement!.textContent).toMatch('588.50 บาท');
+    expect(within(result).getByText('ค่าบริการ 10%').nextElementSibling!.textContent).toBe('100.00 บาท');
+    expect(within(result).getByText('VAT 7%').nextElementSibling!.textContent).toBe('77.00 บาท');
+    await u.clear(screen.getByRole('textbox', { name: 'VAT (%)' }));
+    await u.type(screen.getByRole('textbox', { name: 'VAT (%)' }), '150');
+    expect(screen.getByText('ใส่ 0–100')).toBeTruthy();
+    expect(within(result).getByRole('alert').textContent).toMatch('ค่าบริการ/VAT ต้องอยู่ระหว่าง 0–100%');
+  });
+
   it('equal-split mode keeps the generic calculator', async () => {
     go('/calc-split');
     const u = userEvent.setup();
@@ -1010,5 +1035,16 @@ describe('Settings page', () => {
       await u.click(await screen.findByRole('link', { name: /ตั้งค่า/ }));
       expect(location.pathname).toBe('/settings');
     } finally { delete (window as { matchMedia?: unknown }).matchMedia; }
+  });
+});
+
+describe('404 SEO', () => {
+  it('the app 404 page is noindex; other pages are indexable', async () => {
+    const u = userEvent.setup(); go('/no-such-page');
+    render(<App data={createAppData()} />);
+    await screen.findByText('ไม่พบหน้านี้', { selector: 'p' });
+    expect(document.querySelector('meta[name="robots"]')?.getAttribute('content')).toBe('noindex');
+    await u.click(screen.getByRole('button', { name: 'กลับหน้าแรก' }));
+    expect(document.querySelector('meta[name="robots"]')).toBeNull();
   });
 });

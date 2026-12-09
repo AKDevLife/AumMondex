@@ -22,7 +22,7 @@
 .lead { color: var(--color-text-muted); max-width: 65ch; font-size: var(--text-sm); line-height: 1.5; }
 /* Mobile: the main action stays under the thumb while scrolling a long list. */
 .stickyPick { position: sticky; bottom: calc(var(--space-3) + max(env(safe-area-inset-bottom), var(--bottom-nav-h))); z-index: 5; margin-top: var(--space-2); }
-.stickyPick > * { box-shadow: var(--shadow-lg), 0 8px 24px rgba(37, 99, 235, 0.35); }
+.stickyPick > * { box-shadow: var(--shadow-lg), 0 8px 24px rgba(var(--primary-rgb), 0.35); }
 .withBar .stickyPick { bottom: calc(110px + max(env(safe-area-inset-bottom), var(--bottom-nav-h))); }
 .headRow { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
 .star {
@@ -33,10 +33,9 @@
 .star > span:first-child { font-size: 1.25rem; line-height: 1; }
 @media (hover: hover) { .star:hover { color: var(--color-text); } }
 .star:active { transform: scale(0.94); }
-.starOn { color: #b45309; background: #fef3c7; border-color: #fcd34d; }
-.starOn > span:first-child { color: #f59e0b; animation: pop 260ms ease-out; }
-:root[data-mode="dark"] .starOn { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
-@media (prefers-color-scheme: dark) { :root:not([data-mode="light"]) .starOn { background: rgba(245, 158, 11, 0.18); color: #fcd34d; } }
+/* Starred: warning (amber) tokens — light/dark values come from tokens.css */
+.starOn { color: var(--color-warning-text); background: var(--color-warning-soft); border-color: var(--color-warning); }
+.starOn > span:first-child { color: var(--color-warning); animation: pop 260ms ease-out; }
 @media (max-width: 479px) { .starText { display: none; } .star { padding: 0 var(--space-3); } }
 @keyframes pop { 50% { transform: scale(1.35); } }
 .starLocked { opacity: 0.55; filter: grayscale(1); text-decoration: none; }

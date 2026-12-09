@@ -10,6 +10,10 @@ const base = (process.argv[2] ?? 'http://localhost:4173/').replace(/\/$/, '');
 const routes = [...readFileSync('dist/web/sitemap.xml', 'utf8').matchAll(/<loc>https?:\/\/[^/]+\/([^<]*)<\/loc>/g)].map((m) => m[1]);
 const STATIC_PAGES = ['privacy', 'terms', 'vip', 'categories', 'favorites', 'more', 'settings']; // app pages outside the sitemap (useRoute)
 const allowedHosts = new Set([new URL(base).host]);
+// The app's own backend (production talks to Supabase: entries, VIP promotion/pack) is first-party: allow exactly the
+// hosts the site's CSP `connect-src` allows (deploy/web/vercel.json — the same source the Cloudflare headers come from).
+const csp = JSON.parse(readFileSync('deploy/web/vercel.json', 'utf8')).headers.flatMap((h) => h.headers).find((h) => h.key === 'Content-Security-Policy').value;
+for (const src of csp.match(/connect-src ([^;]+)/)[1].split(/\s+/)) if (/^https:\/\//.test(src)) allowedHosts.add(new URL(src).host);
 let failed = 0, checked = 0;
 const fail = (m) => { failed++; console.log('  ✗', m); };
 

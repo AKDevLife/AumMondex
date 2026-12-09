@@ -1,6 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
+  "git": {
+    "deploymentEnabled": false
+  },
   "installCommand": "cd ../.. && npm ci",
   "buildCommand": "cd ../.. && npm run build:admin && rm -rf deploy/admin/out && cp -r dist/admin deploy/admin/out",
   "outputDirectory": "out",

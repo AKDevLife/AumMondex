@@ -68,7 +68,7 @@ export const PACK_PERKS: VipPerk[] = ['sounds', 'skins', 'bills', 'icons'];
 
 /** Reads the promotion with one plain REST call (keeps the Supabase client out of the page for free visitors). */
 export async function fetchVipPromotion(url: string, key: string, f: typeof fetch = fetch): Promise<VipPromotion | null> {
-  const r = await f(`${url}/rest/v1/rpc/vip_promotion`, { method: 'POST', headers: { apikey: key, 'Content-Type': 'application/json' }, body: '{}' });
+  const r = await f(`${url.replace(/\/+$/, '')}/rest/v1/rpc/vip_promotion`, { method: 'POST', headers: { apikey: key, 'Content-Type': 'application/json' }, body: '{}' });
   if (!r.ok) throw new Error(`promotion ${r.status}`);
   const d = (await r.json()) as VipPromotion | null;
   return d && Array.isArray(d.perks) ? { perks: d.perks.filter((k): k is VipPerk => (VIP_PERKS as readonly string[]).includes(k)), until: d.until, hidePayment: !!d.hidePayment } : null;

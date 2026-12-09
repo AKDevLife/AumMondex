@@ -1,7 +1,7 @@
 # Deploy to Vercel (Git integration)
 
 Live: public https://aum-mon-dex.vercel.app (Vercel project `aum-mon-dex`) · admin https://aum-mon-dex-admin.vercel.app (`aum-mon-dex-admin`).
-Both deploy automatically from `main` (Production Branch); other branches get Preview URLs. Config (build, output, security headers) lives in `deploy/<name>/vercel.json`.
+**Redirect only (since the Cloudflare move):** both projects serve 308 → `*.pages.dev`. Git auto-deploys are **off** (`"git": {"deploymentEnabled": false}` in `deploy/<name>/vercel.json`, 2026-12-09) — every push used to rebuild both and hit Vercel's rate limit (red commit status). The current production deployment keeps redirecting; to change the redirect, deploy manually from the Vercel dashboard (Redeploy) or temporarily set `deploymentEnabled` to true. Config (build, output, security headers) lives in `deploy/<name>/vercel.json`.
 
 | Vercel project | Root Directory | Env vars (Production + Preview) |
 |---|---|---|
