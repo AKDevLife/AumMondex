@@ -44,7 +44,7 @@
 - ความสูง 56px + `env(safe-area-inset-bottom)` → token `--bottom-nav-h`; `main` padding-bottom = `--bottom-nav-h` + space
 - ต้องยกตามตัวแปรเดียวกัน: Toast, CompareToolbar (วางเหนือ nav), `.stickyPick`, UpdateBanner
 - **หน้าเครื่องมือ: แสดงต่อ** (สม่ำเสมอ, กลับไปหน้าอื่นได้ทันที) ยกเว้น: ขณะ Modal/sheet เปิด (overlay บังอยู่แล้ว), ขณะคีย์บอร์ดเปิด (ซ่อนเมื่อ input โฟกัสบนมือถือ — ป้องกัน nav ลอยทับช่องกรอก), และโหมดเต็มจอของนับคะแนน (fullscreen element อยู่แล้ว)
-- PWA ติดตั้งแล้ว (standalone) ใช้ได้เหมือนกัน; safe-area มี `viewport-fit=cover` แล้วหรือไม่ → ตรวจใน Phase 2
+- PWA ติดตั้งแล้ว (standalone) ใช้ได้เหมือนกัน · `web/index.html` viewport ยัง**ไม่มี** `viewport-fit=cover` → `env(safe-area-inset-*)` เป็น 0 บน iPhone; Phase 2 ต้องเพิ่ม (และตรวจ header ด้านบนกับ notch)
 - หน้า 404 / privacy / terms / vip: แสดง nav (แท็บเพิ่มเติม active สำหรับ static)
 
 ## 5. Desktop / Tablet
