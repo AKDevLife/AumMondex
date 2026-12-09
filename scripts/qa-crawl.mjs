@@ -8,7 +8,7 @@ const { chromium, devices } = createRequire(import.meta.url)('playwright');
 
 const base = (process.argv[2] ?? 'http://localhost:4173/').replace(/\/$/, '');
 const routes = [...readFileSync('dist/web/sitemap.xml', 'utf8').matchAll(/<loc>https?:\/\/[^/]+\/([^<]*)<\/loc>/g)].map((m) => m[1]);
-const STATIC_PAGES = ['privacy', 'terms', 'vip']; // app pages outside the sitemap (useRoute)
+const STATIC_PAGES = ['privacy', 'terms', 'vip', 'categories', 'favorites', 'more']; // app pages outside the sitemap (useRoute)
 const allowedHosts = new Set([new URL(base).host]);
 let failed = 0, checked = 0;
 const fail = (m) => { failed++; console.log('  ✗', m); };

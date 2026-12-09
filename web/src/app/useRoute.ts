@@ -3,7 +3,7 @@ import type { CategoryRegistry } from '@core';
 import { MOVED_TOOLS } from '@core/categories/moved';
 
 /** Static (non-category) pages, served at `/<id>`. */
-export const STATIC_PAGES = ['privacy', 'terms', 'vip'] as const;
+export const STATIC_PAGES = ['privacy', 'terms', 'vip', 'categories', 'favorites', 'more'] as const;
 export type StaticPage = (typeof STATIC_PAGES)[number];
 
 export interface Route { categoryId: string; item: string | null; notFound?: boolean; page?: StaticPage }
@@ -37,20 +37,29 @@ function parse(registry: CategoryRegistry): Route {
 export function useRoute(registry: CategoryRegistry) {
   const [route, setRoute] = useState<Route>(() => { migrateHash(); migrateMoved(); return parse(registry); });
   useEffect(() => {
-    const on = () => { migrateMoved(); setRoute(parse(registry)); };
+    const on = (e: PopStateEvent) => {
+      migrateMoved(); setRoute(parse(registry));
+      // Back/forward: return to where the visitor was on that page (lazy content may need a frame or two).
+      const y = (e.state as { scroll?: number } | null)?.scroll;
+      if (typeof y === 'number') requestAnimationFrame(() => requestAnimationFrame(() => window.scrollTo({ top: y })));
+    };
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     window.addEventListener('popstate', on);
     return () => window.removeEventListener('popstate', on);
   }, [registry]);
   const navigate = useCallback((categoryId: string, item?: string | null) => {
     const url = `/${encodeURIComponent(categoryId)}${item ? `?item=${encodeURIComponent(item)}` : ''}`;
-    if (url !== window.location.pathname + window.location.search) history.pushState(null, '', url);
+    if (url !== window.location.pathname + window.location.search) {
+      history.replaceState({ ...(history.state ?? {}), scroll: window.scrollY }, ''); // remembered for Back
+      history.pushState(null, '', url);
+    }
     setRoute(parse(registry));
     if (window.scrollY > 0) window.scrollTo({ top: 0 });
   }, [registry]);
   /** Update `?item=` in place (opening/closing an entry should not add history noise). */
   const setItem = useCallback((item: string | null) => {
     const url = `${window.location.pathname}${item ? `?item=${encodeURIComponent(item)}` : ''}`;
-    history.replaceState(null, '', url);
+    history.replaceState(history.state, '', url);
     setRoute(parse(registry));
   }, [registry]);
   return { route, navigate, setItem };

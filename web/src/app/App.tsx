@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState, type ComponentType } from 'react';
 import { searchCategories, type CategoryDefinition, type CategoryRegistry } from '@core';
 import { Breadcrumb } from '../ui/Breadcrumb';
+import { BottomNav, DesktopNav, activeTab } from './Nav';
 import { CatalogView, CategoryIntro } from '../features/catalog/CatalogView';
 import { FavoritesStrip } from '../features/home/FavoritesStrip';
 import { HomeView, RelatedTools } from '../features/home/HomeView';
@@ -26,6 +27,9 @@ import s from './App.module.css';
 const PAGE_META = {
   privacy: { title: 'นโยบายความเป็นส่วนตัว', description: 'ข้อมูลที่ AumMondex เก็บ ใช้ และสิทธิของคุณตาม PDPA' },
   terms: { title: 'เงื่อนไขการใช้งาน', description: 'เงื่อนไขการใช้งานและข้อจำกัดความรับผิดของ AumMondex' },
+  categories: { title: 'หมวดหมู่ทั้งหมด', description: 'เครื่องมือทุกหมวดของ AumMondex' },
+  favorites: { title: 'รายการโปรด', description: 'เครื่องมือและรายการที่คุณติดดาวไว้' },
+  more: { title: 'เพิ่มเติม', description: 'ตั้งค่า VIP ส่งความคิดเห็น และข้อมูลเกี่ยวกับ AumMondex' },
   vip: { title: 'VIP', description: 'ปลดล็อกสี ธีม เสียง และลูกเล่นพิเศษของ AumMondex แบบรายเดือน' },
 } as const;
 /** Shown while a missing chunk (new deploy rolling out) triggers a reload (main.tsx) instead of a blank page. */
@@ -37,6 +41,10 @@ function lazyPage<M extends Record<K, ComponentType<any>>, K extends keyof M>(lo
   });
 }
 const VipPage = lazyPage(() => import('../features/vip/VipPage'), 'VipPage');
+const AppPages = () => import('../features/more/AppPages');
+const CategoriesPage = lazyPage(AppPages, 'CategoriesPage');
+const FavoritesPage = lazyPage(AppPages, 'FavoritesPage');
+const MorePage = lazyPage(AppPages, 'MorePage');
 const TermsPage = lazyPage(() => import('../features/legal/TermsPage'), 'TermsPage');
 const PrivacyPage = lazyPage(() => import('../features/legal/PrivacyPage'), 'PrivacyPage');
 
@@ -48,6 +56,8 @@ function searchAll(registry: CategoryRegistry, query: string): CategoryDefinitio
   for (const sec of byName) for (const c of registry.children(sec.id)) if (!ids.has(c.id)) { ids.add(c.id); hits.push(c); }
   return hits;
 }
+
+const searching0 = (q: string) => q.trim() !== '';
 
 /** Ancestors of a category, root first (for the breadcrumb). */
 function ancestors(registry: CategoryRegistry, c: CategoryDefinition): { id: string; label: string }[] {
@@ -83,6 +93,8 @@ function Shell() {
   useDocumentMeta(route.notFound ? 'ไม่พบหน้านี้' : page?.title ?? current?.label ?? null, page?.description ?? current?.description);
 
   const open = (id: string) => { setQuery(''); navigate(id); };
+  const go = open;
+  const tab = searching0(query) ? null : activeTab(route);
   const searching = query.trim() !== '';
   // Search covers every level (sections, sub-categories, tools); browsing shows one level at a time.
   const cards = searching ? searchAll(registry, query) : null;
@@ -110,6 +122,7 @@ function Shell() {
             <img className={s.logo} src={logoSrc(appIcon.vip ? appIcon.item : null)} alt="" width={36} height={36} />
             <span className={s.name}>AumMondex</span>
           </a>
+          <DesktopNav active={tab} onNavigate={go} />
           <form role="search" className={s.search} onSubmit={(e) => {
             e.preventDefault();
             const hits = searchAll(registry, query);
@@ -139,6 +152,12 @@ function Shell() {
         ) : route.page === 'vip' ? (
           data.vip ? <Suspense fallback={<p className="sr-only" role="status">กำลังโหลด…</p>}><VipPage vip={data.vip} onPrivacy={() => navigate('privacy')} /></Suspense>
             : <EmptyState icon="👑" title="VIP ยังไม่เปิดให้บริการ" />
+        ) : route.page === 'categories' ? (
+          <Suspense fallback={<p className="sr-only" role="status">กำลังโหลด…</p>}><CategoriesPage onOpen={open} /></Suspense>
+        ) : route.page === 'favorites' ? (
+          <Suspense fallback={<p className="sr-only" role="status">กำลังโหลด…</p>}><FavoritesPage onOpen={open} onOpenItem={(c, i) => navigate(c, i)} onNavigate={go} /></Suspense>
+        ) : route.page === 'more' ? (
+          <Suspense fallback={<p className="sr-only" role="status">กำลังโหลด…</p>}><MorePage onNavigate={go} /></Suspense>
         ) : route.page === 'terms' ? (
           <Suspense fallback={<p className="sr-only" role="status">กำลังโหลด…</p>}><TermsPage onPrivacy={() => navigate('privacy')} /></Suspense>
         ) : route.notFound ? (
@@ -173,6 +192,7 @@ function Shell() {
         <span aria-hidden="true"> · </span>
         <a href="/vip" onClick={(e) => { e.preventDefault(); navigate('vip'); }}>VIP</a>
       </footer>
+      <BottomNav active={tab} onNavigate={go} />
     </>
   );
 }

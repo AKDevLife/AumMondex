@@ -12,7 +12,8 @@ import { useTheme } from './useTheme';
 import s from './ThemePicker.module.css';
 
 /** Header "ตั้งค่า" → sheet with sound, light/dark mode and color theme. Applies instantly; remembered per device. */
-export function ThemePicker() {
+/** `row`: full-width list row (the mobile "เพิ่มเติม" page) instead of the compact header button. */
+export function ThemePicker({ row }: { row?: boolean } = {}) {
   const { has, choose } = useVip();
   const vip = has('colors'), bgVip = has('themes');
   const [theme, setThemeRaw] = useTheme(vip, bgVip);
@@ -31,9 +32,9 @@ export function ThemePicker() {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <Button size="sm" icon="sliders" onClick={() => setOpen(true)} aria-haspopup="dialog" className={s.trigger} title="ตั้งค่า: โหมดสี สีหลัก เสียง">
-        ตั้งค่า
-      </Button>
+      {row
+        ? <button type="button" className="listRow" onClick={() => setOpen(true)} aria-haspopup="dialog"><span aria-hidden="true">⚙️</span><span>ตั้งค่า<small>โหมดสี สีหลัก เสียง ธีมเครื่องมือสุ่ม</small></span></button>
+        : <Button size="sm" icon="sliders" onClick={() => setOpen(true)} aria-haspopup="dialog" className={s.trigger} title="ตั้งค่า: โหมดสี สีหลัก เสียง">ตั้งค่า</Button>}
       <Modal sheet open={open} title="ตั้งค่า" onClose={() => setOpen(false)}
         footer={<>
           <Button variant="ghost" icon="reset" onClick={() => { setMode('auto'); setTheme(DEFAULT_THEME); sound.setClick(true); sound.setAmbient(false); setLocked(false); }}>ค่าเริ่มต้น</Button>

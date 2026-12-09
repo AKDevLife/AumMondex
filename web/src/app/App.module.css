@@ -10,7 +10,7 @@
 .name { font-size: var(--text-lg); font-weight: 800; letter-spacing: -0.01em; color: var(--color-text-strong); line-height: 1.2; }
 .skip { position: absolute; left: var(--space-4); top: -100px; z-index: 100; background: var(--color-primary); color: #fff; padding: var(--space-2) var(--space-4); border-radius: var(--radius-md); }
 .skip:focus { top: var(--space-2); }
-.main { padding: var(--space-5) 0 calc(var(--space-10) + var(--safe-bottom)); }
+.main { padding: var(--space-5) 0 var(--space-10); }
 .after { margin-top: var(--space-8); }
 @media (min-width: 768px) { .main { padding-top: var(--space-8); } }
 .sectionTitle { font-size: var(--text-lg); font-weight: 700; margin: var(--space-6) 0 var(--space-3); }

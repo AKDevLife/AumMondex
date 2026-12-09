@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { useAppData } from '../../app/DataContext';
 import { useAllFavorites, useFavoriteTools } from '../../app/personal';
 import { useVip } from '../../app/vipState';
@@ -7,7 +7,7 @@ import s from './HomeView.module.css';
 type Item = { categoryId: string; entryId: string; title: string; icon?: string; category: string };
 
 /** "รายการโปรดของคุณ" on the home page: favorites saved in this browser, across all catalogs. */
-export function FavoritesStrip({ onOpenItem, onOpen }: { onOpenItem: (categoryId: string, entryId: string) => void; onOpen: (categoryId: string) => void }) {
+export function FavoritesStrip({ onOpenItem, onOpen, empty = null }: { onOpenItem: (categoryId: string, entryId: string) => void; onOpen: (categoryId: string) => void; empty?: ReactNode }) {
   const { registry, repository } = useAppData();
   const favs = useAllFavorites();
   const vip = useVip().has('favorites');
@@ -27,7 +27,7 @@ export function FavoritesStrip({ onOpenItem, onOpen }: { onOpenItem: (categoryId
     })).then((groups) => alive && setItems(groups.flat()));
     return () => { alive = false; };
   }, [favs, registry, repository]);
-  if (!items.length && !tools.length) return null;
+  if (!items.length && !tools.length) return <>{empty}</>;
   return (
     <section aria-labelledby="fav-title" className={s.favs}>
       <h2 id="fav-title" className={s.favTitle}>รายการโปรดของคุณ</h2>

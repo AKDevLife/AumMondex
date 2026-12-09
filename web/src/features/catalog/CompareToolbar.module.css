@@ -1,7 +1,7 @@
 .bar {
-  position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: var(--color-surface-strong);
+  position: fixed; left: 0; right: 0; bottom: var(--bottom-nav-h); z-index: 40; background: var(--color-surface-strong);
   border-top: var(--glass-border); box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.08); backdrop-filter: var(--glass-blur);
-  padding: var(--space-3) 0 calc(var(--space-3) + env(safe-area-inset-bottom));
+  padding: var(--space-3) 0 calc(var(--space-3) + max(0px, env(safe-area-inset-bottom) - var(--bottom-nav-h)));
   animation: up 180ms ease-out;
 }
 .inner { display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; }

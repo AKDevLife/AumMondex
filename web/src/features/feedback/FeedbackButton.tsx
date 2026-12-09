@@ -8,7 +8,7 @@ import s from './Feedback.module.css';
 type Sent = { remaining: number } | null;
 
 /** Header icon → sheet to suggest improvements / new tools / report problems. Goes to the Admin inbox. */
-export function FeedbackButton({ sender }: { sender: FeedbackSender }) {
+export function FeedbackButton({ sender, row }: { sender: FeedbackSender; row?: boolean }) {
   const [open, setOpen] = useState(false);
   const [kind, setKind] = useState<FeedbackKind>('improve');
   const [message, setMessage] = useState('');
@@ -41,9 +41,9 @@ export function FeedbackButton({ sender }: { sender: FeedbackSender }) {
 
   return (
     <>
-      <Button size="sm" icon="message" iconOnly onClick={() => setOpen(true)} aria-haspopup="dialog" title="ส่งความคิดเห็น" className={s.trigger}>
-        ส่งความคิดเห็น
-      </Button>
+      {row
+        ? <button type="button" className="listRow" onClick={() => setOpen(true)} aria-haspopup="dialog"><span aria-hidden="true">💬</span><span>ส่งความคิดเห็น<small>แจ้งปัญหา หรือเสนอเครื่องมือใหม่</small></span></button>
+        : <Button size="sm" icon="message" iconOnly onClick={() => setOpen(true)} aria-haspopup="dialog" title="ส่งความคิดเห็น" className={s.trigger}>ส่งความคิดเห็น</Button>}
       <Modal sheet open={open} title="ส่งความคิดเห็น" onClose={close}
         footer={sent || limited
           ? <Button variant="primary" onClick={close}>ปิด</Button>

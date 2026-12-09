@@ -1,5 +1,5 @@
 .update {
-  position: fixed; left: 50%; bottom: calc(var(--space-4) + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 60;
+  position: fixed; left: 50%; bottom: calc(var(--space-4) + max(env(safe-area-inset-bottom), var(--bottom-nav-h))); transform: translateX(-50%); z-index: 60;
   display: flex; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
   border-radius: var(--radius-full); background: var(--color-surface-solid); border: var(--glass-border);
   box-shadow: var(--shadow-lg), var(--glass-outline); font-size: var(--text-sm); font-weight: 600; white-space: nowrap;

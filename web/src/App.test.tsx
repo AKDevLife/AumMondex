@@ -890,3 +890,51 @@ describe('UI/UX refinement', () => {
     expect(within(nav).getAllByRole('link').map((a) => a.textContent)).toEqual(['หน้าแรก', 'เครื่องคำนวณ']);
   });
 });
+
+describe('App shell navigation', () => {
+  const mainNav = () => screen.getByRole('navigation', { name: 'เมนูหลัก' });
+  it('bottom nav: 4 tabs, SPA navigation and active state (tools live under หมวดหมู่)', async () => {
+    const u = userEvent.setup(); localStorage.clear(); go('/');
+    render(<App data={createAppData()} />);
+    const tabs = within(mainNav()).getAllByRole('link');
+    expect(tabs.map((a) => a.textContent)).toEqual(['หน้าแรก', 'หมวดหมู่', 'รายการโปรด', 'เพิ่มเติม']);
+    expect(within(mainNav()).getByRole('link', { name: 'หน้าแรก' }).getAttribute('aria-current')).toBe('page');
+    await u.click(within(mainNav()).getByRole('link', { name: 'หมวดหมู่' }));
+    expect(location.pathname).toBe('/categories');
+    expect(await screen.findByRole('heading', { level: 1, name: 'หมวดหมู่ทั้งหมด' })).toBeTruthy();
+    await u.click(screen.getAllByRole('link', { name: /เครื่องคำนวณ/ })[0]!);
+    expect(location.pathname).toBe('/calculators');
+    expect(within(mainNav()).getByRole('link', { name: 'หมวดหมู่' }).getAttribute('aria-current')).toBe('page');
+    await u.click(within(mainNav()).getByRole('link', { name: 'เพิ่มเติม' }));
+    expect(await screen.findByRole('heading', { level: 1, name: 'เพิ่มเติม' })).toBeTruthy();
+    expect(within(screen.getByRole('region', { name: 'เพิ่มเติม' })).getByRole('link', { name: /นโยบายความเป็นส่วนตัว/ })).toBeTruthy();
+  });
+
+  it('favorites tab respects the VIP perk (locked for non-VIP, never unlocked)', async () => {
+    localStorage.clear(); go('/favorites');
+    render(<App data={createAppData()} />);
+    expect(await screen.findByText('รายการโปรดสำหรับสมาชิก VIP')).toBeTruthy();
+  });
+
+  it('favorites tab lists starred tools for VIP (promo) with an empty state', async () => {
+    localStorage.clear(); go('/favorites');
+    const data = createAppData();
+    (data.vip as InMemoryVipService).promo = { perks: ['favorites'], until: new Date(Date.now() + 86400000).toISOString(), hidePayment: true };
+    render(<App data={data} />);
+    expect(await screen.findByText('ยังไม่มีรายการโปรด')).toBeTruthy();
+  });
+
+  it('app page paths never collide with registry ids', () => {
+    for (const p of ['categories', 'favorites', 'more', 'privacy', 'terms', 'vip']) expect(appCategories.some((c) => c.id === p)).toBe(false);
+  });
+
+  it('typing hides the bottom nav (data-typing on <html>)', async () => {
+    const u = userEvent.setup(); go('/');
+    render(<App data={createAppData()} />);
+    await u.click(screen.getByRole('searchbox', { name: 'ค้นหาเครื่องมือ' }));
+    expect(document.documentElement.dataset.typing).toBe('');
+    await u.click(document.body);
+    await new Promise((r) => setTimeout(r, 0));
+    expect(document.documentElement.dataset.typing).toBeUndefined();
+  });
+});
